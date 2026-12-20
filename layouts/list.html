@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="band"><div class="wrap">
+ {{ partial "pagehead.html" . }}
+ {{- $pages := .Pages.ByDate.Reverse -}}
+ {{- if eq .Section "courses" }}{{ $pages = .Pages.ByWeight }}{{ end -}}
+ {{- if $pages }}
+ <div class="cards">{{ range $pages }}{{ partial "card.html" . }}{{ end }}</div>
+ {{- else }}
+ <p class="empty"><span class="v">Mục này chưa có nội dung.</span><span class="e">Nothing here yet.</span></p>
+ {{- end }}
+</div></section>
+{{ end }}

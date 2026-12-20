@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{- $pr := hugo.Data.profile -}}
+<section class="band"><div class="page">
+ <a class="crumb" href="{{ "/" | relURL }}">← <span class="v">Trang chủ</span><span class="e">Home</span></a>
+ <h1 style="margin-top:10px">{{ partial "bi.html" (dict "v" .Title "e" .Params.title_en) }}</h1>
+ <p class="meta">{{ partial "bi.html" (dict "v" $pr.name "e" $pr.name_en) }}</p>
+ <div class="prose v">{{ .Content }}</div>
+ <div class="prose e">{{ .Params.body_en | markdownify }}</div>
+ <div class="btns">
+  {{ with $pr.cv_pdf }}<a class="btn" href="{{ partial "u.html" . }}" download><span class="v">Tải CV (PDF)</span><span class="e">Download CV (PDF)</span></a>{{ end }}
+  {{ with $pr.ueh_cv }}<a class="btn alt" href="{{ . }}"><span class="v">Lý lịch khoa học UEH</span><span class="e">UEH academic CV</span></a>{{ end }}
+  {{ with $pr.orcid }}<a class="btn alt" href="{{ . }}">ORCID</a>{{ end }}
+  {{ with $pr.scholar }}<a class="btn alt" href="{{ . }}">Google Scholar</a>{{ end }}
+ </div>
+</div></section>
+{{ end }}

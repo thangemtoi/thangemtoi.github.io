@@ -1,0 +1,3 @@
+{{- /* Như bi.html nhưng cho phép **in đậm**, *nghiêng*, liên kết (Markdown). */ -}}
+{{- $v := .v | default "" -}}{{- $e := .e | default $v -}}
+{{- if eq $v $e -}}{{ $v | markdownify }}{{- else -}}<span class="v">{{ $v | markdownify }}</span><span class="e">{{ $e | markdownify }}</span>{{- end -}}

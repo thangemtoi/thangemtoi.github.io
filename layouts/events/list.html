@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="band"><div class="wrap">
+ {{ partial "pagehead.html" . }}
+ {{- $up := slice -}}{{- $past := slice -}}
+ {{- range .Pages }}{{ if or .Date.IsZero (ge .Date (now.AddDate 0 0 -1)) }}{{ $up = $up | append . }}{{ else }}{{ $past = $past | append . }}{{ end }}{{ end -}}
+ <h2 class="year"><span class="v">Sắp diễn ra</span><span class="e">Coming up</span></h2>
+ {{ with $up }}{{ range sort . "Date" }}{{ partial "event.html" . }}{{ end }}{{ else }}<p class="empty"><span class="v">Chưa có sự kiện sắp tới.</span><span class="e">No upcoming events.</span></p>{{ end }}
+ {{ with $past }}
+ <h2 class="year"><span class="v">Đã diễn ra</span><span class="e">Past events</span></h2>
+ {{ range sort . "Date" "desc" }}{{ partial "event.html" . }}{{ end }}
+ {{ end }}
+</div></section>
+{{ end }}

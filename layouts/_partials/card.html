@@ -1,0 +1,7 @@
+{{- $p := . -}}
+<a class="card" href="{{ $p.RelPermalink }}">
+  {{- with $p.Params.image }}<img src="{{ partial "u.html" . }}" alt="" loading="lazy">{{ end }}
+  {{- if not $p.Date.IsZero }}<span class="meta">{{ $p.Date.Format "02/01/2006" }}</span>{{ end }}
+  <h3>{{ partial "bi.html" (dict "v" $p.Title "e" $p.Params.title_en) }}</h3>
+  {{- with $p.Params.lead }}<p>{{ partial "bi.html" (dict "v" . "e" $p.Params.lead_en) }}</p>{{ end }}
+</a>

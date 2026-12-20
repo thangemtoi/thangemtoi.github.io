@@ -1,0 +1,218 @@
+{{ define "main" }}
+{{- $pr := hugo.Data.profile -}}
+{{- $pa := hugo.Data.partners -}}
+{{- $mail := $pr.email_work -}}
+{{- $booking := $pr.booking_url | default (printf "mailto:%s?subject=%s" $mail (replace ("Hẹn gặp / Appointment" | urlquery) "+" "%20")) -}}
+
+<section class="hero band" id="top">
+<div class="wrap">
+ <div class="hgrid">
+  <div>
+   <p class="hello">{{ partial "bi.html" (dict "v" $pr.greeting "e" $pr.greeting_en) }}</p>
+   <h1>{{ partial "bi.html" (dict "v" $pr.name "e" $pr.name_en) }}</h1>
+   <div class="role">{{ partial "bimd.html" (dict "v" $pr.role "e" $pr.role_en) }}</div>
+   <p class="who"><span class="v">Bạn là…</span><span class="e">I am a…</span></p>
+   <nav class="chips">
+    <a class="chip c1" href="#sinh-vien"><span class="v">Sinh viên</span><span class="e">Student</span><small class="v">Học tập, trao đổi</small><small class="e">Study, exchange</small></a>
+    <a class="chip c2" href="#doi-tac"><span class="v">Đối tác</span><span class="e">Partner</span><small class="v">Hợp tác, MOU</small><small class="e">Collaboration</small></a>
+    <a class="chip c3" href="#nghien-cuu"><span class="v">Nhà nghiên cứu</span><span class="e">Researcher</span><small class="v">Công bố, hội thảo</small><small class="e">Papers, events</small></a>
+   </nav>
+   <div class="quick">
+    <a class="qbtn" href="tel:{{ $pr.phone }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span class="v">Gọi điện</span><span class="e">Call</span></a>
+    {{ with $pr.zalo }}<a class="qbtn" href="https://zalo.me/{{ . }}">Zalo</a>{{ end }}
+    <a class="qbtn" href="mailto:{{ $mail }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+    <a class="qbtn" href="#lien-he"><span class="v">Tất cả liên hệ</span><span class="e">All contacts</span></a>
+   </div>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 520 500">
+    <defs>
+     <linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffc21a"/></linearGradient>
+     <clipPath id="cp"><circle cx="262" cy="240" r="166"/></clipPath>
+    </defs>
+    <circle cx="262" cy="240" r="200" fill="url(#gs)"/>
+    <circle cx="262" cy="240" r="172" fill="#ffffff"/>
+    <image href="{{ partial "u.html" $pr.photo }}" x="96" y="74" width="332" height="332" clip-path="url(#cp)" preserveAspectRatio="xMidYMid slice"/>
+    <path d="M30 430C120 500 390 500 480 350 520 270 490 140 440 90" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+    <g font-family="Be Vietnam Pro,system-ui,sans-serif" font-size="15" font-weight="700" fill="#fff">
+     <g transform="translate(110 478)"><circle r="9" fill="#ff5c8a" stroke="#fff" stroke-width="3"/><text x="14" y="5">TP.HCM</text></g>
+     <g transform="translate(318 474)"><circle r="9" fill="#2ed3c6" stroke="#fff" stroke-width="3"/><text x="14" y="5">Singapore</text></g>
+     <g transform="translate(468 380)"><circle r="9" fill="#ff5c8a" stroke="#fff" stroke-width="3"/><text x="-62" y="5">Osaka</text></g>
+    </g>
+    <g><rect x="6" y="56" width="168" height="62" rx="31" fill="#141c8f" opacity=".35" transform="translate(6 8)"/><rect x="6" y="56" width="168" height="62" rx="31" fill="#ffffff"/><path d="M40 118l-8 24 30-24z" fill="#ffffff"/><text x="90" y="97" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="800" font-size="27" fill="#1b27c4">Xin chào!</text></g>
+    <g><rect x="380" y="200" width="134" height="58" rx="29" fill="#141c8f" opacity=".35" transform="translate(6 8)"/><rect x="380" y="200" width="134" height="58" rx="29" fill="#ff5c8a"/><path d="M392 236l-22 14 30-2z" fill="#ff5c8a"/><text x="447" y="238" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="800" font-size="27" fill="#2a0612">Hello!</text></g>
+    <g><rect x="4" y="330" width="160" height="54" rx="27" fill="#141c8f" opacity=".35" transform="translate(6 8)"/><rect x="4" y="330" width="160" height="54" rx="27" fill="#2ed3c6"/><text x="84" y="365" text-anchor="middle" font-family="system-ui,'Hiragino Sans','Noto Sans JP',sans-serif" font-weight="700" font-size="23" fill="#06201e">こんにちは</text></g>
+    <g transform="translate(448 128)"><circle r="28" fill="#fff"/><text y="8" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="800" font-size="22" fill="#ff5c8a">AI</text></g>
+   </svg>
+  </div>
+ </div>
+ {{- with $pr.stats }}
+ <div class="stats">
+  {{- range . }}<div class="stat"><b>{{ .number }}</b>{{ partial "bi.html" (dict "v" .label "e" .label_en) }}</div>{{ end }}
+ </div>
+ <p class="note">{{ partial "bi.html" (dict "v" $pr.stats_note "e" $pr.stats_note_en) }}</p>
+ {{- end }}
+</div>
+</section>
+
+<section class="band" id="gioi-thieu">
+<div class="wrap">
+ <h2>{{ partial "bi.html" (dict "v" $pr.intro_title "e" $pr.intro_title_en) }}</h2>
+ <p class="lead">{{ partial "bi.html" (dict "v" $pr.intro "e" $pr.intro_en) }}</p>
+ <div class="roles">
+  {{- range $pr.roles }}
+  <div class="rcard"><i style="background:var(--{{ .color | default "co" }})"></i><h3>{{ partial "bi.html" (dict "v" .title "e" .title_en) }}</h3><p>{{ partial "bi.html" (dict "v" .org "e" .org_en) }}</p></div>
+  {{- end }}
+ </div>
+ <a class="more" href="{{ "/cv/" | relURL }}"><span class="v">Xem lý lịch tóm tắt</span><span class="e">See short CV</span> →</a>
+</div>
+</section>
+
+<section class="stu band" id="sinh-vien">
+<div class="wrap">
+ <h2><span class="v">Dành cho sinh viên</span><span class="e">For students</span></h2>
+ <p class="lead"><span class="v">Học tiếng Anh để làm việc, rồi mang nó ra thế giới qua các chương trình trao đổi và thực tập.</span><span class="e">Learn English for work, then take it abroad through exchange and internship programmes.</span></p>
+ <div class="grid3">
+  <div class="box">
+   <h3><span class="v">Học phần tôi giảng dạy</span><span class="e">Courses I teach</span></h3>
+   <ul>
+    {{- range sort (where (where site.RegularPages "Section" "courses") "Params.active" true) "Weight" }}
+    <li><a href="{{ .RelPermalink }}">{{ partial "bi.html" (dict "v" .Title "e" .Params.title_en) }}</a></li>
+    {{- end }}
+   </ul>
+   <p class="small"><span class="v">Tài liệu, bài tập và điểm của lớp nằm trên</span><span class="e">Class materials, assignments and grades are on</span> <a href="{{ $pr.lms }}">LMS UEH</a>.</p>
+  </div>
+  <div class="box">
+   <h3><span class="v">Trao đổi và thực tập quốc tế</span><span class="e">Exchange and internships abroad</span></h3>
+   <div class="dest">
+    {{- range $pa.exchange }}
+    <div><span class="flag">{{ partial "bi.html" (dict "v" .country "e" .country_en) }}</span>{{ partial "bi.html" (dict "v" .text "e" .text_en) }}</div>
+    {{- end }}
+   </div>
+   <p class="small">{{ partial "bi.html" (dict "v" $pa.exchange_note "e" $pa.exchange_note_en) }}</p>
+  </div>
+  <div class="box">
+   <h3><span class="v">Gặp tôi</span><span class="e">Meet me</span></h3>
+   <p style="margin-top:10px">{{ partial "bi.html" (dict "v" $pr.office "e" $pr.office_en) }}</p>
+   <p style="margin-top:10px">
+    {{- if $pr.booking_url -}}<span class="v">Bạn chọn một khung giờ còn trống trong lịch tiếp sinh viên của tôi.</span><span class="e">Pick a free slot in my office-hours calendar.</span>
+    {{- else -}}<span class="v">Bạn nên gửi email hẹn trước, ghi rõ lớp học phần và nội dung cần trao đổi.</span><span class="e">Please email ahead to book a time, with your class and what you'd like to discuss.</span>{{- end -}}
+   </p>
+   <a class="cta" href="{{ $booking }}" style="background:var(--sunline);color:light-dark(#ffd23f,#1d1a05)"><span class="v">Đặt lịch hẹn</span><span class="e">Book a meeting</span></a>
+   {{- $sd := where (where site.RegularPages "Section" "documents") "Params.audience" "in" (slice "sinh-vien" "chung") -}}
+   {{- with first 3 $sd }}
+   <div class="docs" style="margin-top:22px">{{ range . }}<a href="{{ partial "u.html" .Params.file }}">{{ partial "bi.html" (dict "v" .Title "e" .Params.title_en) }}<span>↓</span></a>{{ end }}</div>
+   {{- end }}
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="par band" id="doi-tac">
+<div class="wrap">
+ <h2><span class="v">Dành cho đối tác</span><span class="e">For partners</span></h2>
+ <p class="lead"><span class="v">Cùng xây dựng chương trình mang lại giá trị thật cho người học và giảng viên hai bên.</span><span class="e">Let's build programmes that bring real value to learners and faculty on both sides.</span></p>
+ <div class="areas">
+  {{- range $pa.areas }}<div class="area"><h3>{{ partial "bi.html" (dict "v" .title "e" .title_en) }}</h3><p>{{ partial "bi.html" (dict "v" .text "e" .text_en) }}</p></div>{{ end }}
+ </div>
+ <div class="tl">
+  <div>
+   <h3><span class="v">Thỏa thuận hợp tác gần đây</span><span class="e">Recent agreements</span></h3>
+   {{- range first 6 (where site.RegularPages "Section" "partnerships").ByDate.Reverse }}
+   <div class="row"><b>{{ if not .Date.IsZero }}{{ .Date.Format "02/01/06" }}{{ end }}</b><a href="{{ .RelPermalink }}" style="text-decoration:none">{{ partial "bi.html" (dict "v" .Title "e" .Params.title_en) }}</a></div>
+   {{- end }}
+  </div>
+  <div>
+   <h3><span class="v">Mạng lưới đối tác theo khu vực</span><span class="e">Partner network by region</span></h3>
+   {{- range $pa.regions }}
+   <div class="row" style="grid-template-columns:14px 1fr"><i style="width:14px;height:14px;border-radius:50%;margin-top:6px;background:var(--{{ .color | default "co" }})"></i><span><strong>{{ partial "bi.html" (dict "v" .name "e" .name_en) }}</strong><br><span style="color:var(--soft);font-size:15px">{{ .partners }}</span></span></div>
+   {{- end }}
+  </div>
+ </div>
+ <a class="cta" href="#lien-he"><span class="v">Đặt lịch trao đổi</span><span class="e">Set up a conversation</span></a>
+ <a class="more" style="margin-left:18px" href="{{ "/partnerships/" | relURL }}"><span class="v">Tất cả hợp tác</span><span class="e">All partnerships</span> →</a>
+</div>
+</section>
+
+<section class="res band" id="nghien-cuu">
+<div class="wrap">
+ <h2><span class="v">Dành cho nhà nghiên cứu</span><span class="e">For researchers</span></h2>
+ <p class="lead"><span class="v">Tôi nghiên cứu cách công nghệ và AI thay đổi việc học ngôn ngữ, và cách người học trở thành công dân liên văn hóa.</span><span class="e">I study how technology and AI change language learning, and how learners grow into intercultural citizens.</span></p>
+ <div class="rgrid">
+  <div>
+   <h3 style="margin-bottom:14px"><span class="v">Hướng nghiên cứu</span><span class="e">Research interests</span></h3>
+   <div class="int">{{ range $pr.interests }}<span>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</span>{{ end }}</div>
+   <h3 style="margin:26px 0 10px"><span class="v">Hoạt động học thuật</span><span class="e">Academic service</span></h3>
+   <ul style="margin:0;padding-left:20px">{{ range $pr.service }}<li>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</li>{{ end }}</ul>
+  </div>
+  <div>
+   <h3 style="margin-bottom:14px"><span class="v">Công bố và báo cáo gần đây</span><span class="e">Recent papers and talks</span></h3>
+   {{- range first 4 (sort (where site.RegularPages "Section" "publications") "Params.year" "desc") }}{{ partial "pub.html" . }}{{ end }}
+   <div class="plinks">
+    <a class="plink" href="{{ "/publications/" | relURL }}"><span class="v">Tất cả công bố</span><span class="e">All publications</span></a>
+    {{ with $pr.scholar }}<a class="plink" href="{{ . }}">Google Scholar</a>{{ end }}
+    {{ with $pr.orcid }}<a class="plink" href="{{ . }}">ORCID</a>{{ end }}
+    {{ with $pr.ueh_cv }}<a class="plink" href="{{ . }}"><span class="v">Lý lịch khoa học UEH</span><span class="e">UEH academic CV</span></a>{{ end }}
+    {{ with $pr.linkedin }}<a class="plink" href="{{ . }}">LinkedIn</a>{{ end }}
+   </div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="newsband band" id="tin-tuc">
+<div class="wrap">
+ <h2><span class="v">Tin tức và sự kiện</span><span class="e">News and events</span></h2>
+ <div class="nrow">
+  <div>
+   {{- $news := first 3 (where site.RegularPages "Section" "news").ByDate.Reverse -}}
+   {{- if $news }}<div class="cards" style="margin-top:0">{{ range $news }}{{ partial "card.html" . }}{{ end }}</div>
+   {{- else }}<p class="empty"><span class="v">Chưa có tin mới.</span><span class="e">No news yet.</span></p>{{ end }}
+   <a class="more" href="{{ "/news/" | relURL }}"><span class="v">Tất cả tin tức</span><span class="e">All news</span> →</a>
+  </div>
+  <div>
+   <h3><span class="v">Sắp diễn ra</span><span class="e">Coming up</span></h3>
+   {{- $evs := where site.RegularPages "Section" "events" -}}
+   {{- $up := slice -}}
+   {{- range $evs }}{{ if or .Date.IsZero (ge .Date (now.AddDate 0 0 -1)) }}{{ $up = $up | append . }}{{ end }}{{ end -}}
+   {{- with $up }}{{ range first 4 (sort . "Date") }}{{ partial "event.html" . }}{{ end }}
+   {{- else }}<p class="empty"><span class="v">Chưa có sự kiện sắp tới.</span><span class="e">No upcoming events.</span></p>{{ end }}
+   <a class="more" href="{{ "/events/" | relURL }}"><span class="v">Tất cả sự kiện</span><span class="e">All events</span> →</a>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="con band" id="lien-he">
+<div class="wrap">
+ <h2><span class="v">Liên hệ</span><span class="e">Get in touch</span></h2>
+ <p class="lead" style="color:#e6e8ff"><span class="v">Tôi luôn sẵn lòng trò chuyện về học tập, hợp tác và nghiên cứu.</span><span class="e">I'm always happy to talk about study, collaboration and research.</span></p>
+ <div class="cgrid">
+  <a class="cc" href="tel:{{ $pr.phone }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><span><small><span class="v">Di động · Zalo · WhatsApp · Viber</span><span class="e">Mobile · Zalo · WhatsApp · Viber</span></small>{{ $pr.phone_display }}</span></a>
+  {{ with $pr.zalo }}<a class="cc" href="https://zalo.me/{{ . }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span><small>Zalo</small>{{ $pr.phone_display }}</span></a>
+  <a class="cc" href="https://wa.me/{{ . }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span><small>WhatsApp</small>{{ $pr.phone_display }}</span></a>{{ end }}
+  <div class="cc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><a href="mailto:{{ $mail }}" style="text-decoration:none"><small><span class="v">Email công việc</span><span class="e">Work email</span></small><span>{{ $mail }}</span></a><button class="copy" type="button" data-c="{{ $mail }}"><span class="v">Chép</span><span class="e">Copy</span></button></div>
+  {{ with $pr.email_personal }}<div class="cc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><a href="mailto:{{ . }}" style="text-decoration:none"><small><span class="v">Email cá nhân</span><span class="e">Personal email</span></small><span>{{ . }}</span></a><button class="copy" type="button" data-c="{{ . }}"><span class="v">Chép</span><span class="e">Copy</span></button></div>{{ end }}
+  <div class="cc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small><span class="v">Văn phòng</span><span class="e">Office</span></small>{{ partial "bi.html" (dict "v" $pr.office "e" $pr.office_en) }}</span></div>
+ </div>
+ <p class="note" id="copied" aria-live="polite"></p>
+
+ <h3 style="margin-top:34px"><span class="v">Gửi lời nhắn</span><span class="e">Send a message</span></h3>
+ <form class="form" id="cform" method="POST"
+   {{- if $pr.formspree_id }} action="https://formspree.io/f/{{ $pr.formspree_id }}"{{ else }} action="#" data-mailto="{{ $mail }}"{{ end }}>
+  <label><span><span class="v">Bạn là</span><span class="e">I am a</span></span>
+   <select name="who">
+    <option value="Sinh viên / Student">Sinh viên / Student</option>
+    <option value="Đối tác / Partner">Đối tác / Partner</option>
+    <option value="Nhà nghiên cứu / Researcher">Nhà nghiên cứu / Researcher</option>
+    <option value="Khác / Other">Khác / Other</option>
+   </select></label>
+  <label><span><span class="v">Họ và tên</span><span class="e">Full name</span></span><input name="name" required autocomplete="name"></label>
+  <label>Email<input name="email" type="email" required autocomplete="email"></label>
+  <label><span><span class="v">Nội dung</span><span class="e">Message</span></span><textarea name="message" required></textarea></label>
+  <button type="submit"><span class="v">Gửi</span><span class="e">Send</span></button>
+  {{- if not $pr.formspree_id }}<p class="hint"><span class="v">Nút Gửi sẽ mở ứng dụng email của bạn với nội dung đã điền sẵn.</span><span class="e">Send opens your email app with the message filled in.</span></p>{{ end }}
+ </form>
+</div>
+</section>
+{{ end }}

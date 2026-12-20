@@ -1,0 +1,6 @@
+{{- /* Đường dẫn file/ảnh: giữ nguyên link http(s), còn lại gắn vào địa chỉ trang. */ -}}
+{{- $p := . | default "" -}}
+{{- if or (hasPrefix $p "http://") (hasPrefix $p "https://") (hasPrefix $p "mailto:") -}}
+  {{- return $p -}}
+{{- end -}}
+{{- return (strings.TrimPrefix "/" $p | relURL) -}}

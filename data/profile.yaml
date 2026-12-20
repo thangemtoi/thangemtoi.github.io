@@ -1,0 +1,111 @@
+# Hồ sơ chính: tên, chức danh, liên hệ, số liệu. Sửa trong Pages CMS ở mục "Hồ sơ cá nhân".
+name: TS. Hồ Minh Thắng
+name_en: Dr Ho Minh Thang
+greeting: Xin chào, rất vui được gặp bạn!
+greeting_en: Hello, lovely to meet you!
+role: >-
+  **Phó Viện trưởng, Viện Ngôn ngữ – Quốc tế học** và **Giám đốc Chương trình Ngôn ngữ Anh**,
+  Khoa Ngoại ngữ, Đại học Kinh tế TP. Hồ Chí Minh (UEH). Tiến sĩ Nghiên cứu Ngôn ngữ Anh
+  (Ph.D. in English Language Studies), Đại học Công nghệ Suranaree, Thái Lan. Tôi giảng dạy tiếng Anh,
+  nghiên cứu công nghệ và AI trong học ngôn ngữ, và kết nối UEH với đối tác quốc tế.
+role_en: >-
+  **Vice Dean, UEH Language Institute** and **Director of the English Language Program**,
+  School of Foreign Languages, University of Economics Ho Chi Minh City (UEH). Ph.D. in English Language
+  Studies, Suranaree University of Technology, Thailand. I teach English, research technology and AI in
+  language learning, and connect UEH with partners abroad.
+photo: /images/portrait.jpg
+
+phone: "+84935175984"
+phone_display: "+84 935 175 984"
+zalo: "84935175984"
+email_work: thangemtoi@ueh.edu.vn
+email_personal: thangemtoi@gmail.com
+office: Phòng B1.1108, 279 Nguyễn Tri Phương, Phường 5, Quận 10, TP. Hồ Chí Minh
+office_en: Room B1.1108, 279 Nguyen Tri Phuong St, Ward 5, District 10, Ho Chi Minh City
+
+# Liên kết học thuật
+scholar: https://scholar.google.com/citations?user=xb59evMAAAAJ&hl=en
+orcid: https://orcid.org/0000-0002-1514-3974
+ueh_cv: https://cv.ueh.edu.vn/~thangemtoi
+linkedin: ""
+lms: https://lms.ueh.edu.vn
+
+# Tính năng tùy chọn (để trống nếu chưa dùng)
+booking_url: ""      # đường link trang đặt lịch Google Calendar (Appointment schedule)
+formspree_id: ""     # mã biểu mẫu Formspree, ví dụ "xyzabcd"; để trống thì biểu mẫu mở ứng dụng email
+cv_pdf: ""           # file CV PDF tải lên mục Tài liệu, ví dụ /files/cv-ho-minh-thang.pdf
+
+stats:
+  - number: "4"
+    label: lễ ký kết MOU quốc tế đã tham dự
+    label_en: international MOU signings attended
+  - number: "4"
+    label: chuyến công tác nước ngoài
+    label_en: working trips abroad
+  - number: "191"
+    label: buổi lên lớp
+    label_en: class sessions taught
+  - number: "2"
+    label: bài báo quốc tế xuất bản
+    label_en: international papers published
+stats_note: Số liệu năm 2026.
+stats_note_en: Figures for 2026.
+
+intro_title: Ngôn ngữ, công nghệ và kết nối
+intro_title_en: Language, technology and connection
+intro: >-
+  Công việc của tôi xoay quanh ba điều: giúp sinh viên dùng tiếng Anh tự tin trong môi trường kinh doanh,
+  đưa công nghệ và AI vào lớp học một cách có cơ sở, và mở thêm cơ hội học tập, thực tập quốc tế cho người học UEH.
+intro_en: >-
+  My work centres on three things: helping students use English confidently in business settings, bringing
+  technology and AI into the classroom on a sound research basis, and opening more international study and
+  internship opportunities for UEH learners.
+
+roles:
+  - title: Phó Viện trưởng
+    title_en: Vice Dean
+    org: Viện Ngôn ngữ – Quốc tế học (UEH Language Institute)
+    org_en: UEH Language Institute
+    color: co
+  - title: Giám đốc Chương trình Ngôn ngữ Anh
+    title_en: Director, English Language Program
+    org: Khoa Ngoại ngữ, UEH
+    org_en: School of Foreign Languages, UEH
+    color: sun
+  - title: OxfordEMI Associate
+    title_en: OxfordEMI Associate
+    org: Bồi dưỡng giảng viên giảng dạy bằng tiếng Anh (EMI) tại Việt Nam
+    org_en: English Medium Instruction training for lecturers in Vietnam
+    color: pk
+  - title: Tiến sĩ Nghiên cứu Ngôn ngữ Anh
+    title_en: Ph.D. in English Language Studies
+    org: Đại học Công nghệ Suranaree (SUT), Thái Lan
+    org_en: Suranaree University of Technology (SUT), Thailand
+    color: co2
+  - title: Trưởng nhóm VietTESOL – ICC SIG
+    title_en: Lead, VietTESOL ICC SIG
+    org: Nhóm chuyên môn về năng lực giao tiếp liên văn hóa
+    org_en: Special interest group on intercultural communicative competence
+    color: tq
+
+interests:
+  - vi: CALL & MALL
+    en: CALL & MALL
+  - vi: AI tạo sinh trong học ngôn ngữ
+    en: GenAI in language learning
+  - vi: Giao tiếp liên văn hóa (ICC)
+    en: Intercultural competence (ICC)
+  - vi: COIL
+    en: COIL
+  - vi: EMI
+    en: EMI
+  - vi: Động lực và hạnh phúc của người học
+    en: Learner motivation and well-being
+
+service:
+  - vi: Tham gia tổ chức hội thảo GLoCALL 2027 tại UEH
+    en: Organising team, GLoCALL 2027 at UEH
+  - vi: Sáng lập và dẫn dắt VietTESOL – ICC SIG
+    en: Founding lead, VietTESOL ICC SIG
+  - vi: Phản biện cho CALL-EJ và các hội thảo quốc tế
+    en: Reviewer for CALL-EJ and international conferences

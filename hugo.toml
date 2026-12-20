@@ -1,0 +1,18 @@
+# Cấu hình chung của website. Thường Thầy chỉ cần sửa dòng baseURL một lần.
+baseURL = "https://thangemtoi.github.io/"
+locale = "vi"
+title = "TS. Hồ Minh Thắng"
+buildFuture = true          # hiện cả sự kiện có ngày trong tương lai
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+
+[params]
+  description = "Trang cá nhân của TS. Hồ Minh Thắng, Phó Viện trưởng Viện Ngôn ngữ – Quốc tế học và Giám đốc Chương trình Ngôn ngữ Anh, UEH."
+  title_en = "Dr Ho Minh Thang"
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html"]

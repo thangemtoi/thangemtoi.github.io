@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{- $aud := dict "sinh-vien" (dict "v" "Sinh viên" "e" "Students") "doi-tac" (dict "v" "Đối tác" "e" "Partners") "giang-vien" (dict "v" "Giảng viên" "e" "Lecturers") "chung" (dict "v" "Chung" "e" "General") -}}
+<section class="band"><div class="wrap">
+ {{ partial "pagehead.html" . }}
+ {{- with .Pages.ByDate.Reverse }}
+ <div class="cards">
+ {{- range . }}{{ $d := . }}
+  <a class="card" href="{{ partial "u.html" .Params.file }}" download>
+   {{ with index $aud (.Params.audience | default "chung") }}<span class="tag tq">{{ partial "bi.html" . }}</span>{{ end }}
+   <h3>{{ partial "bi.html" (dict "v" .Title "e" .Params.title_en) }}</h3>
+   {{ with .Params.lead }}<p>{{ partial "bi.html" (dict "v" . "e" $d.Params.lead_en) }}</p>{{ end }}
+   <span class="meta">↓ <span class="v">Tải về</span><span class="e">Download</span></span>
+  </a>
+ {{- end }}
+ </div>
+ {{- else }}
+ <p class="empty"><span class="v">Chưa có tài liệu. Tài liệu Thầy tải lên trong Pages CMS sẽ hiện ở đây.</span><span class="e">No documents yet.</span></p>
+ {{- end }}
+</div></section>
+{{ end }}

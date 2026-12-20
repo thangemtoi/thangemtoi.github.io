@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+<section class="band"><div class="page">
+ <a class="crumb" href="{{ with .Parent }}{{ .RelPermalink }}{{ else }}{{ "/" | relURL }}{{ end }}">← {{ with .Parent }}{{ partial "bi.html" (dict "v" .Title "e" .Params.title_en) }}{{ end }}</a>
+ <h1 style="margin-top:10px">{{ partial "bi.html" (dict "v" .Title "e" $p.title_en) }}</h1>
+ <p class="meta">
+  {{- if not .Date.IsZero }}{{ .Date.Format "02/01/2006" }}{{ end -}}
+  {{- with $p.when }} {{ partial "bi.html" (dict "v" . "e" $p.when_en) }}{{ end -}}
+  {{- with $p.location }} · {{ partial "bi.html" (dict "v" . "e" $p.location_en) }}{{ end -}}
+  {{- with $p.partner }} · {{ . }}{{ end -}}
+  {{- with $p.country }} · {{ partial "bi.html" (dict "v" . "e" $p.country_en) }}{{ end -}}
+  {{- with $p.code }} · {{ . }}{{ end -}}
+  {{- with $p.venue }}{{ . }}{{ with $p.year }} · {{ . }}{{ end }}{{ end -}}
+ </p>
+ {{ with $p.lead }}<p class="lead">{{ partial "bi.html" (dict "v" . "e" $p.lead_en) }}</p>{{ end }}
+ {{ with $p.image }}<img class="hero-img" src="{{ partial "u.html" . }}" alt="">{{ end }}
+ {{- if $p.body_en }}
+ <div class="prose v">{{ .Content }}</div>
+ <div class="prose e">{{ $p.body_en | markdownify }}</div>
+ {{- else }}
+ <div class="prose">{{ .Content }}</div>
+ {{- end }}
+ <div class="btns">
+  {{ with $p.lms_url }}<a class="btn" href="{{ . }}"><span class="v">Vào lớp trên LMS UEH</span><span class="e">Open the class on UEH LMS</span></a>{{ end }}
+  {{ with $p.syllabus }}<a class="btn alt" href="{{ partial "u.html" . }}"><span class="v">Đề cương học phần</span><span class="e">Syllabus</span></a>{{ end }}
+  {{ with $p.url }}<a class="btn" href="{{ . }}"><span class="v">Xem thêm</span><span class="e">More</span></a>{{ end }}
+  {{ with $p.doi }}<a class="btn alt" href="https://doi.org/{{ . }}">DOI</a>{{ end }}
+  {{ with $p.file }}<a class="btn alt" href="{{ partial "u.html" . }}" download><span class="v">Tải về</span><span class="e">Download</span></a>{{ end }}
+ </div>
+</div></section>
+{{ end }}

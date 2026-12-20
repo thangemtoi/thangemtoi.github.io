@@ -1,0 +1,11 @@
+{{- $p := . -}}
+<a class="ev" href="{{ $p.RelPermalink }}">
+  <span class="d">
+    {{- if $p.Date.IsZero -}}<span class="v">Sắp<br>tới</span><span class="e">Soon</span>
+    {{- else -}}<b>{{ $p.Date.Format "02" }}</b><span class="v">Th{{ int $p.Date.Month }}/{{ $p.Date.Format "06" }}</span><span class="e">{{ $p.Date.Format "Jan 06" }}</span>{{- end -}}
+  </span>
+  <span>
+    <strong>{{ partial "bi.html" (dict "v" $p.Title "e" $p.Params.title_en) }}</strong>
+    <p>{{ with $p.Params.when }}{{ partial "bi.html" (dict "v" . "e" $p.Params.when_en) }} · {{ end }}{{ partial "bi.html" (dict "v" $p.Params.location "e" $p.Params.location_en) }}{{ with $p.Params.role }} · {{ partial "bi.html" (dict "v" . "e" $p.Params.role_en) }}{{ end }}</p>
+  </span>
+</a>

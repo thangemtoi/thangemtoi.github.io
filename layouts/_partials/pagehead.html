@@ -1,0 +1,3 @@
+<a class="crumb" href="{{ "/" | relURL }}">← <span class="v">Trang chủ</span><span class="e">Home</span></a>
+<h1 style="margin-top:10px">{{ partial "bi.html" (dict "v" .Title "e" .Params.title_en) }}</h1>
+{{ with .Params.lead }}<p class="lead">{{ partial "bi.html" (dict "v" . "e" $.Params.lead_en) }}</p>{{ end }}

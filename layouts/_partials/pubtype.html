@@ -1,0 +1,8 @@
+{{- $m := dict
+  "journal" (dict "v" "Bài báo tạp chí" "e" "Journal article")
+  "conference" (dict "v" "Bài hội thảo" "e" "Conference paper")
+  "talk" (dict "v" "Báo cáo" "e" "Presentation")
+  "book" (dict "v" "Sách" "e" "Book")
+  "chapter" (dict "v" "Chương sách" "e" "Book chapter")
+  "other" (dict "v" "Khác" "e" "Other") -}}
+{{- with index $m (. | default "other") -}}{{ partial "bi.html" . }}{{- end -}}

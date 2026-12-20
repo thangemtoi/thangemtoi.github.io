@@ -1,0 +1,304 @@
+# Cấu hình Pages CMS (https://pagescms.org): các ô nhập liệu Thầy thấy khi sửa website.
+media:
+  - name: images
+    label: Hình ảnh
+    input: static/images
+    output: /images
+    categories: [image]
+  - name: files
+    label: Tài liệu (PDF, Word, Excel...)
+    input: static/files
+    output: /files
+    categories: [document, spreadsheet, presentation]
+
+content:
+  # ---------- Tin tức ----------
+  - name: news
+    label: Tin tức
+    type: collection
+    path: content/news
+    exclude: [_index.md]
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      primary: title
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Tiêu đề (tiếng Việt), type: string, required: true }
+      - { name: title_en, label: Tiêu đề (tiếng Anh), type: string }
+      - { name: date, label: Ngày đăng, type: date, required: true }
+      - { name: lead, label: Tóm tắt 1–2 câu (tiếng Việt), type: text }
+      - { name: lead_en, label: Tóm tắt (tiếng Anh), type: text }
+      - { name: image, label: Ảnh minh họa, type: image, options: { media: images } }
+      - { name: body, label: Nội dung (tiếng Việt), type: rich-text }
+      - { name: body_en, label: Nội dung (tiếng Anh, không bắt buộc), type: text, description: "Có thể dùng **in đậm**, *nghiêng*, - gạch đầu dòng." }
+
+  # ---------- Sự kiện ----------
+  - name: events
+    label: Sự kiện
+    type: collection
+    path: content/events
+    exclude: [_index.md]
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Tên sự kiện (tiếng Việt), type: string, required: true }
+      - { name: title_en, label: Tên sự kiện (tiếng Anh), type: string }
+      - { name: date, label: Ngày diễn ra, type: date, description: "Để trống nếu chưa chốt ngày, rồi ghi vào ô Thời gian." }
+      - { name: when, label: Thời gian dạng chữ (khi chưa có ngày), type: string }
+      - { name: when_en, label: Thời gian dạng chữ (tiếng Anh), type: string }
+      - { name: location, label: Địa điểm, type: string }
+      - { name: location_en, label: Địa điểm (tiếng Anh), type: string }
+      - { name: role, label: Vai trò của tôi, type: string, description: "Ví dụ: Diễn giả, Ban tổ chức, Chủ tọa" }
+      - { name: role_en, label: Vai trò (tiếng Anh), type: string }
+      - { name: url, label: Trang sự kiện / đăng ký, type: string }
+      - { name: lead, label: Tóm tắt (tiếng Việt), type: text }
+      - { name: lead_en, label: Tóm tắt (tiếng Anh), type: text }
+      - { name: body, label: Chi tiết, type: rich-text }
+
+  # ---------- Công bố ----------
+  - name: publications
+    label: Công bố khoa học
+    type: collection
+    path: content/publications
+    exclude: [_index.md]
+    filename: "{year}-{primary}.md"
+    view:
+      fields: [title, year, venue]
+      default: { sort: year, order: desc }
+    fields:
+      - { name: title, label: Tên bài (giữ nguyên ngôn ngữ gốc), type: string, required: true }
+      - { name: authors, label: Tác giả, type: string, description: "Ví dụ: Ho, M. T., & Nguyen, V. A." }
+      - { name: year, label: Năm, type: number, required: true }
+      - name: kind
+        label: Loại công bố
+        type: select
+        options:
+          values:
+            - { value: journal, label: Bài báo tạp chí }
+            - { value: conference, label: Bài hội thảo }
+            - { value: talk, label: Báo cáo }
+            - { value: book, label: Sách }
+            - { value: chapter, label: Chương sách }
+            - { value: other, label: Khác }
+      - { name: venue, label: Tạp chí / Hội thảo / Nhà xuất bản, type: string }
+      - { name: doi, label: DOI (chỉ phần 10.xxxx/...), type: string }
+      - { name: url, label: Đường link bài, type: string }
+      - { name: pdf, label: File PDF (nếu được phép chia sẻ), type: file, options: { media: files } }
+      - { name: featured, label: Nổi bật, type: boolean }
+
+  # ---------- Giảng dạy ----------
+  - name: courses
+    label: Học phần giảng dạy
+    type: collection
+    path: content/courses
+    exclude: [_index.md]
+    filename: "{primary}.md"
+    view:
+      fields: [title, active]
+    fields:
+      - { name: title, label: Tên học phần (tiếng Việt), type: string, required: true }
+      - { name: title_en, label: Tên học phần (tiếng Anh), type: string }
+      - { name: code, label: Mã học phần, type: string }
+      - name: level
+        label: Bậc
+        type: select
+        options: { values: [Đại học, Thạc sĩ, Tiến sĩ, Ngắn hạn] }
+      - { name: lead, label: Giới thiệu ngắn (tiếng Việt), type: text }
+      - { name: lead_en, label: Giới thiệu ngắn (tiếng Anh), type: text }
+      - { name: lms_url, label: Đường link lớp trên LMS UEH, type: string, default: "https://lms.ueh.edu.vn" }
+      - { name: syllabus, label: Đề cương (file), type: file, options: { media: files } }
+      - { name: active, label: Đang giảng dạy (hiện trên trang chủ), type: boolean, default: true }
+      - { name: weight, label: Thứ tự hiển thị (số nhỏ đứng trước), type: number }
+      - { name: body, label: Thông tin thêm, type: rich-text }
+
+  # ---------- Hợp tác ----------
+  - name: partnerships
+    label: Hợp tác quốc tế
+    type: collection
+    path: content/partnerships
+    exclude: [_index.md]
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, status]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Tên thỏa thuận / dự án (tiếng Việt), type: string, required: true }
+      - { name: title_en, label: Tên (tiếng Anh), type: string }
+      - { name: partner, label: Đối tác, type: string }
+      - { name: country, label: Quốc gia, type: string }
+      - { name: country_en, label: Quốc gia (tiếng Anh), type: string }
+      - { name: date, label: Ngày ký / bắt đầu, type: date }
+      - name: status
+        label: Tình trạng
+        type: select
+        options:
+          values:
+            - { value: active, label: Đang thực hiện }
+            - { value: planned, label: Đang đàm phán }
+            - { value: completed, label: Đã hoàn thành }
+      - { name: lead, label: Tóm tắt (tiếng Việt), type: text }
+      - { name: lead_en, label: Tóm tắt (tiếng Anh), type: text }
+      - { name: url, label: Đường link liên quan, type: string }
+      - { name: body, label: Chi tiết, type: rich-text }
+
+  # ---------- Tài liệu ----------
+  - name: documents
+    label: Tài liệu tải về
+    type: collection
+    path: content/documents
+    exclude: [_index.md]
+    filename: "{primary}.md"
+    view:
+      fields: [title, audience, date]
+    fields:
+      - { name: title, label: Tên tài liệu (tiếng Việt), type: string, required: true }
+      - { name: title_en, label: Tên tài liệu (tiếng Anh), type: string }
+      - { name: file, label: File, type: file, required: true, options: { media: files } }
+      - name: audience
+        label: Dành cho
+        type: select
+        options:
+          values:
+            - { value: sinh-vien, label: Sinh viên }
+            - { value: doi-tac, label: Đối tác }
+            - { value: giang-vien, label: Giảng viên }
+            - { value: chung, label: Chung }
+      - { name: date, label: Ngày cập nhật, type: date }
+      - { name: lead, label: Mô tả ngắn, type: text }
+      - { name: lead_en, label: Mô tả ngắn (tiếng Anh), type: text }
+
+  # ---------- Hồ sơ cá nhân ----------
+  - name: profile
+    label: Hồ sơ cá nhân và liên hệ
+    type: file
+    path: data/profile.yaml
+    fields:
+      - { name: name, label: Tên (tiếng Việt), type: string }
+      - { name: name_en, label: Tên (tiếng Anh), type: string }
+      - { name: greeting, label: Lời chào (tiếng Việt), type: string }
+      - { name: greeting_en, label: Lời chào (tiếng Anh), type: string }
+      - { name: role, label: Giới thiệu chức danh (tiếng Việt), type: text, description: "Dùng **chữ** để in đậm." }
+      - { name: role_en, label: Giới thiệu chức danh (tiếng Anh), type: text }
+      - { name: photo, label: Ảnh chân dung, type: image, options: { media: images } }
+      - { name: phone, label: Số điện thoại (dạng +84...), type: string }
+      - { name: phone_display, label: Số điện thoại hiển thị, type: string }
+      - { name: zalo, label: Zalo (dạng 84...), type: string }
+      - { name: email_work, label: Email công việc, type: string }
+      - { name: email_personal, label: Email cá nhân (để trống nếu không muốn hiện), type: string }
+      - { name: office, label: Văn phòng (tiếng Việt), type: string }
+      - { name: office_en, label: Văn phòng (tiếng Anh), type: string }
+      - { name: scholar, label: Google Scholar, type: string }
+      - { name: orcid, label: ORCID, type: string }
+      - { name: ueh_cv, label: Lý lịch khoa học UEH, type: string }
+      - { name: linkedin, label: LinkedIn, type: string }
+      - { name: lms, label: LMS UEH, type: string }
+      - { name: booking_url, label: Link đặt lịch hẹn (Google Calendar), type: string, description: "Để trống thì nút Đặt lịch hẹn mở email." }
+      - { name: formspree_id, label: Mã biểu mẫu Formspree, type: string, description: "Để trống thì biểu mẫu Liên hệ mở ứng dụng email của người gửi." }
+      - { name: cv_pdf, label: File CV (PDF), type: file, options: { media: files } }
+      - name: stats
+        label: Số liệu nổi bật
+        type: object
+        list: { max: 4 }
+        fields:
+          - { name: number, label: Con số, type: string }
+          - { name: label, label: Mô tả (tiếng Việt), type: string }
+          - { name: label_en, label: Mô tả (tiếng Anh), type: string }
+      - { name: stats_note, label: Ghi chú số liệu (tiếng Việt), type: string }
+      - { name: stats_note_en, label: Ghi chú số liệu (tiếng Anh), type: string }
+      - { name: intro_title, label: Tiêu đề phần giới thiệu (tiếng Việt), type: string }
+      - { name: intro_title_en, label: Tiêu đề phần giới thiệu (tiếng Anh), type: string }
+      - { name: intro, label: Đoạn giới thiệu (tiếng Việt), type: text }
+      - { name: intro_en, label: Đoạn giới thiệu (tiếng Anh), type: text }
+      - name: roles
+        label: Các vai trò
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Vai trò (tiếng Việt), type: string }
+          - { name: title_en, label: Vai trò (tiếng Anh), type: string }
+          - { name: org, label: Đơn vị (tiếng Việt), type: string }
+          - { name: org_en, label: Đơn vị (tiếng Anh), type: string }
+          - name: color
+            label: Màu
+            type: select
+            options:
+              values:
+                - { value: co, label: Xanh dương }
+                - { value: co2, label: Xanh đậm }
+                - { value: sun, label: Vàng }
+                - { value: pk, label: Hồng }
+                - { value: tq, label: Xanh ngọc }
+      - name: interests
+        label: Hướng nghiên cứu
+        type: object
+        list: true
+        fields:
+          - { name: vi, label: Tiếng Việt, type: string }
+          - { name: en, label: Tiếng Anh, type: string }
+      - name: service
+        label: Hoạt động học thuật
+        type: object
+        list: true
+        fields:
+          - { name: vi, label: Tiếng Việt, type: string }
+          - { name: en, label: Tiếng Anh, type: string }
+
+  # ---------- Đối tác và trao đổi ----------
+  - name: partners_data
+    label: Đối tác và trao đổi (trang chủ)
+    type: file
+    path: data/partners.yaml
+    fields:
+      - name: areas
+        label: Lĩnh vực hợp tác
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Lĩnh vực (tiếng Việt), type: string }
+          - { name: title_en, label: Lĩnh vực (tiếng Anh), type: string }
+          - { name: text, label: Mô tả (tiếng Việt), type: text }
+          - { name: text_en, label: Mô tả (tiếng Anh), type: text }
+      - name: regions
+        label: Mạng lưới đối tác theo khu vực
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Khu vực (tiếng Việt), type: string }
+          - { name: name_en, label: Khu vực (tiếng Anh), type: string }
+          - { name: partners, label: Các đối tác, type: string }
+          - name: color
+            label: Màu
+            type: select
+            options:
+              values:
+                - { value: co, label: Xanh dương }
+                - { value: co2, label: Xanh đậm }
+                - { value: sun, label: Vàng }
+                - { value: pk, label: Hồng }
+                - { value: tq, label: Xanh ngọc }
+      - name: exchange
+        label: Chương trình trao đổi cho sinh viên
+        type: object
+        list: true
+        fields:
+          - { name: country, label: Quốc gia (tiếng Việt), type: string }
+          - { name: country_en, label: Quốc gia (tiếng Anh), type: string }
+          - { name: text, label: Mô tả (tiếng Việt), type: text }
+          - { name: text_en, label: Mô tả (tiếng Anh), type: text }
+      - { name: exchange_note, label: Ghi chú (tiếng Việt), type: string }
+      - { name: exchange_note_en, label: Ghi chú (tiếng Anh), type: string }
+
+  # ---------- Lý lịch tóm tắt ----------
+  - name: cv
+    label: Lý lịch tóm tắt
+    type: file
+    path: content/cv.md
+    fields:
+      - { name: title, label: Tiêu đề, type: string }
+      - { name: title_en, label: Tiêu đề (tiếng Anh), type: string }
+      - { name: layout, type: string, hidden: true, default: cv }
+      - { name: body, label: Nội dung (tiếng Việt), type: rich-text }
+      - { name: body_en, label: Nội dung (tiếng Anh), type: text }

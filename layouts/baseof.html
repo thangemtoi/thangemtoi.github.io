@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{- $pr := hugo.Data.profile -}}
+{{- $tv := site.Title -}}{{- $te := site.Params.title_en -}}
+{{- if not .IsHome -}}
+  {{- $tv = printf "%s · %s" .Title site.Title -}}
+  {{- $te = printf "%s · %s" (.Params.title_en | default .Title) site.Params.title_en -}}
+{{- end }}
+<title>{{ $tv }}</title>
+{{- if .IsHome }}
+<meta name="claude:search" content="A bilingual Vietnamese and English personal academic website for a university lecturer and manager. Visitors choose whether they are a student, a partner or a researcher, then browse courses, partnerships, publications, news, events and documents, and send a message. It looks like a bright illustrated poster with cobalt, sunny yellow and pink bands. Also known as an academic homepage or faculty profile site.">
+{{- end }}
+<meta name="description" content="{{ .Params.lead | default site.Params.description }}">
+<meta property="og:title" content="{{ $tv }}">
+<meta property="og:description" content="{{ .Params.lead | default site.Params.description }}">
+<meta property="og:image" content="{{ strings.TrimPrefix "/" $pr.photo | absURL }}">
+<link rel="icon" href="{{ partial "u.html" $pr.photo }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+</head>
+<body data-l="vi" data-tvi="{{ $tv }}" data-ten="{{ $te }}">
+{{ partial "header.html" . }}
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+<script src="{{ "js/site.js" | relURL }}"></script>
+</body>
+</html>

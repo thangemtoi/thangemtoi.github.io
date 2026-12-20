@@ -1,0 +1,12 @@
+<div class="pub">
+  <span class="tag pk">{{ partial "pubtype.html" .Params.kind }}</span>
+  <h3 style="margin-top:8px">{{ .Title }}</h3>
+  <p>{{ with .Params.authors }}{{ . }} · {{ end }}{{ .Params.venue }}{{ with .Params.year }} · {{ . }}{{ end }}</p>
+  {{- if or .Params.doi .Params.url .Params.pdf }}
+  <p style="margin-top:8px">
+    {{- with .Params.doi }}<a href="https://doi.org/{{ . }}">DOI</a>{{ end -}}
+    {{- with .Params.url }}<a href="{{ . }}"><span class="v">Xem bài</span><span class="e">Read</span></a>{{ end -}}
+    {{- with .Params.pdf }}<a href="{{ partial "u.html" . }}">PDF</a>{{ end -}}
+  </p>
+  {{- end }}
+</div>

@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{- $pr := hugo.Data.profile -}}
+<section class="band"><div class="wrap plist">
+ {{ partial "pagehead.html" . }}
+ <div class="plinks" style="margin-bottom:10px">
+  {{ with $pr.scholar }}<a class="btn" href="{{ . }}">Google Scholar</a>{{ end }}
+  {{ with $pr.orcid }}<a class="btn alt" href="{{ . }}">ORCID</a>{{ end }}
+ </div>
+ {{- range (.Pages.GroupByParam "year" "desc") }}
+ <h2 class="year">{{ .Key }}</h2>
+ {{- range .Pages }}{{ partial "pub.html" . }}{{ end }}
+ {{- else }}
+ <p class="empty"><span class="v">Chưa có công bố.</span><span class="e">No publications yet.</span></p>
+ {{- end }}
+</div></section>
+{{ end }}

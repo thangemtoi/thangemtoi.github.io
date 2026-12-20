@@ -1,0 +1,64 @@
+# Nội dung phần "Dành cho đối tác" và "Trao đổi quốc tế". Sửa trong Pages CMS ở mục "Đối tác và trao đổi".
+areas:
+  - title: Trao đổi và thực tập sinh viên
+    title_en: Student exchange and internships
+    text: Gửi và đón đoàn, study tour, học kỳ trao đổi, thực tập doanh nghiệp.
+    text_en: Outbound and inbound groups, study tours, exchange semesters, company internships.
+  - title: Chương trình ngắn hạn theo yêu cầu
+    title_en: Bespoke short programmes
+    text: Chương trình học tập, tham quan tại TP. Hồ Chí Minh cho sinh viên và học viên quốc tế.
+    text_en: Study and visit programmes in Ho Chi Minh City for international students and executives.
+  - title: Bồi dưỡng giảng viên
+    title_en: Faculty development
+    text: EMI cùng Oxford EMI, phương pháp giảng dạy tiếng Anh, ứng dụng AI trong giảng dạy.
+    text_en: EMI with Oxford EMI, English language teaching methods, AI in teaching.
+  - title: Nghiên cứu và COIL
+    title_en: Research and COIL
+    text: Lớp học quốc tế trực tuyến hợp tác và nghiên cứu chung về ngôn ngữ, công nghệ.
+    text_en: Collaborative Online International Learning and joint research on language and technology.
+  - title: Hội thảo và sự kiện
+    title_en: Conferences and events
+    text: GLoCALL 2027 tại UEH, Diễn đàn Quốc gia về EMI, UEH Japan Day.
+    text_en: GLoCALL 2027 at UEH, National EMI Forum, UEH Japan Day.
+
+regions:
+  - name: Nhật Bản
+    name_en: Japan
+    partners: Kansai Gaidai, GOEN, Mainichi Education
+    color: pk
+  - name: Đông Nam Á
+    name_en: Southeast Asia
+    partners: Sunway, INTI, UKM (Malaysia) · Khon Kaen (Thailand) · Tunghai (Taiwan)
+    color: sun
+  - name: Singapore
+    name_en: Singapore
+    partners: Ngee Ann Polytechnic, SUSS, NTU
+    color: tq
+  - name: Hoa Kỳ
+    name_en: United States
+    partners: Yale Summer Session (2027–2029)
+    color: co2
+  - name: Anh, Úc, châu Âu
+    name_en: UK, Australia, Europe
+    partners: Oxford EMI, University of Newcastle, Fontys, ISM Dortmund
+    color: co
+
+exchange:
+  - country: Nhật Bản
+    country_en: Japan
+    text: Trao đổi với Kansai Gaidai, chương trình Mission Intern, thực tập tại Osaka và Hokkaido
+    text_en: Kansai Gaidai exchange, Mission Intern programme, internships in Osaka and Hokkaido
+  - country: Hoa Kỳ
+    country_en: USA
+    text: Học hè Yale Summer Session, có ưu đãi học phí cho sinh viên UEH
+    text_en: Yale Summer Session, with a tuition discount for UEH students
+  - country: Malaysia
+    country_en: Malaysia
+    text: Study tour tại Sunway, trao đổi với INTI
+    text_en: Study tour at Sunway, exchange with INTI
+  - country: Đài Loan
+    country_en: Taiwan
+    text: Trao đổi với Đại học Tunghai
+    text_en: Exchange with Tunghai University
+exchange_note: Thời gian và điều kiện từng đợt được Khoa, Viện thông báo chính thức.
+exchange_note_en: Dates and requirements for each round are announced officially by the School and Institute.

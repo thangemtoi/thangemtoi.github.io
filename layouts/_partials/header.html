@@ -1,0 +1,24 @@
+{{- $home := "/" | relURL -}}
+{{- $items := slice
+  (dict "h" (printf "%s#gioi-thieu" $home) "v" "Giới thiệu" "e" "About")
+  (dict "h" ("/courses/" | relURL) "v" "Giảng dạy" "e" "Teaching")
+  (dict "h" ("/partnerships/" | relURL) "v" "Hợp tác" "e" "Partnerships")
+  (dict "h" ("/publications/" | relURL) "v" "Nghiên cứu" "e" "Research")
+  (dict "h" ("/news/" | relURL) "v" "Tin tức" "e" "News")
+  (dict "h" ("/events/" | relURL) "v" "Sự kiện" "e" "Events")
+  (dict "h" ("/documents/" | relURL) "v" "Tài liệu" "e" "Documents")
+  (dict "h" (printf "%s#lien-he" $home) "v" "Liên hệ" "e" "Contact") -}}
+<header>
+  <a class="mono" href="{{ $home }}"><b>HMT</b><span class="v">Hồ Minh Thắng</span><span class="e">Ho Minh Thang</span></a>
+  <nav class="nav" aria-label="Menu">
+    {{- range $items }}<a href="{{ .h }}">{{ partial "bi.html" . }}</a>{{ end -}}
+  </nav>
+  <details class="menu">
+    <summary><span class="v">Menu</span><span class="e">Menu</span></summary>
+    <div class="mlist">{{ range $items }}<a href="{{ .h }}">{{ partial "bi.html" . }}</a>{{ end }}</div>
+  </details>
+  <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+    <button id="lvi" type="button" aria-pressed="true">VI</button>
+    <button id="len" type="button" aria-pressed="false">EN</button>
+  </div>
+</header>
