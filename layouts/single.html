@@ -23,7 +23,7 @@
  <div class="btns">
   {{ with $p.lms_url }}<a class="btn" href="{{ . }}"><span class="v">Vào lớp trên LMS UEH</span><span class="e">Open the class on UEH LMS</span></a>{{ end }}
   {{ with $p.syllabus }}<a class="btn alt" href="{{ partial "u.html" . }}"><span class="v">Đề cương học phần</span><span class="e">Syllabus</span></a>{{ end }}
-  {{ with $p.url }}<a class="btn" href="{{ . }}"><span class="v">Xem thêm</span><span class="e">More</span></a>{{ end }}
+  {{ with $p.link }}<a class="btn" href="{{ . }}"><span class="v">Xem thêm</span><span class="e">More</span></a>{{ end }}
   {{ with $p.doi }}<a class="btn alt" href="https://doi.org/{{ . }}">DOI</a>{{ end }}
   {{ with $p.file }}<a class="btn alt" href="{{ partial "u.html" . }}" download><span class="v">Tải về</span><span class="e">Download</span></a>{{ end }}
  </div>

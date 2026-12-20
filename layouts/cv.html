@@ -6,11 +6,24 @@
  <p class="meta">{{ partial "bi.html" (dict "v" $pr.name "e" $pr.name_en) }}</p>
  <div class="prose v">{{ .Content }}</div>
  <div class="prose e">{{ .Params.body_en | markdownify }}</div>
+ {{- with $pr.education }}
+ <h2 class="year"><span class="v">Học vấn</span><span class="e">Education</span></h2>
+ {{- range . }}<div class="row tlrow"><b>{{ .years }}</b><span><strong>{{ partial "bi.html" (dict "v" .degree "e" .degree_en) }}</strong><br>{{ partial "bi.html" (dict "v" .school "e" .school_en) }}</span></div>{{ end }}
+ {{- end }}
+ {{- with $pr.experience }}
+ <h2 class="year"><span class="v">Quá trình công tác</span><span class="e">Experience</span></h2>
+ {{- range . }}<div class="row tlrow"><b>{{ partial "bi.html" (dict "v" .years "e" .years_en) }}</b><span><strong>{{ partial "bi.html" (dict "v" .role "e" .role_en) }}</strong><br>{{ partial "bi.html" (dict "v" .org "e" .org_en) }}</span></div>{{ end }}
+ {{- end }}
+ {{- with $pr.projects }}
+ <h2 class="year"><span class="v">Dự án nghiên cứu</span><span class="e">Research projects</span></h2>
+ {{- range . }}<div class="row tlrow"><b>{{ .year }}</b><span>{{ partial "bi.html" (dict "v" .title "e" .title_en) }}</span></div>{{ end }}
+ {{- end }}
  <div class="btns">
   {{ with $pr.cv_pdf }}<a class="btn" href="{{ partial "u.html" . }}" download><span class="v">Tải CV (PDF)</span><span class="e">Download CV (PDF)</span></a>{{ end }}
   {{ with $pr.ueh_cv }}<a class="btn alt" href="{{ . }}"><span class="v">Lý lịch khoa học UEH</span><span class="e">UEH academic CV</span></a>{{ end }}
   {{ with $pr.orcid }}<a class="btn alt" href="{{ . }}">ORCID</a>{{ end }}
   {{ with $pr.scholar }}<a class="btn alt" href="{{ . }}">Google Scholar</a>{{ end }}
+  {{ with $pr.researchgate }}<a class="btn alt" href="{{ . }}">ResearchGate</a>{{ end }}
  </div>
 </div></section>
 {{ end }}

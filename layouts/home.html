@@ -142,16 +142,24 @@
   <div>
    <h3 style="margin-bottom:14px"><span class="v">Hướng nghiên cứu</span><span class="e">Research interests</span></h3>
    <div class="int">{{ range $pr.interests }}<span>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</span>{{ end }}</div>
+   {{- with $pr.metrics }}
+   <h3 style="margin:26px 0 10px"><span class="v">Chỉ số học thuật</span><span class="e">Research metrics</span></h3>
+   <div class="mgrid">{{ range . }}<div class="metric"><b>{{ .value }}</b>{{ partial "bi.html" (dict "v" .label "e" .label_en) }}</div>{{ end }}</div>
+   <p class="small" style="margin-top:6px"><span class="v">Số liệu ngày {{ $pr.metrics_date }}.</span><span class="e">As of {{ $pr.metrics_date }}.</span></p>
+   {{- end }}
    <h3 style="margin:26px 0 10px"><span class="v">Hoạt động học thuật</span><span class="e">Academic service</span></h3>
    <ul style="margin:0;padding-left:20px">{{ range $pr.service }}<li>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</li>{{ end }}</ul>
   </div>
   <div>
    <h3 style="margin-bottom:14px"><span class="v">Công bố và báo cáo gần đây</span><span class="e">Recent papers and talks</span></h3>
-   {{- range first 4 (sort (where site.RegularPages "Section" "publications") "Params.year" "desc") }}{{ partial "pub.html" . }}{{ end }}
+   {{- range first 4 (sort (where (where site.RegularPages "Section" "publications") "Params.featured" true) "Params.year" "desc") }}{{ partial "pub.html" . }}{{ end }}
    <div class="plinks">
     <a class="plink" href="{{ "/publications/" | relURL }}"><span class="v">Tất cả công bố</span><span class="e">All publications</span></a>
     {{ with $pr.scholar }}<a class="plink" href="{{ . }}">Google Scholar</a>{{ end }}
     {{ with $pr.orcid }}<a class="plink" href="{{ . }}">ORCID</a>{{ end }}
+    {{ with $pr.researchgate }}<a class="plink" href="{{ . }}">ResearchGate</a>{{ end }}
+    {{ with $pr.scopus }}<a class="plink" href="{{ . }}">Scopus</a>{{ end }}
+    {{ with $pr.researcherid }}<a class="plink" href="{{ . }}">Web of Science</a>{{ end }}
     {{ with $pr.ueh_cv }}<a class="plink" href="{{ . }}"><span class="v">Lý lịch khoa học UEH</span><span class="e">UEH academic CV</span></a>{{ end }}
     {{ with $pr.linkedin }}<a class="plink" href="{{ . }}">LinkedIn</a>{{ end }}
    </div>

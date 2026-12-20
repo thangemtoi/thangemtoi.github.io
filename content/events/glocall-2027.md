@@ -7,7 +7,7 @@ location: UEH, TP. Hồ Chí Minh
 location_en: UEH, Ho Chi Minh City
 role: Ban tổ chức
 role_en: Organising team
-url: ""
+link: ""
 lead: ""
 lead_en: ""
 ---

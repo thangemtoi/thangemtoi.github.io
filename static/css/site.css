@@ -181,3 +181,9 @@ a.card:hover{border-color:var(--co)}
 .form .hint{font-size:13px;color:#c9ccf5}
 .docs a{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid currentColor;text-decoration:none;font-weight:700}
 @media(max-width:860px){.nrow{grid-template-columns:1fr}}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:light-dark(#fff,#3d1526);border-radius:16px;padding:12px 14px;border:2px solid var(--pk);font-size:14px;font-weight:700}
+.metric b{display:block;font-size:28px;line-height:1.1}
+.tlrow{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tlrow b{color:var(--co)}
+@media(max-width:520px){.tlrow{grid-template-columns:1fr;gap:2px}}

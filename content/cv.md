@@ -9,9 +9,6 @@ body_en: |
   - OxfordEMI Associate in Vietnam
   - Lead, VietTESOL ICC SIG
 
-  ## Education
-  - Ph.D. in English Language Studies, Suranaree University of Technology, Thailand
-
   ## Research interests
   CALL and MALL, generative AI in language learning, intercultural communicative competence, COIL, EMI, learner motivation and well-being.
 ---
@@ -20,9 +17,6 @@ body_en: |
 - Giám đốc Chương trình Ngôn ngữ Anh, Khoa Ngoại ngữ, UEH
 - OxfordEMI Associate tại Việt Nam
 - Trưởng nhóm VietTESOL – ICC SIG
-
-## Học vấn
-- Tiến sĩ Nghiên cứu Ngôn ngữ Anh (Ph.D. in English Language Studies), Đại học Công nghệ Suranaree, Thái Lan
 
 ## Hướng nghiên cứu
 CALL và MALL, AI tạo sinh trong học ngôn ngữ, năng lực giao tiếp liên văn hóa, COIL, EMI, động lực và hạnh phúc của người học.

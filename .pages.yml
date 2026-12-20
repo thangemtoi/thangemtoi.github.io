@@ -53,7 +53,7 @@ content:
       - { name: location_en, label: Địa điểm (tiếng Anh), type: string }
       - { name: role, label: Vai trò của tôi, type: string, description: "Ví dụ: Diễn giả, Ban tổ chức, Chủ tọa" }
       - { name: role_en, label: Vai trò (tiếng Anh), type: string }
-      - { name: url, label: Trang sự kiện / đăng ký, type: string }
+      - { name: link, label: Trang sự kiện / đăng ký, type: string }
       - { name: lead, label: Tóm tắt (tiếng Việt), type: text }
       - { name: lead_en, label: Tóm tắt (tiếng Anh), type: text }
       - { name: body, label: Chi tiết, type: rich-text }
@@ -85,7 +85,7 @@ content:
             - { value: other, label: Khác }
       - { name: venue, label: Tạp chí / Hội thảo / Nhà xuất bản, type: string }
       - { name: doi, label: DOI (chỉ phần 10.xxxx/...), type: string }
-      - { name: url, label: Đường link bài, type: string }
+      - { name: link, label: Đường link bài, type: string }
       - { name: pdf, label: File PDF (nếu được phép chia sẻ), type: file, options: { media: files } }
       - { name: featured, label: Nổi bật, type: boolean }
 
@@ -141,7 +141,7 @@ content:
             - { value: completed, label: Đã hoàn thành }
       - { name: lead, label: Tóm tắt (tiếng Việt), type: text }
       - { name: lead_en, label: Tóm tắt (tiếng Anh), type: text }
-      - { name: url, label: Đường link liên quan, type: string }
+      - { name: link, label: Đường link liên quan, type: string }
       - { name: body, label: Chi tiết, type: rich-text }
 
   # ---------- Tài liệu ----------
@@ -193,6 +193,9 @@ content:
       - { name: scholar, label: Google Scholar, type: string }
       - { name: orcid, label: ORCID, type: string }
       - { name: ueh_cv, label: Lý lịch khoa học UEH, type: string }
+      - { name: researchgate, label: ResearchGate, type: string }
+      - { name: scopus, label: Scopus, type: string }
+      - { name: researcherid, label: Web of Science ResearcherID, type: string }
       - { name: linkedin, label: LinkedIn, type: string }
       - { name: lms, label: LMS UEH, type: string }
       - { name: booking_url, label: Link đặt lịch hẹn (Google Calendar), type: string, description: "Để trống thì nút Đặt lịch hẹn mở email." }
@@ -231,6 +234,44 @@ content:
                 - { value: sun, label: Vàng }
                 - { value: pk, label: Hồng }
                 - { value: tq, label: Xanh ngọc }
+      - { name: metrics_date, label: Ngày cập nhật chỉ số, type: string }
+      - name: metrics
+        label: Chỉ số học thuật
+        type: object
+        list: { max: 4 }
+        fields:
+          - { name: value, label: Con số, type: string }
+          - { name: label, label: Mô tả (tiếng Việt), type: string }
+          - { name: label_en, label: Mô tả (tiếng Anh), type: string }
+      - name: education
+        label: Học vấn
+        type: object
+        list: true
+        fields:
+          - { name: years, label: Năm, type: string }
+          - { name: degree, label: Bằng cấp (tiếng Việt), type: string }
+          - { name: degree_en, label: Bằng cấp (tiếng Anh), type: string }
+          - { name: school, label: Trường (tiếng Việt), type: string }
+          - { name: school_en, label: Trường (tiếng Anh), type: string }
+      - name: experience
+        label: Quá trình công tác
+        type: object
+        list: true
+        fields:
+          - { name: years, label: Năm (tiếng Việt), type: string }
+          - { name: years_en, label: Năm (tiếng Anh), type: string }
+          - { name: role, label: Vị trí (tiếng Việt), type: string }
+          - { name: role_en, label: Vị trí (tiếng Anh), type: string }
+          - { name: org, label: Đơn vị (tiếng Việt), type: string }
+          - { name: org_en, label: Đơn vị (tiếng Anh), type: string }
+      - name: projects
+        label: Dự án nghiên cứu
+        type: object
+        list: true
+        fields:
+          - { name: year, label: Năm, type: string }
+          - { name: title, label: Tên dự án (tiếng Việt), type: text }
+          - { name: title_en, label: Tên dự án (tiếng Anh), type: text }
       - name: interests
         label: Hướng nghiên cứu
         type: object

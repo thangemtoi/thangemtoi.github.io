@@ -5,10 +5,17 @@
  <div class="plinks" style="margin-bottom:10px">
   {{ with $pr.scholar }}<a class="btn" href="{{ . }}">Google Scholar</a>{{ end }}
   {{ with $pr.orcid }}<a class="btn alt" href="{{ . }}">ORCID</a>{{ end }}
+  {{ with $pr.researchgate }}<a class="btn alt" href="{{ . }}">ResearchGate</a>{{ end }}
+  {{ with $pr.scopus }}<a class="btn alt" href="{{ . }}">Scopus</a>{{ end }}
+  {{ with $pr.researcherid }}<a class="btn alt" href="{{ . }}">Web of Science</a>{{ end }}
  </div>
- {{- range (.Pages.GroupByParam "year" "desc") }}
- <h2 class="year">{{ .Key }}</h2>
- {{- range .Pages }}{{ partial "pub.html" . }}{{ end }}
+ {{- $years := slice -}}
+ {{- range .Pages }}{{ $years = $years | append (int .Params.year) }}{{ end -}}
+ {{- $all := .Pages -}}
+ {{- range (sort ($years | uniq) "value" "desc") }}
+ {{- $y := . }}
+ <h2 class="year">{{ $y }}</h2>
+ {{- range where $all "Params.year" $y }}{{ partial "pub.html" . }}{{ end }}
  {{- else }}
  <p class="empty"><span class="v">Chưa có công bố.</span><span class="e">No publications yet.</span></p>
  {{- end }}

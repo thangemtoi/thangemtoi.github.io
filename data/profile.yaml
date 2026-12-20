@@ -27,6 +27,9 @@ office_en: Room B1.1108, 279 Nguyen Tri Phuong St, Ward 5, District 10, Ho Chi M
 scholar: https://scholar.google.com/citations?user=xb59evMAAAAJ&hl=en
 orcid: https://orcid.org/0000-0002-1514-3974
 ueh_cv: https://cv.ueh.edu.vn/~thangemtoi
+researchgate: https://www.researchgate.net/profile/Thang-Ho-Minh
+researcherid: https://www.webofscience.com/wos/author/record/GOP-1765-2022
+scopus: http://www.scopus.com/inward/authorDetails.url?authorID=58560023600
 linkedin: ""
 lms: https://lms.ueh.edu.vn
 
@@ -89,8 +92,8 @@ roles:
     color: tq
 
 interests:
-  - vi: CALL & MALL
-    en: CALL & MALL
+  - vi: CALL, MALL & TELL
+    en: CALL, MALL & TELL
   - vi: AI tạo sinh trong học ngôn ngữ
     en: GenAI in language learning
   - vi: Giao tiếp liên văn hóa (ICC)
@@ -101,6 +104,12 @@ interests:
     en: EMI
   - vi: Động lực và hạnh phúc của người học
     en: Learner motivation and well-being
+  - vi: Không gian và môi trường học tập
+    en: Learning spaces and environments
+  - vi: Thực tế tăng cường (AR) trong dạy nói
+    en: Augmented reality for speaking
+  - vi: Tự học và tự điều chỉnh
+    en: Learner autonomy and self-regulation
 
 service:
   - vi: Tham gia tổ chức hội thảo GLoCALL 2027 tại UEH
@@ -109,3 +118,57 @@ service:
     en: Founding lead, VietTESOL ICC SIG
   - vi: Phản biện cho CALL-EJ và các hội thảo quốc tế
     en: Reviewer for CALL-EJ and international conferences
+  - vi: Phản biện cho tạp chí Heliyon (3 lượt, theo ORCID)
+    en: Reviewer for Heliyon (3 reviews, per ORCID)
+
+# Chỉ số học thuật: cập nhật tay theo từng trang (ghi ngày kiểm tra)
+metrics_date: "20/12/2026"
+metrics:
+  - value: "47"
+    label: trích dẫn trên Google Scholar
+    label_en: citations on Google Scholar
+  - value: "3"
+    label: chỉ số h (Google Scholar)
+    label_en: h-index (Google Scholar)
+  - value: "2"
+    label: chỉ số i10 (Google Scholar)
+    label_en: i10-index (Google Scholar)
+  - value: "1.925"
+    label: lượt đọc trên ResearchGate
+    label_en: reads on ResearchGate
+
+education:
+  - years: 2021–2025
+    degree: Tiến sĩ Nghiên cứu Ngôn ngữ Anh (Ph.D. in English Language Studies)
+    degree_en: Ph.D. in English Language Studies
+    school: Đại học Công nghệ Suranaree, Thái Lan
+    school_en: Suranaree University of Technology, Thailand
+  - years: 2008–2010
+    degree: Thạc sĩ Giảng dạy tiếng Anh (MA in TESOL)
+    degree_en: MA in TESOL
+    school: Đại học Victoria, Melbourne, Úc
+    school_en: Victoria University, Melbourne, Australia
+  - years: 2002–2006
+    degree: Cử nhân Sư phạm tiếng Anh
+    degree_en: Bachelor of English Language Teaching
+    school: Trường Đại học Sư phạm TP. Hồ Chí Minh
+    school_en: Ho Chi Minh City University of Education
+
+experience:
+  - years: 2010 – nay
+    years_en: 2010 – present
+    role: Giảng viên, rồi Giám đốc Chương trình Ngôn ngữ Anh, Khoa Ngoại ngữ
+    role_en: Lecturer, then Director of the English Language Program, School of Foreign Languages
+    org: Đại học Kinh tế TP. Hồ Chí Minh (UEH)
+    org_en: University of Economics Ho Chi Minh City (UEH)
+  - years: 2006–2010
+    years_en: 2006–2010
+    role: Giáo viên tiếng Anh, phát triển chương trình, Trung tâm Ngoại ngữ
+    role_en: English teacher and curriculum developer, Foreign Languages Center
+    org: Trường Đại học Bách khoa – ĐHQG TP. Hồ Chí Minh
+    org_en: Ho Chi Minh City University of Technology (VNU-HCM)
+
+projects:
+  - year: "2021"
+    title: Xây dựng nhiệm vụ lập quy hoạch tỉnh Đồng Tháp thời kỳ 2021–2030, tầm nhìn 2050 (đề tài cấp Bộ, thành viên)
+    title_en: Planning tasks for Dong Thap Province, 2021–2030 with a vision to 2050 (ministerial-level project, member)

@@ -8,5 +8,5 @@ date: 2026-10-27
 status: active
 lead: ""
 lead_en: ""
-url: ""
+link: ""
 ---
