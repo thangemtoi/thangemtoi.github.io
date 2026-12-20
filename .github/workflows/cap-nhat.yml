@@ -1,0 +1,22 @@
+name: Cap nhat noi dung
+on:
+  push:
+    paths: ['*.tgz']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Giai nen va thay noi dung
+        run: |
+          mkdir /tmp/new
+          tar -xzf "$(ls -t *.tgz | head -1)" -C /tmp/new
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          cp -a /tmp/new/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Cap nhat noi dung tu Scholar, ORCID, ResearchGate, UEH"
+          git push
