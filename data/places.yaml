@@ -1,31 +1,78 @@
-# Những nơi Thầy đã đến (hiện dưới ảnh chân dung ở trang chủ). Thứ tự quốc gia = thứ tự trên đường bay.
-- country: Việt Nam
-  country_en: Vietnam
-  cities: ["TP.HCM", "Hà Nội"]
-  cities_en: ["Ho Chi Minh City", "Hanoi"]
-- country: Thái Lan
-  country_en: Thailand
-  cities: ["Bangkok", "Korat"]
-- country: Malaysia
-  country_en: Malaysia
-  cities: ["Kuala Lumpur"]
-- country: Singapore
-  country_en: Singapore
-  cities: ["Singapore"]
-- country: Trung Quốc
-  country_en: China
-  cities: ["Bắc Kinh", "Thượng Hải", "Hohhot"]
-  cities_en: ["Beijing", "Shanghai", "Hohhot"]
-- country: Đài Loan
-  country_en: Taiwan
-  cities: ["Đài Bắc", "Đài Trung"]
-  cities_en: ["Taipei", "Taichung"]
-- country: Nhật Bản
-  country_en: Japan
-  cities: ["Tokyo", "Osaka", "Sapporo"]
-- country: Anh
-  country_en: UK
-  cities: ["London", "Oxford"]
-- country: Mỹ
-  country_en: USA
-  cities: ["Boston", "New York", "Tampa"]
+# Những nơi Thầy đã đến (dưới ảnh chân dung ở trang chủ).
+# regions: các điểm trên đường bay; countries: danh sách quốc gia và thành phố (region = mã vùng).
+regions:
+  - id: vn
+    name: Việt Nam
+    name_en: Vietnam
+  - id: sea
+    name: Đông Nam Á
+    name_en: Southeast Asia
+  - id: ea
+    name: Đông Á
+    name_en: East Asia
+  - id: eu
+    name: Châu Âu
+    name_en: Europe
+  - id: na
+    name: Bắc Mỹ
+    name_en: N. America
+countries:
+  - country: Việt Nam
+    country_en: Vietnam
+    region: vn
+    cities: ["TP.HCM", "Hà Nội"]
+    cities_en: ["Ho Chi Minh City", "Hanoi"]
+  - country: Thái Lan
+    country_en: Thailand
+    region: sea
+    cities: ["Bangkok", "Korat"]
+  - country: Myanmar
+    country_en: Myanmar
+    region: sea
+    cities: ["Yangon", "Naypyidaw", "Bago", "Pathein", "Mandalay"]
+  - country: Malaysia
+    country_en: Malaysia
+    region: sea
+    cities: ["Kuala Lumpur"]
+  - country: Singapore
+    country_en: Singapore
+    region: sea
+    cities: ["Singapore"]
+  - country: Trung Quốc
+    country_en: China
+    region: ea
+    cities: ["Bắc Kinh", "Thượng Hải", "Hohhot"]
+    cities_en: ["Beijing", "Shanghai", "Hohhot"]
+  - country: Đài Loan
+    country_en: Taiwan
+    region: ea
+    cities: ["Đài Bắc", "Đài Trung"]
+    cities_en: ["Taipei", "Taichung"]
+  - country: Hàn Quốc
+    country_en: South Korea
+    region: ea
+    cities: ["Seoul"]
+  - country: Nhật Bản
+    country_en: Japan
+    region: ea
+    cities: ["Tokyo", "Osaka", "Sapporo"]
+  - country: Anh
+    country_en: United Kingdom
+    region: eu
+    cities: ["London", "Oxford", "Cambridge", "Reading", "Birmingham", "Manchester", "Liverpool", "Leeds", "York", "Sunderland", "Edinburgh", "Glasgow"]
+  - country: Pháp
+    country_en: France
+    region: eu
+    cities: ["Paris", "Caen"]
+  - country: Mỹ
+    country_en: United States
+    region: na
+    cities: ["New York", "Boston", "New Haven", "Philadelphia", "Washington DC", "Baltimore", "Buffalo", "Detroit", "Chicago", "Atlanta", "Charlotte", "Tampa", "Naples", "Houston", "Dallas", "San Antonio", "San Francisco", "San Jose", "Seattle"]
+  - country: Canada
+    country_en: Canada
+    region: na
+    cities: ["Toronto", "Calgary"]
+  - country: Mexico
+    country_en: Mexico
+    region: na
+    cities: ["Mexico City", "Mexicali"]

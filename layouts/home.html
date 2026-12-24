@@ -35,9 +35,11 @@
     <image href="{{ partial "u.html" $pr.photo }}" x="96" y="74" width="332" height="332" clip-path="url(#cp)" preserveAspectRatio="xMidYMid slice"/>
     <path d="M22 452C110 540 380 548 486 420C540 350 530 250 500 196" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
     <g font-family="Be Vietnam Pro,system-ui,sans-serif" font-size="14" font-weight="700" fill="#fff">
-    {{- $pos := split "40,467,#ff5c8a,r|126,505,#2ed3c6,b|231,517,#ffd23f,b|340,504,#ff5c8a,b|441,460,#2ed3c6,b|513,370,#ffd23f,r|524,302,#ff5c8a,r|518,242,#2ed3c6,r|500,196,#ffd23f,r" "|" -}}
-    {{- range $i, $c := first 9 hugo.Data.places }}{{ $p := split (index $pos $i) "," }}
-     <g transform="translate({{ index $p 0 }} {{ index $p 1 }})"><circle r="8" fill="{{ index $p 2 }}" stroke="#fff" stroke-width="3"/>{{ if eq (index $p 3) "r" }}<text x="13" y="5"><tspan class="v">{{ $c.country }}</tspan><tspan class="e">{{ $c.country_en }}</tspan></text>{{ else }}<text x="0" y="26" text-anchor="middle"><tspan class="v">{{ $c.country }}</tspan><tspan class="e">{{ $c.country_en }}</tspan></text>{{ end }}</g>
+    {{- $pl := hugo.Data.places -}}
+    {{- $pos := split "40,467,#ff5c8a,r|231,517,#ffd23f,b|441,460,#2ed3c6,b|524,302,#ff5c8a,r|500,196,#ffd23f,r" "|" -}}
+     <g fill="#fff" opacity=".85"><circle cx="126" cy="505" r="4"/><circle cx="340" cy="504" r="4"/><circle cx="513" cy="370" r="4"/><circle cx="518" cy="242" r="4"/></g>
+    {{- range $i, $r := first 5 $pl.regions }}{{ $p := split (index $pos $i) "," }}
+     <g transform="translate({{ index $p 0 }} {{ index $p 1 }})"><circle r="8" fill="{{ index $p 2 }}" stroke="#fff" stroke-width="3"/>{{ if eq (index $p 3) "r" }}<text x="13" y="5">{{ else }}<text x="0" y="26" text-anchor="middle">{{ end }}<tspan class="v">{{ $r.name }}</tspan><tspan class="e">{{ $r.name_en }}</tspan></text></g>
     {{- end }}
     </g>
     <g><rect x="6" y="56" width="168" height="62" rx="31" fill="#141c8f" opacity=".35" transform="translate(6 8)"/><rect x="6" y="56" width="168" height="62" rx="31" fill="#ffffff"/><path d="M40 118l-8 24 30-24z" fill="#ffffff"/><text x="90" y="97" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="800" font-size="27" fill="#1b27c4">Xin chào!</text></g>
@@ -46,9 +48,15 @@
     <g><rect x="4" y="330" width="160" height="54" rx="27" fill="#141c8f" opacity=".35" transform="translate(6 8)"/><rect x="4" y="330" width="160" height="54" rx="27" fill="#2ed3c6"/><text x="84" y="365" text-anchor="middle" font-family="system-ui,'Hiragino Sans','Noto Sans JP',sans-serif" font-weight="700" font-size="23" fill="#06201e">こんにちは</text></g>
     <g transform="translate(540 70)"><circle r="28" fill="#fff"/><text y="8" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="800" font-size="22" fill="#ff5c8a">AI</text></g>
    </svg>
-  {{- with hugo.Data.places }}
-  <div class="places"><p><span class="v">Những nơi tôi đã đến</span><span class="e">Places I have been</span></p>
-   <ul>{{ range . }}{{ $c := . }}{{ range $i, $v := .cities }}<li><span class="v">{{ $v }}</span><span class="e">{{ index ($c.cities_en | default $c.cities) $i }}</span></li>{{ end }}{{ end }}</ul>
+  {{- with hugo.Data.places }}{{ $nc := 0 }}{{ range .countries }}{{ $nc = add $nc (len .cities) }}{{ end }}
+  <div class="places"><p><span class="v">Những nơi tôi đã đến · {{ len .countries }} quốc gia, {{ $nc }} thành phố</span><span class="e">Places I have been · {{ len .countries }} countries, {{ $nc }} cities</span></p>
+   <div class="pl-list">
+   {{- range .countries }}{{ $c := . }}
+    <details class="pl-c"><summary><span class="v">{{ .country }}</span><span class="e">{{ .country_en }}</span><b>{{ len .cities }}</b></summary>
+     <ul>{{ range $i, $v := .cities }}<li><span class="v">{{ $v }}</span><span class="e">{{ index ($c.cities_en | default $c.cities) $i }}</span></li>{{ end }}</ul>
+    </details>
+   {{- end }}
+   </div>
   </div>
   {{- end }}
   </div>
