@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+<link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v={{ now.Unix }}">
 </head>
 <body data-l="vi" data-tvi="{{ $tv }}" data-ten="{{ $te }}">
 {{ partial "header.html" . }}
@@ -29,6 +29,6 @@
 {{ block "main" . }}{{ end }}
 </main>
 {{ partial "footer.html" . }}
-<script src="{{ "js/site.js" | relURL }}"></script>
+<script src="{{ "js/site.js" | relURL }}?v={{ now.Unix }}"></script>
 </body>
 </html>
