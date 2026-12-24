@@ -244,3 +244,6 @@ projects:
   - year: "2021"
     title: Xây dựng nhiệm vụ lập quy hoạch tỉnh Đồng Tháp thời kỳ 2021–2030, tầm nhìn 2050 (đề tài cấp Bộ, thành viên)
     title_en: Planning tasks for Dong Thap Province, 2021–2030 with a vision to 2050 (ministerial-level project, member)
+
+# Số bài báo hiện ở cột "Công bố và báo cáo gần đây" trên trang chủ
+home_papers: 7
