@@ -267,3 +267,9 @@ a.card:hover{border-color:var(--co)}
 .marea{padding:18px 20px;border-radius:20px;background:var(--card);border:2px solid var(--line)}
 .marea h3{margin:0 0 10px;font-size:18px;color:var(--co2)}
 .marea ul{margin:0;padding-left:20px;display:grid;gap:6px}
+/* Danh hiệu UEH */
+.hon-h{margin:18px 0 8px;font-size:15px;color:var(--co2)}
+.honours{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.honours li{display:grid;grid-template-columns:40px 1fr;gap:8px;font-size:15px}
+.honours b{color:var(--co2)}
+.honours small{opacity:.75}

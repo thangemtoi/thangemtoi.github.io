@@ -154,6 +154,10 @@
    <h3 style="margin:26px 0 10px"><span class="v">Giải thưởng và tài trợ</span><span class="e">Awards and funding</span></h3>
    <ul class="awards">{{ range . }}<li><b>{{ .year }}</b>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</li>{{ end }}</ul>
    {{- end }}
+   {{- with $pr.ueh_honours }}
+   <h4 class="hon-h"><span class="v">Danh hiệu và khen thưởng tại UEH</span><span class="e">Recognition at UEH</span></h4>
+   <ul class="honours">{{ range . }}<li><b>{{ .n }}×</b><span>{{ partial "bi.html" (dict "v" .vi "e" .en) }} <small>({{ .years }})</small></span></li>{{ end }}</ul>
+   {{- end }}
   </div>
   <div>
    <h3 style="margin-bottom:14px"><span class="v">Công bố và báo cáo gần đây</span><span class="e">Recent papers and talks</span></h3>
