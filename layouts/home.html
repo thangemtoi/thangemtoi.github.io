@@ -42,10 +42,10 @@
      <g transform="translate({{ index $p 0 }} {{ index $p 1 }})"><circle r="8" fill="{{ index $p 2 }}" stroke="#fff" stroke-width="3"/>{{ if eq (index $p 3) "r" }}<text x="13" y="5">{{ else }}<text x="0" y="26" text-anchor="middle">{{ end }}<tspan class="v">{{ $r.name }}</tspan><tspan class="e">{{ $r.name_en }}</tspan></text></g>
     {{- end }}
     </g>
-    <g><rect x="6" y="56" width="168" height="62" rx="31" fill="#141c8f" opacity=".35" transform="translate(6 8)"/><rect x="6" y="56" width="168" height="62" rx="31" fill="#ffffff"/><path d="M40 118l-8 24 30-24z" fill="#ffffff"/><text x="90" y="97" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="800" font-size="27" fill="#1b27c4">Xin chào!</text></g>
-    <g><rect x="296" y="4" width="112" height="54" rx="27" fill="#141c8f" opacity=".35" transform="translate(6 8)"/><rect x="296" y="4" width="112" height="54" rx="27" fill="#ffd23f"/><path d="M322 56l-6 20 26-20z" fill="#ffd23f"/><text x="352" y="40" text-anchor="middle" font-family="system-ui,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-weight="800" font-size="25" fill="#1d1a05">你好!</text></g>
-    <g><rect x="360" y="116" width="134" height="58" rx="29" fill="#141c8f" opacity=".35" transform="translate(6 8)"/><rect x="360" y="116" width="134" height="58" rx="29" fill="#ff5c8a"/><path d="M372 152l-22 14 30-2z" fill="#ff5c8a"/><text x="427" y="154" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="800" font-size="27" fill="#2a0612">Hello!</text></g>
-    <g><rect x="4" y="330" width="160" height="54" rx="27" fill="#141c8f" opacity=".35" transform="translate(6 8)"/><rect x="4" y="330" width="160" height="54" rx="27" fill="#2ed3c6"/><text x="84" y="365" text-anchor="middle" font-family="system-ui,'Hiragino Sans','Noto Sans JP',sans-serif" font-weight="700" font-size="23" fill="#06201e">こんにちは</text></g>
+    <g class="hb" data-g="Xin chào!|Bonjour!|Apa khabar?" data-l="vi|fr|ms"><rect class="hs" x="6" y="56" width="168" height="62" rx="31" fill="#141c8f" opacity=".35" transform="translate(6 8)"/><rect class="hr" x="6" y="56" width="168" height="62" rx="31" fill="#ffffff"/><path d="M40 118l-8 24 30-24z" fill="#ffffff"/><text class="ht" x="90" y="97" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="800" font-size="27" fill="#1b27c4">Xin chào!</text></g>
+    <g class="hb" data-g="你好!|안녕하세요" data-l="zh|ko"><rect class="hs" x="296" y="4" width="112" height="54" rx="27" fill="#141c8f" opacity=".35" transform="translate(6 8)"/><rect class="hr" x="296" y="4" width="112" height="54" rx="27" fill="#ffd23f"/><path d="M322 56l-6 20 26-20z" fill="#ffd23f"/><text class="ht" x="352" y="40" text-anchor="middle" font-family="system-ui,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-weight="800" font-size="25" fill="#1d1a05">你好!</text></g>
+    <g class="hb" data-g="Hello!|สวัสดี|¡Hola!" data-l="en|th|es"><rect class="hs" x="360" y="116" width="134" height="58" rx="29" fill="#141c8f" opacity=".35" transform="translate(6 8)"/><rect class="hr" x="360" y="116" width="134" height="58" rx="29" fill="#ff5c8a"/><path d="M372 152l-22 14 30-2z" fill="#ff5c8a"/><text class="ht" x="427" y="154" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="800" font-size="27" fill="#2a0612">Hello!</text></g>
+    <g class="hb" data-g="こんにちは|မင်္ဂလာပါ|வணக்கம்" data-l="ja|my|ta"><rect class="hs" x="4" y="330" width="160" height="54" rx="27" fill="#141c8f" opacity=".35" transform="translate(6 8)"/><rect class="hr" x="4" y="330" width="160" height="54" rx="27" fill="#2ed3c6"/><text class="ht" x="84" y="365" text-anchor="middle" font-family="system-ui,'Hiragino Sans','Noto Sans JP',sans-serif" font-weight="700" font-size="23" fill="#06201e">こんにちは</text></g>
     <g transform="translate(540 70)"><circle r="28" fill="#fff"/><text y="8" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="800" font-size="22" fill="#ff5c8a">AI</text></g>
    </svg>
   {{- with hugo.Data.places }}{{ $nc := 0 }}{{ range .countries }}{{ $nc = add $nc (len .cities) }}{{ end }}
@@ -134,22 +134,16 @@
  <div class="areas">
   {{- range $pa.areas }}<div class="area"><h3>{{ partial "bi.html" (dict "v" .title "e" .title_en) }}</h3><p>{{ partial "bi.html" (dict "v" .text "e" .text_en) }}</p></div>{{ end }}
  </div>
- <div class="tl">
-  <div>
-   <h3><span class="v">Thỏa thuận hợp tác gần đây</span><span class="e">Recent agreements</span></h3>
-   {{- range first 6 (where site.RegularPages "Section" "partnerships").ByDate.Reverse }}
-   <div class="row"><b>{{ if not .Date.IsZero }}{{ .Date.Format "02/01/06" }}{{ end }}</b><a href="{{ .RelPermalink }}" style="text-decoration:none">{{ partial "bi.html" (dict "v" .Title "e" .Params.title_en) }}</a></div>
-   {{- end }}
+ <h3 style="margin:34px 0 14px"><span class="v">Mạng lưới đối tác theo quốc gia</span><span class="e">Partner network by country</span></h3>
+ <div class="pgrid">
+  {{- range $pa.regions }}
+  <div class="pcard{{ if gt (len .partners) 8 }} wide{{ end }}" style="--pc:var(--{{ .color | default "co" }})">
+   <h4>{{ partial "bi.html" (dict "v" .name "e" .name_en) }} <small>{{ len .partners }}</small></h4>
+   <div class="pchips">{{ range .partners }}<span class="pchip{{ if eq .tag "mou" }} mou{{ end }}">{{ .name }}{{ if eq .tag "mou" }}<b>MOU</b>{{ end }}</span>{{ end }}</div>
   </div>
-  <div>
-   <h3><span class="v">Mạng lưới đối tác theo khu vực</span><span class="e">Partner network by region</span></h3>
-   {{- range $pa.regions }}
-   <div class="prow"><i style="background:var(--{{ .color | default "co" }})"></i><div><strong>{{ partial "bi.html" (dict "v" .name "e" .name_en) }} <small>{{ len .partners }}</small></strong>
-    <div class="pchips">{{ range .partners }}<span class="pchip{{ if eq .tag "mou" }} mou{{ end }}">{{ .name }}{{ if eq .tag "mou" }}<b>MOU</b>{{ end }}</span>{{ end }}</div></div></div>
-   {{- end }}
-   <p class="small" style="margin-top:8px"><span class="v">Nhãn MOU: đã ký thỏa thuận hợp tác. Các đơn vị còn lại đang hợp tác hoặc trao đổi.</span><span class="e">MOU: a signed agreement. Others are active collaborations or ongoing discussions.</span></p>
-  </div>
+  {{- end }}
  </div>
+ <p class="small" style="margin:10px 0 22px"><span class="v">Nhãn MOU: đã ký thỏa thuận hợp tác. Các đơn vị còn lại đang hợp tác hoặc trao đổi.</span><span class="e">MOU: a signed agreement. Others are active collaborations or ongoing discussions.</span></p>
  <a class="cta" href="#lien-he"><span class="v">Đặt lịch trao đổi</span><span class="e">Set up a conversation</span></a>
  <a class="more" style="margin-left:18px" href="{{ "/partnerships/" | relURL }}"><span class="v">Tất cả hợp tác</span><span class="e">All partnerships</span> →</a>
 </div>

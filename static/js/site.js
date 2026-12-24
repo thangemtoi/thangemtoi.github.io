@@ -104,3 +104,26 @@
   box.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) step(dx<0?1:-1); x0=null; play(); },{passive:true});
   play();
 })();
+
+/* Bóng chữ "Xin chào" quanh ảnh: mỗi bóng lần lượt chào bằng ngôn ngữ các nước Thầy đã đến; bóng nới rộng theo chữ */
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var F="system-ui,'Noto Sans','Noto Sans Thai','Noto Sans Myanmar','Noto Sans Tamil','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Leelawadee UI','Myanmar Text','Nirmala UI',sans-serif";
+  [].forEach.call(document.querySelectorAll('.hb'),function(g,k){
+    var w=(g.getAttribute('data-g')||'').split('|'), L=(g.getAttribute('data-l')||'').split('|'); if(w.length<2) return;
+    var t=g.querySelector('.ht'), r=g.querySelector('.hr'), sh=g.querySelector('.hs');
+    var x0=+r.getAttribute('x'), w0=+r.getAttribute('width'), f0=t.getAttribute('font-family'), fs0=+t.getAttribute('font-size'), i=0;
+    t.style.transition='opacity .35s'; 
+    function set(n){
+      var txt=w[n]; t.textContent=txt; t.setAttribute('lang',L[n]||'');
+      t.setAttribute('font-family',n===0?f0:F); t.setAttribute('font-size',fs0);
+      var tw=t.getComputedTextLength(), max=210;
+      if(tw+40>max){ t.setAttribute('font-size',Math.floor(fs0*(max-40)/tw)); tw=t.getComputedTextLength(); }
+      var bw=Math.max(w0,Math.ceil(tw)+40);
+      [r,sh].forEach(function(e){e.setAttribute('width',bw);}); t.setAttribute('x',x0+bw/2);
+    }
+    setTimeout(function(){ setInterval(function(){
+      t.style.opacity=0; setTimeout(function(){ i=(i+1)%w.length; set(i); t.style.opacity=1; },350);
+    },3600); }, 900*k+1500);
+  });
+})();

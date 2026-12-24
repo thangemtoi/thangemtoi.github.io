@@ -74,6 +74,14 @@ regions:
       - {name: Universiti Teknologi MARA (UiTM)}
       - {name: Universiti Utara Malaysia (UUM)}
       - {name: INTI International University}
+  - name: Anh, Úc, châu Âu
+    name_en: UK, Australia, Europe
+    color: co
+    partners:
+      - {name: Oxford EMI, tag: mou}
+      - {name: University of Newcastle, tag: mou}
+      - {name: Fontys University of Applied Sciences}
+      - {name: ISM Dortmund}
   - name: Đài Loan
     name_en: Taiwan
     color: tq
@@ -84,14 +92,6 @@ regions:
     color: co
     partners:
       - {name: Victoria University of Wellington}
-  - name: Anh, Úc, châu Âu
-    name_en: UK, Australia, Europe
-    color: co
-    partners:
-      - {name: Oxford EMI, tag: mou}
-      - {name: University of Newcastle, tag: mou}
-      - {name: Fontys University of Applied Sciences}
-      - {name: ISM Dortmund}
 
 exchange:
   - country: Nhật Bản

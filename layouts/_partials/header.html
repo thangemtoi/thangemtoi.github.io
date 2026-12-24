@@ -1,25 +1,25 @@
 {{- $home := "/" | relURL -}}
 {{- $items := slice
-  (dict "h" (printf "%s#gioi-thieu" $home) "v" "Giới thiệu" "e" "About")
-  (dict "h" ("/courses/" | relURL) "v" "Giảng dạy" "e" "Teaching")
-  (dict "h" ("/hoc-lieu/" | relURL) "v" "Học liệu" "e" "Materials")
-  (dict "h" ("/hanh-trinh/" | relURL) "v" "Hành trình" "e" "Journey")
-  (dict "h" ("/lich-2027/" | relURL) "v" "Lịch 2027" "e" "2027")
-  (dict "h" ("/partnerships/" | relURL) "v" "Hợp tác" "e" "Partnerships")
-  (dict "h" ("/coaching/" | relURL) "v" "Coaching" "e" "Coaching")
-  (dict "h" ("/publications/" | relURL) "v" "Nghiên cứu" "e" "Research")
-  (dict "h" ("/news/" | relURL) "v" "Tin tức" "e" "News")
-  (dict "h" ("/events/" | relURL) "v" "Sự kiện" "e" "Events")
-  (dict "h" ("/documents/" | relURL) "v" "Tài liệu" "e" "Documents")
-  (dict "h" (printf "%s#lien-he" $home) "v" "Liên hệ" "e" "Contact") -}}
+  (dict "h" (printf "%s#gioi-thieu" $home) "v" "Giới thiệu" "e" "About" "c" "n0")
+  (dict "h" ("/courses/" | relURL) "v" "Giảng dạy" "e" "Teaching" "c" "n1")
+  (dict "h" ("/hoc-lieu/" | relURL) "v" "Học liệu" "e" "Materials" "c" "n1")
+  (dict "h" ("/hanh-trinh/" | relURL) "v" "Hành trình" "e" "Journey" "c" "n2")
+  (dict "h" ("/lich-2027/" | relURL) "v" "Lịch 2027" "e" "2027" "c" "n2")
+  (dict "h" ("/partnerships/" | relURL) "v" "Hợp tác" "e" "Partnerships" "c" "n3")
+  (dict "h" ("/coaching/" | relURL) "v" "Coaching" "e" "Coaching" "c" "n4")
+  (dict "h" ("/publications/" | relURL) "v" "Nghiên cứu" "e" "Research" "c" "n5")
+  (dict "h" ("/news/" | relURL) "v" "Tin tức" "e" "News" "c" "n6")
+  (dict "h" ("/events/" | relURL) "v" "Sự kiện" "e" "Events" "c" "n6")
+  (dict "h" ("/documents/" | relURL) "v" "Tài liệu" "e" "Documents" "c" "n6")
+  (dict "h" (printf "%s#lien-he" $home) "v" "Liên hệ" "e" "Contact" "c" "n0") -}}
 <header>
   <a class="mono" href="{{ $home }}"><b>HMT</b><span class="v">Hồ Minh Thắng</span><span class="e">Ho Minh Thang</span></a>
   <nav class="nav" aria-label="Menu">
-    {{- range $items }}<a href="{{ .h }}">{{ partial "bi.html" . }}</a>{{ end -}}
+    {{- range $items }}<a class="{{ .c }}" href="{{ .h }}">{{ partial "bi.html" . }}</a>{{ end -}}
   </nav>
   <details class="menu">
     <summary><span class="v">Menu</span><span class="e">Menu</span></summary>
-    <div class="mlist">{{ range $items }}<a href="{{ .h }}">{{ partial "bi.html" . }}</a>{{ end }}</div>
+    <div class="mlist">{{ range $items }}<a class="{{ .c }}" href="{{ .h }}">{{ partial "bi.html" . }}</a>{{ end }}</div>
   </details>
   <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
     <button id="lvi" type="button" aria-pressed="true">VI</button>
