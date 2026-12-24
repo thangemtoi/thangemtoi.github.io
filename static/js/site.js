@@ -35,3 +35,47 @@
     });
   }
 })();
+
+// Hành trình: lọc theo mảng
+(function(){
+  var btns=document.querySelectorAll(".tf");if(!btns.length)return;
+  btns.forEach(function(b){b.addEventListener("click",function(){
+    var f=b.dataset.f;btns.forEach(function(x){x.classList.toggle("on",x===b)});
+    document.querySelectorAll(".tl-y").forEach(function(y){
+      var any=false;
+      y.querySelectorAll(".tl-i").forEach(function(i){var ok=f==="all"||i.dataset.c===f;i.hidden=!ok;if(ok)any=true});
+      y.hidden=!any;
+    });
+  })});
+})();
+
+// Lịch: trạng thái theo thời gian thực (giờ Việt Nam)
+(function(){
+  var items=document.querySelectorAll(".le");if(!items.length)return;
+  var vi=function(){return document.body.dataset.l==="vi"};
+  function parse(s,end){
+    if(s.length<=10)return new Date(s+(end?"T23:59:59":"T00:00:00")+"+07:00");
+    return new Date(s+":00+07:00");
+  }
+  function days(ms){return Math.ceil(ms/86400000)}
+  function fmt(d){return d.toLocaleDateString(vi()?"vi-VN":"en-GB",{day:"2-digit",month:"2-digit",timeZone:"Asia/Ho_Chi_Minh"})}
+  function run(){
+    var now=new Date(),cur=[],next=null;
+    items.forEach(function(li){
+      var s=parse(li.dataset.s,false),e=li.dataset.e.length<=10?parse(li.dataset.e,true):parse(li.dataset.e,false);
+      if(li.dataset.s.length>10&&li.dataset.e===li.dataset.s)e=new Date(s.getTime()+3600000);
+      var st=li.querySelector(".st");li.classList.remove("is-now","is-done","is-next");
+      if(now>e){li.classList.add("is-done");st.className="st st-done";st.textContent=vi()?"Đã diễn ra":"Done"}
+      else if(now>=s){li.classList.add("is-now");st.className="st st-now";st.textContent=vi()?"Đang diễn ra":"Happening now";cur.push(li)}
+      else{var n=days(s-now);st.className="st st-soon";st.textContent=vi()?("Còn "+n+" ngày"):("In "+n+(n===1?" day":" days"));if(!next||s<next.s)next={li:li,s:s}}
+    });
+    if(next)next.li.classList.add("is-next");
+    var title=function(li){var t=li.querySelector("strong "+(vi()?".v":".e"))||li.querySelector("strong");return t.textContent.trim()};
+    var a=document.getElementById("live-now"),b=document.getElementById("live-next");
+    if(cur.length){a.textContent=(vi()?"Đang diễn ra: ":"Now: ")+cur.map(title).join(" · ")}
+    else{a.textContent=vi()?"Hiện không có sự kiện công khai nào đang diễn ra":"No public event is happening right now"}
+    b.textContent=next?((vi()?"Tiếp theo: ":"Next: ")+title(next.li)+" ("+fmt(next.s)+")"):(vi()?"Không còn sự kiện nào trong năm.":"No more events this year.");
+  }
+  run();setInterval(run,60000);
+  ["lvi","len"].forEach(function(id){var x=document.getElementById(id);if(x)x.addEventListener("click",function(){setTimeout(run,0)})});
+})();

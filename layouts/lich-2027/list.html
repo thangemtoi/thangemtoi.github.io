@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{- $d := hugo.Data.lich2027 -}}
+{{- $all := slice -}}
+{{- range $d.events }}{{ $all = $all | append . }}{{ end -}}
+{{- with hugo.Data.lich_ics }}{{ range . }}{{ if hasPrefix .start (string $d.year) }}{{ $all = $all | append . }}{{ end }}{{ end }}{{ end -}}
+{{- $all = sort $all "start" -}}
+{{- $cats := dict "gd" (dict "v" "Giảng dạy" "e" "Teaching" "k" "co") "nc" (dict "v" "Hội thảo & nghiên cứu" "e" "Conferences & research" "k" "tq") "hq" (dict "v" "Hợp tác quốc tế" "e" "Partnerships" "k" "pk") "ct" (dict "v" "Chương trình" "e" "Programmes" "k" "sun") "lich" (dict "v" "Lịch công tác" "e" "Schedule" "k" "sun") -}}
+{{- $mv := slice "Tháng 1" "Tháng 2" "Tháng 3" "Tháng 4" "Tháng 5" "Tháng 6" "Tháng 7" "Tháng 8" "Tháng 9" "Tháng 10" "Tháng 11" "Tháng 12" -}}
+{{- $me := slice "January" "February" "March" "April" "May" "June" "July" "August" "September" "October" "November" "December" -}}
+<section class="band"><div class="wrap">
+ {{ partial "pagehead.html" . }}
+ <div class="live" id="live" aria-live="polite">
+  <span class="dot" aria-hidden="true"></span>
+  <div><b id="live-now"><span class="v">Đang tải trạng thái…</span><span class="e">Loading status…</span></b>
+  <p id="live-next"></p></div>
+ </div>
+ <p class="lich-upd"><span class="v">Đồng bộ với Google Calendar lúc {{ now.Format "15:04, 02/01/2006" }} (giờ Việt Nam)</span><span class="e">Synced with Google Calendar at {{ now.Format "15:04, 02 Jan 2006" }} (Vietnam time)</span></p>
+ <div class="legend"><span class="st st-now"><span class="v">Đang diễn ra</span><span class="e">Happening now</span></span><span class="st st-soon"><span class="v">Sắp diễn ra</span><span class="e">Coming up</span></span><span class="st st-done"><span class="v">Đã diễn ra</span><span class="e">Done</span></span></div>
+ {{- range $i, $m := $mv }}
+  {{- $mm := printf "%d-%02d" $d.year (add $i 1) -}}
+  {{- $evs := slice -}}{{- range $all }}{{ if eq (substr .start 0 7) $mm }}{{ $evs = $evs | append . }}{{ end }}{{ end -}}
+  {{- with $evs }}
+  <h2 class="year lm"><span class="v">{{ $m }}</span><span class="e">{{ index $me $i }}</span></h2>
+  <ul class="lich">
+  {{- range . }}{{ $ev := . }}{{ $c := index $cats (.c | default "lich") }}
+   <li class="le" data-s="{{ .start }}" data-e="{{ .end }}">
+    <span class="ld">{{ partial "lichdate.html" . }}</span>
+    <span class="lb"><strong>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</strong>
+     <span class="lm2">{{ with $c }}<span class="tag {{ .k }}">{{ partial "bi.html" . }}</span>{{ end }}{{ with .where }}<span class="lw">{{ partial "bi.html" (dict "v" . "e" $ev.where_en) }}</span>{{ end }}<span class="st"></span></span></span>
+   </li>
+  {{- end }}
+  </ul>
+  {{- end }}
+ {{- end }}
+ <p class="tl-note"><span class="v">Chỉ hiển thị việc công khai. Muốn hẹn gặp, mời Thầy/Cô và các bạn dùng mục <a href="{{ "/" | relURL }}#lien-he">Liên hệ</a>.</span><span class="e">Only public items are shown. To arrange a meeting, please use the <a href="{{ "/" | relURL }}#lien-he">Contact</a> section.</span></p>
+</div></section>
+{{ end }}

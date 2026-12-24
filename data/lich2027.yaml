@@ -1,0 +1,9 @@
+# Lịch công khai năm 2027 (nhập tay). Sự kiện từ Google Calendar "Lịch công khai" được thêm tự động vào data/lich_ics.json.
+# Mỗi mục: start, end (YYYY-MM-DD hoặc YYYY-MM-DDTHH:MM), vi, en, where, where_en, c (mảng), status (xn = đã xác nhận, dk = dự kiến)
+year: 2027
+events:
+  - {start: "2027-01-05", end: "2027-04-29", c: gd, status: xn, vi: "Giảng dạy Tiếng Anh lĩnh vực Kinh doanh (HP1), Học kỳ đầu 2027", en: "Teaching Business English (Module 1), first semester 2027", where: "UEH", where_en: "UEH"}
+  - {start: "2027-03-23", end: "2027-05-28", c: gd, status: xn, vi: "Giảng dạy Tiếng Anh lĩnh vực Công nghệ, truyền thông và thiết kế", en: "Teaching English for Technology, Media and Design", where: "UEH", where_en: "UEH"}
+  - {start: "2027-03-26", end: "2027-05-28", c: gd, status: xn, vi: "Giảng dạy Diễn thuyết trước công chúng", en: "Teaching Public Speaking", where: "UEH", where_en: "UEH"}
+  - {start: "2027-04-25", end: "2027-08-01", c: gd, status: xn, vi: "Giảng dạy lớp thạc sĩ Quản lý chương trình giảng dạy tiếng Anh (Chủ nhật)", en: "Teaching the MA course English Language Curriculum Management (Sundays)", where: "UEH", where_en: "UEH"}
+  - {start: "2027-07-29", end: "2027-07-31", c: nc, status: xn, vi: "Hội nghị quốc tế GLoCALL 2027 do UEH đăng cai", en: "GLoCALL 2027 international conference hosted by UEH", where: "UEH, TP. Hồ Chí Minh", where_en: "UEH, Ho Chi Minh City"}

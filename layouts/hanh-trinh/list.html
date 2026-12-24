@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{- $t := hugo.Data.timeline -}}
+{{- $cats := dict "ql" (dict "v" "Vai trò" "e" "Roles" "k" "co") "hq" (dict "v" "Hợp tác quốc tế" "e" "Partnerships" "k" "pk") "nc" (dict "v" "Nghiên cứu & hội thảo" "e" "Research & conferences" "k" "tq") "ct" (dict "v" "Chương trình & đào tạo" "e" "Programmes & training" "k" "sun") "gd" (dict "v" "Giảng dạy" "e" "Teaching" "k" "co2") -}}
+<section class="band"><div class="wrap">
+ {{ partial "pagehead.html" . }}
+ <div class="tl-tools">
+  <div class="tl-filter" role="group" aria-label="Lọc theo mảng / Filter">
+   <button type="button" class="tf on" data-f="all"><span class="v">Tất cả</span><span class="e">All</span></button>
+   {{ range $k, $c := $cats }}<button type="button" class="tf k-{{ $c.k }}" data-f="{{ $k }}">{{ partial "bi.html" $c }}</button>{{ end }}
+  </div>
+  <nav class="tl-years" aria-label="Năm / Years">{{ range $t.years }}<a href="#y{{ .year }}">{{ .year }}</a>{{ end }}</nav>
+ </div>
+ <ol class="tl">
+ {{ range $t.years }}
+  <li class="tl-y" id="y{{ .year }}">
+   <div class="tl-yh"><b>{{ .year }}</b><p>{{ partial "bi.html" (dict "v" .lead "e" .lead_en) }}</p></div>
+   <ul class="tl-items">
+   {{ range .items }}{{ $c := index $cats .c }}
+    <li class="tl-i" data-c="{{ .c }}"><span class="tl-d">{{ .d }}</span><span class="tag {{ $c.k }}">{{ partial "bi.html" $c }}</span><span class="tl-t">{{ partial "bi.html" (dict "v" .vi "e" .en) }}</span></li>
+   {{ end }}
+   </ul>
+  </li>
+ {{ end }}
+ </ol>
+ <p class="tl-note"><span class="v">Tổng hợp từ thư công vụ, lịch công tác và các công bố của tôi. Công bố đầy đủ có ở trang <a href="{{ "/publications/" | relURL }}">Nghiên cứu</a>.</span><span class="e">Compiled from my work email, calendar and publications. The full list of publications is on the <a href="{{ "/publications/" | relURL }}">Research</a> page.</span></p>
+</div></section>
+{{ end }}
