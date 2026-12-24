@@ -79,3 +79,23 @@
   run();setInterval(run,60000);
   ["lvi","len"].forEach(function(id){var x=document.getElementById(id);if(x)x.addEventListener("click",function(){setTimeout(run,0)})});
 })();
+
+/* Góc cảm nhận sinh viên: hiện từng thẻ, tự chuyển 8 giây, dừng khi rê chuột hoặc chạm */
+(function(){
+  var box=document.querySelector('[data-rot]'); if(!box) return;
+  var cards=box.querySelectorAll('.vcard'); if(cards.length<2) return;
+  var n=cards.length, i=Math.floor(Math.random()*n), t=null, cnt=box.querySelector('.vcount b');
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  box.classList.add('on');
+  function show(k){cards[i].classList.remove('cur'); i=(k+n)%n; cards[i].classList.add('cur'); if(cnt) cnt.textContent=i+1;}
+  function play(){ if(still) return; stop(); t=setInterval(function(){show(i+1)},8000); }
+  function stop(){ if(t){clearInterval(t); t=null;} }
+  cards[i].classList.add('cur'); if(cnt) cnt.textContent=i+1;
+  box.querySelector('.vprev').addEventListener('click',function(){show(i-1);play();});
+  box.querySelector('.vnext').addEventListener('click',function(){show(i+1);play();});
+  box.addEventListener('mouseenter',stop); box.addEventListener('mouseleave',play);
+  box.addEventListener('focusin',stop); box.addEventListener('focusout',play);
+  var x0=null; box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;stop();},{passive:true});
+  box.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) show(i+(dx<0?1:-1)); x0=null; play(); },{passive:true});
+  play();
+})();

@@ -1,0 +1,31 @@
+# Góc "Cảm nhận của sinh viên" trên trang chủ. Bài được lấy tự động từ các bảng Padlet dưới đây
+# (mỗi 3 giờ). Muốn ẩn một bài: thêm mã bài (số cuối đường link của bài) vào danh sách "an".
+# Muốn thay đoạn trích của một bài: thêm vào "trich" theo dạng  "mã bài": "đoạn trích".
+boards:
+  - id: e4t2fmybyxp9r2fa
+    url: https://padlet.com/thangemtoi/ban-a-hoc-uoc-ieu-gi-quan-trong-nhat-tu-chuyen-study-tour-ma-e4t2fmybyxp9r2fa
+    name: Study Tour Malaysia 2025
+    name_en: Malaysia Study Tour 2025
+  - id: q2mx4xbfeiv6f5he
+    url: https://padlet.com/thangemtoi/add-your-brainstorming-topic-here-q2mx4xbfeiv6f5he
+    name: English for Tourism and Hospitality
+    name_en: English for Tourism and Hospitality
+  - id: s026onhkbskytl2fcgh1
+    url: https://padlet.com/thangemtoi/cam-nhan-ve-lop-hoc-sau-buoi-prom-s026onhkbskytl2fcgh1
+    name: Lớp học sau buổi Prom
+    name_en: Class reflections after Prom
+# Người viết được gán một biệt danh ngẫu nhiên, cố định cho mỗi bài; không hiện tên thật, ảnh hay tài khoản.
+an:
+  - "2916491775"
+  - "2916494849"
+  - "2916500877"
+  - "2916501503"
+  - "2916849580"
+  - "2916852854"
+  - "2916853400"
+  - "2916863296"
+  - "2916869092"
+  - "2916879407"
+trich:
+  "3606742427": "Ở Malaysia, người ta trộn Anh + Malay + Hoa trong giao tiếp, nhưng quan trọng là hiểu và làm cho người khác hiểu."
+  "3619390466": "Mỗi lần tham gia chương trình như vậy, mình lại thấy bản thân trưởng thành hơn, tự tin hơn, và hiểu rõ hơn về con đường mình muốn đi trong tương lai."

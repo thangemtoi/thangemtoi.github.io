@@ -1,0 +1,31 @@
+# Những nơi Thầy đã đến (hiện dưới ảnh chân dung ở trang chủ). Thứ tự quốc gia = thứ tự trên đường bay.
+- country: Việt Nam
+  country_en: Vietnam
+  cities: ["TP.HCM", "Hà Nội"]
+  cities_en: ["Ho Chi Minh City", "Hanoi"]
+- country: Thái Lan
+  country_en: Thailand
+  cities: ["Bangkok", "Korat"]
+- country: Malaysia
+  country_en: Malaysia
+  cities: ["Kuala Lumpur"]
+- country: Singapore
+  country_en: Singapore
+  cities: ["Singapore"]
+- country: Trung Quốc
+  country_en: China
+  cities: ["Bắc Kinh", "Thượng Hải", "Hohhot"]
+  cities_en: ["Beijing", "Shanghai", "Hohhot"]
+- country: Đài Loan
+  country_en: Taiwan
+  cities: ["Đài Bắc", "Đài Trung"]
+  cities_en: ["Taipei", "Taichung"]
+- country: Nhật Bản
+  country_en: Japan
+  cities: ["Tokyo", "Osaka", "Sapporo"]
+- country: Anh
+  country_en: UK
+  cities: ["London", "Oxford"]
+- country: Mỹ
+  country_en: USA
+  cities: ["Boston", "New York", "Tampa"]
