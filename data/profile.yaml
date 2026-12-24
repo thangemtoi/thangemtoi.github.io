@@ -167,6 +167,11 @@ ueh_honours:
     years: "2021"
 
 service:
+  - vi: Ủy viên Ban Chấp hành PacCALL (Pacific Association for Computer Assisted Language Learning), nhiệm kỳ 2024–2026 và 2026–2029
+    en: Executive Committee Member, PacCALL (Pacific Association for Computer Assisted Language Learning), 2024–2026 and 2026–2029
+    url: https://paccall.org/executive-committee/
+  - vi: Bí thư Đoàn Khoa Ngoại ngữ UEH (2015–2025), phụ trách công tác sinh viên và hoạt động ngoại khóa
+    en: Secretary of the Youth Union, School of Foreign Languages, UEH (2015–2025), in charge of student affairs and extracurricular activities
   - vi: Tham gia tổ chức hội thảo GLoCALL 2027 tại UEH
     en: Organising team, GLoCALL 2027 at UEH
   - vi: Sáng lập và dẫn dắt VietTESOL – ICC SIG
@@ -216,6 +221,18 @@ experience:
     role_en: Lecturer, then Director of the English Language Program, School of Foreign Languages
     org: Đại học Kinh tế TP. Hồ Chí Minh (UEH)
     org_en: University of Economics Ho Chi Minh City (UEH)
+  - years: 2015–2025
+    years_en: 2015–2025
+    role: Bí thư Đoàn Khoa Ngoại ngữ, phụ trách công tác sinh viên và hoạt động ngoại khóa
+    role_en: Secretary of the Youth Union, School of Foreign Languages, in charge of student affairs and extracurricular activities
+    org: Đại học Kinh tế TP. Hồ Chí Minh (UEH)
+    org_en: University of Economics Ho Chi Minh City (UEH)
+  - years: 2024 – nay
+    years_en: 2024 – present
+    role: Ủy viên Ban Chấp hành (nhiệm kỳ 2024–2026 và 2026–2029)
+    role_en: Executive Committee Member (2024–2026 and 2026–2029)
+    org: PacCALL – Pacific Association for Computer Assisted Language Learning
+    org_en: PacCALL – Pacific Association for Computer Assisted Language Learning
   - years: 2006–2010
     years_en: 2006–2010
     role: Giáo viên tiếng Anh, phát triển chương trình, Trung tâm Ngoại ngữ

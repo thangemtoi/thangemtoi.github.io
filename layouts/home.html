@@ -149,7 +149,7 @@
    <p class="small" style="margin-top:6px"><span class="v">Số liệu ngày {{ $pr.metrics_date }}.</span><span class="e">As of {{ $pr.metrics_date }}.</span></p>
    {{- end }}
    <h3 style="margin:26px 0 10px"><span class="v">Hoạt động học thuật</span><span class="e">Academic service</span></h3>
-   <ul style="margin:0;padding-left:20px">{{ range $pr.service }}<li>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</li>{{ end }}</ul>
+   <ul style="margin:0;padding-left:20px">{{ range $pr.service }}<li>{{ if .url }}<a href="{{ .url }}">{{ partial "bi.html" (dict "v" .vi "e" .en) }}</a>{{ else }}{{ partial "bi.html" (dict "v" .vi "e" .en) }}{{ end }}</li>{{ end }}</ul>
    {{- with $pr.awards }}
    <h3 style="margin:26px 0 10px"><span class="v">Giải thưởng và tài trợ</span><span class="e">Awards and funding</span></h3>
    <ul class="awards">{{ range . }}<li><b>{{ .year }}</b>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</li>{{ end }}</ul>
