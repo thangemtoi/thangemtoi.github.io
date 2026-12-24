@@ -253,3 +253,8 @@ a.card:hover{border-color:var(--co)}
 .tk-note{margin-top:10px;font-size:13px;color:var(--soft)}
 .tk-y{margin-top:8px!important;font-weight:700;color:var(--co2)!important;font-size:13px!important}
 @media(max-width:520px){.tk{padding:16px}.tk-bar{display:none}}
+/* Gom số điện thoại */
+.cc-phone>span>a{color:#fff;font-weight:800;font-size:18px}
+.cc .apps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cc .apps a{font-size:13px;font-weight:700;color:#1d1a05;background:var(--sun);text-decoration:none;padding:5px 11px;border-radius:99px;min-height:32px;display:inline-flex;align-items:center}
+.cc .apps a:hover,.cc .apps a:focus-visible{background:#fff}
