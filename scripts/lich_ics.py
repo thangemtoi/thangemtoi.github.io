@@ -61,6 +61,19 @@ def expand(ev, start, end):
         s += timedelta(days=step); e += timedelta(days=step)
     return out
 
+def category(title):
+    """Đoán nhóm hiển thị từ tiêu đề: giảng dạy, hội thảo, hợp tác; còn lại là lịch công tác."""
+    t = title.lower()
+    if re.search(r"giảng dạy|teaching|lớp |\bclass", t):
+        return "gd"
+    if re.search(r"hội nghị|hội thảo|conference|symposium|forum|webinar|nghiên cứu|research", t):
+        return "nc"
+    if re.search(r"hợp tác|mou|ký kết|partnership|đối tác|partner", t):
+        return "hq"
+    if re.search(r"chương trình|programme|program|trại|camp", t):
+        return "ct"
+    return "lich"
+
 def iso(v):
     return v.isoformat() if isinstance(v, date) and not isinstance(v, datetime) else v.strftime("%Y-%m-%dT%H:%M")
 
@@ -93,13 +106,14 @@ def main():
         if allday and e > s:
             e = e - timedelta(days=1)  # iCal: ngày kết thúc là ngày kế tiếp
         vi, _, en = title.partition("|")
+        cat = category(title)
         where = unesc(ev.get("LOCATION", ("", ""))[1])
         for a, b in expand(ev, s, e):
             ad = a.date() if isinstance(a, datetime) else a
             if not (lo <= ad < hi):
                 continue
             out.append({"start": iso(a), "end": iso(b), "vi": vi.strip(), "en": (en.strip() or vi.strip()),
-                        "where": where, "where_en": where, "c": "lich", "status": "xn", "auto": True})
+                        "where": where, "where_en": where, "c": cat, "status": "xn", "auto": True})
     out.sort(key=lambda x: x["start"])
     new = json.dumps(out, ensure_ascii=False, indent=1)
     old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
