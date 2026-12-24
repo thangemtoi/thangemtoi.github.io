@@ -144,8 +144,10 @@
   <div>
    <h3><span class="v">Mạng lưới đối tác theo khu vực</span><span class="e">Partner network by region</span></h3>
    {{- range $pa.regions }}
-   <div class="row" style="grid-template-columns:14px 1fr"><i style="width:14px;height:14px;border-radius:50%;margin-top:6px;background:var(--{{ .color | default "co" }})"></i><span><strong>{{ partial "bi.html" (dict "v" .name "e" .name_en) }}</strong><br><span style="color:var(--soft);font-size:15px">{{ .partners }}</span></span></div>
+   <div class="prow"><i style="background:var(--{{ .color | default "co" }})"></i><div><strong>{{ partial "bi.html" (dict "v" .name "e" .name_en) }} <small>{{ len .partners }}</small></strong>
+    <div class="pchips">{{ range .partners }}<span class="pchip{{ if eq .tag "mou" }} mou{{ end }}">{{ .name }}{{ if eq .tag "mou" }}<b>MOU</b>{{ end }}</span>{{ end }}</div></div></div>
    {{- end }}
+   <p class="small" style="margin-top:8px"><span class="v">Nhãn MOU: đã ký thỏa thuận hợp tác. Các đơn vị còn lại đang hợp tác hoặc trao đổi.</span><span class="e">MOU: a signed agreement. Others are active collaborations or ongoing discussions.</span></p>
   </div>
  </div>
  <a class="cta" href="#lien-he"><span class="v">Đặt lịch trao đổi</span><span class="e">Set up a conversation</span></a>

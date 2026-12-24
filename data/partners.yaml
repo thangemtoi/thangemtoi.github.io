@@ -22,26 +22,76 @@ areas:
     text_en: GLoCALL 2027 at UEH, National EMI Forum, UEH Japan Day.
 
 regions:
+  # Mạng lưới đối tác theo quốc gia. tag: mou = đã ký MOU/thỏa thuận; để trống = đang hợp tác, trao đổi.
   - name: Nhật Bản
     name_en: Japan
-    partners: Kansai Gaidai, GOEN, Mainichi Education
     color: pk
-  - name: Đông Nam Á
-    name_en: Southeast Asia
-    partners: Sunway, INTI, UKM (Malaysia) · Khon Kaen (Thailand) · Tunghai (Taiwan)
-    color: sun
-  - name: Singapore
-    name_en: Singapore
-    partners: Ngee Ann Polytechnic, SUSS, NTU
-    color: tq
+    partners:
+      - {name: Kansai Gaidai University, tag: mou}
+      - {name: GOEN, tag: mou}
+      - {name: Mainichi Education, tag: mou}
+      - {name: Tokyo Keizai University, tag: mou}
+      - {name: Kansai University}
+      - {name: Hokkaido University}
+      - {name: Ritsumeikan University}
+      - {name: Kyoritsu Women's University}
+      - {name: Meijo University}
+      - {name: Advanced Institute of Industrial Technology (AIIT)}
+      - {name: Japanese Red Cross Kyushu International College of Nursing}
+      - {name: The Japan Foundation}
   - name: Hoa Kỳ
     name_en: United States
-    partners: Yale Summer Session (2027–2029)
     color: co2
+    partners:
+      - {name: Yale Summer Session, tag: mou}
+      - {name: Northeastern University}
+      - {name: MIT Sloan School of Management}
+      - {name: University of Massachusetts Lowell}
+      - {name: University of New Mexico}
+  - name: Thái Lan
+    name_en: Thailand
+    color: sun
+    partners:
+      - {name: Suranaree University of Technology}
+      - {name: Khon Kaen University}
+      - {name: Sripatum University}
+      - {name: Mahasarakham University}
+      - {name: Buriram Rajabhat University}
+  - name: Singapore
+    name_en: Singapore
+    color: tq
+    partners:
+      - {name: Nanyang Technological University (NTU)}
+      - {name: Singapore University of Social Sciences (SUSS)}
+      - {name: Ngee Ann Polytechnic}
+      - {name: Republic Polytechnic}
+  - name: Malaysia
+    name_en: Malaysia
+    color: sun
+    partners:
+      - {name: Sunway University, tag: mou}
+      - {name: Universiti Kebangsaan Malaysia (UKM)}
+      - {name: Universiti Teknologi MARA (UiTM)}
+      - {name: Universiti Utara Malaysia (UUM)}
+      - {name: INTI International University}
+  - name: Đài Loan
+    name_en: Taiwan
+    color: tq
+    partners:
+      - {name: Tunghai University}
+  - name: New Zealand
+    name_en: New Zealand
+    color: co
+    partners:
+      - {name: Victoria University of Wellington}
   - name: Anh, Úc, châu Âu
     name_en: UK, Australia, Europe
-    partners: Oxford EMI, University of Newcastle, Fontys, ISM Dortmund
     color: co
+    partners:
+      - {name: Oxford EMI, tag: mou}
+      - {name: University of Newcastle, tag: mou}
+      - {name: Fontys University of Applied Sciences}
+      - {name: ISM Dortmund}
 
 exchange:
   - country: Nhật Bản

@@ -303,13 +303,25 @@ content:
           - { name: text, label: Mô tả (tiếng Việt), type: text }
           - { name: text_en, label: Mô tả (tiếng Anh), type: text }
       - name: regions
-        label: Mạng lưới đối tác theo khu vực
+        label: Mạng lưới đối tác theo quốc gia
         type: object
         list: true
         fields:
           - { name: name, label: Khu vực (tiếng Việt), type: string }
           - { name: name_en, label: Khu vực (tiếng Anh), type: string }
-          - { name: partners, label: Các đối tác, type: string }
+          - name: partners
+            label: Các đối tác
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Tên đối tác, type: string }
+              - name: tag
+                label: Nhãn
+                type: select
+                options:
+                  values:
+                    - { value: mou, label: Đã ký MOU }
+                    - { value: "", label: Đang hợp tác, trao đổi }
           - name: color
             label: Màu
             type: select
