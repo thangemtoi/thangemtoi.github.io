@@ -4,8 +4,6 @@
 {{- $posts := hugo.Data.padlet_posts | default slice -}}
 {{- $hide := $cfg.an | default slice -}}
 {{- $trich := $cfg.trich | default dict -}}
-{{- $names := dict -}}
-{{- range $cfg.boards }}{{ $names = merge $names (dict .id .) }}{{ end -}}
 {{- $show := slice -}}
 {{- range $posts }}{{ if not (in $hide .id) }}{{ $show = $show | append . }}{{ end }}{{ end -}}
 {{- if $show }}
@@ -15,25 +13,30 @@
  <p class="lead"><span class="v">Những dòng sinh viên tự viết trên bảng Padlet sau môn học và chuyến đi, giữ nguyên lời các bạn. Tên hiển thị là biệt danh ngẫu nhiên. Góc này tự cập nhật khi có cảm nhận mới.</span><span class="e">Notes students wrote on Padlet after a course or a trip, in their own words. Names shown are random pseudonyms. New posts appear here automatically.</span></p>
  <div class="vx" data-rot>
   <div class="vtrack" aria-live="polite">
-   {{- range $i, $p := $show }}
-   {{- $b := index $names $p.board -}}
-   {{- $q := index $trich $p.id | default $p.quote -}}
-   {{- $th := mod (int (substr $p.id -3)) 6 -}}
-   <figure class="vcard t{{ $th }}" data-i="{{ $i }}">
-    <span class="vmark" aria-hidden="true">“</span>
-    {{- with $p.title }}<p class="vtitle">{{ . }}</p>{{ end }}
-    <blockquote class="{{ if gt (len $q) 170 }}long{{ end }}">{{ $q }}</blockquote>
-    <figcaption>
-     <span class="vwho"><b>{{ with $p.nick_vi }}{{ partial "bi.html" (dict "v" . "e" ($p.nick_en | default .)) }}{{ else }}<span class="v">Sinh viên UEH</span><span class="e">UEH student</span>{{ end }}</b> · {{ with $b }}{{ partial "bi.html" (dict "v" .name "e" .name_en) }}{{ end }} · {{ substr $p.date 0 4 }}</span>
-     <a href="{{ $p.link }}" target="_blank" rel="noopener"><span class="v">Đọc trên Padlet</span><span class="e">Read on Padlet</span> ↗</a>
-    </figcaption>
-   </figure>
+   {{- range $c, $bd := $cfg.boards }}
+   {{- $mine := where $show "board" $bd.id -}}
+   {{- if $mine }}
+   <div class="vcol" data-c="{{ $c }}">
+    {{- range $i, $p := $mine }}
+    {{- $q := index $trich $p.id | default $p.quote -}}
+    <figure class="vcard t{{ mod (add (mul $c 2) $i) 6 }}" data-i="{{ $i }}">
+     <span class="vmark" aria-hidden="true">“</span>
+     {{- with $p.title }}<p class="vtitle">{{ . }}</p>{{ end }}
+     <blockquote class="{{ if gt (len $q) 170 }}long{{ end }}">{{ $q }}</blockquote>
+     <figcaption>
+      <span class="vwho"><b>{{ with $p.nick_vi }}{{ partial "bi.html" (dict "v" . "e" ($p.nick_en | default .)) }}{{ else }}<span class="v">Sinh viên UEH</span><span class="e">UEH student</span>{{ end }}</b> · {{ partial "bi.html" (dict "v" $bd.name "e" $bd.name_en) }} · {{ substr $p.date 0 4 }}</span>
+      <a href="{{ $p.link }}" target="_blank" rel="noopener"><span class="v">Đọc trên Padlet</span><span class="e">Read on Padlet</span> ↗</a>
+     </figcaption>
+    </figure>
+    {{- end }}
+   </div>
+   {{- end }}
    {{- end }}
   </div>
   <div class="vnav">
-   <button type="button" class="vprev" aria-label="Cảm nhận trước / Previous">‹</button>
-   <span class="vcount"><b>1</b> / {{ len $show }}</span>
-   <button type="button" class="vnext" aria-label="Cảm nhận tiếp / Next">›</button>
+   <button type="button" class="vprev" aria-label="Lượt trước / Previous">‹</button>
+   <span class="vcount"><span class="v">Đổi cả 3 ô mỗi lượt</span><span class="e">All three change each round</span></span>
+   <button type="button" class="vnext" aria-label="Lượt tiếp / Next">›</button>
   </div>
  </div>
  <div class="vboards">

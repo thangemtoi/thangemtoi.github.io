@@ -281,13 +281,16 @@ a.card:hover{border-color:var(--co)}
 /* Cảm nhận của sinh viên (Padlet) */
 .voices{background:light-dark(#f3f4ff,#11143a)}
 .vx{margin-top:26px}
-.vtrack{display:grid;grid-auto-flow:column;grid-auto-columns:min(100%,560px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.vcard{scroll-snap-align:start;position:relative;margin:0;border-radius:28px;padding:30px 26px 22px;display:flex;flex-direction:column;gap:12px;min-height:280px;box-shadow:0 10px 0 rgba(20,28,143,.18)}
-.vmark{position:absolute;top:-8px;right:20px;font:800 120px/1 Georgia,serif;opacity:.25}
-.vtitle{font-weight:800;font-size:19px;line-height:1.25;max-width:90%}
-.vcard blockquote{margin:0;font-size:clamp(19px,2.6vw,24px);line-height:1.45;font-weight:600;flex:1}
-.vcard blockquote.long{font-size:clamp(16px,2vw,19px);font-weight:500}
-.vcard figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-size:14px}
+.vtrack{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
+@media(min-width:860px){.vtrack{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.vcol{display:grid;gap:18px;min-width:0}
+.vcol>.vcard+.vcard{display:none}
+.vcard{position:relative;margin:0;border-radius:24px;padding:24px 22px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 0 rgba(20,28,143,.18)}
+.vmark{position:absolute;top:-6px;right:16px;font:800 92px/1 Georgia,serif;opacity:.25}
+.vtitle{font-weight:800;font-size:17px;line-height:1.25;max-width:85%;margin:0}
+.vcard blockquote{margin:0;font-size:17.5px;line-height:1.5;font-weight:600}
+.vcard blockquote.long{font-size:15.5px;font-weight:500}
+.vcard figcaption{display:flex;flex-direction:column;gap:6px;font-size:13.5px;margin-top:4px}
 .vcard figcaption a{font-weight:700}
 .t0{background:#2b3cff;color:#fff}
 .t1{background:#ffd23f;color:#1d1a05}
@@ -302,13 +305,13 @@ a.card:hover{border-color:var(--co)}
 .vboards{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .vbtn{display:flex;flex-direction:column;text-decoration:none;font-weight:700;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 16px}
 .vbtn small{font-weight:600;color:var(--soft)}
-/* khi có JavaScript: mỗi lần một thẻ, tự chuyển */
-.vx.on .vtrack{display:block;overflow:visible}
-.vx.on .vcard{display:none}
-.vx.on .vcard.cur{display:flex;max-width:760px;animation:vin .5s ease}
-.vx.on .vcard.cur.t1,.vx.on .vcard.cur.t3{transform:rotate(-.6deg)}
-.vx.on .vcard.cur.t2,.vx.on .vcard.cur.t5{transform:rotate(.6deg)}
+/* khi có JavaScript: mỗi cột (một lớp) hiện một thẻ, cả 3 cột đổi cùng lúc */
+.vx.on .vcol>.vcard{display:none}
+.vx.on .vcol>.vcard.cur{display:flex;animation:vin .5s ease}
+.vx.on .vcol[data-c="0"] .vcard.cur{transform:rotate(-.5deg)}
+.vx.on .vcol[data-c="2"] .vcard.cur{transform:rotate(.5deg)}
 .vx.on .vnav{display:flex}
+.vcount{font-size:14px;opacity:.75}
 @keyframes vin{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 /* Liên hệ: 5 thẻ một hàng trên máy tính, thẻ gọn, chữ dài tự xuống dòng */
 @media(min-width:1000px){
