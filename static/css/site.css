@@ -273,3 +273,5 @@ a.card:hover{border-color:var(--co)}
 .honours li{display:grid;grid-template-columns:40px 1fr;gap:8px;font-size:15px}
 .honours b{color:var(--co2)}
 .honours small{opacity:.75}
+
+.tl-src{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;border:1.5px solid var(--co);color:var(--co);font-size:.8em;font-weight:700;text-decoration:none;white-space:nowrap}.tl-src:hover{background:var(--co);color:#fff}

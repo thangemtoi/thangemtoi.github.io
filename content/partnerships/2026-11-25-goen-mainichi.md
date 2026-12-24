@@ -8,5 +8,5 @@ date: 2026-11-25
 status: active
 lead: ""
 lead_en: ""
-link: ""
+link: "https://li.ueh.edu.vn/post.php?slug=ueh-li-ky-ket-mou-voi-goen-va-mainichi-education-tang-cuong-ket-noi-giao-duc-viet-nam-nhat-ban"
 ---

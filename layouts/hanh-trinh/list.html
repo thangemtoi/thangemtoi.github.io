@@ -17,12 +17,12 @@
    <div class="tl-yh"><b>{{ .year }}</b><p>{{ partial "bi.html" (dict "v" .lead "e" .lead_en) }}</p>{{ $y := .year }}{{ range where $tk.years "year" $y }}<p class="tk-y">{{ partial "bi.html" (dict "v" (printf "%d lớp · %d tín chỉ · %s tiết" .classes .credits (lang.FormatNumberCustom 0 .periods "- , .")) "e" (printf "%d classes · %d credits · %s teaching periods" .classes .credits (lang.FormatNumberCustom 0 .periods "- . ,"))) }}</p>{{ end }}</div>
    <ul class="tl-items">
    {{ range .items }}{{ $c := index $cats .c }}
-    <li class="tl-i" data-c="{{ .c }}"><span class="tl-d">{{ .d }}</span><span class="tag {{ $c.k }}">{{ partial "bi.html" $c }}</span><span class="tl-t">{{ partial "bi.html" (dict "v" .vi "e" .en) }}</span></li>
+    <li class="tl-i" data-c="{{ .c }}"><span class="tl-d">{{ .d }}</span><span class="tag {{ $c.k }}">{{ partial "bi.html" $c }}</span><span class="tl-t">{{ partial "bi.html" (dict "v" .vi "e" .en) }}{{ with .url }} <a class="tl-src" href="{{ . }}" target="_blank" rel="noopener">{{ partial "bi.html" (dict "v" "Bản tin UEH" "e" "UEH news") }} ↗</a>{{ end }}</span></li>
    {{ end }}
    </ul>
   </li>
  {{ end }}
  </ol>
- <p class="tl-note"><span class="v">Tổng hợp từ thư công vụ, lịch công tác và các công bố của tôi. Công bố đầy đủ có ở trang <a href="{{ "/publications/" | relURL }}">Nghiên cứu</a>.</span><span class="e">Compiled from my work email, calendar and publications. The full list of publications is on the <a href="{{ "/publications/" | relURL }}">Research</a> page.</span></p>
+ <p class="tl-note"><span class="v">Tổng hợp từ thư công vụ, lịch công tác và các công bố của tôi; mục có nút "Bản tin UEH" dẫn tới bài đưa tin trên trang của UEH. Công bố đầy đủ có ở trang <a href="{{ "/publications/" | relURL }}">Nghiên cứu</a>.</span><span class="e">Compiled from my work email, calendar and publications; items with a "UEH news" button link to UEH's own report. The full list of publications is on the <a href="{{ "/publications/" | relURL }}">Research</a> page.</span></p>
 </div></section>
 {{ end }}

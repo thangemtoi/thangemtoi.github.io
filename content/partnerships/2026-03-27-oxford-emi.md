@@ -8,5 +8,5 @@ date: 2026-03-27
 status: active
 lead: ""
 lead_en: ""
-link: ""
+link: "https://www.ueh.edu.vn/cuoc-song-ueh/tin-tuc/%5Bueh-50-global-partners%5D-ueh-ky-ket-hop-tac-voi-oxford-emi-chinh-thuc-trien-khai-chuong-trinh-dao-tao-emi-tai-viet-nam-76611"
 ---
