@@ -14,6 +14,10 @@
  <h2 class="year"><span class="v">Quá trình công tác</span><span class="e">Experience</span></h2>
  {{- range . }}<div class="row tlrow"><b>{{ partial "bi.html" (dict "v" .years "e" .years_en) }}</b><span><strong>{{ partial "bi.html" (dict "v" .role "e" .role_en) }}</strong><br>{{ partial "bi.html" (dict "v" .org "e" .org_en) }}</span></div>{{ end }}
  {{- end }}
+ {{- with $pr.awards }}
+ <h2 class="year"><span class="v">Giải thưởng và tài trợ</span><span class="e">Awards and funding</span></h2>
+ {{- range . }}<div class="row tlrow"><b>{{ .year }}</b><span>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</span></div>{{ end }}
+ {{- end }}
  {{- with $pr.projects }}
  <h2 class="year"><span class="v">Dự án nghiên cứu</span><span class="e">Research projects</span></h2>
  {{- range . }}<div class="row tlrow"><b>{{ .year }}</b><span>{{ partial "bi.html" (dict "v" .title "e" .title_en) }}</span></div>{{ end }}

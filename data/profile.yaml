@@ -112,6 +112,34 @@ interests:
   - vi: Tự học và tự điều chỉnh
     en: Learner autonomy and self-regulation
 
+# Lĩnh vực giảng dạy: kỹ năng, khai vấn, tâm lý và sư phạm TESOL (tên môn do Thầy gửi 24/12/2026)
+teaching_areas:
+  - vi: Kỹ năng
+    en: Skills
+    courses:
+      - {vi: "Kỹ năng học đại học và quản lý bản thân", en: "University Study Skills and Self-Management"}
+      - {vi: "Giao tiếp, thuyết trình và làm việc nhóm", en: "Communication, Presentation and Teamwork"}
+      - {vi: "Khám phá nghề nghiệp và xây dựng năng lực cá nhân", en: "Career Exploration and Personal Development"}
+      - {vi: "Kỹ năng ứng tuyển và sẵn sàng đi làm", en: "Job Application Skills and Work Readiness"}
+      - {vi: "Giao tiếp chuyên nghiệp trong môi trường quốc tế", en: "Professional Communication in International Settings"}
+  - vi: Khai vấn, tâm lý và sư phạm TESOL
+    en: Coaching, psychology and TESOL pedagogy
+    courses:
+      - {vi: "Tâm lý học trong học và dạy tiếng Anh", en: "Psychology of English Language Learning and Teaching"}
+      - {vi: "Cảm xúc và sự tham gia trong lớp học tiếng Anh", en: "Emotions and Engagement in the English Language Classroom"}
+      - {vi: "Khai vấn và hỗ trợ người học tiếng Anh", en: "Coaching and Mentoring English Language Learners"}
+      - {vi: "Tâm lý học nhận thức và giảng dạy tiếng Anh", en: "Cognitive Psychology for English Language Teaching"}
+      - {vi: "Tâm lý nghề nghiệp của giáo viên tiếng Anh", en: "English Language Teacher Psychology"}
+
+# Giải thưởng và tài trợ (đã đối chiếu thư UEH)
+awards:
+  - year: "2026"
+    vi: "Dự án NeoTECH English Works! (2026–2027) do Văn phòng Tiếng Anh Khu vực (RELO), Đại sứ quán Hoa Kỳ tại Việt Nam tài trợ, điều phối bởi Đại học Công nghiệp Hà Nội; tôi thay mặt UEH nộp hồ sơ đề xuất và được chấp thuận"
+    en: "NeoTECH English Works! project (2026–2027), funded by the Regional English Language Office (RELO), U.S. Embassy in Vietnam, and coordinated by Hanoi University of Industry; I submitted UEH's successful proposal"
+  - year: "2024"
+    vi: "Tài trợ của RELO, Đại sứ quán Hoa Kỳ tại Việt Nam để báo cáo tại TESOL 2024 International Convention & Expo, Tampa, Florida (21–23/3/2024), với báo cáo “Using AR Technology to Enhance Communication Skills of EFL Students”"
+    en: "RELO (U.S. Embassy in Vietnam) sponsorship to present at the TESOL 2024 International Convention & Expo, Tampa, Florida (21–23 March 2024): “Using AR Technology to Enhance Communication Skills of EFL Students”"
+
 service:
   - vi: Tham gia tổ chức hội thảo GLoCALL 2027 tại UEH
     en: Organising team, GLoCALL 2027 at UEH

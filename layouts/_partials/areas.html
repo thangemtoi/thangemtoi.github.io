@@ -1,0 +1,8 @@
+{{- with hugo.Data.profile.teaching_areas }}
+<div class="areas" id="linh-vuc">
+ {{- range . }}
+ <div class="area"><h3>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</h3>
+  <ul>{{ range .courses }}<li>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</li>{{ end }}</ul></div>
+ {{- end }}
+</div>
+{{- end }}

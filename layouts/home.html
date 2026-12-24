@@ -80,6 +80,7 @@
     <li><a href="{{ .RelPermalink }}">{{ partial "bi.html" (dict "v" .Title "e" .Params.title_en) }}</a></li>
     {{- end }}
    </ul>
+   {{- with $pr.teaching_areas }}<p class="small" style="margin-top:8px"><span class="v">Thêm các môn kỹ năng, khai vấn và TESOL:</span><span class="e">Also courses in skills, coaching and TESOL:</span> <a href="{{ "/courses/" | relURL }}#linh-vuc"><span class="v">xem danh sách</span><span class="e">see the list</span></a>.</p>{{ end }}
    <p class="small"><span class="v">Tài liệu, bài tập và điểm của lớp nằm trên</span><span class="e">Class materials, assignments and grades are on</span> <a href="{{ $pr.lms }}">LMS UEH</a>.</p>
   </div>
   <div class="box">
@@ -149,6 +150,10 @@
    {{- end }}
    <h3 style="margin:26px 0 10px"><span class="v">Hoạt động học thuật</span><span class="e">Academic service</span></h3>
    <ul style="margin:0;padding-left:20px">{{ range $pr.service }}<li>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</li>{{ end }}</ul>
+   {{- with $pr.awards }}
+   <h3 style="margin:26px 0 10px"><span class="v">Giải thưởng và tài trợ</span><span class="e">Awards and funding</span></h3>
+   <ul class="awards">{{ range . }}<li><b>{{ .year }}</b>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</li>{{ end }}</ul>
+   {{- end }}
   </div>
   <div>
    <h3 style="margin-bottom:14px"><span class="v">Công bố và báo cáo gần đây</span><span class="e">Recent papers and talks</span></h3>

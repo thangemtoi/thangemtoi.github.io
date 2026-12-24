@@ -258,3 +258,12 @@ a.card:hover{border-color:var(--co)}
 .cc .apps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .cc .apps a{font-size:13px;font-weight:700;color:#1d1a05;background:var(--sun);text-decoration:none;padding:5px 11px;border-radius:99px;min-height:32px;display:inline-flex;align-items:center}
 .cc .apps a:hover,.cc .apps a:focus-visible{background:#fff}
+/* Giải thưởng và tài trợ */
+.awards{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.awards li{display:grid;grid-template-columns:56px 1fr;gap:10px;font-size:15px}
+.awards b{color:var(--co2)}
+/* Lĩnh vực giảng dạy */
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
+.area{padding:18px 20px;border-radius:20px;background:var(--card);border:2px solid var(--line)}
+.area h3{margin:0 0 10px;font-size:18px;color:var(--co2)}
+.area ul{margin:0;padding-left:20px;display:grid;gap:6px}
