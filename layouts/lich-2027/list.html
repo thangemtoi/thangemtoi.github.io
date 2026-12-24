@@ -14,7 +14,7 @@
   <div><b id="live-now"><span class="v">Đang tải trạng thái…</span><span class="e">Loading status…</span></b>
   <p id="live-next"></p></div>
  </div>
- <p class="lich-upd"><span class="v">Đồng bộ với Google Calendar lúc {{ now.Format "15:04, 02/01/2006" }} (giờ Việt Nam)</span><span class="e">Synced with Google Calendar at {{ now.Format "15:04, 02 Jan 2006" }} (Vietnam time)</span></p>
+ <p class="lich-upd"><span class="v">Cập nhật lần cuối lúc {{ now.Format "15:04, 02/01/2006" }} (giờ Việt Nam)</span><span class="e">Last updated at {{ now.Format "15:04, 02 Jan 2006" }} (Vietnam time)</span></p>
  <div class="legend"><span class="st st-now"><span class="v">Đang diễn ra</span><span class="e">Happening now</span></span><span class="st st-soon"><span class="v">Sắp diễn ra</span><span class="e">Coming up</span></span><span class="st st-done"><span class="v">Đã diễn ra</span><span class="e">Done</span></span></div>
  {{- range $i, $m := $mv }}
   {{- $mm := printf "%d-%02d" $d.year (add $i 1) -}}

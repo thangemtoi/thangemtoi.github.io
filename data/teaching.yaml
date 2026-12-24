@@ -1,0 +1,7 @@
+# Thống kê giảng dạy từ hệ thống UEH (ảnh Thầy gửi 24/12/2026)
+asof: "24/12/2026"
+years:
+  - {year: 2027, classes: 14, credits: 36, periods: 548, plan: true}
+  - {year: 2026, classes: 25, credits: 64, periods: 976}
+  - {year: 2025, classes: 44, credits: 128, periods: 1936}
+  - {year: 2024, classes: 38, credits: 105, periods: 1599}

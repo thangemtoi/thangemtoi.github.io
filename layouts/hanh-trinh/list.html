@@ -3,6 +3,7 @@
 {{- $cats := dict "ql" (dict "v" "Vai trò" "e" "Roles" "k" "co") "hq" (dict "v" "Hợp tác quốc tế" "e" "Partnerships" "k" "pk") "nc" (dict "v" "Nghiên cứu & hội thảo" "e" "Research & conferences" "k" "tq") "ct" (dict "v" "Chương trình & đào tạo" "e" "Programmes & training" "k" "sun") "gd" (dict "v" "Giảng dạy" "e" "Teaching" "k" "co2") -}}
 <section class="band"><div class="wrap">
  {{ partial "pagehead.html" . }}
+{{- $tk := hugo.Data.teaching -}}
  <div class="tl-tools">
   <div class="tl-filter" role="group" aria-label="Lọc theo mảng / Filter">
    <button type="button" class="tf on" data-f="all"><span class="v">Tất cả</span><span class="e">All</span></button>
@@ -13,7 +14,7 @@
  <ol class="yrl">
  {{ range $t.years }}
   <li class="tl-y" id="y{{ .year }}">
-   <div class="tl-yh"><b>{{ .year }}</b><p>{{ partial "bi.html" (dict "v" .lead "e" .lead_en) }}</p></div>
+   <div class="tl-yh"><b>{{ .year }}</b><p>{{ partial "bi.html" (dict "v" .lead "e" .lead_en) }}</p>{{ $y := .year }}{{ range where $tk.years "year" $y }}<p class="tk-y">{{ partial "bi.html" (dict "v" (printf "%d lớp · %d tín chỉ · %s tiết" .classes .credits (lang.FormatNumberCustom 0 .periods "- , .")) "e" (printf "%d classes · %d credits · %s teaching periods" .classes .credits (lang.FormatNumberCustom 0 .periods "- . ,"))) }}</p>{{ end }}</div>
    <ul class="tl-items">
    {{ range .items }}{{ $c := index $cats .c }}
     <li class="tl-i" data-c="{{ .c }}"><span class="tl-d">{{ .d }}</span><span class="tag {{ $c.k }}">{{ partial "bi.html" $c }}</span><span class="tl-t">{{ partial "bi.html" (dict "v" .vi "e" .en) }}</span></li>

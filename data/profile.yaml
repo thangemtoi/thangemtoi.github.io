@@ -45,14 +45,14 @@ stats:
   - number: "4"
     label: chuyến công tác nước ngoài
     label_en: working trips abroad
-  - number: "191"
-    label: buổi lên lớp
-    label_en: class sessions taught
+  - number: "976"
+    label: tiết giảng (25 lớp học phần, 64 tín chỉ)
+    label_en: teaching periods (25 classes, 64 credits)
   - number: "2"
     label: bài báo quốc tế xuất bản
     label_en: international papers published
-stats_note: Số liệu năm 2026.
-stats_note_en: Figures for 2026.
+stats_note: Số liệu năm 2026; số tiết giảng theo hệ thống quản lý giảng dạy UEH.
+stats_note_en: Figures for 2026; teaching periods from UEH's teaching records.
 
 intro_title: Ngôn ngữ, công nghệ và kết nối
 intro_title_en: Language, technology and connection
