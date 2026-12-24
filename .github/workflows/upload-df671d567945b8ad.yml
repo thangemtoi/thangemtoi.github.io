@@ -1,0 +1,36 @@
+# Cứ 3 giờ một lần đọc RSS công khai của các bảng Padlet (ghi trong data/padlet.yaml)
+# và cập nhật góc "Cảm nhận của sinh viên" trên trang chủ.
+name: Cập nhật cảm nhận Padlet
+
+on:
+  schedule:
+    - cron: "47 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: padlet
+  cancel-in-progress: true
+
+jobs:
+  padlet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Đọc Padlet và ghi dữ liệu
+        run: python3 scripts/padlet.py
+      - name: Lưu thay đổi và dựng lại website
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/padlet_posts.json; then echo "Không có thay đổi"; exit 0; fi
+          git config user.name "padlet-tu-dong"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/padlet_posts.json
+          git commit -m "Cập nhật cảm nhận sinh viên từ Padlet"
+          git pull --rebase -q
+          git push
+          gh workflow run hugo.yml --ref main
