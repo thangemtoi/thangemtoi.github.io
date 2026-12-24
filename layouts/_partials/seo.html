@@ -1,0 +1,45 @@
+{{- /* Thẻ cho Google, Facebook, Zalo: mô tả, đường dẫn chuẩn, ảnh, dữ liệu có cấu trúc. */ -}}
+{{- $p := .page -}}{{- $pr := .pr -}}
+{{- $desc := $p.Params.lead | default site.Params.description -}}
+{{- $img := strings.TrimPrefix "/" $pr.photo | absURL -}}
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ $p.Permalink }}">
+<meta name="author" content="{{ $pr.name }}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+{{- with site.Params.google_site_verification }}
+<meta name="google-site-verification" content="{{ . }}">
+{{- end }}
+<meta property="og:type" content="{{ if $p.IsHome }}profile{{ else }}website{{ end }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:url" content="{{ $p.Permalink }}">
+<meta property="og:title" content="{{ .tv }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:image" content="{{ $img }}">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="sitemap" type="application/xml" href="{{ "sitemap.xml" | absURL }}">
+{{- if $p.IsHome }}
+{{- $same := slice -}}
+{{- range slice "orcid" "scholar" "researchgate" "researcherid" "scopus" "ueh_cv" "linkedin" "facebook" -}}
+  {{- with index $pr . }}{{ $same = $same | append . }}{{ end -}}
+{{- end -}}
+{{- $person := dict
+  "@type" "Person"
+  "@id" (printf "%s#person" site.Home.Permalink)
+  "name" "Hồ Minh Thắng"
+  "alternateName" (slice "Ho Minh Thang" "Dr Ho Minh Thang" "TS. Hồ Minh Thắng" "Thang Ho Minh" "Minh Thang Ho")
+  "honorificPrefix" "Dr"
+  "url" site.Home.Permalink
+  "image" $img
+  "description" site.Params.description_en
+  "jobTitle" (slice "Vice Dean, UEH Language Institute" "Director, English Language Program, School of Foreign Languages, UEH")
+  "worksFor" (dict "@type" "CollegeOrUniversity" "name" "University of Economics Ho Chi Minh City (UEH)" "alternateName" "Đại học Kinh tế TP. Hồ Chí Minh" "url" "https://www.ueh.edu.vn/")
+  "alumniOf" (dict "@type" "CollegeOrUniversity" "name" "Suranaree University of Technology")
+  "knowsAbout" (slice "TESOL" "Computer-assisted language learning (CALL)" "Mobile-assisted language learning (MALL)" "Generative AI in language learning" "English-medium instruction (EMI)" "Intercultural communicative competence (ICC)" "Coaching")
+  "sameAs" $same
+-}}
+{{- $site := dict "@type" "WebSite" "@id" (printf "%s#website" site.Home.Permalink) "url" site.Home.Permalink "name" site.Title "alternateName" site.Params.title_en "inLanguage" (slice "vi" "en") "about" (dict "@id" (printf "%s#person" site.Home.Permalink)) -}}
+{{- $page := dict "@type" "ProfilePage" "url" site.Home.Permalink "name" .tv "mainEntity" (dict "@id" (printf "%s#person" site.Home.Permalink)) -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $site $page $person) | jsonify | safeJS }}</script>
+{{- end }}

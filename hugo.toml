@@ -9,6 +9,12 @@ enableRobotsTXT = true
 [params]
   description = "Trang cá nhân của TS. Hồ Minh Thắng, Phó Viện trưởng Viện Ngôn ngữ – Quốc tế học và Giám đốc Chương trình Ngôn ngữ Anh, UEH."
   title_en = "Dr Ho Minh Thang"
+  # Tiêu đề trang chủ hiện trên Google (nên giữ dưới 60 ký tự).
+  home_title = "TS. Hồ Minh Thắng (Ho Minh Thang) · UEH"
+  home_title_en = "Dr Ho Minh Thang (Hồ Minh Thắng) · UEH"
+  description_en = "Personal website of Dr Ho Minh Thang, Vice Dean of the UEH Language Institute and Director of the English Language Program, University of Economics Ho Chi Minh City."
+  # Mã xác minh Google Search Console (phương thức "Thẻ HTML"): chỉ dán phần trong content="...". Để trống nếu chưa dùng.
+  google_site_verification = ""
 
 [markup.goldmark.renderer]
   unsafe = false
