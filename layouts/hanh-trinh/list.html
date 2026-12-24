@@ -10,7 +10,7 @@
   </div>
   <nav class="tl-years" aria-label="Năm / Years">{{ range $t.years }}<a href="#y{{ .year }}">{{ .year }}</a>{{ end }}</nav>
  </div>
- <ol class="tl">
+ <ol class="yrl">
  {{ range $t.years }}
   <li class="tl-y" id="y{{ .year }}">
    <div class="tl-yh"><b>{{ .year }}</b><p>{{ partial "bi.html" (dict "v" .lead "e" .lead_en) }}</p></div>
