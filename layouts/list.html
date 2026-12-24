@@ -9,6 +9,7 @@
  <p class="empty"><span class="v">Mục này chưa có nội dung.</span><span class="e">Nothing here yet.</span></p>
  {{- end }}
  {{- if eq .Section "courses" }}
+ <div class="btns"><a class="btn" href="{{ "/hoc-lieu/" | relURL }}"><span class="v">Học liệu theo môn (cần đăng nhập) →</span><span class="e">Course materials (sign-in required) →</span></a></div>
  <h2 style="margin-top:34px"><span class="v">Kỹ năng, khai vấn và TESOL</span><span class="e">Skills, coaching and TESOL</span></h2>
  {{ partial "areas.html" . }}
  {{- end }}

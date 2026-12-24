@@ -1,0 +1,32 @@
+# Học liệu theo môn.
+# Mỗi ô link: dán đường link thư mục Google Drive hoặc danh sách phát YouTube ĐÃ GIỚI HẠN NGƯỜI XEM
+# (Drive: "Bị hạn chế" hoặc "UEH"; YouTube: "Riêng tư"). Để trống thì trang hiện "Sắp có".
+# Không dán link thư mục đang để "Bất kỳ ai có đường liên kết", vì khi đó ai thấy link cũng mở được.
+groups:
+  - id: ueh
+    vi: Học phần tại UEH
+    en: UEH courses
+  - id: ky-nang
+    vi: Kỹ năng
+    en: Skills
+  - id: tesol
+    vi: Khai vấn, tâm lý và sư phạm TESOL
+    en: Coaching, psychology and TESOL pedagogy
+
+courses:
+  - {group: ueh, vi: "Tiếng Anh lĩnh vực Kinh doanh", en: "English for Business", level: "Đại học", level_en: "Undergraduate", who: "Sinh viên lớp học phần (tài khoản UEH)", who_en: "Students in the class (UEH account)", slides: "", readings: "", videos: "", lms: "https://lms.ueh.edu.vn"}
+  - {group: ueh, vi: "Tiếng Anh chuyên ngành Du lịch và Khách sạn", en: "English for Tourism and Hospitality", level: "Đại học", level_en: "Undergraduate", who: "Sinh viên lớp học phần (tài khoản UEH)", who_en: "Students in the class (UEH account)", slides: "", readings: "", videos: "", lms: "https://lms.ueh.edu.vn"}
+  - {group: ueh, vi: "Diễn thuyết trước công chúng", en: "Public Speaking", level: "Đại học", level_en: "Undergraduate", who: "Sinh viên lớp học phần (tài khoản UEH)", who_en: "Students in the class (UEH account)", slides: "", readings: "", videos: "", lms: "https://lms.ueh.edu.vn"}
+  - {group: ueh, vi: "Tiếng Anh lĩnh vực Công nghệ, truyền thông và thiết kế", en: "English for Technology, Media and Design", level: "Đại học", level_en: "Undergraduate", who: "Sinh viên lớp học phần (tài khoản UEH)", who_en: "Students in the class (UEH account)", slides: "", readings: "", videos: "", lms: "https://lms.ueh.edu.vn"}
+  - {group: ueh, vi: "Phiên dịch thương mại", en: "Business Interpreting", level: "Đại học", level_en: "Undergraduate", who: "Sinh viên lớp học phần (tài khoản UEH)", who_en: "Students in the class (UEH account)", slides: "", readings: "", videos: "", lms: "https://lms.ueh.edu.vn"}
+  - {group: ueh, vi: "Quản lý chương trình giảng dạy tiếng Anh", en: "English Language Curriculum Management", level: "Cao học", level_en: "Graduate", who: "Học viên cao học (tài khoản UEH)", who_en: "Graduate students (UEH account)", slides: "", readings: "", videos: "", lms: "https://lms.ueh.edu.vn"}
+  - {group: ky-nang, vi: "Kỹ năng học đại học và quản lý bản thân", en: "University Study Skills and Self-Management", who: "Người học được cấp quyền", who_en: "Learners given access", slides: "", readings: "", videos: ""}
+  - {group: ky-nang, vi: "Giao tiếp, thuyết trình và làm việc nhóm", en: "Communication, Presentation and Teamwork", who: "Người học được cấp quyền", who_en: "Learners given access", slides: "", readings: "", videos: ""}
+  - {group: ky-nang, vi: "Khám phá nghề nghiệp và xây dựng năng lực cá nhân", en: "Career Exploration and Personal Development", who: "Người học được cấp quyền", who_en: "Learners given access", slides: "", readings: "", videos: ""}
+  - {group: ky-nang, vi: "Kỹ năng ứng tuyển và sẵn sàng đi làm", en: "Job Application Skills and Work Readiness", who: "Người học được cấp quyền", who_en: "Learners given access", slides: "", readings: "", videos: ""}
+  - {group: ky-nang, vi: "Giao tiếp chuyên nghiệp trong môi trường quốc tế", en: "Professional Communication in International Settings", who: "Người học được cấp quyền", who_en: "Learners given access", slides: "", readings: "", videos: ""}
+  - {group: tesol, vi: "Tâm lý học trong học và dạy tiếng Anh", en: "Psychology of English Language Learning and Teaching", who: "Người học được cấp quyền", who_en: "Learners given access", slides: "", readings: "", videos: ""}
+  - {group: tesol, vi: "Cảm xúc và sự tham gia trong lớp học tiếng Anh", en: "Emotions and Engagement in the English Language Classroom", who: "Người học được cấp quyền", who_en: "Learners given access", slides: "", readings: "", videos: ""}
+  - {group: tesol, vi: "Khai vấn và hỗ trợ người học tiếng Anh", en: "Coaching and Mentoring English Language Learners", who: "Người học được cấp quyền", who_en: "Learners given access", slides: "", readings: "", videos: ""}
+  - {group: tesol, vi: "Tâm lý học nhận thức và giảng dạy tiếng Anh", en: "Cognitive Psychology for English Language Teaching", who: "Người học được cấp quyền", who_en: "Learners given access", slides: "", readings: "", videos: ""}
+  - {group: tesol, vi: "Tâm lý nghề nghiệp của giáo viên tiếng Anh", en: "English Language Teacher Psychology", who: "Người học được cấp quyền", who_en: "Learners given access", slides: "", readings: "", videos: ""}

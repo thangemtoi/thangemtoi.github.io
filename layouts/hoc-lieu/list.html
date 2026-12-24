@@ -1,0 +1,43 @@
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "css/hoclieu.css" | relURL }}">
+{{- $d := hugo.Data.hoc_lieu -}}{{- $pr := hugo.Data.profile -}}
+{{- $lock := `<svg class="hl-lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>` | safeHTML -}}
+{{- $slots := slice (dict "k" "slides" "v" "Slide bài giảng" "e" "Lecture slides") (dict "k" "readings" "v" "Tài liệu đọc và bài tập" "e" "Readings and exercises") (dict "k" "videos" "v" "Video bài giảng" "e" "Lecture videos") -}}
+<section class="band"><div class="wrap">
+ {{ partial "pagehead.html" . }}
+ <div class="hl-how">
+  <h2>{{ $lock }}<span class="v">Cách mở học liệu</span><span class="e">How to open the materials</span></h2>
+  <ol>
+   <li><span class="v">Bấm nút tài liệu của môn bạn học.</span><span class="e">Tap the material button for your course.</span></li>
+   <li><span class="v">Google sẽ yêu cầu đăng nhập. Học phần tại UEH: dùng email UEH. Các môn khác: dùng đúng email bạn đã đăng ký với tôi.</span><span class="e">Google will ask you to sign in. UEH courses: use your UEH email. Other courses: use the email you registered with me.</span></li>
+   <li><span class="v">Nếu Google báo "Bạn cần quyền truy cập", hãy bấm "Yêu cầu quyền truy cập" ngay trên trang đó, hoặc gửi email cho tôi bằng nút ở cuối mỗi thẻ.</span><span class="e">If Google says you need access, press "Request access" on that page, or email me with the button at the bottom of each card.</span></li>
+  </ol>
+  <p class="hl-note"><span class="v">Trang này công khai, nhưng tài liệu không nằm trên trang này: chúng được lưu trên Google Drive và YouTube, và chỉ người được cấp quyền mới mở được.</span><span class="e">This page is public, but the materials are not stored here: they live on Google Drive and YouTube and open only for people who have been given access.</span></p>
+ </div>
+ {{- range $d.groups }}{{ $g := . }}
+ {{- $cs := where $d.courses "group" $g.id }}
+ {{- if $cs }}
+ <h2 class="hl-gh">{{ partial "bi.html" (dict "v" $g.vi "e" $g.en) }}</h2>
+ <div class="cards">
+ {{- range $cs }}{{ $c := . }}
+  <article class="card hl-card">
+   {{ with .level }}<span class="tag tq">{{ partial "bi.html" (dict "v" . "e" $c.level_en) }}</span>{{ end }}
+   <h3>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</h3>
+   {{ with .who }}<p class="hl-who"><span class="v">Dành cho: </span><span class="e">For: </span>{{ partial "bi.html" (dict "v" . "e" $c.who_en) }}</p>{{ end }}
+   <div class="hl-slots">
+   {{- range $slots }}{{ $u := index $c .k }}
+    {{- if $u }}<a class="hl-slot" href="{{ $u }}" target="_blank" rel="noopener">{{ $lock }}{{ partial "bi.html" . }}<span class="hl-go">↗</span></a>
+    {{- else }}<span class="hl-slot off">{{ $lock }}{{ partial "bi.html" . }}<span class="hl-soon"><span class="v">Sắp có</span><span class="e">Coming soon</span></span></span>{{ end }}
+   {{- end }}
+   </div>
+   <div class="hl-foot">
+    {{ with .lms }}<a href="{{ . }}" target="_blank" rel="noopener"><span class="v">Lớp trên LMS UEH</span><span class="e">Class on UEH LMS</span> ↗</a>{{ end }}
+    {{ with $pr.email_work }}<a href="{{ printf "mailto:%s?subject=%s" . (replace (printf "Xin quyen truy cap hoc lieu: %s" $c.en | urlquery) "+" "%20") | safeURL }}"><span class="v">Xin quyền truy cập</span><span class="e">Request access</span></a>{{ end }}
+   </div>
+  </article>
+ {{- end }}
+ </div>
+ {{- end }}
+ {{- end }}
+</div></section>
+{{ end }}

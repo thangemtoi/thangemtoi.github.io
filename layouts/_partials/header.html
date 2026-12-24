@@ -2,6 +2,7 @@
 {{- $items := slice
   (dict "h" (printf "%s#gioi-thieu" $home) "v" "Giới thiệu" "e" "About")
   (dict "h" ("/courses/" | relURL) "v" "Giảng dạy" "e" "Teaching")
+  (dict "h" ("/hoc-lieu/" | relURL) "v" "Học liệu" "e" "Materials")
   (dict "h" ("/hanh-trinh/" | relURL) "v" "Hành trình" "e" "Journey")
   (dict "h" ("/lich-2027/" | relURL) "v" "Lịch 2027" "e" "2027")
   (dict "h" ("/partnerships/" | relURL) "v" "Hợp tác" "e" "Partnerships")

@@ -343,3 +343,34 @@ content:
       - { name: layout, type: string, hidden: true, default: cv }
       - { name: body, label: Nội dung (tiếng Việt), type: rich-text }
       - { name: body_en, label: Nội dung (tiếng Anh), type: text }
+
+  # ---------- Học liệu (link Google Drive / YouTube đã giới hạn người xem) ----------
+  - name: hoc_lieu
+    label: Học liệu
+    type: file
+    path: data/hoc_lieu.yaml
+    fields:
+      - name: groups
+        label: Nhóm môn
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Mã nhóm (không dấu), type: string }
+          - { name: vi, label: Tên nhóm (tiếng Việt), type: string }
+          - { name: en, label: Tên nhóm (tiếng Anh), type: string }
+      - name: courses
+        label: Môn học
+        type: object
+        list: true
+        fields:
+          - { name: group, label: Mã nhóm (ueh / ky-nang / tesol), type: string }
+          - { name: vi, label: Tên môn (tiếng Việt), type: string }
+          - { name: en, label: Tên môn (tiếng Anh), type: string }
+          - { name: level, label: Bậc (tiếng Việt), type: string }
+          - { name: level_en, label: Bậc (tiếng Anh), type: string }
+          - { name: who, label: Dành cho (tiếng Việt), type: string }
+          - { name: who_en, label: Dành cho (tiếng Anh), type: string }
+          - { name: slides, label: Link thư mục Drive slide (đã giới hạn), type: string }
+          - { name: readings, label: Link thư mục Drive tài liệu đọc và bài tập (đã giới hạn), type: string }
+          - { name: videos, label: Link danh sách phát YouTube riêng tư hoặc thư mục video Drive, type: string }
+          - { name: lms, label: Link lớp trên LMS UEH, type: string }
