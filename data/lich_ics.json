@@ -1,1 +1,57 @@
-[]
+[
+ {
+  "start": "2027-01-05",
+  "end": "2027-04-29",
+  "vi": "Giảng dạy Tiếng Anh lĩnh vực Kinh doanh (HP1), Học kỳ đầu 2027",
+  "en": "Teaching Business English (Module 1), first semester 2027",
+  "where": "UEH",
+  "where_en": "UEH",
+  "c": "gd",
+  "status": "xn",
+  "auto": true
+ },
+ {
+  "start": "2027-03-23",
+  "end": "2027-05-28",
+  "vi": "Giảng dạy Tiếng Anh lĩnh vực Công nghệ, truyền thông và thiết kế",
+  "en": "Teaching English for Technology, Media and Design",
+  "where": "UEH",
+  "where_en": "UEH",
+  "c": "gd",
+  "status": "xn",
+  "auto": true
+ },
+ {
+  "start": "2027-03-26",
+  "end": "2027-05-28",
+  "vi": "Giảng dạy Diễn thuyết trước công chúng",
+  "en": "Teaching Public Speaking",
+  "where": "UEH",
+  "where_en": "UEH",
+  "c": "gd",
+  "status": "xn",
+  "auto": true
+ },
+ {
+  "start": "2027-04-25",
+  "end": "2027-08-01",
+  "vi": "Giảng dạy lớp thạc sĩ Quản lý chương trình giảng dạy tiếng Anh (Chủ nhật)",
+  "en": "Teaching the MA course English Language Curriculum Management (Sundays)",
+  "where": "UEH",
+  "where_en": "UEH",
+  "c": "gd",
+  "status": "xn",
+  "auto": true
+ },
+ {
+  "start": "2027-07-29",
+  "end": "2027-07-31",
+  "vi": "Hội nghị quốc tế GLoCALL 2027 do UEH đăng cai",
+  "en": "GLoCALL 2027 international conference hosted by UEH",
+  "where": "UEH, TP. Hồ Chí Minh",
+  "where_en": "UEH, TP. Hồ Chí Minh",
+  "c": "nc",
+  "status": "xn",
+  "auto": true
+ }
+]
