@@ -7,9 +7,9 @@
   "where": "UEH",
   "where_en": "UEH",
   "c": "gd",
+  "lane": "ueh",
   "status": "xn",
-  "auto": true,
-  "lane": "ueh"
+  "auto": true
  },
  {
   "start": "2027-03-23",
@@ -19,9 +19,9 @@
   "where": "UEH",
   "where_en": "UEH",
   "c": "gd",
+  "lane": "ueh",
   "status": "xn",
-  "auto": true,
-  "lane": "ueh"
+  "auto": true
  },
  {
   "start": "2027-03-26",
@@ -31,9 +31,9 @@
   "where": "UEH",
   "where_en": "UEH",
   "c": "gd",
+  "lane": "ueh",
   "status": "xn",
-  "auto": true,
-  "lane": "ueh"
+  "auto": true
  },
  {
   "start": "2027-04-25",
@@ -43,9 +43,9 @@
   "where": "UEH",
   "where_en": "UEH",
   "c": "gd",
+  "lane": "ueh",
   "status": "xn",
-  "auto": true,
-  "lane": "ueh"
+  "auto": true
  },
  {
   "start": "2027-07-29",
@@ -55,8 +55,8 @@
   "where": "UEH, TP. Hồ Chí Minh",
   "where_en": "UEH, TP. Hồ Chí Minh",
   "c": "nc",
+  "lane": "cc",
   "status": "xn",
-  "auto": true,
-  "lane": "cc"
+  "auto": true
  }
 ]
