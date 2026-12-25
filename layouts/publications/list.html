@@ -9,6 +9,13 @@
   {{ with $pr.scopus }}<a class="btn alt" href="{{ . }}">Scopus</a>{{ end }}
   {{ with $pr.researcherid }}<a class="btn alt" href="{{ . }}">Web of Science</a>{{ end }}
  </div>
+ {{- with hugo.Data.research }}{{ with .checked }}
+ <p class="small pupd" style="margin:0 0 6px"><span class="v">Cập nhật lần cuối: {{ . }}. Danh sách tự động đối chiếu với hồ sơ ORCID mỗi tháng.</span><span class="e">Last updated: {{ . }}. The list is checked against the ORCID record every month.</span></p>
+ {{- end }}{{ end }}
+ {{- $rs := hugo.Data.research -}}{{- $rc := hugo.Data.research_cfg -}}
+ {{- if and $rc.show_openalex $rs.openalex }}{{ with $rs.openalex }}
+ <p class="small" style="margin:0 0 6px"><span class="v">OpenAlex ({{ .date }}): {{ .cited_by }} trích dẫn, chỉ số h {{ .h_index }}.</span><span class="e">OpenAlex ({{ .date }}): {{ .cited_by }} citations, h-index {{ .h_index }}.</span></p>
+ {{- end }}{{ end }}
  {{- $years := slice -}}
  {{- range .Pages }}{{ $years = $years | append (int .Params.year) }}{{ end -}}
  {{- $all := .Pages -}}

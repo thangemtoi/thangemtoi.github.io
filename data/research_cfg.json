@@ -1,0 +1,6 @@
+{
+ "_ghi_chu": "Cấu hình tự cập nhật mục Nghiên cứu (scripts/research_update.py). orcid: mã ORCID công khai. show_openalex: true để hiện số trích dẫn từ OpenAlex trên trang. skip: tên các bài trên ORCID không muốn đưa lên web.",
+ "orcid": "0000-0002-1514-3974",
+ "show_openalex": false,
+ "skip": []
+}
