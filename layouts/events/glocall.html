@@ -54,7 +54,7 @@
  <div class="gc-tiers">
   {{ range $s.tiers }}
   <article class="gc-t gc-{{ .key }}">
-   <header><span class="gc-tn">{{ partial "bi.html" (dict "v" .vi "e" .en) }}</span><b class="gc-amt">{{ .amount }}</b><small><span class="v">triệu đồng</span><span class="e">million VND</span></small></header>
+   <div class="gc-th"><span class="gc-tn">{{ partial "bi.html" (dict "v" .vi "e" .en) }}</span><b class="gc-amt">{{ .amount }}</b><small><span class="v">triệu đồng</span><span class="e">million VND</span></small></div>
    <ul>{{ range .items }}<li>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</li>{{ end }}</ul>
   </article>
   {{ end }}

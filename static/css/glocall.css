@@ -33,18 +33,18 @@
 .gc-unit{font-size:14px;font-weight:700;opacity:.8}
 .gc-tiers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .gc-t{background:var(--card);color:var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 0 rgba(0,0,0,.12)}
-.gc-t header{padding:14px 12px;text-align:center;color:#fff}
+.gc-th{padding:14px 12px;text-align:center;color:#fff}
 .gc-tn{display:block;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
 .gc-amt{display:block;font-size:24px;line-height:1.1;margin-top:4px}
 .gc-t small{font-size:12px;opacity:.9}
 .gc-t ul{margin:0;padding:12px 12px 14px 28px;font-size:14px;line-height:1.4}
 .gc-t li{margin-bottom:8px}
-.gc-platinum header{background:#1b2a5c}
-.gc-diamond header{background:#1d8fc9}
-.gc-gold header{background:#d9a400;color:#1d1a05}
-.gc-silver header{background:#7c8ca8}
-.gc-bronze header{background:#b8572a}
-.gc-partner header{background:#0f6b4f}
+.gc-platinum .gc-th{background:#1b2a5c}
+.gc-diamond .gc-th{background:#1d8fc9}
+.gc-gold .gc-th{background:#d9a400;color:#1d1a05}
+.gc-silver .gc-th{background:#7c8ca8}
+.gc-bronze .gc-th{background:#b8572a}
+.gc-partner .gc-th{background:#0f6b4f}
 .gc-policy{margin-top:18px;background:var(--card);color:var(--ink);border-radius:18px;padding:16px 18px;font-size:15px}
 .gc-policy p{display:inline;margin:0}
 .gc-contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:16px;margin-top:22px;align-items:start}
