@@ -1,0 +1,179 @@
+# Thư ngỏ kêu gọi hợp tác của Viện Ngôn ngữ – Quốc tế học (UEH-LI), hiện ở đầu trang Hợp tác (/partnerships/).
+# Tắt cả khối: open: false. Mỗi chuỗi để trong dấu ngoặc kép (dấu hai chấm trong câu làm hỏng YAML).
+open: true
+
+kicker_vi: "Thư ngỏ hợp tác · Viện Ngôn ngữ – Quốc tế học, UEH"
+kicker_en: "Call for partnership · UEH Language Institute"
+title_vi: "Cùng xây dựng chương trình ngôn ngữ, bồi dưỡng và trao đổi quốc tế"
+title_en: "Let's build language, training and exchange programmes together"
+lead_vi: "Viện Ngôn ngữ – Quốc tế học (UEH-LI), Đại học Kinh tế TP. Hồ Chí Minh, trân trọng mời các trường đại học, doanh nghiệp, cơ quan nhà nước và tổ chức giáo dục cùng hợp tác trong đào tạo ngôn ngữ, khóa bồi dưỡng ngắn hạn, phát triển giảng viên, trao đổi học thuật, đào tạo quản lý và hội nghị. Mỗi chương trình được thiết kế theo mục tiêu, đối tượng và thời gian của đối tác."
+lead_en: "The UEH Language Institute (UEH-LI) at the University of Economics Ho Chi Minh City invites universities, companies, government agencies and education providers to work with us on language training, short professional courses, teacher development, academic exchange, executive education and conferences. Every programme is shaped around our partner's goals, participants and timeline."
+
+facts:
+  - {n: "8", vi: "lĩnh vực hợp tác", en: "areas of cooperation"}
+  - {n: "11", vi: "chương trình trao đổi, học tập quốc tế trên bản tin UEH-LI năm 2026", en: "international exchange and study programmes in UEH-LI news, 2026"}
+  - {n: "Oxford EMI", vi: "đối tác đào tạo EMI từ 3/2026", en: "EMI training partner since March 2026"}
+  - {n: "GLoCALL 2027", vi: "hội nghị quốc tế tại UEH, 29–31/7/2027", en: "international conference at UEH, 29–31 July 2027"}
+
+areas:
+  - key: ngon-ngu
+    vi: "Đào tạo ngôn ngữ: Anh, Trung, Hàn, Nhật, Việt"
+    en: "Language training: English, Chinese, Korean, Japanese, Vietnamese"
+    dvi: "Lớp giao tiếp và luyện thi chứng chỉ, mở riêng cho nhóm học viên của đối tác."
+    den: "Communication and test-preparation courses, run as dedicated classes for a partner's group."
+    offers:
+      - {vi: "Tiếng Anh giao tiếp, IELTS, TOEIC, VSTEP, học trực tiếp hoặc trực tuyến", en: "English communication, IELTS, TOEIC and VSTEP preparation, in person or online"}
+      - {vi: "Tiếng Trung luyện thi HSK và tiếng Hàn giao tiếp", en: "Chinese with HSK preparation, and Korean communication"}
+      - {vi: "Tiếng Nhật: khóa học của Viện, nội dung chi tiết được tư vấn theo nhu cầu", en: "Japanese: Institute courses, with details provided on consultation"}
+      - {vi: "Lớp tiếng Việt và văn hóa giao tiếp Việt Nam cho người nước ngoài: sinh viên, giảng viên, chuyên gia", en: "Vietnamese language and communication culture classes for international students, staff and professionals"}
+    who_vi: "Doanh nghiệp, cơ quan, trường học cần lớp riêng; đối tác quốc tế đưa đoàn đến Việt Nam."
+    who_en: "Companies, agencies and schools that need a dedicated class; international partners bringing groups to Vietnam."
+    proof:
+      - {vi: "Các khóa học hiện có của UEH-LI", en: "UEH-LI's current courses", url: "https://li.ueh.edu.vn/courses.php"}
+      - {vi: "Chuyên đề Vietnamese Business Language, 10/2026", en: "Vietnamese Business Language modules, Oct 2026", url: "https://li.ueh.edu.vn/post.php?slug=faculty-of-economics-study-program-2026"}
+
+  - key: ngan-han
+    vi: "Khóa ngắn hạn có chứng nhận cho doanh nghiệp và cơ quan"
+    en: "Short certificate courses for companies and public agencies"
+    dvi: "Tiếng Anh theo tình huống công việc thật, có đóng vai, mô phỏng và kiểm tra cuối khóa."
+    den: "English built on real work situations, with role-play, simulation and an end-of-course test."
+    offers:
+      - {vi: "Tiếng Anh lễ tân, đón tiếp khách và dịch vụ", en: "English for reception, guest services and hospitality"}
+      - {vi: "Tiếng Anh đối ngoại, lễ tân ngoại giao, đón tiếp đoàn khách cấp cao", en: "English for external relations, diplomatic protocol and VIP delegations"}
+      - {vi: "Tiếng Anh giao tiếp công sở: họp, thuyết trình, email, biên bản", en: "Workplace English: meetings, presentations, emails and minutes"}
+      - {vi: "Dùng công cụ AI để ghi chép và xử lý thông tin bằng tiếng Anh", en: "Using AI tools for note-taking and handling information in English"}
+    who_vi: "Sở, ban, ngành, phường, xã, doanh nghiệp, khách sạn, đơn vị phục vụ sự kiện quốc tế."
+    who_en: "Government departments, local authorities, companies, hotels and teams serving international events."
+    note_vi: "Học viên hoàn thành khóa được Viện cấp chứng nhận."
+    note_en: "Participants who complete a course receive a certificate from the Institute."
+    proof:
+      - {vi: "English for APEC 2027, An Giang, 11/2026", en: "English for APEC 2027, An Giang, Nov 2026", url: "https://li.ueh.edu.vn/post.php?slug=ueh-li-dong-hanh-boi-duong-ngon-ngu-giao-tiep-cho-doi-ngu-can-bo-phuc-vu-apec-2027-tai-an-giang"}
+      - {vi: "Tiếng Anh giao tiếp đối ngoại cho cán bộ TP.HCM, 7/2026", en: "English for external relations, HCMC officials, Jul 2026", url: "https://ueh.edu.vn/en/news/ueh-supports-ho-chi-minh-city-in-enhancing-english-communication-skills-for-public-officials-and-employees-77927"}
+
+  - key: emi-clil
+    vi: "EMI và CLIL cho giảng viên, giáo viên"
+    en: "EMI and CLIL for lecturers and teachers"
+    dvi: "Bồi dưỡng giảng dạy môn chuyên ngành bằng tiếng Anh, từ chiến lược lớp học đến ngôn ngữ giảng dạy."
+    den: "Development for teaching subjects through English, from classroom strategies to the language of instruction."
+    offers:
+      - {vi: "Khóa Oxford EMI cho giảng viên đại học, do UEH-LI phối hợp với Oxford EMI tổ chức", en: "Oxford EMI courses for university lecturers, run by UEH-LI with Oxford EMI"}
+      - {vi: "Hội thảo chuyên đề EMI theo nhu cầu của khoa, trường", en: "EMI workshops tailored to a faculty or university"}
+      - {vi: "CLIL cho giáo viên phổ thông dạy môn học bằng tiếng Anh", en: "CLIL for school teachers who teach subjects through English"}
+    who_vi: "Trường đại học, cao đẳng, trường phổ thông có lớp song ngữ hoặc chương trình tích hợp."
+    who_en: "Universities, colleges and schools with bilingual or integrated programmes."
+    note_vi: "Học viên hoàn thành khóa được Viện cấp chứng nhận."
+    note_en: "Participants who complete a course receive a certificate from the Institute."
+    proof:
+      - {vi: "Ký kết hợp tác với Oxford EMI, 27/3/2026", en: "Agreement with Oxford EMI, 27 March 2026", url: "https://ueh.edu.vn/cuoc-song-ueh/tin-tuc/%5Bueh-50-global-partners%5D-ueh-ky-ket-hop-tac-voi-oxford-emi-chinh-thuc-trien-khai-chuong-trinh-dao-tao-emi-tai-viet-nam-76611"}
+      - {vi: "Diễn đàn Quốc gia về EMI, 10/2026", en: "National EMI Forum, Oct 2026", url: "https://li.ueh.edu.vn/post.php?slug=forum-emi"}
+
+  - key: tesol
+    vi: "TESOL và phát triển chuyên môn cho giáo viên tiếng Anh"
+    en: "TESOL and professional development for English teachers"
+    dvi: "Khóa ngắn và hội thảo thực hành giúp giáo viên cập nhật phương pháp, công nghệ và đánh giá."
+    den: "Short courses and hands-on workshops that update teachers on methods, technology and assessment."
+    offers:
+      - {vi: "Phương pháp dạy giao tiếp và dạy theo nhiệm vụ", en: "Communicative and task-based language teaching"}
+      - {vi: "Công nghệ và AI trong dạy học ngôn ngữ (CALL)", en: "Technology and AI in language teaching (CALL)"}
+      - {vi: "Kiểm tra đánh giá, thiết kế chương trình và học liệu", en: "Assessment, course design and materials development"}
+      - {vi: "Khai vấn và hỗ trợ người học tiếng Anh", en: "Coaching and supporting English learners"}
+    who_vi: "Sở Giáo dục và Đào tạo, trường phổ thông, trung tâm ngoại ngữ, khoa ngoại ngữ."
+    who_en: "Education departments, schools, language centres and foreign language faculties."
+    note_vi: "Học viên hoàn thành khóa được Viện cấp chứng nhận."
+    note_en: "Participants who complete a course receive a certificate from the Institute."
+    proof:
+      - {vi: "Học phần TESOL và khai vấn của TS. Hồ Minh Thắng", en: "TESOL and coaching courses taught by Dr Ho Minh Thang", url: "/courses/#linh-vuc"}
+      - {vi: "Công trình nghiên cứu về CALL, AI và giảng dạy", en: "Research on CALL, AI and teaching", url: "/publications/"}
+
+  - key: trao-doi
+    vi: "Trao đổi ngắn hạn và dài hạn"
+    en: "Short- and long-term exchange"
+    dvi: "Đón và gửi đoàn sinh viên, giảng viên, cán bộ, có chương trình học, tham quan và giao lưu."
+    den: "Inbound and outbound groups of students and staff, with classes, visits and joint activities."
+    offers:
+      - {vi: "Chương trình học tập và tham quan doanh nghiệp tại TP. Hồ Chí Minh", en: "Study and company-visit programmes in Ho Chi Minh City"}
+      - {vi: "Thực tập ngắn hạn tại doanh nghiệp, như chương trình Mission Intern", en: "Short internships with companies, such as the Mission Intern programme"}
+      - {vi: "Học kỳ trao đổi sinh viên theo thỏa thuận song phương", en: "Semester exchange under bilateral agreements"}
+      - {vi: "Sinh viên UEH đồng hành, giao lưu và học cùng đoàn", en: "UEH student buddies, joint classes and activities"}
+    who_vi: "Trường đại học, cao đẳng, học viện và tổ chức giáo dục quốc tế."
+    who_en: "Universities, polytechnics, institutes and international education organisations."
+    proof:
+      - {vi: "Staff Pinnacle (Ngee Ann Polytechnic)", en: "Staff Pinnacle (Ngee Ann Polytechnic)", url: "https://li.ueh.edu.vn/post.php?slug=staff-pinnacle-programme-2026"}
+      - {vi: "Learning Exchange Programme (Republic Polytechnic)", en: "Learning Exchange Programme (Republic Polytechnic)", url: "https://li.ueh.edu.vn/post.php?slug=learning-exchange-programme-2026"}
+      - {vi: "VJYE 2026 (Tokyo Keizai University)", en: "VJYE 2026 (Tokyo Keizai University)", url: "https://li.ueh.edu.vn/post.php?slug=vjye-2026"}
+      - {vi: "Summer Mission Intern 2026", en: "Summer Mission Intern 2026", url: "https://li.ueh.edu.vn/post.php?slug=summer-mission-intern-2026"}
+
+  - key: executive
+    vi: "Executive education và đào tạo quản lý"
+    en: "Executive education and training"
+    dvi: "Chương trình ngắn ngày cho lãnh đạo, quản lý và học viên sau đại học của đối tác."
+    den: "Short programmes for our partners' leaders, managers and postgraduate students."
+    offers:
+      - {vi: "Chuyên đề về kinh tế Việt Nam, ASEAN và thực tiễn kinh doanh", en: "Seminars on Vietnam's economy, ASEAN and business practice"}
+      - {vi: "Tham quan doanh nghiệp, làm việc với hiệp hội, kết nối với học viên EMBA", en: "Company visits, meetings with business associations, networking with EMBA students"}
+      - {vi: "Bồi dưỡng cán bộ quản lý, có thể kết hợp học phần ngôn ngữ", en: "Training for managers and officials, with an optional language component"}
+    who_vi: "Trường kinh doanh, viện đào tạo quản lý, doanh nghiệp, hiệp hội."
+    who_en: "Business schools, executive education providers, companies and associations."
+    proof:
+      - {vi: "Executive Study Programme với HKU Institute for China Business, 11/2026", en: "Executive Study Programme with HKU Institute for China Business, Nov 2026", url: "https://li.ueh.edu.vn/post.php?slug=executive-study-programme-2026"}
+      - {vi: "Executive Business Immersion Programme (SUSS), 10/2026", en: "Executive Business Immersion Programme (SUSS), Oct 2026", url: "https://li.ueh.edu.vn/post.php?slug=executive-business-immersion-programme-in-vietnam-2026"}
+
+  - key: hoi-nghi
+    vi: "Hội nghị, diễn đàn và sự kiện học thuật"
+    en: "Conferences, forums and academic events"
+    dvi: "Đồng tổ chức, tài trợ hoặc tham gia các sự kiện về ngôn ngữ, giáo dục và hợp tác quốc tế."
+    den: "Co-host, sponsor or take part in events on language, education and international cooperation."
+    offers:
+      - {vi: "Đồng tổ chức hội nghị, diễn đàn, webinar", en: "Co-hosting conferences, forums and webinars"}
+      - {vi: "Tài trợ, trưng bày và tổ chức workshop tại hội nghị", en: "Sponsorship, exhibition and workshops at conferences"}
+      - {vi: "Tuần lễ văn hóa, giáo dục cùng đối tác quốc tế", en: "Culture and education weeks with international partners"}
+    who_vi: "Hiệp hội nghề nghiệp, trường đại học, doanh nghiệp công nghệ giáo dục, nhà xuất bản."
+    who_en: "Professional associations, universities, education technology companies and publishers."
+    proof:
+      - {vi: "GLoCALL 2027 tại UEH, kêu gọi tài trợ", en: "GLoCALL 2027 at UEH, call for sponsors", url: "/events/glocall-2027/"}
+      - {vi: "UEH Japan Week 2026", en: "UEH Japan Week 2026", url: "https://li.ueh.edu.vn/post.php?slug=ueh-japan-week-2026"}
+
+  - key: nghien-cuu
+    vi: "Nghiên cứu chung và COIL"
+    en: "Joint research and COIL"
+    dvi: "Kết nối giảng viên và sinh viên hai bên qua lớp học trực tuyến và dự án nghiên cứu."
+    den: "Connecting faculty and students on both sides through online classes and research projects."
+    offers:
+      - {vi: "Lớp học quốc tế trực tuyến hợp tác (COIL) giữa sinh viên hai trường", en: "Collaborative Online International Learning (COIL) between our students"}
+      - {vi: "Nghiên cứu chung về ngôn ngữ, công nghệ, EMI và giao tiếp liên văn hóa", en: "Joint research on language, technology, EMI and intercultural communication"}
+      - {vi: "Giảng viên thỉnh giảng và báo cáo chuyên đề", en: "Visiting lecturers and guest talks"}
+    who_vi: "Giảng viên, nhóm nghiên cứu và khoa của các trường đối tác."
+    who_en: "Lecturers, research groups and faculties at partner universities."
+    proof:
+      - {vi: "Danh mục công trình nghiên cứu", en: "List of publications", url: "/publications/"}
+
+formats:
+  - {vi: "Tại cơ quan, doanh nghiệp", en: "At your organisation"}
+  - {vi: "Tại UEH, TP. Hồ Chí Minh", en: "At UEH, Ho Chi Minh City"}
+  - {vi: "Trực tuyến", en: "Online"}
+  - {vi: "Kết hợp trực tiếp và trực tuyến", en: "Blended"}
+  - {vi: "Thiết kế riêng theo nhu cầu", en: "Custom-designed"}
+
+steps:
+  - {vi: "Trao đổi nhu cầu", en: "Talk about your needs", dvi: "Gặp trực tiếp hoặc trực tuyến để hiểu mục tiêu, đối tượng và thời gian.", den: "A meeting in person or online about goals, participants and timing."}
+  - {vi: "Đề xuất chương trình", en: "Receive a proposal", dvi: "Viện gửi đề cương, kế hoạch triển khai và dự toán.", den: "We send an outline, a delivery plan and a budget."}
+  - {vi: "Thống nhất và ký kết", en: "Agree and sign", dvi: "Hai bên thống nhất nội dung, ký hợp đồng hoặc thỏa thuận hợp tác.", den: "We agree the details and sign a contract or cooperation agreement."}
+  - {vi: "Triển khai", en: "Deliver", dvi: "Tổ chức lớp học, chương trình hoặc sự kiện và cập nhật tiến độ.", den: "We run the course, programme or event and keep you updated."}
+  - {vi: "Đánh giá và tổng kết", en: "Review and report", dvi: "Kiểm tra cuối khóa, khảo sát người học, cấp chứng nhận và gửi báo cáo.", den: "End-of-course assessment, participant survey, certificates and a final report."}
+
+why:
+  - {vi: "Thuộc UEH", en: "Part of UEH", dvi: "Đơn vị của Đại học Kinh tế TP. Hồ Chí Minh, gắn ngôn ngữ với kinh tế, kinh doanh và quản lý.", den: "A unit of the University of Economics Ho Chi Minh City, linking language with economics, business and management."}
+  - {vi: "Đội ngũ giảng viên", en: "Teaching team", dvi: "Giảng viên ngôn ngữ của Viện cùng giảng viên kinh tế, kinh doanh của UEH.", den: "The Institute's language lecturers, working with UEH's economics and business faculty."}
+  - {vi: "Mạng lưới quốc tế", en: "International network", dvi: "Đối tác tại Nhật Bản, Singapore, Hoa Kỳ, Thái Lan, Malaysia, Anh, Úc và nhiều nước khác.", den: "Partners in Japan, Singapore, the United States, Thailand, Malaysia, the UK, Australia and beyond."}
+  - {vi: "Linh hoạt theo đối tác", en: "Built around you", dvi: "Nội dung, thời lượng, hình thức và địa điểm điều chỉnh theo từng đối tác.", den: "Content, length, format and venue adjusted for each partner."}
+
+contact:
+  name_vi: "TS. Hồ Minh Thắng"
+  name_en: "Dr Ho Minh Thang"
+  role_vi: "Phó Viện trưởng, Viện Ngôn ngữ – Quốc tế học, UEH"
+  role_en: "Vice Dean, UEH Language Institute"
+  subject: "Đề xuất hợp tác / Partnership enquiry"
+  institute_url: "https://li.ueh.edu.vn/"
+
+pdf_vi: "files/UEH-LI-thu-ngo-hop-tac.pdf"
+pdf_en: "files/UEH-LI-call-for-partnership.pdf"

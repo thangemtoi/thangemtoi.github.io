@@ -1,0 +1,75 @@
+{{- /* Thư ngỏ kêu gọi hợp tác của UEH-LI. Nội dung: data/hop_tac.yaml. Tắt: open: false. */ -}}
+{{- $h := hugo.Data.hop_tac -}}
+{{- $pr := hugo.Data.profile -}}
+<link rel="stylesheet" href="{{ "css/hoptac.css" | relURL }}?v={{ now.Unix }}">
+<section class="band ht-hero" id="thu-ngo"><div class="wrap">
+ <a class="crumb ht-crumb" href="{{ "/" | relURL }}">← <span class="v">Trang chủ</span><span class="e">Home</span></a>
+ <p class="ht-kicker">{{ partial "bi.html" (dict "v" $h.kicker_vi "e" $h.kicker_en) }}</p>
+ <h1>{{ partial "bi.html" (dict "v" $h.title_vi "e" $h.title_en) }}</h1>
+ <p class="lead ht-lead">{{ partial "bi.html" (dict "v" $h.lead_vi "e" $h.lead_en) }}</p>
+ <ul class="ht-facts">
+  {{- range $h.facts }}<li><b>{{ .n }}</b><span>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</span></li>{{ end }}
+ </ul>
+ <div class="ht-cta">
+  <a class="ht-btn ht-pk" href="#ht-lien-he"><span class="v">Liên hệ hợp tác</span><span class="e">Get in touch</span></a>
+  {{ with $h.pdf_vi }}<a class="ht-btn ht-line v" href="{{ partial "u.html" . }}" download>Tải thư ngỏ (PDF, 1 trang)</a>{{ end }}
+  {{ with $h.pdf_en }}<a class="ht-btn ht-line e" href="{{ partial "u.html" . }}" download>Download one-page PDF</a>{{ end }}
+ </div>
+ <nav class="ht-jump" aria-label="Lĩnh vực hợp tác">
+  {{- range $i, $a := $h.areas }}<a href="#ht-{{ $a.key }}"><b>{{ printf "%02d" (add $i 1) }}</b>{{ partial "bi.html" (dict "v" $a.vi "e" $a.en) }}</a>{{ end }}
+ </nav>
+</div></section>
+
+<section class="band ht-areas-band"><div class="wrap">
+ <h2><span class="v">Lĩnh vực hợp tác</span><span class="e">Areas of cooperation</span></h2>
+ <div class="ht-areas">
+  {{- range $i, $a := $h.areas }}
+  <article class="ht-area" id="ht-{{ $a.key }}">
+   <div class="ht-ah"><b class="ht-n">{{ printf "%02d" (add $i 1) }}</b><h3>{{ partial "bi.html" (dict "v" $a.vi "e" $a.en) }}</h3></div>
+   <p class="ht-d">{{ partial "bi.html" (dict "v" $a.dvi "e" $a.den) }}</p>
+   <ul class="ht-off">{{ range $a.offers }}<li>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</li>{{ end }}</ul>
+   {{ with $a.who_vi }}<p class="ht-who"><strong><span class="v">Phù hợp với:</span><span class="e">Suits:</span></strong> {{ partial "bi.html" (dict "v" . "e" $a.who_en) }}</p>{{ end }}
+   {{ with $a.note_vi }}<p class="ht-note">{{ partial "bi.html" (dict "v" . "e" $a.note_en) }}</p>{{ end }}
+   {{ with $a.proof }}
+   <div class="ht-proof"><span class="ht-pl"><span class="v">Đã triển khai</span><span class="e">Track record</span></span>
+    {{ range . }}<a href="{{ partial "u.html" .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ partial "bi.html" (dict "v" .vi "e" .en) }}{{ if hasPrefix .url "http" }} ↗{{ end }}</a>{{ end }}
+   </div>
+   {{ end }}
+  </article>
+  {{- end }}
+ </div>
+</div></section>
+
+<section class="band ht-how"><div class="wrap">
+ <div class="ht-two">
+  <div>
+   <h2><span class="v">Hình thức triển khai</span><span class="e">How we deliver</span></h2>
+   <div class="ht-fmt">{{ range $h.formats }}<span>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</span>{{ end }}</div>
+   <h3 class="ht-h3"><span class="v">Vì sao chọn UEH-LI</span><span class="e">Why UEH-LI</span></h3>
+   <div class="ht-why">{{ range $h.why }}<div><h4>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</h4><p>{{ partial "bi.html" (dict "v" .dvi "e" .den) }}</p></div>{{ end }}</div>
+  </div>
+  <div>
+   <h2><span class="v">Bắt đầu hợp tác</span><span class="e">How to start</span></h2>
+   <ol class="ht-steps">{{ range $h.steps }}<li><h4>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</h4><p>{{ partial "bi.html" (dict "v" .dvi "e" .den) }}</p></li>{{ end }}</ol>
+  </div>
+ </div>
+</div></section>
+
+<section class="band ht-contact-band" id="ht-lien-he"><div class="wrap">
+ <div class="ht-contact">
+  {{ with $h.contact }}
+  <div>
+   <p class="ht-kicker ht-k2"><span class="v">Liên hệ hợp tác</span><span class="e">Contact</span></p>
+   <h2>{{ partial "bi.html" (dict "v" .name_vi "e" .name_en) }}</h2>
+   <p class="ht-role">{{ partial "bi.html" (dict "v" .role_vi "e" .role_en) }}</p>
+   <p class="ht-cnote"><span class="v">Quý đối tác vui lòng gửi vài dòng về mục tiêu, đối tượng và thời gian dự kiến. Chúng tôi sẽ phản hồi và hẹn một buổi trao đổi.</span><span class="e">Please send a few lines on your goals, participants and preferred dates. We will reply and arrange a conversation.</span></p>
+  </div>
+  <div class="ht-cbtns">
+   <a class="ht-btn ht-pk" href="mailto:{{ $pr.email_work }}?subject={{ .subject | urlquery }}"><span class="v">Gửi email đề xuất hợp tác</span><span class="e">Email a partnership enquiry</span></a>
+   <a class="ht-btn ht-line" href="tel:{{ $pr.phone }}">{{ $pr.phone_display }}</a>
+   <p class="ht-mail">{{ $pr.email_work }}</p>
+   {{ with .institute_url }}<a class="ht-inst" href="{{ . }}" target="_blank" rel="noopener"><span class="v">Website Viện Ngôn ngữ – Quốc tế học ↗</span><span class="e">UEH Language Institute website ↗</span></a>{{ end }}
+  </div>
+  {{ end }}
+ </div>
+</div></section>

@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{- $h := hugo.Data.hop_tac -}}
+{{- if $h.open }}{{ partial "hop-tac.html" . }}{{ end }}
+<section class="band" id="thoa-thuan"><div class="wrap">
+ {{- if $h.open }}
+ <h2><span class="v">Thỏa thuận và dự án gần đây</span><span class="e">Recent agreements and projects</span></h2>
+ {{- else }}
+ {{ partial "pagehead.html" . }}
+ {{- end }}
+ {{- $pages := .Pages.ByDate.Reverse -}}
+ {{- if $pages }}
+ <div class="cards">{{ range $pages }}{{ partial "card.html" . }}{{ end }}</div>
+ {{- else }}
+ <p class="empty"><span class="v">Mục này chưa có nội dung.</span><span class="e">Nothing here yet.</span></p>
+ {{- end }}
+</div></section>
+{{ end }}
