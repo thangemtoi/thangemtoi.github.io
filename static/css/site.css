@@ -138,7 +138,7 @@ footer{background:var(--co2);color:#c9ccf5;font-size:14px;text-align:center;padd
 .mlist{display:none;flex-direction:column;position:absolute;right:0;top:48px;background:var(--co2);border-radius:16px;padding:8px;min-width:220px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .mlist a{color:var(--nc,#fff);text-decoration:none;font-weight:700;padding:12px 14px;border-radius:10px}
 .mlist a:hover{background:rgba(255,255,255,.14)}
-.nav{min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+.nav a{flex:0 0 auto}.nav{min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
 @media(max-width:1380px){header{padding-left:20px;padding-right:20px}.nav{gap:3px}.nav a{font-size:12.5px;padding:5px 7px}}
 @media(max-width:1240px){header{flex-wrap:wrap;row-gap:6px}.nav{order:3;flex:1 0 100%;margin-left:0;justify-content:safe center;padding:2px 0 4px}}
 @media(max-width:700px){.nav{display:none}.menu{display:block;margin-left:auto}}
