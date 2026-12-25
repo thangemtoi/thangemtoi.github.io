@@ -1,0 +1,49 @@
+# Mỗi tháng (ngày 1, khoảng 8:23 sáng giờ Việt Nam) đối chiếu hồ sơ ORCID công khai của Thầy
+# và tự thêm công trình mới vào mục Nghiên cứu, rồi dựng lại website.
+# Chạy tay: Actions > "Cập nhật mục Nghiên cứu" > Run workflow (chọn chạy thử để chỉ xem trước).
+# Tắt: Actions > "Cập nhật mục Nghiên cứu" > nút "..." > Disable workflow.
+name: Cập nhật mục Nghiên cứu
+
+on:
+  schedule:
+    - cron: "23 1 1 * *"
+  workflow_dispatch:
+    inputs:
+      chay_thu:
+        description: "Chạy thử (chỉ in ra, không thay đổi trang)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Đối chiếu ORCID và ghi dữ liệu
+        run: |
+          if [ "${{ inputs.chay_thu }}" = "true" ]; then
+            python3 scripts/research_update.py --dry-run
+          else
+            python3 scripts/research_update.py
+          fi
+      - name: Lưu thay đổi và dựng lại website
+        if: ${{ inputs.chay_thu != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add content/publications data/research.json
+          if git diff --cached --quiet; then echo "Không có thay đổi"; exit 0; fi
+          git config user.name "nghien-cuu-tu-dong"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Cập nhật mục Nghiên cứu từ ORCID"
+          git pull --rebase -q
+          git push
+          gh workflow run hugo.yml --ref main
