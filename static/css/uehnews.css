@@ -21,3 +21,4 @@
 .un-src{color:var(--soft)}
 @media(max-width:520px){.un-i{grid-template-columns:1fr;gap:2px}}
 .un-home .un-i{grid-template-columns:96px minmax(0,1fr)}.un-home{margin-top:0}
+.un-i[hidden],.un-y[hidden]{display:none}
