@@ -201,7 +201,12 @@
   <div>
    {{- $news := first 3 (where site.RegularPages "Section" "news").ByDate.Reverse -}}
    {{- if $news }}<div class="cards" style="margin-top:0">{{ range $news }}{{ partial "card.html" . }}{{ end }}</div>
-   {{- else }}<p class="empty"><span class="v">Chưa có tin mới.</span><span class="e">No news yet.</span></p>{{ end }}
+   {{- else }}{{ with hugo.Data.ueh_news }}
+   <link rel="stylesheet" href="{{ "css/uehnews.css" | relURL }}?v={{ now.Unix }}">
+   <ol class="un-list un-home">{{ range first 4 (sort .items "date" "desc") }}{{ $t := time .date }}
+    <li class="un-i"><time datetime="{{ .date }}">{{ $t.Format "02/01/2006" }}</time><div class="un-b"><a class="un-t" href="{{ .url }}" target="_blank" rel="noopener">{{ partial "bi.html" (dict "v" .vi "e" .en) }} <span aria-hidden="true">↗</span></a><div class="un-m"><span class="un-src"><span class="v">Nguồn:</span><span class="e">Source:</span> {{ .src }}</span></div></div></li>{{ end }}
+   </ol>
+   {{- else }}<p class="empty"><span class="v">Chưa có tin mới.</span><span class="e">No news yet.</span></p>{{ end }}{{ end }}
    <a class="more" href="{{ "/news/" | relURL }}"><span class="v">Tất cả tin tức</span><span class="e">All news</span> →</a>
    {{ with $pr.facebook }}<a class="more" href="{{ . }}" target="_blank" rel="noopener"><span class="v">Tin mới trên Facebook</span><span class="e">Latest updates on Facebook</span> →</a>{{ end }}
   </div>

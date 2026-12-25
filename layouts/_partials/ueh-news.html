@@ -1,0 +1,47 @@
+{{- /* Danh sách bản tin UEH / Viện LI / Khoa Ngoại ngữ, từ data/ueh_news.yaml */ -}}
+{{- with hugo.Data.ueh_news -}}
+{{- $items := sort .items "date" "desc" -}}
+<div class="un" id="ban-tin-ueh">
+ <h2 class="un-h"><span class="v">Bản tin UEH, Viện Ngôn ngữ – Quốc tế học và Khoa Ngoại ngữ</span><span class="e">News from UEH, the Language Institute and the School of Foreign Languages</span></h2>
+ <p class="un-lead">{{ partial "bi.html" (dict "v" .intro "e" .intro_en) }}</p>
+ <div class="un-f" role="group" aria-label="Lọc / Filter">
+  <button type="button" class="on" data-f="all"><span class="v">Tất cả</span><span class="e">All</span> <b>{{ len $items }}</b></button>
+  <button type="button" data-f="named"><span class="v">Có tên Thầy</span><span class="e">Mentions Dr Thang</span> <b>{{ len (where $items "named" true) }}</b></button>
+  <button type="button" data-f="li"><span class="v">Viện Ngôn ngữ – Quốc tế học</span><span class="e">Language Institute</span> <b>{{ len (where $items "unit" "li") }}</b></button>
+  <button type="button" data-f="sfl"><span class="v">Khoa Ngoại ngữ</span><span class="e">School of Foreign Languages</span> <b>{{ len (where $items "unit" "sfl") }}</b></button>
+ </div>
+ {{- $years := slice -}}
+ {{- range $items }}{{ $y := substr .date 0 4 }}{{ if not (in $years $y) }}{{ $years = $years | append $y }}{{ end }}{{ end -}}
+ {{- range $years }}{{ $y := . }}
+ <section class="un-y" data-y="{{ $y }}">
+  <h3 class="un-yh">{{ $y }}</h3>
+  <ol class="un-list">
+  {{- range where $items "date" "ge" (printf "%s-01-01" $y) }}{{ if eq (substr .date 0 4) $y }}
+   {{- $t := time .date -}}
+   <li class="un-i" data-u="{{ .unit }}" data-n="{{ if .named }}1{{ else }}0{{ end }}">
+    <time datetime="{{ .date }}">{{ $t.Format "02/01" }}</time>
+    <div class="un-b">
+     <a class="un-t" href="{{ .url }}" target="_blank" rel="noopener">{{ partial "bi.html" (dict "v" .vi "e" .en) }} <span aria-hidden="true">↗</span></a>
+     <div class="un-m">
+      {{- if .named }}<span class="un-tag n"><span class="v">Có tên Thầy</span><span class="e">Mentions Dr Thang</span></span>{{ end -}}
+      {{- if eq .unit "li" }}<span class="un-tag li"><span class="v">Viện LI</span><span class="e">Language Institute</span></span>{{ else }}<span class="un-tag sfl"><span class="v">Khoa Ngoại ngữ</span><span class="e">SFL</span></span>{{ end -}}
+      <span class="un-src"><span class="v">Nguồn:</span><span class="e">Source:</span> {{ .src }}</span>
+      {{- with .url2 }} · <a class="un-src" href="{{ . }}" target="_blank" rel="noopener"><span class="v">Bản trên trang UEH</span><span class="e">UEH version</span> ↗</a>{{ end -}}
+     </div>
+    </div>
+   </li>
+  {{- end }}{{ end }}
+  </ol>
+ </section>
+ {{- end }}
+</div>
+<script>
+(function(){var r=document.getElementById('ban-tin-ueh');if(!r)return;
+var bs=r.querySelectorAll('.un-f button');
+bs.forEach(function(b){b.addEventListener('click',function(){
+ bs.forEach(function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;
+ r.querySelectorAll('.un-i').forEach(function(li){var ok=f==='all'||(f==='named'&&li.dataset.n==='1')||li.dataset.u===f;li.hidden=!ok});
+ r.querySelectorAll('.un-y').forEach(function(s){s.hidden=!s.querySelector('.un-i:not([hidden])')});
+})});})();
+</script>
+{{- end -}}

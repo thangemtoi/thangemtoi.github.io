@@ -1,0 +1,97 @@
+# Bản tin UEH, Viện Ngôn ngữ – Quốc tế học (UEH-LI) và Khoa Ngoại ngữ có liên quan.
+# named: true = bài có nêu tên Thầy (đã đọc bài gốc ngày 25/12/2026).
+# unit: li = Viện Ngôn ngữ – Quốc tế học; sfl = Khoa Ngoại ngữ.
+# src: nơi đăng (UEH, UEH-LI). Tóm tắt là lời của trang, không chép bài gốc.
+intro: "Danh sách liên kết tới bản tin chính thức trên trang UEH và Viện Ngôn ngữ – Quốc tế học. Bấm vào tên bài để đọc bản gốc."
+intro_en: "Links to official news on the UEH and UEH Language Institute websites. Click a title to read the original article (mostly in Vietnamese)."
+items:
+  # ---------- 2026 ----------
+  - {date: "2026-12-04", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=ueh-japan-week-2026",
+     vi: "UEH Japan Week 2026: chuỗi hoạt động văn hóa, giáo dục và nghề nghiệp Việt Nam – Nhật Bản", en: "UEH Japan Week 2026: Vietnam–Japan culture, education and careers"}
+  - {date: "2026-11-28", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=executive-study-programme-2026",
+     vi: "Executive Study Programme 2026 cùng HKU Institute for China Business", en: "Executive Study Programme 2026 with the HKU Institute for China Business"}
+  - {date: "2026-11-25", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=ueh-li-ky-ket-mou-voi-goen-va-mainichi-education-tang-cuong-ket-noi-giao-duc-viet-nam-nhat-ban",
+     vi: "Viện ký MOU ba bên với GOEN và Mainichi Education", en: "Tripartite MOU with GOEN and Mainichi Education"}
+  - {date: "2026-11-23", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=ueh-li-dong-hanh-boi-duong-ngon-ngu-giao-tiep-cho-doi-ngu-can-bo-phuc-vu-apec-2027-tai-an-giang",
+     vi: "Khóa English for APEC 2027 cho cán bộ tỉnh An Giang", en: "English for APEC 2027 course for An Giang provincial staff"}
+  - {date: "2026-11-21", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=soar-programme-2026",
+     vi: "SOAR Programme 2026: sinh viên Ngee Ann Polytechnic tìm hiểu kinh tế và chuỗi cung ứng Việt Nam", en: "SOAR Programme 2026: Ngee Ann Polytechnic students explore Vietnam's economy and supply chains"}
+  - {date: "2026-11-12", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=forum-emi",
+     vi: "Forum EMI 2026: video, hình ảnh và slide diễn giả", en: "EMI Forum 2026: video, photos and speaker slides"}
+  - {date: "2026-11-03", unit: sfl, src: "UEH", named: false, url: "https://ueh.edu.vn/cuoc-song-ueh/tin-tuc/%5Bueh-50-global-partners%5D-ueh-va-dai-hoc-newcastle-tang-cuong-hop-tac-quoc-te-thong-qua-le-ky-ket-mou-79219",
+     vi: "UEH ký MOU với Đại học Newcastle (Úc); Khoa Ngoại ngữ là đầu mối triển khai", en: "UEH signs an MOU with the University of Newcastle (Australia), coordinated by the School of Foreign Languages"}
+  - {date: "2026-11-03", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=faculty-of-economics-study-program-2026",
+     vi: "Faculty of Economics Study Program 2026 với Osaka Sangyo University", en: "Faculty of Economics Study Program 2026 with Osaka Sangyo University"}
+  - {date: "2026-10-17", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=dien-dan-quoc-gia-ve-english-medium-instruction-emi-2026-ket-noi-chinh-sach-thuc-day-quoc-te-hoa-giao-duc-dai-hoc-viet-nam",
+     vi: "Diễn đàn Quốc gia về EMI 2026 do Viện chủ trì", en: "National Forum on English-Medium Instruction 2026, hosted by the Institute"}
+  - {date: "2026-10-15", unit: li, src: "UEH-LI", named: true, url: "https://li.ueh.edu.vn/post.php?slug=ueh-thuc-day-hop-tac-quoc-te-tai-nhat-ban-ket-noi-chinh-quyen-dai-hoc-va-doanh-nghiep-mo-rong-co-hoi-hoc-tap-va-nghien-cuu",
+     vi: "Công tác Nhật Bản: Thầy dẫn đoàn Viện tại Hokkaido, làm việc với chính quyền tỉnh, Hokkaido University và doanh nghiệp", en: "Japan working trip: led the Institute's delegation in Hokkaido, meeting the prefecture, Hokkaido University and companies"}
+  - {date: "2026-10-09", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=executive-business-immersion-programme-in-vietnam-2026",
+     vi: "Executive Business Immersion Programme 2026 cùng SUSS (Singapore)", en: "Executive Business Immersion Programme 2026 with SUSS (Singapore)"}
+  - {date: "2026-10-05", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=dien-dan-quoc-gia-ve-vai-tro-cua-english-medium-instruction-emi-nam-2026",
+     vi: "Thông báo Diễn đàn quốc gia về vai trò của EMI năm 2026", en: "Announcement: National Forum on the role of EMI 2026"}
+  - {date: "2026-09-30", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=staff-pinnacle-programme-2026",
+     vi: "Staff Pinnacle Programme 2026 cùng Ngee Ann Polytechnic (đợt tháng 9)", en: "Staff Pinnacle Programme 2026 with Ngee Ann Polytechnic (September)"}
+  - {date: "2026-09-29", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=ai-co-the-dich-tieng-anh-nhung-khong-the-thay-ban-giao-tiep-vi-sao-ngoai-ngu-van-la-loi-the",
+     vi: "Bản tin: vì sao ngoại ngữ vẫn là lợi thế trong thời AI", en: "Newsletter: why languages still matter in the age of AI"}
+  - {date: "2026-09-28", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=vien-ngon-ngu-quoc-te-hoc-ueh-dong-hanh-cung-k52-ueh-qua-chuoi-hoat-dong-chao-don-tan-sinh-vien",
+     vi: "Viện đồng hành chào đón tân sinh viên K52", en: "The Institute welcomes K52 freshmen"}
+  - {date: "2026-09-23", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=learning-exchange-programme-2026",
+     vi: "Learning Exchange Programme 2026 với Republic Polytechnic (Singapore)", en: "Learning Exchange Programme 2026 with Republic Polytechnic (Singapore)"}
+  - {date: "2026-09-16", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=ueh-tham-va-lam-viec-voi-tong-lanh-su-quan-nhat-ban-tai-tp-ho-chi-minh-tang-cuong-ket-noi-giao-duc-doanh-nghiep-va-cong-dong-viet-nam-nhat-ban",
+     vi: "UEH làm việc với Tổng Lãnh sự quán Nhật Bản tại TP.HCM", en: "UEH meets the Consulate-General of Japan in Ho Chi Minh City"}
+  - {date: "2026-09-16", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=summer-mission-intern-2026",
+     vi: "Summer Mission Intern 2026 cùng GOEN và Work Academy", en: "Summer Mission Intern 2026 with GOEN and Work Academy"}
+  - {date: "2026-09-06", unit: sfl, src: "UEH", named: true, url: "https://ueh.edu.vn/en/news/ueh-appoints-and-assigns-tasks-to-program-directors-and-course-leaders-78045",
+     vi: "UEH bổ nhiệm Giám đốc chương trình: Thầy phụ trách chương trình Tiếng Anh thương mại (Khoa Ngoại ngữ)", en: "UEH appoints programme directors: Director of the Business English programme (School of Foreign Languages)"}
+  - {date: "2026-08-15", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=vjye-2026",
+     vi: "Giao lưu sinh viên Việt Nam – Nhật Bản VJYE 2026 với Tokyo Keizai University", en: "VJYE 2026 student exchange with Tokyo Keizai University"}
+  - {date: "2026-07-30", unit: li, src: "UEH-LI", named: true, url: "https://li.ueh.edu.vn/post.php?slug=knowing-asean-2026",
+     vi: "Knowing ASEAN 2026: UEH và Đại học Quốc gia Malaysia (UKM) giao lưu học thuật", en: "Knowing ASEAN 2026: academic exchange between UEH and Universiti Kebangsaan Malaysia (UKM)"}
+  - {date: "2026-07-18", unit: sfl, src: "UEH", named: false, url: "https://ueh.edu.vn/cuoc-song-ueh/tin-tuc/ueh-50-global-partners-ueh-va-sunway-university-malaysia-tai-ky-ket-hop-tac-chien-luoc-kien-tao-he-sinh-thai-giao-duc-toan-cau-vi-trai-nghiem-hoc-tap-quoc-te-cua-nguoi-hoc-77646",
+     vi: "UEH tái ký hợp tác chiến lược với Sunway University (Malaysia)", en: "UEH renews its strategic partnership with Sunway University (Malaysia)"}
+  - {date: "2026-07-13", unit: li, src: "UEH", named: false, url: "https://ueh.edu.vn/en/news/ueh-supports-ho-chi-minh-city-in-enhancing-english-communication-skills-for-public-officials-and-employees-77927",
+     vi: "Khai giảng khóa tiếng Anh giao tiếp đối ngoại cho cán bộ, viên chức TP.HCM", en: "English communication course for Ho Chi Minh City public officials opens"}
+  - {date: "2026-07-06", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=academic-seminar-international-teamwork-and-collaboration",
+     vi: "Seminar International Teamwork and Collaboration với GS.TS. Frauke Bender", en: "Seminar on international teamwork with Prof. Frauke Bender"}
+  - {date: "2026-05-15", unit: sfl, src: "UEH", named: false, url: "https://www.ueh.edu.vn/cuoc-song-ueh/tin-tuc/ueh-50-global-partners-ueh-tang-cuong-hop-tac-hoc-thuat-quoc-te-thong-qua-le-ky-ket-mou-voi-paccall-tai-glocall-2026-77073",
+     vi: "Khoa Ngoại ngữ ký MOU với PacCALL tại GloCALL 2026; UEH sẽ đăng cai GLoCALL 2027", en: "The School of Foreign Languages signs an MOU with PacCALL at GloCALL 2026; UEH to host GLoCALL 2027"}
+  - {date: "2026-03-25", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=staff-pinnacle-2026",
+     vi: "Viện đón đoàn Ngee Ann Polytechnic (Staff Pinnacle, tháng 3)", en: "The Institute hosts Ngee Ann Polytechnic staff (Staff Pinnacle, March)"}
+  - {date: "2026-03-20", unit: li, src: "UEH-LI", named: true, url: "https://li.ueh.edu.vn/post.php?slug=spring-mission-intern-2026", url2: "https://ueh.edu.vn/cuoc-song-ueh/tin-tuc/spring-mission-intern-2026-thuc-day-giao-luu-ket-noi-van-hoa-viet-nam-nhat-ban-76441",
+     vi: "Spring Mission Intern 2026: giao lưu, kết nối văn hóa Việt Nam – Nhật Bản", en: "Spring Mission Intern 2026: Vietnam–Japan cultural exchange"}
+  - {date: "2026-03-07", unit: li, src: "UEH-LI", named: true, url: "https://li.ueh.edu.vn/post.php?slug=ueh-don-tiep-doan-dai-bieu-hokkaido", url2: "https://www.ueh.edu.vn/college/sog/vi/ueh-don-tiep-doan-dai-bieu-hokkaido-thuc-day-hop-tac-viet-nam-%E2%80%93-nhat-ban-mo-rong-co-hoi-giao-luu-quoc-te-cho-sinh-vien-76426",
+     vi: "UEH đón đoàn đại biểu Hokkaido (Nhật Bản)", en: "UEH hosts a delegation from Hokkaido (Japan)"}
+  - {date: "2026-03-04", unit: li, src: "UEH-LI", named: true, url: "https://li.ueh.edu.vn/post.php?slug=ueh-don-tiep-work-academy-va-corona-hotel", url2: "https://ueh.edu.vn/college/cob/vi/ueh-don-tiep-doan-cong-tac-work-academy-va-corona-hotel-nhat-ban-trien-khai-chuong-trinh-mission-intern-thuc-day-trao-doi-sinh-vien-giua-hai-nuoc-76392",
+     vi: "UEH đón Work Academy và Corona Hotel (Nhật Bản), triển khai Mission Intern 2026", en: "UEH hosts Work Academy and Corona Hotel (Japan) to launch Mission Intern 2026"}
+  # ---------- 2025 ----------
+  - {date: "2025-12-02", unit: li, src: "UEH", named: true, url: "https://ueh.edu.vn/cuoc-song-ueh/tin-tuc/ueh-trao-cac-quyet-dinh-nhan-su-lanh-dao-don-vi-va-truong-bo-phan-cua-cac-ban-chuc-nang-va-tuong-duong-75430",
+     vi: "UEH trao quyết định nhân sự lãnh đạo đơn vị: Thầy giữ chức Phó Viện trưởng Viện Ngôn ngữ – Quốc tế học", en: "UEH leadership appointments: Vice Dean of the UEH Language Institute"}
+  - {date: "2025-12-01", unit: li, src: "UEH", named: true, url: "https://ueh.edu.vn/cuoc-song-ueh/tin-tuc/ueh-international-cultural-festival-2025-san-choi-sac-mau-giao-luu-van-hoa-quoc-te-75420",
+     vi: "UEH International Cultural Festival 2025 do Khoa Ngoại ngữ và Viện đồng tổ chức", en: "UEH International Cultural Festival 2025, co-organised by the School of Foreign Languages and the Institute"}
+  - {date: "2025-11-28", unit: sfl, src: "UEH", named: false, url: "https://ueh.edu.vn/cuoc-song-ueh/tin-tuc/le-ky-ket-bien-ban-thoa-thuan-hop-tac-moa-giua-ueh-va-cac-doi-tac-vien-work-academy-co-ltd-vien-goen-business-training-75390",
+     vi: "UEH ký thỏa thuận hợp tác ba bên với Work Academy và GOEN", en: "UEH signs a tripartite agreement with Work Academy and GOEN"}
+  - {date: "2025-10-31", unit: li, src: "UEH", named: true, url: "https://www.ueh.edu.vn/cuoc-song-ueh/tin-tuc/dau-an-hanh-trinh-chinh-phuc-nha-tuyen-dung-2025-noi-tai-nang-toa-sang-75169",
+     vi: "Chung kết Chinh phục Nhà tuyển dụng 2025: Thầy trao học bổng cho thí sinh", en: "Chinh phuc Nha tuyen dung 2025 final: presented scholarships to finalists"}
+  - {date: "2025-10-29", unit: li, src: "UEH", named: true, url: "https://ueh.edu.vn/en/news/27-10-1976-27-102025-ueh-s-49th-anniversary-from-a-legacy-of-knowledge-to-a-new-generation-continuing-the-mission-75152",
+     vi: "Kỷ niệm 49 năm UEH: công bố nhân sự quản lý 2025–2030, Thầy là Phó Viện trưởng", en: "UEH 49th anniversary: 2025–2030 appointments, named Vice Dean of the Institute"}
+  - {date: "2025-10-10", unit: sfl, src: "UEH", named: true, url: "https://www.ueh.edu.vn/tuyen-sinh/truong-kinh-te-luat-va-quan-ly-nha-nuoc-ueh-vui-mung-chao-don-tan-sinh-vien-khoa-51-75010",
+     vi: "CELG chào đón tân sinh viên K51: Thầy giới thiệu Khoa Ngoại ngữ", en: "CELG welcomes K51 freshmen: introduced the School of Foreign Languages"}
+  - {date: "2025-09-30", unit: sfl, src: "UEH", named: false, url: "https://ueh.edu.vn/cuoc-song-ueh/tin-tuc/lanh-dao-ueh-thao-luan-mo-rong-hop-tac-voi-sunway-university-va-ky-ket-mou-voi-inti-international-university-74898",
+     vi: "Đoàn UEH tại Malaysia: làm việc với Sunway, ký MOU với INTI, Study Tour sinh viên", en: "UEH in Malaysia: Sunway talks, MOU with INTI and a student study tour"}
+  # ---------- 2024 ----------
+  - {date: "2024-11-09", unit: sfl, src: "UEH", named: true, url: "https://www.ueh.edu.vn/cuoc-song-ueh/tin-tuc/tu-hao-ueh-da-nganh-va-ben-vung-ueh-engcontest-2024-ket-noi-cong-dong-sang-tac-tieng-anh-72911",
+     vi: "UEH EngContest 2024: Thầy nhận giải khuyến khích hạng mục Poster và Bài viết", en: "UEH EngContest 2024: encouragement prizes for a poster and an article"}
+  - {date: "2024-11-07", unit: sfl, src: "UEH", named: true, url: "https://www.ueh.edu.vn/en/news/workshop-recent-trends-in-language-education-and-applied-linguistics-72965",
+     vi: "Workshop Recent Trends in Language Education: Thầy báo cáo nghiên cứu về AR và kỹ năng nói tiếng Anh", en: "Workshop on recent trends in language education: research talk on AR and English speaking"}
+  - {date: "2024-07-29", unit: sfl, src: "UEH", named: false, url: "https://www.ueh.edu.vn/khoa-hoc/hoi-thao-quoc-te-viettesol-2024-giao-duc-tieng-anh-trong-thoi-dai-tri-tue-nhan-tao-72168",
+     vi: "Hội thảo quốc tế VietTESOL 2024 do UEH đăng cai", en: "VietTESOL 2024 international convention hosted by UEH"}
+  - {date: "2024-02-28", unit: sfl, src: "UEH", named: false, url: "https://ueh.edu.vn/cuoc-song-ueh/tin-tuc/chuong-trinh-giao-luu-van-hoa-voi-doan-sinh-vien-truong-dai-hoc-sripatum-thai-lan-71454",
+     vi: "Giao lưu văn hóa với đoàn sinh viên Đại học Sripatum (Thái Lan)", en: "Cultural exchange with Sripatum University students (Thailand)"}
+  # ---------- 2021–2022 ----------
+  - {date: "2022-10-25", unit: sfl, src: "UEH", named: false, url: "https://ueh.edu.vn/en/news/ueh-organizing-the-international-conference-on-applied-linguistics-and-language-education-icalle-2022-reconnecting-and-thriving-in-the-new-normal-59329",
+     vi: "Hội thảo quốc tế ICALLE 2022: Reconnecting and thriving in the new normal", en: "ICALLE 2022 international conference: Reconnecting and thriving in the new normal"}
+  - {date: "2021-11-26", unit: sfl, src: "UEH", named: false, url: "https://ueh.edu.vn/cuoc-song-ueh/tin-tuc/hoi-thao-truc-tuyen-quoc-te-2021-cong-nghe-va-giang-day-ngon-ngu-technologies-and-language-education-57898",
+     vi: "Hội thảo trực tuyến quốc tế Technologies and Language Education 2021", en: "Technologies and Language Education 2021 online international conference"}
+  - {date: "2021-04-27", unit: sfl, src: "UEH", named: false, url: "https://www.ueh.edu.vn/cuoc-song-ueh/tin-tuc/ueh-hop-tac-cung-pearson-anh-quoc-phat-trien-he-sinh-thai-day-va-hoc-tieng-anh-cho-sinh-vien-57047",
+     vi: "UEH hợp tác với Pearson phát triển hệ sinh thái dạy và học tiếng Anh", en: "UEH and Pearson partner on English teaching and learning"}

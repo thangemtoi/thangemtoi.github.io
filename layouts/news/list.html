@@ -1,0 +1,11 @@
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "css/uehnews.css" | relURL }}?v={{ now.Unix }}">
+<section class="band"><div class="wrap">
+ {{ partial "pagehead.html" . }}
+ {{- $pages := .Pages.ByDate.Reverse -}}
+ {{- if $pages }}
+ <div class="cards">{{ range $pages }}{{ partial "card.html" . }}{{ end }}</div>
+ {{- end }}
+ {{ partial "ueh-news.html" . }}
+</div></section>
+{{ end }}

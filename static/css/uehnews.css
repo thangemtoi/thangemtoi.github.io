@@ -1,0 +1,23 @@
+/* Bản tin UEH trên trang Tin tức (/news/) */
+.un{margin-top:clamp(28px,5vw,56px)}
+.un-h{font-size:clamp(24px,4.2vw,34px)}
+.un-lead{margin-top:10px;color:var(--soft);max-width:760px}
+.un-f{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.un-f button{font:inherit;font-weight:700;font-size:14px;padding:7px 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.un-f button b{font-weight:800;opacity:.7;margin-left:2px}
+.un-f button.on{background:var(--co);border-color:var(--co);color:#fff}
+.un-y{margin-top:26px}
+.un-yh{font-size:22px;padding-bottom:6px;border-bottom:3px solid var(--sun);width:max-content}
+.un-list{list-style:none;margin:10px 0 0;padding:0}
+.un-i{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.un-i time{font-weight:800;color:var(--soft);font-variant-numeric:tabular-nums;padding-top:1px}
+.un-t{font-weight:700;text-decoration:none;line-height:1.4}
+.un-t:hover{text-decoration:underline}
+.un-m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px;font-size:13px;color:var(--soft)}
+.un-tag{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px}
+.un-tag.n{background:var(--sun);color:#1d1a05}
+.un-tag.li{background:var(--tq);color:#06201e}
+.un-tag.sfl{background:var(--pk);color:#2a0612}
+.un-src{color:var(--soft)}
+@media(max-width:520px){.un-i{grid-template-columns:1fr;gap:2px}}
+.un-home .un-i{grid-template-columns:96px minmax(0,1fr)}.un-home{margin-top:0}
