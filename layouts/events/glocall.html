@@ -1,0 +1,87 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+{{- $s := hugo.Data.glocall_sponsor -}}
+<link rel="stylesheet" href="{{ "css/glocall.css" | relURL }}?v={{ now.Unix }}">
+<section class="band gc-hero"><div class="wrap">
+ <a class="crumb gc-crumb" href="{{ with .Parent }}{{ .RelPermalink }}{{ end }}">← <span class="v">Sự kiện</span><span class="e">Events</span></a>
+ <p class="gc-kicker">GLoCALL 2027 · go global, go local</p>
+ <h1>{{ partial "bi.html" (dict "v" .Title "e" $p.title_en) }}</h1>
+ <p class="gc-theme"><span class="v">Công nghệ mới trong CALL: Đổi mới, chuyển đổi và thế hệ người học tiếp theo</span><span class="e">Emerging Technologies in CALL: Innovation, Transformation, and the Next Generation of Learners</span></p>
+ <ul class="gc-facts">
+  <li><b>29–31/7/2027</b><span class="v">Ngày diễn ra</span><span class="e">Conference dates</span></li>
+  <li><b>UEH</b><span class="v">TP. Hồ Chí Minh, Việt Nam</span><span class="e">Ho Chi Minh City, Vietnam</span></li>
+  <li><b>300–500</b><span class="v">đại biểu dự kiến</span><span class="e">expected participants</span></li>
+  <li><b>PacCALL</b><span class="v">chuỗi hội nghị từ 2009</span><span class="e">conference series since 2009</span></li>
+ </ul>
+ <div class="gc-cta">
+  {{ if $s.open }}<a class="gc-btn gc-sun" href="#tai-tro"><span class="v">Kêu gọi tài trợ</span><span class="e">Call for sponsors</span></a>{{ end }}
+  {{ with $p.link }}<a class="gc-btn gc-ghost" href="{{ . }}" target="_blank" rel="noopener"><span class="v">Website PacCALL ↗</span><span class="e">PacCALL website ↗</span></a>{{ end }}
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap gc-two">
+ <div>
+  <h2><span class="v">Về hội nghị</span><span class="e">About the conference</span></h2>
+  <p class="lead">{{ partial "bi.html" (dict "v" $p.lead "e" $p.lead_en) }}</p>
+  <p class="gc-p"><span class="v">GLoCALL được tổ chức thường xuyên ở nhiều quốc gia từ năm 2009, là diễn đàn để giới nghiên cứu, giảng viên và chuyên gia công nghệ giáo dục chia sẻ kết quả nghiên cứu, cách dạy mới và xu hướng công nghệ trong học ngôn ngữ có máy tính hỗ trợ.</span><span class="e">Held regularly in different countries since 2009, GLoCALL brings researchers, educators and educational technology professionals together to share research, new teaching practice and emerging technology in computer-assisted language learning.</span></p>
+ </div>
+ <aside class="gc-dates">
+  <h3><span class="v">Mốc thời gian</span><span class="e">Important dates</span></h3>
+  <ol>
+   <li class="done"><b>30/11/2026</b><span class="v">Hạn nộp tóm tắt (đã đóng)</span><span class="e">Abstract submission deadline (closed)</span></li>
+   <li><b>1–15/3/2027</b><span class="v">Thông báo kết quả tóm tắt</span><span class="e">Notification of abstract acceptance</span></li>
+   <li><b>2/4/2027</b><span class="v">Hạn đăng ký của tất cả báo cáo viên</span><span class="e">Registration deadline for all presenters</span></li>
+   <li><b>1/6/2027</b><span class="v">Công bố chương trình sơ bộ</span><span class="e">Preliminary programme released</span></li>
+   <li><b>29–31/7/2027</b><span class="v">Hội nghị tại UEH</span><span class="e">Conference at UEH</span></li>
+  </ol>
+ </aside>
+</div></section>
+
+{{ if $s.open }}
+<section class="band gc-sp" id="tai-tro"><div class="wrap">
+ <p class="gc-kicker gc-kpk"><span class="v">Dành cho doanh nghiệp, tổ chức</span><span class="e">For companies and organisations</span></p>
+ <h2><span class="v">Kêu gọi tài trợ GLoCALL 2027</span><span class="e">Call for sponsors: GLoCALL 2027</span></h2>
+ <p class="lead"><span class="v">Ban tổ chức GLoCALL 2027, cùng PacCALL và UEH, trân trọng mời quý đơn vị đồng hành với hội nghị. Sự hỗ trợ của quý đơn vị giúp kết nối học giả, giảng viên, nhà nghiên cứu, nhà hoạch định chính sách và doanh nghiệp quanh câu hỏi công nghệ mới đang thay đổi việc dạy và học ngôn ngữ ra sao.</span><span class="e">The GLoCALL 2027 Organising Committee, with PacCALL and UEH, invites your organisation to sponsor and partner with the conference. Your support brings scholars, educators, researchers, policy makers and industry together to explore how emerging technologies are transforming language teaching and learning.</span></p>
+
+ <h3 class="gc-h3"><span class="v">Quyền lợi nhà tài trợ</span><span class="e">Key benefits for sponsors</span></h3>
+ <div class="gc-ben">
+  {{ range $i, $b := $s.benefits }}
+  <div class="gc-b"><b class="gc-n">{{ printf "%02d" (add $i 1) }}</b><h4>{{ partial "bi.html" (dict "v" $b.vi "e" $b.en) }}</h4><p>{{ partial "bi.html" (dict "v" $b.dvi "e" $b.den) }}</p></div>
+  {{ end }}
+ </div>
+
+ <div class="gc-thead"><h3 class="gc-h3"><span class="v">Các hạng tài trợ</span><span class="e">Sponsorship levels</span></h3><span class="gc-unit">{{ partial "bi.html" (dict "v" $s.unit_vi "e" $s.unit_en) }}</span></div>
+ <div class="gc-tiers">
+  {{ range $s.tiers }}
+  <article class="gc-t gc-{{ .key }}">
+   <header><span class="gc-tn">{{ partial "bi.html" (dict "v" .vi "e" .en) }}</span><b class="gc-amt">{{ .amount }}</b><small><span class="v">triệu đồng</span><span class="e">million VND</span></small></header>
+   <ul>{{ range .items }}<li>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</li>{{ end }}</ul>
+  </article>
+  {{ end }}
+ </div>
+ <p class="gc-policy"><strong><span class="v">Quy định cơ cấu tài trợ.</span><span class="e">Sponsorship composition policy.</span></strong> {{ partial "bimd.html" (dict "v" $s.policy_vi "e" $s.policy_en) }}</p>
+
+ <div class="gc-contact">
+  <div class="gc-cbox">
+   <h3><span class="v">Liên hệ tài trợ</span><span class="e">Contact for sponsorship</span></h3>
+   {{ with $s.contact }}
+   <p class="gc-cname">{{ partial "bi.html" (dict "v" .name_vi "e" .name_en) }}</p>
+   <p class="gc-crole">{{ partial "bi.html" (dict "v" .role_vi "e" .role_en) }}</p>
+   <div class="gc-cbtns">
+    <a class="gc-btn gc-sun" href="mailto:{{ .email }}?subject=GLoCALL%202027%20Sponsorship"><span class="v">Gửi email đăng ký tài trợ</span><span class="e">Email us about sponsorship</span></a>
+    <a class="gc-btn gc-line" href="tel:{{ .phone }}">{{ .phone_display }}</a>
+   </div>
+   <p class="gc-cmail">{{ .email }}</p>
+   {{ end }}
+   <p class="gc-cnote"><span class="v">Ban tổ chức sẵn sàng gửi hồ sơ tài trợ chi tiết hoặc hẹn một buổi trao đổi trực tuyến ngắn.</span><span class="e">We are happy to send the full sponsorship pack or arrange a short online meeting.</span></p>
+  </div>
+  {{ with $s.poster }}
+  <a class="gc-poster" href="{{ partial "u.html" . }}" target="_blank" rel="noopener">
+   <img src="{{ partial "u.html" . }}" alt="GLoCALL 2027 Call for Sponsors" loading="lazy" width="1024" height="1536">
+   <span><span class="v">Xem / tải poster kêu gọi tài trợ</span><span class="e">View / download the sponsorship poster</span></span>
+  </a>
+  {{ end }}
+ </div>
+</div></section>
+{{ end }}
+{{ end }}

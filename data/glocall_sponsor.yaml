@@ -1,0 +1,110 @@
+# Thông tin kêu gọi tài trợ GLoCALL 2027 (theo thư mời tài trợ của Ban tổ chức, 31/10/2026).
+# Sửa nội dung ở đây; trang /events/glocall-2027/ và khung trên trang Sự kiện tự cập nhật.
+# Tắt khung kêu gọi tài trợ: đặt open: false
+open: true
+unit_vi: "Đơn vị: triệu đồng"
+unit_en: "Unit: million VND"
+poster: images/glocall-2027-call-for-sponsors.jpg
+contact:
+  name_vi: TS. Hồ Minh Thắng
+  name_en: Dr Ho Minh Thang
+  role_vi: Ban tổ chức GLoCALL 2027, UEH
+  role_en: GLoCALL 2027 Organising Committee, UEH
+  email: thangemtoi@ueh.edu.vn
+  phone: "+84935175984"
+  phone_display: "+84 935 175 984"
+
+benefits:
+  - vi: Quảng bá thương hiệu trên website UEH và PacCALL
+    en: Brand visibility on the UEH and PacCALL websites
+    dvi: Logo xuất hiện trên website UEH và PacCALL từ khi ký thỏa thuận tài trợ.
+    den: Your logo appears on the UEH and PacCALL websites from the signing of the sponsorship agreement.
+  - vi: Gian trưng bày tại hội nghị
+    en: Exhibition booth at the conference
+    dvi: Giới thiệu sản phẩm, dịch vụ tới đại biểu quốc tế.
+    den: Showcase your products and services to an international audience.
+  - vi: Tổ chức workshop tại UEH (trước hội nghị)
+    en: Workshops at UEH (pre-conference)
+    dvi: Tối đa 3 workshop, tùy hạng tài trợ.
+    den: Up to 3 workshops, depending on sponsorship level.
+  - vi: Trình bày, trình diễn công nghệ
+    en: Presentations and technology showcase
+    dvi: Khung giờ trình bày hoặc trình diễn công nghệ dành riêng.
+    den: Dedicated presentation slots or technology demonstrations.
+  - vi: Ngày hội việc làm tại UEH
+    en: Career Day at UEH
+    dvi: "Đồng tổ chức Career Day: tuyển dụng, kết nối, thu hút nhân tài."
+    den: Co-organise a Career Day for recruitment, networking and talent engagement.
+  - vi: Ưu tiên tại các hội nghị quốc tế sau
+    en: Priority for future international conferences
+    dvi: Được ưu tiên xem xét hợp tác tại các sự kiện quốc tế sau này của UEH và PacCALL.
+    den: Priority consideration for collaboration at future UEH and PacCALL international events.
+  - vi: Góp phần vào giáo dục bền vững bằng công nghệ
+    en: Sustainable education through technology
+    dvi: Hỗ trợ đổi mới, chuyển đổi số và phát triển bền vững trong giáo dục ngôn ngữ.
+    den: Support innovation, digital transformation and sustainable development in language education.
+  - vi: Kết nối với 300–500 đại biểu
+    en: Networking with 300–500 participants
+    dvi: Gặp gỡ giảng viên, nhà nghiên cứu, nhà hoạch định chính sách và đối tác EdTech trong nước và quốc tế.
+    den: Meet local and international educators, researchers, policy makers and EdTech partners.
+
+tiers:
+  - key: platinum
+    vi: Bạch kim
+    en: Platinum
+    amount: "≥ 200"
+    items:
+      - {vi: "Tối đa 3 workshop tại UEH (trước hội nghị)", en: "Up to 3 workshops at UEH (pre-conference)"}
+      - {vi: "Gian trưng bày miễn phí tại hội nghị", en: "Free booth at the conference"}
+      - {vi: "Cơ hội trình bày, trình diễn", en: "Presentation and showcase opportunities"}
+      - {vi: "Đồng tổ chức Career Day", en: "Career Day co-organisation"}
+      - {vi: "Quảng bá thương hiệu toàn diện và quyền lợi ưu tiên", en: "Full branding and priority benefits"}
+  - key: diamond
+    vi: Kim cương
+    en: Diamond
+    amount: "100 – < 200"
+    items:
+      - {vi: "Tối đa 2 workshop tại UEH (trước hội nghị)", en: "Up to 2 workshops at UEH (pre-conference)"}
+      - {vi: "Gian trưng bày miễn phí tại hội nghị", en: "Free booth at the conference"}
+      - {vi: "Cơ hội trình bày, trình diễn", en: "Presentation and showcase opportunities"}
+      - {vi: "Hợp tác tổ chức Career Day", en: "Career Day collaboration"}
+      - {vi: "Quảng bá thương hiệu rộng rãi và các quyền lợi chính", en: "Extensive branding and key benefits"}
+  - key: gold
+    vi: Vàng
+    en: Gold
+    amount: "50 – < 100"
+    items:
+      - {vi: "1 workshop tại UEH (trước hội nghị)", en: "1 workshop at UEH (pre-conference)"}
+      - {vi: "Gian trưng bày miễn phí tại hội nghị", en: "Free booth at the conference"}
+      - {vi: "Cơ hội trình bày, trình diễn", en: "Presentation and showcase opportunities"}
+      - {vi: "Hợp tác tổ chức Career Day", en: "Career Day collaboration"}
+      - {vi: "Quảng bá thương hiệu nổi bật và quyền lợi đi kèm", en: "Strong branding and benefits"}
+  - key: silver
+    vi: Bạc
+    en: Silver
+    amount: "30 – < 50"
+    items:
+      - {vi: "Workshop (tùy chọn, cần Ban tổ chức duyệt)", en: "Workshop (optional, subject to approval)"}
+      - {vi: "Gian trưng bày (tùy chọn): 5.000.000 đồng, chỉ trong ngày hội nghị", en: "Booth (optional): 5,000,000 VND, conference only"}
+      - {vi: "Cơ hội trình bày (tùy thời lượng còn trống)", en: "Presentation opportunity (subject to availability)"}
+      - {vi: "Một số quyền lợi quảng bá chọn lọc", en: "Selected branding and benefits"}
+  - key: bronze
+    vi: Đồng
+    en: Bronze
+    amount: "20 – < 30"
+    items:
+      - {vi: "Workshop (tùy chọn, cần Ban tổ chức duyệt)", en: "Workshop (optional, subject to approval)"}
+      - {vi: "Gian trưng bày (tùy chọn): 5.000.000 đồng, chỉ trong ngày hội nghị", en: "Booth (optional): 5,000,000 VND, conference only"}
+      - {vi: "Một số quyền lợi quảng bá chọn lọc", en: "Selected branding and benefits"}
+  - key: partner
+    vi: Đối tác đồng hành
+    en: Supporting partner
+    amount: "10 – < 20"
+    items:
+      - {vi: "Không bao gồm workshop", en: "Workshop not included"}
+      - {vi: "Gian trưng bày (tùy chọn): 5.000.000 đồng, chỉ trong ngày hội nghị", en: "Booth (optional): 5,000,000 VND, conference only"}
+      - {vi: "Logo trên website, ấn phẩm và bảng hiệu", en: "Logo on website, materials and signage"}
+      - {vi: "Cơ hội kết nối", en: "Networking opportunities"}
+
+policy_vi: "Với mỗi gói tài trợ, phần tiền mặt chiếm **ít nhất 70%** tổng giá trị; phần hiện vật **không quá 30%**, cần có chứng từ định giá và được Ban tổ chức GLoCALL 2027 chấp thuận. Ban tổ chức sẵn sàng thiết kế gói riêng theo mục tiêu và ngân sách của đơn vị."
+policy_en: "For each package, cash must make up **at least 70%** of the total value; in-kind contributions **may not exceed 30%**, must be supported by valuation documents and approved by the GLoCALL 2027 Organising Committee. Customised packages are welcome to fit your goals and budget."

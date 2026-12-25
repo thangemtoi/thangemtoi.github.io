@@ -1,0 +1,13 @@
+{{- /* Khung kêu gọi tài trợ GLoCALL 2027 trên trang Sự kiện. Tắt: data/glocall_sponsor.yaml -> open: false */ -}}
+{{- $s := hugo.Data.glocall_sponsor -}}
+{{- with site.GetPage "/events/glocall-2027" -}}{{- if $s.open -}}
+<link rel="stylesheet" href="{{ "css/glocall.css" | relURL }}?v={{ now.Unix }}">
+<a class="gc-banner" href="{{ .RelPermalink }}#tai-tro">
+ <span class="gc-bl">
+  <span class="gc-bk"><span class="v">Kêu gọi tài trợ</span><span class="e">Call for sponsors</span></span>
+  <strong>GLoCALL 2027 · 29–31/7/2027 · UEH</strong>
+  <span class="gc-bt"><span class="v">6 hạng tài trợ từ 10 triệu đồng: quảng bá thương hiệu, gian trưng bày, workshop trước hội nghị, Career Day, kết nối với 300–500 đại biểu.</span><span class="e">Six sponsorship levels from 10 million VND: brand visibility, exhibition booth, pre-conference workshops, Career Day and networking with 300–500 participants.</span></span>
+ </span>
+ <span class="gc-bgo"><span class="v">Xem gói tài trợ</span><span class="e">See packages</span> →</span>
+</a>
+{{- end -}}{{- end -}}

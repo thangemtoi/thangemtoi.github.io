@@ -1,6 +1,7 @@
 {{ define "main" }}
 <section class="band"><div class="wrap">
  {{ partial "pagehead.html" . }}
+ {{ partial "sponsor-call.html" . }}
  {{- $up := slice -}}{{- $past := slice -}}
  {{- range .Pages }}{{ if or .Date.IsZero (ge .Date (now.AddDate 0 0 -1)) }}{{ $up = $up | append . }}{{ else }}{{ $past = $past | append . }}{{ end }}{{ end -}}
  <h2 class="year"><span class="v">Sắp diễn ra</span><span class="e">Coming up</span></h2>
