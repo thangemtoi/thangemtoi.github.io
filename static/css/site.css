@@ -128,9 +128,9 @@ footer{background:var(--co2);color:#c9ccf5;font-size:14px;text-align:center;padd
 @media(max-width:420px){.chip{font-size:15px;padding:10px;min-height:70px}.chip small{font-size:12px}}
 
 /* ===== Additions for the Hugo version ===== */
-.nav{display:flex;align-items:center;gap:6px;margin-left:auto}
-.nav a{color:var(--nc,#fff);text-decoration:none;font-weight:700;font-size:14.5px;padding:7px 10px;border-radius:10px;white-space:nowrap;border-bottom:3px solid transparent}
-.nav a:hover,.nav a[aria-current=page]{background:rgba(255,255,255,.12);border-bottom-color:var(--nc,#fff)}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{color:var(--nc,#fff);text-decoration:none;font-weight:700;font-size:13.5px;line-height:1.2;padding:6px 9px;border-radius:999px;white-space:nowrap;background:color-mix(in srgb,var(--nc,#fff) 14%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--nc,#fff) 45%,transparent)}
+.nav a:hover,.nav a:focus-visible,.nav a[aria-current=page]{background:var(--nc,#fff);color:#141733;box-shadow:none}
 .menu{display:none;position:relative}
 .menu summary{list-style:none;cursor:pointer;color:#fff;font-weight:700;padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.14);min-height:40px;display:flex;align-items:center}
 .menu summary::-webkit-details-marker{display:none}
@@ -138,7 +138,7 @@ footer{background:var(--co2);color:#c9ccf5;font-size:14px;text-align:center;padd
 .mlist{display:none;flex-direction:column;position:absolute;right:0;top:48px;background:var(--co2);border-radius:16px;padding:8px;min-width:220px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .mlist a{color:var(--nc,#fff);text-decoration:none;font-weight:700;padding:12px 14px;border-radius:10px}
 .mlist a:hover{background:rgba(255,255,255,.14)}
-@media(max-width:1180px){.nav{display:none}.menu{display:block;margin-left:auto}}
+@media(max-width:1380px){.nav{display:none}.menu{display:block;margin-left:auto}}
 
 .more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:800;text-decoration:none;border-bottom:3px solid currentColor;padding-bottom:2px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:24px}
@@ -347,9 +347,9 @@ a.card:hover{border-color:var(--co)}
 .pchip.mou{border-color:currentColor;font-weight:600}
 .pchip b{font-size:10.5px;letter-spacing:.04em;padding:1px 6px;border-radius:999px;background:var(--sun);color:#1d1a05}
 
-/* Màu riêng cho từng nhóm mục trên thanh menu: Giới thiệu/Liên hệ trắng, Giảng dạy-Học liệu vàng, Hành trình-Lịch xanh ngọc, Hợp tác hồng, Coaching cam, Nghiên cứu tím nhạt, Tin-Sự kiện-Tài liệu xanh trời */
-.n0{--nc:#ffffff}.n1{--nc:#ffd23f}.n2{--nc:#5ef0e2}.n3{--nc:#ff8fb1}.n4{--nc:#ffb26b}.n5{--nc:#c9c4ff}.n6{--nc:#9fd8ff}
-.mlist a.n0,.mlist a.n1,.mlist a.n2,.mlist a.n3,.mlist a.n4,.mlist a.n5,.mlist a.n6{border-left:5px solid var(--nc)}
+/* Mỗi mục menu một màu riêng (12 màu trải đều vòng màu, đều sáng để đọc rõ trên nền xanh đậm) */
+.m1{--nc:#ffffff}.m2{--nc:#ffe066}.m3{--nc:#ffb366}.m4{--nc:#ff9a8f}.m5{--nc:#ff8fc8}.m6{--nc:#e7a3ff}.m7{--nc:#b8adff}.m8{--nc:#8fd0ff}.m9{--nc:#6ff0e0}.m10{--nc:#8ff59b}.m11{--nc:#d6f774}.m12{--nc:#ffd6a8}
+.mlist a[class^="m"]{border-left:5px solid var(--nc)}
 
 /* Lịch 2027: dòng thời gian ngang theo nhóm (cá nhân, UEH, công khai) */
 .tl-hint{color:var(--soft);font-size:14px;margin-top:6px}
