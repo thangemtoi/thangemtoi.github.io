@@ -1,4 +1,29 @@
 {
- "known": [],
- "orcid_count": 0
+ "known": [
+  "10.1007/978-981-97-7703-7_5",
+  "a quantitative research on students satisfaction with blended learning in the covid 19 pandemic situation",
+  "apply the theory of learning by teaching in teaching vocabulary a case study at ho chi minh city national university university of technology",
+  "augmented reality technology and its role in developing speaking skills among vietnamese efl students in english for tourism and hospitality",
+  "beyond attitude rethinking the theory of planned behavior in digital detox tourism among generation z",
+  "chatgpt assisted feedback and the development of lexical resources in efl argumentative writing students perceptions and motivation",
+  "cognitive processing challenges in l2 listening a case study of vietnamese second degree english majored students",
+  "continuing professional development for call teacher trainers in vietnam a gap between policy and practice",
+  "designing for engagement the motivational impact of aesthetic learning spaces in vietnamese efl classrooms",
+  "english learning mobile apps for business students a case study from vietnam",
+  "enhancing vietnamese efl students speaking skills through augmented reality a mixed method study in english for tourism and hospitality",
+  "motivating vietnamese efl college students by using this is me framework in the directed motivational currents theory",
+  "students demand and preference for native english speaking teachers in english learning at the university of economics ho chi minh city",
+  "supporting student engagement with technology findings from a study of an online personal learning environment for extensive listening",
+  "technology mediated instructional differentiation in call a multiple case study"
+ ],
+ "orcid_count": 15,
+ "checked": "25/12/2026",
+ "checked_iso": "2026-12-25",
+ "openalex": {
+  "cited_by": 0,
+  "works": 1,
+  "h_index": 0,
+  "i10_index": 0,
+  "date": "25/12/2026"
+ }
 }
