@@ -8,7 +8,8 @@
   "where_en": "UEH",
   "c": "gd",
   "status": "xn",
-  "auto": true
+  "auto": true,
+  "lane": "ueh"
  },
  {
   "start": "2027-03-23",
@@ -19,7 +20,8 @@
   "where_en": "UEH",
   "c": "gd",
   "status": "xn",
-  "auto": true
+  "auto": true,
+  "lane": "ueh"
  },
  {
   "start": "2027-03-26",
@@ -30,7 +32,8 @@
   "where_en": "UEH",
   "c": "gd",
   "status": "xn",
-  "auto": true
+  "auto": true,
+  "lane": "ueh"
  },
  {
   "start": "2027-04-25",
@@ -41,7 +44,8 @@
   "where_en": "UEH",
   "c": "gd",
   "status": "xn",
-  "auto": true
+  "auto": true,
+  "lane": "ueh"
  },
  {
   "start": "2027-07-29",
@@ -52,6 +56,7 @@
   "where_en": "UEH, TP. Hồ Chí Minh",
   "c": "nc",
   "status": "xn",
-  "auto": true
+  "auto": true,
+  "lane": "cc"
  }
 ]

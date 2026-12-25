@@ -127,3 +127,22 @@
     },3600); }, 900*k+1500);
   });
 })();
+
+/* Dòng thời gian 2027: vạch "hôm nay" và tô trạng thái từng thanh */
+(function(){
+  var g=document.querySelector('.tl-grid'); if(!g) return;
+  var y=+g.dataset.y, n=+g.dataset.n;
+  function d(s,end){ return new Date((s.length<=10? s+(end?"T23:59:59":"T00:00:00") : s+":00")+"+07:00"); }
+  function run(){
+    var now=new Date(), t=g.querySelector('.tl-today'), y0=d(y+"-01-01",false), y1=d(y+"-12-31",true);
+    if(now>=y0&&now<=y1){ var p=(now-y0)/(y1-y0)*100; t.hidden=false; t.style.left="calc((100% - var(--lw)) * "+(p/100)+")"; } else t.hidden=true;
+    [].forEach.call(g.querySelectorAll('.tb'),function(b){
+      var s=d(b.dataset.s,false), e=d(b.dataset.e,b.dataset.e.length<=10);
+      b.classList.toggle('is-done',now>e); b.classList.toggle('is-now',now>=s&&now<=e);
+    });
+  }
+  run(); setInterval(run,60000);
+  /* Trên điện thoại, cuộn sẵn tới tháng hiện tại */
+  var sc=g.parentNode, now=new Date();
+  if(now.getFullYear()===y && sc.scrollWidth>sc.clientWidth){ sc.scrollLeft=Math.max(0,(g.scrollWidth-128)*(now.getMonth()/12)-40); }
+})();

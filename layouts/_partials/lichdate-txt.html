@@ -1,0 +1,1 @@
+{{- $s := time (substr .start 0 10) -}}{{- $e := time (substr .end 0 10) -}}{{ if eq $s $e }}{{ $s.Format "02/01/2006" }}{{ else }}{{ $s.Format "02/01" }}–{{ $e.Format "02/01/2006" }}{{ end }}

@@ -2,6 +2,7 @@
 """Đọc lịch Google (địa chỉ iCal bí mật lưu trong biến môi trường LICH_ICS_URL)
 và ghi các sự kiện ra data/lich_ics.json để website hiển thị.
 Quy ước tiêu đề song ngữ: "Tiêu đề tiếng Việt | English title".
+Đặt [UEH], [Cá nhân] hoặc [Công khai] ở đầu tiêu đề để chọn hàng trên dòng thời gian.
 Sự kiện có tiêu đề bắt đầu bằng [riêng] hoặc đặt chế độ Riêng tư sẽ bị bỏ qua.
 Chỉ dùng thư viện chuẩn của Python."""
 import json, os, re, sys, urllib.request
@@ -74,6 +75,21 @@ def category(title):
         return "ct"
     return "lich"
 
+LANE_TAGS = {"ueh": "ueh", "cá nhân": "cn", "ca nhan": "cn", "cn": "cn", "personal": "cn",
+             "công khai": "cc", "cong khai": "cc", "public": "cc"}
+
+def lane(title, cat):
+    """Hàng trên dòng thời gian: cn = cá nhân, ueh = công việc ở UEH, cc = sự kiện công khai.
+    Đặt [UEH], [Cá nhân] hoặc [Công khai] ở đầu tiêu đề để chọn hàng; nếu không, đoán theo nhóm."""
+    m = re.match(r"\s*\[([^\]]+)\]\s*", title)
+    if m and m.group(1).strip().lower() in LANE_TAGS:
+        return LANE_TAGS[m.group(1).strip().lower()], title[m.end():]
+    if cat == "nc":
+        return "cc", title
+    if cat in ("gd", "hq") or re.search(r"\bueh\b", title.lower()):
+        return "ueh", title
+    return "cn", title
+
 def iso(v):
     return v.isoformat() if isinstance(v, date) and not isinstance(v, datetime) else v.strftime("%Y-%m-%dT%H:%M")
 
@@ -105,15 +121,16 @@ def main():
         allday = not isinstance(s, datetime)
         if allday and e > s:
             e = e - timedelta(days=1)  # iCal: ngày kết thúc là ngày kế tiếp
-        vi, _, en = title.partition("|")
         cat = category(title)
+        ln, title = lane(title, cat)
+        vi, _, en = title.partition("|")
         where = unesc(ev.get("LOCATION", ("", ""))[1])
         for a, b in expand(ev, s, e):
             ad = a.date() if isinstance(a, datetime) else a
             if not (lo <= ad < hi):
                 continue
             out.append({"start": iso(a), "end": iso(b), "vi": vi.strip(), "en": (en.strip() or vi.strip()),
-                        "where": where, "where_en": where, "c": cat, "status": "xn", "auto": True})
+                        "where": where, "where_en": where, "c": cat, "lane": ln, "status": "xn", "auto": True})
     out.sort(key=lambda x: x["start"])
     new = json.dumps(out, ensure_ascii=False, indent=1)
     old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""

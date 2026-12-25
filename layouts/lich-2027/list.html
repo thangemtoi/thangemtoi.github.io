@@ -16,6 +16,44 @@
  </div>
  <p class="lich-upd"><span class="v">Cập nhật lần cuối lúc {{ now.Format "15:04, 02/01/2006" }} (giờ Việt Nam)</span><span class="e">Last updated at {{ now.Format "15:04, 02 Jan 2006" }} (Vietnam time)</span></p>
  <div class="legend"><span class="st st-now"><span class="v">Đang diễn ra</span><span class="e">Happening now</span></span><span class="st st-soon"><span class="v">Sắp diễn ra</span><span class="e">Coming up</span></span><span class="st st-done"><span class="v">Đã diễn ra</span><span class="e">Done</span></span></div>
+ {{- /* Dòng thời gian ngang: mỗi hàng một nhóm (cá nhân, UEH, công khai), thanh đặt theo ngày trong năm */ -}}
+ {{- $y := $d.year -}}
+ {{- $ndays := (time (printf "%d-12-31" $y)).YearDay -}}
+ {{- $lanes := slice (dict "id" "cn" "v" "Cá nhân" "e" "Personal" "k" "pk") (dict "id" "ueh" "v" "UEH" "e" "UEH" "k" "co") (dict "id" "cc" "v" "Sự kiện công khai" "e" "Public events" "k" "tq") -}}
+ <h2 class="year lm"><span class="v">Dòng thời gian năm {{ $y }}</span><span class="e">{{ $y }} at a glance</span></h2>
+ <p class="tl-hint"><span class="v">Mỗi hàng một nhóm việc. Chạm vào một mục để xem chi tiết bên dưới. Trên điện thoại, vuốt ngang để xem cả năm.</span><span class="e">One row per kind of work. Tap an item for details below. On a phone, swipe sideways to see the whole year.</span></p>
+ <div class="tl-scroll" tabindex="0" aria-label="Dòng thời gian {{ $y }} / {{ $y }} timeline">
+ <div class="tl-grid" data-y="{{ $y }}" data-n="{{ $ndays }}">
+  <div class="tl-corner"></div>
+  <div class="tl-months">
+  {{- range $i, $m := $mv }}{{ $ms := time (printf "%d-%02d-01" $y (add $i 1)) }}<span style="left:{{ div (mul (sub $ms.YearDay 1) 100.0) $ndays }}%"><span class="v">Th{{ add $i 1 }}</span><span class="e">{{ $ms.Format "Jan" }}</span></span>{{ end }}
+  </div>
+  {{- range $lanes }}{{ $ln := . }}
+  {{- $evs := slice -}}{{- range $all }}{{ $l := .lane | default (cond (eq .c "nc") "cc" (cond (or (eq .c "gd") (eq .c "hq")) "ueh" "cn")) }}{{ if eq $l $ln.id }}{{ $evs = $evs | append . }}{{ end }}{{ end -}}
+  {{- $rows := slice -}}{{- $bars := slice -}}
+  {{- range $evs }}
+   {{- $st := time (substr .start 0 10) -}}{{- $en := time (substr .end 0 10) -}}
+   {{- $sd := $st.YearDay -}}{{- $ed := cond (gt $en.Year $y) $ndays $en.YearDay -}}
+   {{- $dur := add (sub $ed $sd) 1 -}}{{- $occ := add $sd (cond (lt $dur 50) 50 $dur) -}}
+   {{- $row := -1 -}}{{- range $i, $r := $rows }}{{ if and (lt $row 0) (lt $r $sd) }}{{ $row = $i }}{{ end }}{{ end -}}
+   {{- if lt $row 0 }}{{ $row = len $rows }}{{ $rows = $rows | append $occ }}{{ else }}{{ $nr := slice }}{{ range $i, $r := $rows }}{{ $nr = $nr | append (cond (eq $i $row) $occ $r) }}{{ end }}{{ $rows = $nr }}{{ end -}}
+   {{- $bars = $bars | append (dict "ev" . "row" $row "l" (div (mul (sub $sd 1) 100.0) $ndays) "w" (div (mul $dur 100.0) $ndays) "short" (lt $dur 50)) -}}
+  {{- end }}
+  <div class="tl-lab tl-{{ $ln.id }}"><strong>{{ partial "bi.html" $ln }}</strong><small>{{ len $evs }}</small></div>
+  <div class="tl-track" style="--rows:{{ cond (gt (len $rows) 0) (len $rows) 1 }}">
+   {{- range $bars }}{{ $ev := .ev }}{{ $c := index $cats ($ev.c | default "lich") }}
+   <a class="tb {{ $c.k }}{{ if .short }} short{{ end }}" href="#ev-{{ substr (md5 (print $ev.start $ev.vi)) 0 8 }}" data-s="{{ $ev.start }}" data-e="{{ $ev.end }}" style="left:{{ .l }}%;{{ if not .short }}width:{{ .w }}%;{{ end }}top:calc({{ .row }} * var(--rh))" title="{{ $ev.vi }} · {{ partial "lichdate-txt.html" $ev }}"><i style="{{ if .short }}width:max({{ .w }}%,8px){{ end }}"></i><span>{{ partial "bi.html" (dict "v" $ev.vi "e" $ev.en) }}</span></a>
+   {{- else }}
+   <p class="tl-empty"><span class="v">Chưa có mục công khai</span><span class="e">No public items yet</span></p>
+   {{- end }}
+  </div>
+  {{- end }}
+  <div class="tl-lines" aria-hidden="true">{{ range $i, $m := $mv }}{{ if gt $i 0 }}{{ $ms := time (printf "%d-%02d-01" $y (add $i 1)) }}<b style="left:{{ div (mul (sub $ms.YearDay 1) 100.0) $ndays }}%"></b>{{ end }}{{ end }}</div>
+  <div class="tl-today" hidden></div>
+ </div>
+ </div>
+ <div class="legend tl-leg">{{ range $k, $c := $cats }}{{ if ne $k "lich" }}<span class="tag {{ $c.k }}">{{ partial "bi.html" $c }}</span>{{ end }}{{ end }}</div>
+ <h2 class="year lm"><span class="v">Chi tiết theo tháng</span><span class="e">Month by month</span></h2>
  {{- range $i, $m := $mv }}
   {{- $mm := printf "%d-%02d" $d.year (add $i 1) -}}
   {{- $evs := slice -}}{{- range $all }}{{ if eq (substr .start 0 7) $mm }}{{ $evs = $evs | append . }}{{ end }}{{ end -}}
@@ -23,7 +61,7 @@
   <h2 class="year lm"><span class="v">{{ $m }}</span><span class="e">{{ index $me $i }}</span></h2>
   <ul class="lich">
   {{- range . }}{{ $ev := . }}{{ $c := index $cats (.c | default "lich") }}
-   <li class="le" data-s="{{ .start }}" data-e="{{ .end }}">
+   <li class="le" id="ev-{{ substr (md5 (print .start .vi)) 0 8 }}" data-s="{{ .start }}" data-e="{{ .end }}">
     <span class="ld">{{ partial "lichdate.html" . }}</span>
     <span class="lb"><strong>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</strong>
      <span class="lm2">{{ with $c }}<span class="tag {{ .k }}">{{ partial "bi.html" . }}</span>{{ end }}{{ with .where }}<span class="lw">{{ partial "bi.html" (dict "v" . "e" $ev.where_en) }}</span>{{ end }}<span class="st"></span></span></span>
