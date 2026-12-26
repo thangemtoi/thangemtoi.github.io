@@ -238,6 +238,9 @@
  <p class="note" id="copied" aria-live="polite"></p>
 
  <h3 style="margin-top:34px"><span class="v">Gửi lời nhắn</span><span class="e">Send a message</span></h3>
+ {{- $rc := hugo.Data.research_camp }}
+ {{- if $rc.show_home }}<link rel="stylesheet" href="{{ "css/researchcamp.css" | relURL }}?v={{ now.Unix }}">
+ <div class="con-grid">{{ end }}
  <form class="form" id="cform" method="POST"
    {{- if $pr.formspree_id }} action="https://formspree.io/f/{{ $pr.formspree_id }}"{{ else }} action="#" data-mailto="{{ $mail }}"{{ end }}>
   <label><span><span class="v">Bạn là</span><span class="e">I am a</span></span>
@@ -253,6 +256,18 @@
   <button type="submit"><span class="v">Gửi</span><span class="e">Send</span></button>
   {{- if not $pr.formspree_id }}<p class="hint"><span class="v">Nút Gửi sẽ mở ứng dụng email của bạn với nội dung đã điền sẵn.</span><span class="e">Send opens your email app with the message filled in.</span></p>{{ end }}
  </form>
+ {{- if $rc.show_home }}
+ <a class="rc-card" href="{{ "khoa-nghien-cuu/" | relURL }}">
+  <img src="{{ "images/research-camp/cover_dalat.jpg" | relURL }}" alt="" width="800" height="120" loading="lazy">
+  <span class="rc-cbody">
+   <span class="rc-ck">{{ $rc.org }} · <span class="v">Khóa ngắn hạn{{ with $rc.form_url }} · Nhận đăng ký đến {{ $rc.deadline }}{{ end }}</span><span class="e">Short course{{ with $rc.form_url }} · Apply by {{ $rc.deadline_en }}{{ end }}</span></span>
+   <span class="rc-ct">Đà Lạt Research Camp 2027</span>
+   <span class="rc-cd"><span class="v">Kỹ năng nghiên cứu kinh tế – kinh doanh cho sinh viên và học viên cao học: định lượng, định tính, viết và công bố.</span><span class="e">Research skills in economics and business for undergraduate and master's students: quantitative, qualitative, writing and publishing.</span></span>
+   <span class="rc-cf"><span>{{ $rc.dates }}</span><span><span class="v">3 ngày 2 đêm</span><span class="e">3 days, 2 nights</span></span><span><span class="v">Học phí</span><span class="e">Fee</span> {{ $rc.fee }} đ</span></span>
+   <span class="rc-cgo"><span class="v">Xem chương trình và đăng ký →</span><span class="e">Programme and registration →</span></span>
+  </span>
+ </a>
+ </div>{{ end }}
 </div>
 </section>
 {{ end }}

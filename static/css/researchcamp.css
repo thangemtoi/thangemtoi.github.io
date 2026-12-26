@@ -1,0 +1,59 @@
+/* Đà Lạt Research Camp (/khoa-nghien-cuu/) và thẻ ở trang chủ. Dùng biến màu của site.css. */
+.rc-hero{background:var(--co);color:#fff}
+.rc-hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+.rc-crumb{color:#dfe2ff}
+.rc-kicker{margin-top:14px;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--sun)}
+.rc-hero h1{font-size:clamp(38px,7vw,64px);margin-top:6px}
+.rc-sub{font-size:clamp(19px,2.4vw,24px);font-weight:700;margin-top:10px}
+.rc-lead{font-size:17px;max-width:60ch;margin-top:14px;color:#e6e8ff}
+.rc-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.rc-btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:99px;font-weight:800;text-decoration:none}
+.rc-sun{background:var(--sun);color:#1d1a05}
+.rc-ghost{border:2px solid currentColor;color:inherit}
+.rc-soon{cursor:default;opacity:.92}
+.rc-price{background:#fff;color:#141733;border-radius:28px;padding:26px;box-shadow:0 18px 0 var(--pk)}
+.rc-pname{font-weight:800;text-align:center}
+.rc-amount{font-size:22px;font-weight:800;color:var(--co2);text-align:center;line-height:1.1}
+.rc-amount b{font-size:54px;letter-spacing:-.02em}
+.rc-mini{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px;font-size:15px}
+.rc-mini b{color:var(--co);margin-right:4px}
+.rc-incl{margin-top:12px;font-size:13px;color:#4a4f73}
+.rc-alt{background:var(--pkband);color:var(--pkink)}
+.rc-fig{display:block;width:100%;max-width:1100px;height:auto;margin:22px auto 0;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.rc-mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.rc-mod{position:relative;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:22px;border-top:10px solid var(--c)}
+.rc-mod ul{margin:12px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.rc-code{position:absolute;top:12px;right:16px;font-size:36px;font-weight:800;color:var(--c);opacity:.35}
+.rc-co{--c:var(--co)}.rc-pk{--c:var(--pk)}.rc-tq{--c:#14a99d}.rc-sun{--c:#e3b10c}
+.rc-steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.rc-steps li{display:grid;grid-template-columns:200px 1fr;gap:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.rc-steps b{color:var(--co)}
+.rc-note{margin-top:12px;font-size:14px}
+.rc-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.rc-box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.rc-box ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}
+.rc-outs{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rc-outs li{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.rc-outs b{display:block;color:var(--co);font-size:18px}
+.rc-acc details{border-bottom:1px solid var(--line);padding:12px 0}
+.rc-acc summary{font-weight:800;cursor:pointer}
+.rc-acc p{margin-top:8px;color:var(--soft)}
+.rc-apply{text-align:center}.rc-apply .lead{margin-left:auto;margin-right:auto}.rc-apply .rc-cta{justify-content:center}
+body[data-l=vi] .rc-btn .e,body[data-l=en] .rc-btn .v{display:none}
+@media(max-width:1000px){.rc-mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.rc-hgrid,.rc-two,.rc-outs{grid-template-columns:1fr}.rc-steps li{grid-template-columns:1fr;gap:2px}}
+@media(max-width:560px){.rc-mods{grid-template-columns:1fr}}
+/* Thẻ khóa học ở trang chủ, bên phải khung Gửi lời nhắn */
+.con-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:22px;align-items:end;margin-top:22px}
+.con-grid .form{margin-top:0;max-width:none}
+.rc-card{position:relative;overflow:hidden;background:#fff;color:#141733;border-radius:22px;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 12px 0 var(--sun)}
+.rc-card img{display:block;width:100%;height:120px;object-fit:cover}
+.rc-card .rc-cbody{padding:16px 18px 18px;display:grid;gap:6px}
+.rc-card .rc-ck{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#d9285f}
+.rc-card .rc-ct{font-size:21px;font-weight:800;line-height:1.15}
+.rc-card .rc-cd{font-size:14px;color:#4a4f73}
+.rc-card .rc-cf{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.rc-card .rc-cf span{background:#eef0ff;color:#1b27c4;border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.rc-card .rc-cgo{margin-top:6px;display:inline-flex;align-self:flex-start;background:var(--co);color:#fff;border-radius:99px;padding:8px 16px;font-weight:800;font-size:14px}
+.rc-card:hover .rc-cgo{background:var(--co2)}
+@media(max-width:900px){.con-grid{grid-template-columns:1fr}.rc-card{max-width:520px}}

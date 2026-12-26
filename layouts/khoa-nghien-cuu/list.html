@@ -1,0 +1,124 @@
+{{ define "main" }}
+{{- $rc := hugo.Data.research_camp -}}
+<link rel="stylesheet" href="{{ "css/researchcamp.css" | relURL }}?v={{ now.Unix }}">
+<section class="band rc-hero"><div class="wrap rc-hgrid">
+<div>
+<a class="crumb rc-crumb" href="{{ "/" | relURL }}">← <span class="v">Trang chủ</span><span class="e">Home</span></a>
+<p class="rc-kicker">{{ $rc.org }} · <span class="v">Khóa ngắn hạn · 3 ngày 2 đêm · Đà Lạt</span><span class="e">Short course · 3 days, 2 nights · Da Lat</span></p>
+<h1>Đà Lạt Research Camp 2027</h1>
+<p class="rc-sub"><span class="v">Kỹ năng Nghiên cứu Kinh tế – Kinh doanh cho sinh viên đại học và học viên cao học</span><span class="e">Research skills in economics and business for undergraduate and master's students</span></p>
+<p class="rc-lead"><span class="v">Đi trọn một vòng nghiên cứu: từ ý tưởng, câu hỏi nghiên cứu, thiết kế định lượng hoặc định tính, đến bản thảo nộp được hội thảo sinh viên, giải thưởng hoặc tạp chí. Học tập trung ở Đà Lạt, làm tiếp 8 tuần cùng người hướng dẫn.</span><span class="e">Go through a full research cycle: from an idea and a research question, through a quantitative or qualitative design, to a draft you can submit to a student conference, an award or a journal. Learn together in Da Lat, then keep working for eight weeks with a mentor.</span></p>
+<div class="rc-cta">
+{{ with $rc.form_url }}<a class="rc-btn rc-sun" href="{{ . }}" target="_blank" rel="noopener"><span class="v">Đăng ký ngay</span><span class="e">Register now</span></a>{{ else }}<span class="rc-btn rc-sun rc-soon"><span class="v">Sắp mở đăng ký</span><span class="e">Registration opening soon</span></span>{{ end }}
+<a class="rc-btn rc-ghost" href="#chuong-trinh"><span class="v">Xem chương trình</span><span class="e">See the programme</span></a>
+</div></div>
+<aside class="rc-price">
+<p class="rc-pname"><span class="v">Học phí</span><span class="e">Tuition fee</span></p>
+<p class="rc-amount"><b>{{ $rc.fee }}</b> đ</p>
+<ul class="rc-mini">
+<li><b>{{ $rc.dates }}</b> <span class="v">học tập trung tại Đà Lạt (dự kiến)</span><span class="e">in Da Lat (planned)</span></li>
+<li><b>4</b> <span class="v">chuyên đề, 2 buổi lab, pitch</span><span class="e">modules, 2 labs and a pitch</span></li>
+<li><b>8</b> <span class="v">tuần thực hành, 4 buổi clinic</span><span class="e">weeks of practice, 4 clinics</span></li>
+<li><b>{{ $rc.seats }}</b> <span class="v">chỗ, nhóm 4–5 người</span><span class="e">places, teams of 4–5</span></li>
+</ul>
+<p class="rc-incl"><span class="v">Gồm giảng dạy, tea break, học liệu, hướng dẫn 8 tuần và chứng nhận. Học viên tự túc xe, khách sạn và ăn uống.</span><span class="e">Covers teaching, tea breaks, materials, 8 weeks of mentoring and a certificate. Travel, accommodation and meals are paid by participants.</span></p>
+</aside></div></section>
+
+<section class="band" id="mo-hinh"><div class="wrap">
+<h2><span class="v">Mô hình 1 + 3 + 8</span><span class="e">The 1 + 3 + 8 model</span></h2>
+<p class="lead"><span class="v">Một buổi định hướng trực tuyến, ba ngày học tập trung, tám tuần biến đề cương thành bài viết.</span><span class="e">One online orientation, three days together, eight weeks to turn a proposal into a paper.</span></p>
+<img class="rc-fig" src="{{ "images/research-camp/mo_hinh_1_3_8.jpg" | relURL }}" alt="Mô hình 1 + 3 + 8" loading="lazy">
+</div></section>
+
+<section class="band rc-alt" id="chuong-trinh"><div class="wrap">
+<h2><span class="v">Bốn chuyên đề</span><span class="e">Four modules</span></h2>
+<p class="lead"><span class="v">Mỗi chuyên đề có slide cầm tay chỉ việc, ví dụ từ bài báo có thật và bài thực hành trên dữ liệu mẫu.</span><span class="e">Each module has step-by-step slides, examples from real published papers and practice on sample data.</span></p>
+<div class="rc-mods">
+<article class="rc-mod rc-co"><span class="rc-code">01</span><h3><span class="v">Từ ý tưởng đến câu hỏi nghiên cứu</span><span class="e">From an idea to a research question</span></h3><ul>
+<li><span class="v">Tìm khoảng trống, viết câu hỏi theo FINER</span><span class="e">Finding gaps, writing FINER questions</span></li>
+<li><span class="v">Google Scholar, Scopus, chuỗi tìm Boolean, Zotero</span><span class="e">Google Scholar, Scopus, Boolean search, Zotero</span></li>
+<li><span class="v">Tổng quan hệ thống PRISMA 2020, trắc lượng thư mục</span><span class="e">PRISMA 2020 systematic reviews, bibliometrics</span></li>
+<li><span class="v">Dùng AI có trách nhiệm</span><span class="e">Using AI responsibly</span></li></ul></article>
+<article class="rc-mod rc-pk"><span class="rc-code">02</span><h3><span class="v">Nghiên cứu định lượng</span><span class="e">Quantitative research</span></h3><ul>
+<li><span class="v">Mô hình từ TAM, UTAUT; viết giả thuyết</span><span class="e">Models from TAM and UTAUT; hypotheses</span></li>
+<li><span class="v">Bảng hỏi, cỡ mẫu, sai lệch phương pháp chung</span><span class="e">Questionnaires, sample size, common method bias</span></li>
+<li><span class="v">PLS-SEM: ngưỡng báo cáo, thực hành SmartPLS/jamovi</span><span class="e">PLS-SEM reporting thresholds, SmartPLS/jamovi practice</span></li>
+<li><span class="v">Dữ liệu thứ cấp: chuỗi thời gian, dữ liệu bảng</span><span class="e">Secondary data: time series and panels</span></li></ul></article>
+<article class="rc-mod rc-tq"><span class="rc-code">03</span><h3><span class="v">Nghiên cứu định tính và hỗn hợp</span><span class="e">Qualitative and mixed methods</span></h3><ul>
+<li><span class="v">Nghiên cứu tình huống, chọn mẫu có chủ đích</span><span class="e">Case studies and purposive sampling</span></li>
+<li><span class="v">Phỏng vấn bán cấu trúc, độ bão hòa</span><span class="e">Semi-structured interviews and saturation</span></li>
+<li><span class="v">Mã hóa, phân tích chủ đề, phương pháp Gioia</span><span class="e">Coding, thematic analysis, the Gioia method</span></li>
+<li><span class="v">Thiết kế hỗn hợp</span><span class="e">Mixed-methods designs</span></li></ul></article>
+<article class="rc-mod rc-sun"><span class="rc-code">04</span><h3><span class="v">Viết bài và công bố</span><span class="e">Writing and publishing</span></h3><ul>
+<li><span class="v">IMRaD, tóm tắt có cấu trúc, APA 7</span><span class="e">IMRaD, structured abstracts, APA 7</span></li>
+<li><span class="v">Scopus, SJR, JCR: đọc đúng chỉ số</span><span class="e">Reading Scopus, SJR and JCR correctly</span></li>
+<li><span class="v">Tránh tạp chí săn mồi, trả lời phản biện</span><span class="e">Avoiding predatory outlets, responding to reviewers</span></li>
+<li><span class="v">Liêm chính học thuật khi dùng AI</span><span class="e">Academic integrity with AI</span></li></ul></article>
+</div></div></section>
+
+<section class="band" id="lich"><div class="wrap">
+<h2><span class="v">Ba ngày ở Đà Lạt</span><span class="e">Three days in Da Lat</span></h2>
+<p class="lead"><span class="v">Khoảng 19 giờ học trực tiếp; buổi tối làm việc nhóm cùng mentor; ngày cuối trình bày đề cương. Ngày cụ thể trong khoảng 24–28/6/2027 sẽ được xác nhận.</span><span class="e">About 19 contact hours; evening team labs with mentors; proposal pitches on the last day. Exact days within 24–28 June 2027 will be confirmed.</span></p>
+<img class="rc-fig" src="{{ "images/research-camp/lich_3_ngay.jpg" | relURL }}" alt="Lịch 3 ngày" loading="lazy">
+</div></section>
+
+<section class="band rc-alt" id="lo-trinh"><div class="wrap">
+<h2><span class="v">Lộ trình đến bản thảo</span><span class="e">Roadmap to a full draft</span></h2>
+<ol class="rc-steps">
+<li><b><span class="v">Đến {{ $rc.deadline }}</span><span class="e">Until {{ $rc.deadline_en }}</span></b><span><span class="v">Đăng ký trực tuyến; xét chọn, xếp nhóm trong tuần đầu tháng 6</span><span class="e">Online registration; selection and team building in early June</span></span></li>
+<li><b><span class="v">12/6/2027</span><span class="e">12 Jun 2027</span></b><span><span class="v">Buổi định hướng trực tuyến, cài công cụ</span><span class="e">Online orientation and tool set-up</span></span></li>
+<li><b>{{ $rc.dates }}</b><span><span class="v">Học tập trung 3 ngày 2 đêm tại Đà Lạt</span><span class="e">Three days in Da Lat</span></span></li>
+<li><b><span class="v">27/6–21/8/2027</span><span class="e">27 Jun – 21 Aug 2027</span></b><span><span class="v">8 tuần thu thập, phân tích dữ liệu, 4 buổi clinic</span><span class="e">8 weeks of data collection and analysis, 4 clinics</span></span></li>
+<li><b><span class="v">22/8/2027</span><span class="e">22 Aug 2027</span></b><span><span class="v">Nộp bản thảo hoàn chỉnh</span><span class="e">Full draft due</span></span></li>
+<li><b><span class="v">28/8/2027</span><span class="e">28 Aug 2027</span></b><span><span class="v">Demo day, chứng nhận, giải bài tốt nhất</span><span class="e">Demo day, certificates, best paper prize</span></span></li>
+</ol>
+<p class="rc-note"><span class="v">Các mốc là dự kiến và có thể điều chỉnh; lịch chính thức gửi qua email cho học viên được chọn. Khóa học do {{ $rc.org }} tổ chức.</span><span class="e">Dates are planned and may change; the final schedule is emailed to selected participants. The course is organised by {{ $rc.org }}.</span></p>
+</div></section>
+
+<section class="band" id="quy-trinh"><div class="wrap">
+<h2><span class="v">Từ đăng ký đến thành quả</span><span class="e">From registration to results</span></h2>
+<img class="rc-fig" src="{{ "images/research-camp/quy_trinh.jpg" | relURL }}" alt="Quy trình 6 bước" loading="lazy">
+<div class="rc-two">
+<div class="rc-box"><h3><span class="v">Bạn nhận được</span><span class="e">What you get</span></h3><ul>
+<li><span class="v">Đề cương và bản thảo bài báo của nhóm</span><span class="e">Your team's proposal and full draft</span></li>
+<li><span class="v">Bộ slide, mẫu biểu, dữ liệu thực hành</span><span class="e">Slides, templates and practice data</span></li>
+<li><span class="v">Chứng nhận hoàn thành khi tham dự ≥ 80% và nộp bài</span><span class="e">A certificate for ≥ 80% attendance and a submitted draft</span></li>
+<li><span class="v">Hướng dẫn nộp hội thảo, giải thưởng, tạp chí</span><span class="e">Guidance on submitting to conferences, awards and journals</span></li></ul></div>
+<div class="rc-box"><h3><span class="v">Bạn cần chuẩn bị</span><span class="e">What you need</span></h3><ul>
+<li><span class="v">Một ý tưởng đề tài sơ bộ (chưa rõ cũng được)</span><span class="e">A rough research idea (it can be vague)</span></li>
+<li><span class="v">Máy tính xách tay</span><span class="e">A laptop</span></li>
+<li><span class="v">Cam kết tham gia đủ 3 ngày và 8 tuần</span><span class="e">Commitment to all three days and eight weeks</span></li>
+<li><span class="v">Tự sắp xếp xe và chỗ ở tại Đà Lạt; ban tổ chức gửi gợi ý khách sạn gần hội trường</span><span class="e">Your own travel and accommodation in Da Lat; we send suggestions for hotels near the venue</span></li>
+<li><span class="v">Tinh thần làm việc nhóm và trung thực học thuật</span><span class="e">Team spirit and academic integrity</span></li></ul></div>
+</div></div></section>
+
+<section class="band rc-alt" id="dau-ra"><div class="wrap">
+<h2><span class="v">Nộp bài ở đâu?</span><span class="e">Where to submit</span></h2>
+<p class="lead"><span class="v">Bắt đầu ở bậc vừa sức, nhận góp ý, rồi phát triển bài lên bậc cao hơn.</span><span class="e">Start at a level that fits, get feedback, then develop the paper further.</span></p>
+<img class="rc-fig" src="{{ "images/research-camp/bac_thang_dau_ra.jpg" | relURL }}" alt="Bậc thang đầu ra" loading="lazy">
+<ul class="rc-outs">
+<li><b>SR-ICYREB</b> <span class="v">Hội thảo quốc tế Sinh viên nghiên cứu Kinh tế và Kinh doanh, UEH chủ trì cùng 10 trường</span><span class="e">International Student Research Conference on Economics and Business, hosted by UEH with 10 universities</span></li>
+<li><b>Euréka</b> <span class="v">Giải thưởng Sinh viên nghiên cứu khoa học, có lĩnh vực Kinh tế</span><span class="e">Student research award, including an economics field</span></li>
+<li><b>JABES, JED</b> <span class="v">Tạp chí Scopus không thu phí đăng bài (UEH, NEU – Emerald)</span><span class="e">Scopus journals with no publication fee (UEH, NEU – Emerald)</span></li>
+<li><b>ACBES, VEAM</b> <span class="v">Hội thảo quốc tế cho học viên cao học</span><span class="e">International conferences for master's students</span></li>
+</ul>
+</div></section>
+
+<section class="band" id="hoi-dap"><div class="wrap rc-acc">
+<h2><span class="v">Câu hỏi thường gặp</span><span class="e">FAQ</span></h2>
+<details><summary><span class="v">Ai nên tham gia?</span><span class="e">Who should join?</span></summary><p><span class="v">Khóa học nhận tất cả sinh viên đại học và học viên cao học quan tâm đến nghiên cứu kinh tế, kinh doanh, quản lý, ở mọi trường.</span><span class="e">The course is open to all undergraduate and master's students interested in research in economics, business and management, from any university.</span></p></details>
+<details><summary><span class="v">Ai giảng dạy?</span><span class="e">Who teaches?</span></summary><p><span class="v">Giảng viên giàu kinh nghiệm xuất bản quốc tế, cùng mentor theo từng nhóm. Danh sách giảng viên sẽ được thông báo sau.</span><span class="e">Lecturers with extensive publishing experience, with a mentor for each team. The list of lecturers will be announced later.</span></p></details>
+<details><summary><span class="v">Chưa từng làm nghiên cứu có theo được không?</span><span class="e">Can I join with no research experience?</span></summary><p><span class="v">Được. Khóa học bắt đầu từ việc viết câu hỏi nghiên cứu, mỗi nhóm có mentor theo sát.</span><span class="e">Yes. The course starts from writing a research question, and every team has a mentor.</span></p></details>
+<details><summary><span class="v">Học phí gồm những gì?</span><span class="e">What does the fee cover?</span></summary><p><span class="v">Học phí 3.000.000đ gồm giảng dạy, tea break, học liệu, 8 tuần hướng dẫn và chứng nhận. Học viên tự túc xe, khách sạn và ăn uống; tham khảo: xe khách TP.HCM – Đà Lạt từ 410.000đ một lượt (tháng 12/2026).</span><span class="e">The 3,000,000 VND fee covers teaching, tea breaks, materials, 8 weeks of mentoring and a certificate. Travel, accommodation and meals are paid by participants; for reference, a coach seat from Ho Chi Minh City to Da Lat starts at 410,000 VND one way (December 2026).</span></p></details>
+<details><summary><span class="v">Đăng ký theo nhóm được không?</span><span class="e">Can we register as a team?</span></summary><p><span class="v">Được, nhóm 2–5 người. Người đăng ký cá nhân sẽ được xếp nhóm theo hướng đề tài.</span><span class="e">Yes, teams of 2–5. Individuals are grouped by research interest.</span></p></details>
+<details><summary><span class="v">Khóa học có đảm bảo bài được đăng không?</span><span class="e">Is publication guaranteed?</span></summary><p><span class="v">Không. Khóa học giúp bạn có bản thảo tốt và chọn đúng nơi nộp; quyết định đăng thuộc về hội đồng và phản biện.</span><span class="e">No. The course helps you produce a strong draft and choose the right outlet; acceptance is decided by reviewers and editors.</span></p></details>
+</div></section>
+
+<section class="band rc-hero rc-apply" id="dang-ky"><div class="wrap">
+<h2><span class="v">Giữ chỗ cho Đà Lạt Research Camp 2027</span><span class="e">Save your place at Dalat Research Camp 2027</span></h2>
+<p class="lead"><span class="v">Điền biểu mẫu đăng ký khoảng 5 phút, hạn {{ $rc.deadline }}. Ban tổ chức phản hồi qua email trong 5 ngày làm việc.</span><span class="e">The registration form takes about 5 minutes; the deadline is {{ $rc.deadline_en }}. We reply by email within 5 working days.</span></p>
+<div class="rc-cta">
+{{ with $rc.form_url }}<a class="rc-btn rc-sun" href="{{ . }}" target="_blank" rel="noopener"><span class="v">Mở biểu mẫu đăng ký</span><span class="e">Open the registration form</span></a>{{ else }}<span class="rc-btn rc-sun rc-soon"><span class="v">Sắp mở đăng ký</span><span class="e">Registration opening soon</span></span>{{ end }}
+<a class="rc-btn rc-ghost" href="{{ "/" | relURL }}#lien-he"><span class="v">Hỏi thêm</span><span class="e">Ask a question</span></a>
+</div></div></section>
+{{ end }}
