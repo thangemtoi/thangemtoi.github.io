@@ -2,6 +2,7 @@
 {{- $aud := dict "sinh-vien" (dict "v" "Sinh viên" "e" "Students") "doi-tac" (dict "v" "Đối tác" "e" "Partners") "giang-vien" (dict "v" "Giảng viên" "e" "Lecturers") "chung" (dict "v" "Chung" "e" "General") -}}
 <section class="band"><div class="wrap">
  {{ partial "pagehead.html" . }}
+ {{ partial "profile-kit.html" . }}
  {{- with .Pages.ByDate.Reverse }}
  <div class="cards">
  {{- range . }}{{ $d := . }}
@@ -13,8 +14,8 @@
   </a>
  {{- end }}
  </div>
- {{- else }}
+ {{- else }}{{ if not (and hugo.Data.profile_kit hugo.Data.profile_kit.show) }}
  <p class="empty"><span class="v">Chưa có tài liệu. Tài liệu Thầy tải lên trong Pages CMS sẽ hiện ở đây.</span><span class="e">No documents yet.</span></p>
- {{- end }}
+ {{ end }}{{- end }}
 </div></section>
 {{ end }}

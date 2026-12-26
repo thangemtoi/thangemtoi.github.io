@@ -1,0 +1,23 @@
+{{- /* Khối Hồ sơ giới thiệu: ảnh xem trước + nút mở thư mục Google Drive. Dữ liệu: data/profile_kit.yaml */ -}}
+{{- $k := hugo.Data.profile_kit -}}{{- with $k -}}{{- if and .show .drive_url -}}
+<link rel="stylesheet" href="{{ "css/profilekit.css" | relURL }}?v={{ now.Unix }}">
+<div class="pk-kit" id="ho-so-gioi-thieu">
+ <div class="pk-head">
+  <span class="tag">{{ partial "bi.html" (dict "v" "Dành cho đối tác" "e" "For partners") }}</span>
+  <h2>{{ partial "bi.html" (dict "v" .title "e" .title_en) }}</h2>
+  <p>{{ partial "bi.html" (dict "v" .lead "e" .lead_en) }}</p>
+ </div>
+ <ul class="pk-grid">
+ {{- range .items }}
+  <li><a href="{{ $k.drive_url }}" target="_blank" rel="noopener">
+   <img src="{{ partial "u.html" .img }}" alt="{{ .en }}: Dr Ho Minh Thang" loading="lazy">
+   <b>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</b><small>{{ .spec }}</small></a></li>
+ {{- end }}
+ </ul>
+ <div class="pk-foot">
+  {{- range .files }}<p class="pk-file">{{ partial "bi.html" (dict "v" .vi "e" .en) }}</p>{{ end }}
+  <div class="btns"><a class="btn" href="{{ .drive_url }}" target="_blank" rel="noopener">{{ partial "bi.html" (dict "v" "Mở thư mục Google Drive ↗" "e" "Open the Google Drive folder ↗") }}</a></div>
+  {{ with .updated }}<p class="pk-note">{{ partial "bi.html" (dict "v" (printf "Cập nhật %s. Tải về miễn phí; vui lòng giữ nguyên nội dung khi sử dụng." .) "e" (printf "Updated %s. Free to download; please keep the content unchanged." .)) }}</p>{{ end }}
+ </div>
+</div>
+{{- end -}}{{- end -}}

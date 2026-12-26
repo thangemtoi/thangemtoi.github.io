@@ -1,0 +1,41 @@
+# Khối "Hồ sơ giới thiệu" ở đầu mục Tài liệu (/documents/). Sửa trong Pages CMS hoặc trực tiếp file này.
+# show: true để hiện khối; drive_url: link thư mục Google Drive (đã bật "Bất kỳ ai có đường liên kết đều xem được").
+show: true
+drive_url: "https://drive.google.com/drive/folders/1Mxq5TJCpAQq1t26UmLVWdti3aFc4uI6u"
+title: Hồ sơ giới thiệu dành cho đối tác
+title_en: Profile kit for partners and organisers
+lead: >-
+  Ảnh chân dung, ảnh diễn giả và bộ ảnh theo chuẩn poster, backdrop, cùng file tiểu sử song ngữ (bản ngắn, bản đầy đủ, thành tích nổi bật).
+  Ban tổ chức có thể tải về dùng cho poster diễn giả, backdrop, màn hình LED và kỷ yếu.
+lead_en: >-
+  Portraits, speaker photos and images sized for posters and backdrops, plus a bilingual bio (short and full versions, key achievements).
+  Event organisers are welcome to download them for speaker posters, backdrops, LED screens and programmes.
+updated: "12/2026"
+items:
+  - img: /images/profile-kit/avatar.jpg
+    vi: Ảnh chân dung vuông
+    en: Square portrait
+    spec: "1:1 · 2000 × 2000 px"
+  - img: /images/profile-kit/speaker-card.jpg
+    vi: Poster diễn giả
+    en: Speaker poster
+    spec: "4:5 · 2160 × 2700 px"
+  - img: /images/profile-kit/backdrop.jpg
+    vi: Backdrop, màn hình LED, slide
+    en: Backdrop, LED screen, slide
+    spec: "16:9 · 3840 × 2160 px"
+  - img: /images/profile-kit/profile-a4.jpg
+    vi: Hồ sơ diễn giả in A4
+    en: A4 speaker profile
+    spec: "A4 · 300 dpi · JPG + PDF"
+  - img: /images/profile-kit/portrait-suit.jpg
+    vi: Ảnh chân dung nửa người
+    en: Half-length portrait
+    spec: "4:5 · 1461 × 1826 px"
+  - img: /images/profile-kit/speaking-emi-forum.jpg
+    vi: Ảnh diễn giả tại sự kiện
+    en: Speaking at an event
+    spec: "4:5 · 1649 × 2060 px"
+files:
+  - vi: Tiểu sử song ngữ Anh – Việt (Word + PDF)
+    en: Bilingual bio, English and Vietnamese (Word + PDF)

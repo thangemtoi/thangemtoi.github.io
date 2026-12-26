@@ -1,0 +1,12 @@
+/* Khối Hồ sơ giới thiệu ở mục Tài liệu */
+.pk-kit{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px -22px rgba(20,23,51,.45)}
+.pk-head h2{margin:10px 0 6px}
+.pk-head p{color:var(--soft);max-width:70ch}
+.pk-grid{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.pk-grid a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:10px;height:100%}
+.pk-grid a:hover{border-color:var(--co)}
+.pk-grid img{width:100%;aspect-ratio:4/5;object-fit:contain;background:light-dark(#eef0ff,#10143a);border-radius:12px}
+.pk-grid small{color:var(--soft);font-weight:700;font-size:13px}
+.pk-foot{margin-top:18px}
+.pk-file{font-weight:700}
+.pk-note{margin-top:10px;font-size:14px;color:var(--soft)}
