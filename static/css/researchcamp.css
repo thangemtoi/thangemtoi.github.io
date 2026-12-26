@@ -44,10 +44,15 @@ body[data-l=vi] .rc-btn .e,body[data-l=en] .rc-btn .v{display:none}
 @media(max-width:860px){.rc-hgrid,.rc-two,.rc-outs{grid-template-columns:1fr}.rc-steps li{grid-template-columns:1fr;gap:2px}}
 @media(max-width:560px){.rc-mods{grid-template-columns:1fr}}
 /* Thẻ khóa học ở trang chủ, bên phải khung Gửi lời nhắn */
-.con-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:22px;align-items:end;margin-top:22px}
-.con-grid .form{margin-top:0;max-width:none}
+.con-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:22px;align-items:start;margin-top:34px}
+.con-grid .con-left>h3:first-child{margin-top:0!important}
+.con-grid .con-left .form{margin-top:22px}
+.con-grid .form{max-width:none}
 .rc-card{position:relative;overflow:hidden;background:#fff;color:#141733;border-radius:22px;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 12px 0 var(--sun)}
-.rc-card img{display:block;width:100%;height:120px;object-fit:cover}
+.rc-card .rc-ph{position:relative;display:block}
+.rc-card img{display:block;width:100%;height:180px;object-fit:cover;object-position:50% 45%}
+.rc-card .rc-credit{position:absolute;right:8px;bottom:6px;font-size:10.5px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);border-radius:6px;padding:1px 6px}
+.rc-card .rc-dl{font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#1b27c4}
 .rc-card .rc-cbody{padding:16px 18px 18px;display:grid;gap:6px}
 .rc-card .rc-ck{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#d9285f}
 .rc-card .rc-ct{font-size:21px;font-weight:800;line-height:1.15}
