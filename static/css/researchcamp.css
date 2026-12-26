@@ -1,4 +1,4 @@
-/* Đà Lạt Research Camp (/khoa-nghien-cuu/) và thẻ ở trang chủ. Dùng biến màu của site.css. */
+/* UEH Research Camp (/khoa-nghien-cuu/) và thẻ ở trang chủ. Dùng biến màu của site.css. */
 .rc-hero{background:var(--co);color:#fff}
 .rc-hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
 .rc-crumb{color:#dfe2ff}
