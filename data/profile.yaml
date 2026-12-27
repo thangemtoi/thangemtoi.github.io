@@ -183,9 +183,11 @@ service:
     en: Reviewer for Heliyon (3 reviews, per ORCID)
 
 # Chỉ số học thuật: cập nhật tay theo từng trang (ghi ngày kiểm tra)
-metrics_date: "20/12/2026"
+metrics_date: "27/12/2026"
+metrics_note: Số liệu Google Scholar ngày 27/12/2026; ResearchGate ngày 20/12/2026.
+metrics_note_en: Google Scholar figures as of 27/12/2026; ResearchGate as of 20/12/2026.
 metrics:
-  - value: "47"
+  - value: "49"
     label: trích dẫn trên Google Scholar
     label_en: citations on Google Scholar
   - value: "3"
