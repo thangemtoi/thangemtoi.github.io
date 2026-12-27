@@ -64,7 +64,7 @@
  </div>
  {{- with $pr.stats }}
  <div class="stats">
-  {{- range . }}<div class="stat"><b>{{ .number }}</b>{{ partial "bi.html" (dict "v" .label "e" .label_en) }}</div>{{ end }}
+  {{- range . }}<div class="stat"><b>{{ partial "bi.html" (dict "v" .number "e" (.number_en | default .number)) }}</b>{{ partial "bi.html" (dict "v" .label "e" .label_en) }}</div>{{ end }}
  </div>
  <p class="note">{{ partial "bi.html" (dict "v" $pr.stats_note "e" $pr.stats_note_en) }}</p>
  {{- end }}
@@ -74,7 +74,7 @@
 <section class="band" id="gioi-thieu">
 <div class="wrap">
  <h2>{{ partial "bi.html" (dict "v" $pr.intro_title "e" $pr.intro_title_en) }}</h2>
- <p class="lead">{{ partial "bi.html" (dict "v" $pr.intro "e" $pr.intro_en) }}</p>
+ <p class="lead lead-full">{{ partial "bi.html" (dict "v" $pr.intro "e" $pr.intro_en) }}</p>
  <div class="roles">
   {{- range $pr.roles }}
   <div class="rcard"><i style="background:var(--{{ .color | default "co" }})"></i><h3>{{ partial "bi.html" (dict "v" .title "e" .title_en) }}</h3><p>{{ partial "bi.html" (dict "v" .org "e" .org_en) }}</p></div>

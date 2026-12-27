@@ -207,6 +207,7 @@ content:
         list: { max: 4 }
         fields:
           - { name: number, label: Con số, type: string }
+          - { name: number_en, label: Con số (tiếng Anh, nếu khác; ví dụ 4,511), type: string }
           - { name: label, label: Mô tả (tiếng Việt), type: string }
           - { name: label_en, label: Mô tả (tiếng Anh), type: string }
       - { name: stats_note, label: Ghi chú số liệu (tiếng Việt), type: string }

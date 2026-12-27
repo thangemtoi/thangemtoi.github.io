@@ -52,6 +52,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pk);outline-offset:
 .stat{background:var(--co2);padding:16px 14px}
 .stat b{display:block;font-size:clamp(30px,5vw,44px);line-height:1;color:var(--sun)}
 .stat span{font-size:14px;color:#dfe2ff;display:block;margin-top:6px}
+.stat b span{font-size:inherit;color:inherit;display:inline;margin:0}
+.lead-full{max-width:none}
+@media(min-width:701px){.lead-full{text-align:justify}}
 .note{font-size:13px;color:#c9ccf5;margin-top:10px}
 
 /* about */
