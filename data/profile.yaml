@@ -48,13 +48,13 @@ stats:
     label_en: working trips abroad
   - number: "4.511"
     number_en: "4,511"
-    label: tiết giảng (107 lớp học phần, 297 tín chỉ)
-    label_en: teaching periods (107 classes, 297 credits)
+    label: tiết dạy
+    label_en: teaching periods
   - number: "20"
-    label: công bố khoa học trên Google Scholar
-    label_en: publications on Google Scholar
-stats_note: Số liệu tính đến 12/2026. Tiết giảng là tổng 2024–2026 theo hệ thống quản lý giảng dạy UEH, chưa tính lịch dự kiến năm 2027; số công bố theo Google Scholar ngày 27/12/2026.
-stats_note_en: Figures as of December 2026. Teaching periods are the 2024–2026 total from UEH's teaching records, not counting planned 2027 teaching; publications as listed on Google Scholar on 27 December 2026.
+    label: công bố quốc tế
+    label_en: international publications
+stats_note: Số liệu tính đến tháng 12/2026.
+stats_note_en: Figures as of December 2026.
 
 intro_title: Ngôn ngữ, công nghệ và kết nối
 intro_title_en: Language, technology and connection
