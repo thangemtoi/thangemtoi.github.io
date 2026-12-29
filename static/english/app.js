@@ -1,0 +1,891 @@
+{
+/* ===== Tiện ích ===== */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = {
+  get(k, d){ try { const v = localStorage.getItem('el_' + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('el_' + k, JSON.stringify(v)); } catch(e){} }
+};
+const pad = n => String(n).padStart(2, '0');
+const dayKey = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const fmtTime = s => Math.floor(s / 60) + ':' + pad(Math.max(0, Math.floor(s % 60)));
+const norm = s => String(s || '').toLowerCase().replace(/[“”"'.,!?;:()]/g, '').replace(/\s+/g, ' ').trim();
+const words = t => (String(t).trim().match(/[A-Za-zÀ-ỹ0-9'’-]+/g) || []).length;
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); };
+const EXAM_IDS = ['ielts', 'toeic', 'toefl', 'vstep'];
+const SKILLS = {listening:'Nghe', reading:'Đọc', writing:'Viết', speaking:'Nói'};
+
+/* ===== Trạng thái người học ===== */
+const blank = () => ({xp:0, streak:0, lastDay:null, dailyDone:{}, attempts:[], vocab:{}, plan:null, badges:[], seconds:0, sessions:0, days:{}, lastSeen:0});
+let S = Object.assign(blank(), LS.get('state', {}));
+let drafts = LS.get('drafts', {});
+let dirty = false;
+function save(){ LS.set('state', S); dirty = true; }
+function addXP(n, why){ S.xp += Math.round(n); save(); checkBadges(); if (why) toast('+' + Math.round(n) + ' XP · ' + why); renderWho(); }
+const LEVELS = ['Khởi động','Khám phá','Tiến bộ','Vững vàng','Nâng cao','Chuyên gia','Bậc thầy'];
+const level = xp => { const l = Math.floor(xp / 200); return {n:l + 1, name:LEVELS[Math.min(l, LEVELS.length - 1)], pct:(xp % 200) / 2}; };
+function touchStreak(){
+  const t = dayKey(), y = dayKey(new Date(Date.now() - 864e5));
+  if (S.lastDay === t) return;
+  S.streak = S.lastDay === y ? S.streak + 1 : 1; S.lastDay = t; save();
+}
+const BADGES = [
+  ['first','Bài đầu tiên','Hoàn thành một bộ bài luyện', s => s.attempts.length >= 1],
+  ['perfect','Tuyệt đối','Đúng 100% một bộ Nghe hoặc Đọc', s => s.attempts.some(a => a.pct === 100 && a.total >= 3)],
+  ['streak3','Ba ngày liền','Chuỗi 3 ngày học', s => s.streak >= 3],
+  ['streak7','Một tuần bền bỉ','Chuỗi 7 ngày học', s => s.streak >= 7],
+  ['daily10','Mười thử thách','Hoàn thành 10 thử thách mỗi ngày', s => Object.keys(s.dailyDone).length >= 10],
+  ['vocab50','50 từ vững','Thuộc 50 từ (hộp 4 trở lên)', s => Object.values(s.vocab).filter(b => b >= 4).length >= 50],
+  ['writer','Cây bút','3 bài viết được chấm AI', s => s.attempts.filter(a => a.skill === 'writing').length >= 3],
+  ['speaker','Người nói','3 bài nói được chấm', s => s.attempts.filter(a => a.skill === 'speaking').length >= 3],
+  ['allround','Toàn diện','Luyện cả 4 kỳ thi', s => EXAM_IDS.every(e => s.attempts.some(a => a.exam === e))],
+  ['time5','Năm giờ học','Tổng thời gian tương tác 5 giờ', s => s.seconds >= 18000]
+];
+function checkBadges(){
+  for (const [id, name, , ok] of BADGES) if (!S.badges.includes(id) && ok(S)) { S.badges.push(id); save(); setTimeout(() => toast('Huy hiệu mới: ' + name), 900); }
+}
+function record(a){ a.at = Date.now(); S.attempts.unshift(a); S.attempts = S.attempts.slice(0, 150); touchStreak(); save(); checkBadges(); }
+function expertScore(s = S){ const r = s.attempts.filter(a => a.pct != null); return r.length ? Math.round(r.slice(0, 30).reduce((x, a) => x + a.pct, 0) / Math.min(r.length, 30)) : 0; }
+
+/* ===== Chế độ chạy: claude.ai (xem trước) hoặc thangho.org (Supabase + máy chủ chấm) ===== */
+const CFG = window.EL_CONFIG || null;
+const PROD = !!(CFG && CFG.supabaseUrl && !(window.claude && window.claude.use));
+const be = {sb:null, session:null, me:null, pending:0, sentFirst:false};
+be.api = async (path, body) => {
+  const r = await fetch(CFG.workerUrl.replace(/\/$/, '') + path, {method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + (be.session ? be.session.access_token : '')}, body:JSON.stringify(body || {})});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw {code:r.status === 429 ? 'rate_limited' : r.status, message:j.error || ('Lỗi ' + r.status)};
+  return j;
+};
+
+/* ===== Khả năng của trang (claude.ai) ===== */
+const cap = {db:null, user:null, sample:null, tts:null, dict:null, uid:null, owner:false, me:null};
+const use = n => (window.claude && window.claude.use) ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+use('user').then(async u => { if (!u) return; cap.user = u; try { cap.owner = (await u.isOwner()) ?? false; cap.uid = await u.id(); cap.me = await u.me(); } catch(e){} renderWho(); route(); initDB(); });
+use('sample').then(s => { cap.sample = s; if (cur.view === 'exam') route(); });
+use('tts').then(t => { cap.tts = t; });
+use('dictation').then(d => { if (d) cap.dict = d; });
+
+/* Nhận giọng nói của trình duyệt (Chrome, Edge) khi không chạy trên claude.ai */
+if (!(window.claude && window.claude.use)) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) {
+    const h = {p:() => {}, f:() => {}, s:() => {}}; let rec = null;
+    cap.dict = {
+      onPartial: fn => h.p = fn, onFinal: fn => h.f = fn, onState: fn => h.s = fn,
+      start(){ rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = true;
+        rec.onresult = ev => { let part = ''; for (let i = ev.resultIndex; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) h.f({text:r[0].transcript.trim()}); else part += r[0].transcript; } if (part) h.p({text:part}); };
+        rec.onend = () => h.s({state:'idle', reason:'stopped'}); rec.onerror = () => h.s({state:'idle', reason:'error'});
+        rec.start(); h.s({state:'listening'}); return Promise.resolve(); },
+      stop(){ try { rec && rec.stop(); } catch(e){} return Promise.resolve(); }
+    };
+  }
+}
+
+/* Đăng nhập Supabase trên thangho.org */
+async function prodInit(){
+  if (!window.supabase) { $('#app').innerHTML = '<div class="wrap" style="padding:40px 0"><p>Không tải được thư viện đăng nhập. Hãy tải lại trang.</p></div>'; return; }
+  be.sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
+  const {data} = await be.sb.auth.getSession(); be.session = data.session;
+  be.sb.auth.onAuthStateChange((ev, sess) => { const had = !!be.session; be.session = sess; if (!!sess !== had) prodAfterAuth(); });
+  prodAfterAuth();
+}
+async function prodAfterAuth(){
+  if (!be.session) { be.me = null; cap.uid = null; cap.owner = false; return viewLogin($('#app')); }
+  try { be.me = await be.api('/me'); } catch(e){ be.me = null; }
+  if (!be.me || !be.me.allowed) { return viewLogin($('#app'), be.me ? 'Email ' + be.session.user.email + ' chưa có trong danh sách lớp. Liên hệ Thầy để được thêm.' : 'Chưa kết nối được máy chủ. Thử tải lại trang.'); }
+  cap.uid = be.session.user.id; cap.owner = !!be.me.admin; cap.sample = {prod:true};
+  cap.me = {name:S.nick || be.session.user.email.split('@')[0]};
+  try {
+    const {data:row} = await be.sb.from('progress').select('state,nickname,show_on_board').eq('user_id', cap.uid).maybeSingle();
+    if (row && row.state && (row.state.xp || 0) > S.xp) { S = Object.assign(blank(), row.state); }
+    if (row) { S.nick = row.nickname || S.nick; S.showBoard = row.show_on_board !== false; }
+    LS.set('state', S);
+  } catch(e){}
+  cap.db = {prod:true}; dirty = true; flush();
+  route();
+}
+function viewLogin(el, msg){
+  const mode = CFG.authMode || 'otp';
+  el.innerHTML = `<div class="hero"><div class="wrap"><div><h1>Phòng luyện thi tiếng Anh</h1><p class="lead">Dành cho sinh viên lớp TS. Hồ Minh Thắng. Đăng nhập bằng email đã đăng ký với Thầy.</p></div>
+    <form class="daily" id="lf"><h3>Đăng nhập</h3>${msg ? `<p class="bad">${esc(msg)}</p>` : ''}
+      <p><label for="le">Email</label><br><input id="le" type="email" autocomplete="email" required style="width:100%"></p>
+      ${mode === 'password' ? '<p><label for="lp">Mật khẩu</label><br><input id="lp" type="password" autocomplete="current-password" minlength="8" required style="width:100%"></p>' : ''}
+      <div class="bar"><button class="pri">${mode === 'password' ? 'Đăng nhập' : 'Gửi link đăng nhập'}</button>${mode === 'password' ? '<button type="button" class="ghost" id="lsu">Tạo tài khoản lần đầu</button>' : ''}${be.session ? '<button type="button" class="ghost" id="lo">Đăng xuất</button>' : ''}</div>
+      ${mode === 'password' ? '<p class="small muted" style="margin-top:10px">Lần đầu: nhập email trong danh sách lớp, đặt mật khẩu từ 8 ký tự rồi bấm "Tạo tài khoản lần đầu". Quên mật khẩu: liên hệ Thầy để được đặt lại.</p>' : ''}<div id="lm" class="small" style="margin-top:10px"></div></form></div></div>
+    <section class="band"><div class="wrap"><p class="note">Trang lưu tên hiển thị, email, kết quả luyện tập, thời gian học và quốc gia truy cập để theo dõi tiến bộ. Bài viết và lời nói bạn gửi chấm được chuyển tới dịch vụ AI để chấm điểm. Liên hệ Thầy nếu muốn xóa dữ liệu.</p></div></section>`;
+  const lm = $('#lm');
+  const check = async email => { const {data, error} = await be.sb.rpc('is_allowed_email', {e:email}); if (error) throw error; return data; };
+  $('#lf').onsubmit = async ev => {
+    ev.preventDefault(); const email = $('#le').value.trim().toLowerCase(); lm.textContent = 'Đang kiểm tra…';
+    try {
+      if (!(await check(email))) { lm.textContent = 'Email này chưa có trong danh sách lớp. Liên hệ Thầy để được thêm.'; return; }
+      if (mode === 'password') { const {error} = await be.sb.auth.signInWithPassword({email, password:$('#lp').value}); lm.textContent = error ? 'Sai email hoặc mật khẩu.' : ''; }
+      else { const {error} = await be.sb.auth.signInWithOtp({email, options:{emailRedirectTo:location.origin + location.pathname}}); lm.textContent = error ? 'Chưa gửi được: ' + error.message : 'Đã gửi link đăng nhập tới ' + email + '. Mở email và bấm link (kiểm tra cả thư rác).'; }
+    } catch(e){ lm.textContent = 'Lỗi kết nối, thử lại sau.'; }
+  };
+  const su = $('#lsu'); if (su) su.onclick = async () => {
+    const email = $('#le').value.trim().toLowerCase(), pw = $('#lp').value;
+    if (pw.length < 8) { lm.textContent = 'Mật khẩu cần ít nhất 8 ký tự.'; return; }
+    try { if (!(await check(email))) { lm.textContent = 'Email này chưa có trong danh sách lớp.'; return; }
+      const {error} = await be.sb.auth.signUp({email, password:pw}); lm.textContent = error ? 'Chưa tạo được: ' + error.message : 'Đã tạo tài khoản.'; } catch(e){ lm.textContent = 'Lỗi kết nối, thử lại sau.'; }
+  };
+  const lo = $('#lo'); if (lo) lo.onclick = () => be.sb.auth.signOut();
+}
+
+/* Quốc gia ước tính theo múi giờ (bản công khai sẽ lấy từ máy chủ) */
+const TZC = {'Asia/Ho_Chi_Minh':'Việt Nam','Asia/Saigon':'Việt Nam','Asia/Bangkok':'Thái Lan','Asia/Tokyo':'Nhật Bản','Asia/Singapore':'Singapore','Asia/Kuala_Lumpur':'Malaysia','Asia/Taipei':'Đài Loan','Asia/Seoul':'Hàn Quốc','Asia/Shanghai':'Trung Quốc','Asia/Hong_Kong':'Hồng Kông','Asia/Manila':'Philippines','Asia/Jakarta':'Indonesia','Asia/Phnom_Penh':'Campuchia','Asia/Vientiane':'Lào','Asia/Kolkata':'Ấn Độ','Europe/London':'Anh','Europe/Paris':'Pháp','Europe/Berlin':'Đức','Europe/Amsterdam':'Hà Lan','Australia/Sydney':'Úc','Australia/Melbourne':'Úc','America/New_York':'Hoa Kỳ','America/Chicago':'Hoa Kỳ','America/Los_Angeles':'Hoa Kỳ','America/Toronto':'Canada','America/Vancouver':'Canada'};
+const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){ return ''; } })();
+const country = TZC[tz] || (tz ? tz.split('/')[0] + ' (khác)' : 'Không rõ');
+
+/* ===== Đồng bộ dữ liệu ===== */
+let writing = false;
+async function initDB(){
+  const db = await use('db'); if (!db || !cap.uid) return; cap.db = db;
+  try {
+    const snap = await db.doc('data/users/' + cap.uid + '/state').get();
+    if (snap.exists && !(snap.metadata && snap.metadata.fromCache)) {
+      const r = snap.data();
+      if ((r.xp || 0) > S.xp) { S = Object.assign(blank(), JSON.parse(JSON.stringify(r))); LS.set('state', S); }
+    }
+  } catch(e){}
+  dirty = true; flush(); route();
+}
+async function flush(){
+  if (PROD) return prodFlush();
+  if (!cap.db || !cap.uid || !dirty || writing) return;
+  writing = true; dirty = false;
+  const days = {}; Object.keys(S.days).sort().slice(-30).forEach(k => days[k] = S.days[k]);
+  try {
+    await cap.db.doc('data/users/' + cap.uid + '/state').set(JSON.parse(JSON.stringify(S)));
+    await cap.db.doc('board/' + cap.uid).set({xp:S.xp, streak:S.streak, expert:expertScore(), n:S.attempts.length, badges:S.badges.length, updated:Date.now()});
+    await cap.db.doc('visits/' + cap.uid).set({sessions:S.sessions, seconds:S.seconds, country, tz, last:Date.now(), days});
+  } catch(e){ dirty = true; }
+  writing = false;
+}
+async function prodFlush(){
+  if (!be.session || !cap.uid || writing) return;
+  writing = true;
+  try {
+    if (dirty) { dirty = false; const {error} = await be.sb.from('progress').upsert({user_id:cap.uid, email:be.session.user.email, nickname:S.nick || null, show_on_board:S.showBoard !== false, xp:S.xp, streak:S.streak, expert:expertScore(), state:JSON.parse(JSON.stringify(S)), updated_at:new Date().toISOString()}); if (error) dirty = true; }
+    if (be.pending >= 60 || !be.sentFirst) { const sec = be.pending; be.pending = 0; await be.api('/visit', {seconds:sec, newSession:!be.sentFirst}); be.sentFirst = true; }
+  } catch(e){ dirty = true; }
+  writing = false;
+}
+setInterval(flush, 20000);
+addEventListener('pagehide', flush);
+
+/* ===== Đếm thời gian tương tác ===== */
+let lastAct = Date.now();
+for (const ev of ['pointerdown', 'keydown', 'scroll']) addEventListener(ev, () => lastAct = Date.now(), {passive:true});
+if (Date.now() - (S.lastSeen || 0) > 30 * 60e3) S.sessions++;
+S.lastSeen = Date.now(); save();
+setInterval(() => {
+  if (document.visibilityState === 'visible' && Date.now() - lastAct < 60e3) {
+    S.seconds += 15; be.pending += 15; const k = dayKey(); S.days[k] = (S.days[k] || 0) + 15; S.lastSeen = Date.now(); save();
+  }
+}, 15000);
+
+/* ===== Âm thanh: giọng đọc ===== */
+let rate = LS.get('rate', 1);
+async function speak(lines){
+  if (typeof lines === 'string') lines = [['M', lines]];
+  if (cap.tts) {
+    try { await cap.tts.speak(lines.map(([sp, text]) => ({text, voice: sp === 'W' ? 'airy' : 'rounded', language:'en', rate}))); return true; } catch(e){ if (e && e.code === 'not_granted') cap.tts = null; }
+  }
+  if ('speechSynthesis' in window) {
+    speechSynthesis.cancel();
+    const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+    for (const [sp, text] of lines) {
+      await new Promise(res => { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = rate; const v = vs[sp === 'W' ? 1 % (vs.length || 1) : 0]; if (v) u.voice = v; u.onend = u.onerror = res; speechSynthesis.speak(u); });
+    }
+    return true;
+  }
+  toast('Trình duyệt này không đọc được tiếng Anh. Hãy mở bản chép lời.');
+  return false;
+}
+function stopSpeak(){ try { cap.tts && cap.tts.stop(); } catch(e){} try { speechSynthesis.cancel(); } catch(e){} }
+
+/* ===== Điều hướng ===== */
+const cur = {view:'home', exam:null, tab:'overview'};
+const NAV = [['home','Trang chủ'],['ielts','IELTS'],['toeic','TOEIC'],['toefl','TOEFL iBT'],['vstep','VSTEP'],['vocab','Từ vựng'],['compare','Quy đổi điểm'],['path','Lộ trình'],['rank','Xếp hạng'],['stats','Thống kê'],['about', PROD ? 'Nguồn & dữ liệu' : 'Kỹ thuật & nguồn']];
+function route(){
+  if (PROD && !(be.me && be.me.allowed)) return;
+  stopSpeak(); clearTimers();
+  if (micT && micT.on && cap.dict) cap.dict.stop().catch(() => {});
+  const h = (location.hash || '#home').slice(1);
+  const [a, b] = h.split('-');
+  if (EXAM_IDS.includes(a)) { cur.view = 'exam'; cur.exam = a; cur.tab = b || 'overview'; }
+  else { cur.view = NAV.some(n => n[0] === a) ? a : 'home'; cur.exam = null; }
+  $('#nav').innerHTML = NAV.filter(n => n[0] !== 'stats' || cap.owner).map(([k, t]) => `<a href="#${k}" class="${(cur.exam || cur.view) === k ? 'on' : ''}">${t}</a>`).join('');
+  const v = {home:viewHome, exam:viewExam, vocab:viewVocab, compare:viewCompare, path:viewPath, rank:viewRank, stats:viewStats, about:viewAbout}[cur.view];
+  v($('#app'));
+  renderWho();
+}
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+function renderWho(){
+  const l = level(S.xp);
+  const name = cap.me && cap.me.name ? cap.me.name : (cap.user ? 'Thành viên' : 'Khách');
+  $('#who').textContent = (PROD && be.session ? (S.nick || be.session.user.email.split('@')[0]) : name) + ' · ' + S.xp + ' XP · chuỗi ' + S.streak + ' ngày · cấp ' + l.n;
+  if (PROD && be.session && !$('#logout')) { const b = document.createElement('button'); b.id = 'logout'; b.className = 'ghost'; b.textContent = 'Đăng xuất'; b.style.minHeight = '36px'; b.onclick = () => be.sb.auth.signOut(); $('#who').after(b); }
+}
+
+/* ===== Hẹn giờ ===== */
+let timers = [];
+function clearTimers(){ timers.forEach(clearInterval); timers = []; }
+function countdown(el, secs, onEnd, label = ''){
+  let left = secs; el.textContent = label + fmtTime(left);
+  const id = setInterval(() => { left--; el.textContent = label + fmtTime(left); el.classList.toggle('low', left <= 30); if (left <= 0) { clearInterval(id); onEnd && onEnd(); } }, 1000);
+  timers.push(id); return () => { clearInterval(id); return secs - left; };
+}
+
+/* ===== TRANG CHỦ ===== */
+function seeded(seed){ let s = 0; for (const c of seed) s = (s * 31 + c.charCodeAt(0)) >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+function dailySet(){
+  const r = seeded(dayKey()); const pool = DAILY_POOL.slice(); const out = [];
+  for (let i = 0; i < 3; i++) out.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
+  const vs = VOCAB.slice();
+  for (let i = 0; i < 2; i++) {
+    const w = vs.splice(Math.floor(r() * vs.length), 1)[0];
+    const others = VOCAB.filter(x => x[2] !== w[2]).sort(() => r() - .5).slice(0, 3).map(x => x[2]);
+    const o = [...others]; const pos = Math.floor(r() * 4); o.splice(pos, 0, w[2]);
+    out.push({q:`Nghĩa của "${w[0]}" (${w[1]}) là:`, o, a:pos, why:`${w[0]}: ${w[2]}. Ví dụ: ${w[3]}`});
+  }
+  return out;
+}
+function viewHome(el){
+  const l = level(S.xp);
+  el.innerHTML = `
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Phòng luyện thi tiếng Anh</h1>
+      <p class="lead">IELTS, TOEIC, TOEFL iBT và VSTEP trong một nơi: thể thức, rubric, quy đổi điểm, bài luyện chấm ngay, AI chấm Nói và Viết, từ vựng và lộ trình riêng của bạn.</p>
+      <div class="stats">
+        <div><b>${S.streak}</b>ngày liên tiếp</div>
+        <div><b>${S.xp}</b>XP · cấp ${l.n} ${esc(l.name)}<div class="lvl"><i style="width:${l.pct}%"></i></div></div>
+        <div><b>${Math.round(S.seconds / 60)}</b>phút đã học</div>
+      </div>
+    </div>
+    <div class="daily" id="daily"></div>
+  </div></div>
+  <section class="band"><div class="wrap">
+    <h2>Chọn kỳ thi</h2>
+    <div class="grid4">${EXAM_IDS.map(id => { const e = EXAMS[id]; return `
+      <a class="card exam-card" style="--c:${e.color}" href="#${id}">
+        <h3>${e.name}</h3><div class="sub">${esc(e.full)}</div>
+        <div>${esc(e.lead.split('. ')[0])}.</div>
+        <div class="chips">${e.facts.slice(0, 2).map(f => `<span class="chip">${esc(f[1])}</span>`).join('')}</div>
+      </a>`; }).join('')}</div>
+  </div></section>
+  <section class="band alt"><div class="wrap grid2">
+    <div><h2>Tiến bộ của bạn</h2>${progressBars()}</div>
+    <div><h2>Huy hiệu</h2><div class="grid4" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">${BADGES.map(([id, n, d]) => `<div class="badge ${S.badges.includes(id) ? 'got' : ''}"><span class="dot">${S.badges.includes(id) ? '★' : '·'}</span><div><b>${n}</b><div class="small muted">${d}</div></div></div>`).join('')}</div></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>Gần đây</h2>${recentList()}
+  </div></section>`;
+  renderDaily($('#daily'));
+}
+function progressBars(){
+  const rows = [];
+  for (const id of EXAM_IDS) for (const sk of Object.keys(SKILLS)) {
+    const a = S.attempts.filter(x => x.exam === id && x.skill === sk && x.pct != null).slice(0, 5);
+    if (a.length) rows.push([EXAMS[id].name + ' · ' + SKILLS[sk], Math.round(a.reduce((s, x) => s + x.pct, 0) / a.length), EXAMS[id].color]);
+  }
+  if (!rows.length) return '<p class="muted">Làm một bộ bài luyện để thấy điểm trung bình theo kỹ năng (5 lần gần nhất).</p>';
+  return rows.map(([t, p, c]) => `<div class="hbar" style="--c:${c}"><span>${esc(t)}</span><span class="t"><i style="width:${p}%"></i></span><b>${p}%</b></div>`).join('');
+}
+function recentList(){
+  if (!S.attempts.length) return '<p class="muted">Chưa có bài nào. Bắt đầu với thử thách hôm nay ở trên.</p>';
+  return `<div class="scroll"><table class="stack"><thead><tr><th>Thời gian</th><th>Kỳ thi</th><th>Kỹ năng</th><th>Bài</th><th>Kết quả</th></tr></thead><tbody>${S.attempts.slice(0, 12).map(a => `<tr><td>${new Date(a.at).toLocaleString('vi-VN')}</td><td>${esc(EXAMS[a.exam]?.name || a.exam)}</td><td>${esc(SKILLS[a.skill] || a.skill)}</td><td>${esc(a.title || '')}</td><td>${a.pct != null ? a.pct + '% · ' : ''}${esc(a.band || '')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function renderDaily(box){
+  const set = dailySet(), t = dayKey(), done = S.dailyDone[t];
+  let i = 0, res = [];
+  const draw = () => {
+    if (done && i === 0 && !res.length) {
+      box.innerHTML = `<div class="meta"><span>Thử thách hôm nay</span><span>${t}</span></div><h3>Bạn đã hoàn thành: ${done.score}/5</h3><p class="muted">Thử thách mới mở lúc 0 giờ. Giữ chuỗi bằng cách quay lại ngày mai.</p><div class="bar"><button class="pri" id="dAgain">Làm lại để ôn (không cộng XP)</button><a href="#vocab">Chơi game từ vựng →</a></div>`;
+      $('#dAgain').onclick = () => { res = [-1]; i = 0; draw(); };
+      return;
+    }
+    if (res[0] === -1) res = [];
+    if (i >= set.length) {
+      const sc = res.filter(Boolean).length;
+      if (!done) { S.dailyDone[t] = {score:sc}; touchStreak(); save(); addXP(20 + sc * 5, 'Thử thách hôm nay'); }
+      box.innerHTML = `<div class="meta"><span>Thử thách hôm nay</span><span>chuỗi ${S.streak} ngày</span></div><div class="big">${sc}/5</div><p>${sc >= 4 ? 'Rất tốt. Giữ nhịp này mỗi ngày.' : sc >= 2 ? 'Khá ổn. Xem lại phần giải thích các câu sai.' : 'Hôm nay hơi khó. Mỗi ngày 5 câu, tiến bộ sẽ đến.'}</p><div class="bar"><a href="#vocab"><button class="pri">Ôn từ vựng</button></a><a href="#path"><button class="ghost">Xem lộ trình</button></a></div>`;
+      renderWho(); return;
+    }
+    const q = set[i];
+    box.innerHTML = `<div class="meta"><span>Thử thách hôm nay · câu ${i + 1}/5</span><span>${t}</span></div>
+      <div class="pips">${set.map((_, k) => `<i class="${k < i ? (res[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''}"></i>`).join('')}</div>
+      <h3>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button data-k="${k}">${esc(o)}</button>`).join('')}</div><div id="dWhy"></div>`;
+    box.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k, ok = k === q.a; res[i] = ok;
+      box.querySelectorAll('.opts button').forEach(x => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add('ok'); });
+      if (!ok) b.classList.add('bad');
+      $('#dWhy').innerHTML = `<div class="why"><b class="${ok ? 'ok' : 'bad'}">${ok ? 'Đúng.' : 'Chưa đúng.'}</b> ${esc(q.why)}</div><div class="bar" style="margin-top:10px"><button class="pri" id="dNext">${i < 4 ? 'Câu tiếp' : 'Xem kết quả'}</button></div>`;
+      $('#dNext').onclick = () => { i++; draw(); };
+    });
+  };
+  draw();
+}
+
+/* ===== TRANG KỲ THI ===== */
+const TABS = [['overview','Thể thức'],['scoring','Chấm điểm & rubric'],['value','Quy đổi & giá trị'],['listening','Luyện Nghe'],['reading','Luyện Đọc'],['writing','Luyện Viết'],['speaking','Luyện Nói'],['links','Tài liệu chính thức']];
+function viewExam(el){
+  const e = EXAMS[cur.exam];
+  el.innerHTML = `<div class="ehead" style="--c:${e.color}"><div class="wrap">
+      <h1>${e.name}</h1><p>${esc(e.lead)}</p><p class="small">${esc(e.full)} · ${esc(e.org)}</p>
+      <div class="facts">${e.facts.map(f => `<div>${esc(f[0])}<b>${esc(f[1])}</b></div>`).join('')}</div>
+    </div></div>
+    <div class="wrap" style="--c:${e.color}"><div class="tabs">${TABS.map(([k, t]) => `<button data-t="${k}" class="${cur.tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <div id="pane" style="padding:22px 0 40px"></div></div>`;
+  el.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { location.hash = cur.exam + (b.dataset.t === 'overview' ? '' : '-' + b.dataset.t); });
+  const p = $('#pane');
+  ({overview:paneOverview, scoring:paneScoring, value:paneValue, listening:paneLR, reading:paneLR, writing:paneW, speaking:paneS, links:paneLinks}[cur.tab] || paneOverview)(p, e);
+}
+function paneOverview(p, e){
+  p.innerHTML = `<h2>Cấu trúc bài thi</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Kỹ năng</th><th>Thời gian</th><th>Số phần / câu</th><th>Dạng bài</th></tr></thead><tbody>
+    ${e.format.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>
+    <h3 style="margin-top:24px">Thời gian từng kỹ năng</h3>
+    ${e.format.map(r => { const m = parseInt(r[1].replace(/[^\d]/g, '')) || 0; return `<div class="hbar" style="--c:${e.color}"><span>${r[0]}</span><span class="t"><i style="width:${Math.min(100, m / 75 * 100)}%"></i></span><b>${m}′</b></div>`; }).join('')}
+    <p class="src" style="margin-top:16px">Nguồn: tài liệu chính thức ở thẻ "Tài liệu chính thức", kiểm ngày ${CHECKED}. [ĐK] đã kiểm trên trang gốc, [CK] chưa kiểm được hôm nay, [SL] suy luận.</p>
+    <div class="bar" style="margin-top:12px"><a href="#${e.id}-listening"><button class="pri">Luyện Nghe</button></a><a href="#${e.id}-reading"><button class="pri">Luyện Đọc</button></a><a href="#${e.id}-writing"><button class="ghost">Luyện Viết</button></a><a href="#${e.id}-speaking"><button class="ghost">Luyện Nói</button></a></div>`;
+}
+function paneScoring(p, e){
+  const rb = (rows, t) => `<div class="card"><h3>${t}</h3>${rows.map(r => `<p><b>${esc(r[0])}</b><br><span class="muted">${esc(r[1])}</span></p>`).join('')}</div>`;
+  p.innerHTML = `<h2>Cách chấm điểm</h2><ul class="clean">${e.scoring.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+    <h2 style="margin-top:26px">Tiêu chí chấm Viết và Nói</h2>
+    <div class="grid2">${rb(e.rubric.writing, 'Viết')}${rb(e.rubric.speaking, 'Nói')}</div>
+    <p class="note" style="margin-top:12px">Tóm tắt từ bộ mô tả công khai của đơn vị ra đề. Bộ chấm AI trên trang dùng đúng các tiêu chí này.</p>`;
+}
+function paneValue(p, e){
+  p.innerHTML = `<h2>Quy đổi điểm</h2>${e.convert ? `<div class="scroll"><table><thead><tr><th>Band 1–6</th><th>CEFR</th><th>Tổng 0–120 tương đương</th></tr></thead><tbody>${e.convert.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div><p class="src">Theo bảng ETS 2026 (cột tổng là mức tối thiểu cộng từ điểm kỹ năng). [ĐK]</p>` : ''}
+    <p><a href="#compare">Xem bảng quy đổi chung 4 kỳ thi và khung 6 bậc →</a></p>
+    <h2 style="margin-top:24px">Giá trị và hiệu lực</h2><p>${esc(e.validity)}</p>
+    <h2 style="margin-top:24px">Trường và tổ chức áp dụng</h2><ul class="clean">${e.recognition.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+    <h2 style="margin-top:24px">Quy định tại Việt Nam</h2><ul class="clean">${e.vn.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+    <p class="note">Điều kiện cụ thể do từng trường, cơ quan quy định; luôn đối chiếu thông báo mới nhất của nơi nhận chứng chỉ.</p>`;
+}
+function paneLinks(p, e){
+  p.innerHTML = `<h2>Tài liệu và đề mẫu chính thức</h2><p class="muted">Đề thi chính thức thuộc bản quyền đơn vị ra đề, nên trang chỉ dẫn link, không sao chép.</p>
+    <ul class="clean">${e.official.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul><p class="src">Kiểm ngày ${CHECKED}.</p>`;
+}
+
+/* ----- Nghe và Đọc ----- */
+function estimate(exam, skill, pct){
+  if (exam === 'ielts') { const raw = Math.round(pct / 100 * 40); const t = [[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[16,5],[13,4.5],[10,4],[6,3.5],[0,3]]; return 'ước lượng band ' + (t.find(x => raw >= x[0])[1]).toFixed(1); }
+  if (exam === 'toeic') return 'ước lượng ' + (Math.round((5 + pct / 100 * 490) / 5) * 5) + '/495';
+  if (exam === 'toefl') { const b = pct >= 95 ? 6 : pct >= 88 ? 5.5 : pct >= 78 ? 5 : pct >= 68 ? 4.5 : pct >= 58 ? 4 : pct >= 46 ? 3.5 : pct >= 34 ? 3 : pct >= 22 ? 2.5 : pct >= 12 ? 2 : 1.5; return 'ước lượng band ' + b.toFixed(1); }
+  if (exam === 'vstep') return 'ước lượng ' + (Math.round(pct / 10 * 2) / 2).toFixed(1) + '/10';
+  return '';
+}
+function paneLR(p, e){
+  const skill = cur.tab, sets = PRACTICE[e.id][skill];
+  p.innerHTML = `<h2>Luyện ${SKILLS[skill]} · ${e.name}</h2>
+    <p class="muted">${skill === 'listening' ? 'Bài nghe được đọc bằng giọng tổng hợp. Chỉnh tốc độ đọc bên dưới. Sau khi nộp bài, bạn xem đáp án, giải thích và bản chép lời.' : 'Làm bài, nộp và xem giải thích từng câu ngay.'} Điểm ước lượng chỉ để tham khảo, vì bộ câu ngắn hơn đề thật.</p>
+    ${skill === 'listening' ? `<div class="bar" style="margin-bottom:12px"><label for="rate">Tốc độ đọc</label><select id="rate">${[0.8, 0.9, 1, 1.1].map(r => `<option value="${r}" ${r == rate ? 'selected' : ''}>${r}×</option>`).join('')}</select></div>` : ''}
+    <div class="grid4">${sets.map((s, k) => { const best = S.attempts.filter(a => a.setId === s.id).map(a => a.pct); return `<div class="card"><h3>${esc(s.title)}</h3><p class="small muted">${(s.qs || s.items || []).length || (s.text ? (s.text.match(/\[\[/g) || []).length : 0)} câu${best.length ? ' · tốt nhất ' + Math.max(...best) + '%' : ''}</p><button class="pri" data-k="${k}">Làm bài</button></div>`; }).join('')}</div>
+    <div id="run" style="margin-top:22px"></div>`;
+  const r = $('#rate'); if (r) r.onchange = () => { rate = +r.value; LS.set('rate', rate); };
+  p.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { runSet(e, skill, sets[+b.dataset.k]); $('#run').scrollIntoView({behavior:'smooth'}); });
+}
+function qHTML(q, i){
+  if (q.t === 'gap') return `<div class="q" id="q${i}"><div class="qt">${i + 1}. ${esc(q.q)}</div><input type="text" id="a${i}" autocomplete="off" aria-label="Câu ${i + 1}"><div class="fb"></div></div>`;
+  return `<div class="q" id="q${i}"><div class="qt">${q.audio ? `<button class="ghost" data-play="${i}" style="min-height:36px">▶ Nghe</button> ` : ''}${i + 1}. ${esc(q.q)}</div><div class="radio">${q.o.map((o, k) => `<label><input type="radio" name="a${i}" value="${k}"> ${esc(o)}</label>`).join('')}</div><div class="fb"></div></div>`;
+}
+function runSet(e, skill, s){
+  const run = $('#run'); clearTimers(); stopSpeak();
+  if (s.ctest) return runCtest(e, skill, s, run);
+  const plays = {}; let played = 0;
+  const pass = s.passage ? `<div class="card passage">${s.passage.map(x => `<p>${esc(x)}</p>`).join('')}</div>` : '';
+  run.innerHTML = `<div class="card runner"><div class="bar" style="justify-content:space-between"><h3 style="margin:0">${esc(s.title)}</h3><span class="timer" id="clock">0:00</span></div>
+    <p class="muted">${esc(s.instr)}</p>
+    ${s.script ? `<div class="bar"><button class="acc" id="play">▶ Phát bài nghe</button><span class="small muted" id="pinfo">${s.plays === 1 ? 'Đề thật chỉ nghe một lần.' : ''}</span></div>` : ''}
+    <div class="${pass ? 'split' : ''}">${pass}<div>${s.qs.map(qHTML).join('')}</div></div>
+    <div class="bar"><button class="pri" id="submit">Nộp bài</button></div><div id="res"></div></div>`;
+  let sec = 0; const clk = $('#clock'); timers.push(setInterval(() => { clk.textContent = fmtTime(++sec); }, 1000));
+  const pb = $('#play');
+  if (pb) pb.onclick = async () => { played++; pb.disabled = true; $('#pinfo').textContent = 'Đang phát… (lần ' + played + ')'; await speak(s.script); pb.disabled = false; pb.textContent = '▶ Nghe lại (luyện tập)'; $('#pinfo').textContent = played >= 1 && s.plays === 1 ? 'Đề thật chỉ nghe một lần; bạn đang nghe lại để luyện.' : ''; };
+  run.querySelectorAll('[data-play]').forEach(b => b.onclick = async () => { const i = +b.dataset.play; plays[i] = (plays[i] || 0) + 1; b.disabled = true; await speak(s.qs[i].audio); b.disabled = false; });
+  $('#submit').onclick = () => {
+    let ok = 0;
+    s.qs.forEach((q, i) => {
+      const box = $('#q' + i); let good, given;
+      if (q.t === 'gap') { given = $('#a' + i).value; good = q.a.some(a => norm(a) === norm(given)); $('#a' + i).disabled = true; }
+      else { const c = run.querySelector(`input[name=a${i}]:checked`); given = c ? +c.value : -1; good = given === q.a;
+        box.querySelectorAll('label').forEach((l, k) => { l.querySelector('input').disabled = true; if (k === q.a) l.classList.add('ok'); else if (k === given) l.classList.add('bad'); }); }
+      if (good) ok++;
+      box.classList.add(good ? 'correct' : 'wrong');
+      box.querySelector('.fb').innerHTML = `<div class="why">${good ? '' : q.t === 'gap' ? `Đáp án: <b>${esc(q.a[0])}</b>. ` : ''}${esc(q.why)}</div>`;
+    });
+    clearTimers();
+    const pct = Math.round(ok / s.qs.length * 100), band = estimate(e.id, skill, pct);
+    const wrongWhy = s.qs.filter((q, i) => $('#q' + i).classList.contains('wrong')).length;
+    $('#submit').disabled = true;
+    $('#res').innerHTML = `<div class="result" style="margin-top:14px"><div class="big">${ok}/${s.qs.length}</div><p><b>${pct}%</b> · ${band} · thời gian ${fmtTime(sec)}</p>
+      <p>${feedbackLR(e.id, skill, pct, wrongWhy, s)}</p>
+      ${s.script ? `<details><summary>Bản chép lời</summary>${s.script.map(([sp, t]) => `<p><b>${sp === 'W' ? 'Nữ' : 'Nam'}:</b> ${esc(t)}</p>`).join('')}</details>` : ''}
+      ${s.perItem ? `<details><summary>Bản chép lời</summary>${s.qs.map((q, i) => `<p><b>${i + 1}.</b> ${esc(q.audio)}</p>`).join('')}</details>` : ''}
+      <div class="bar" style="margin-top:10px"><button class="ghost" id="again">Làm lại</button></div></div>`;
+    $('#again').onclick = () => runSet(e, skill, s);
+    record({exam:e.id, skill, setId:s.id, title:s.title, score:ok, total:s.qs.length, pct, band});
+    addXP(ok * 2 + 10, 'Hoàn thành ' + s.title);
+  };
+}
+function feedbackLR(exam, skill, pct, wrong, s){
+  const tips = {
+    listening: ['Đọc trước câu hỏi và gạch từ khóa trong lúc chờ bài nghe.','Cẩn thận với thông tin bị sửa lại (số, ngày, lựa chọn đầu tiên thường bị thay đổi).','Luyện nghe chép chính tả 5 phút mỗi ngày với bản chép lời.'],
+    reading: ['Tìm từ khóa trong câu hỏi rồi quét (scan) đoạn chứa thông tin.','Với NOT GIVEN/không đề cập: chỉ chọn khi bài hoàn toàn không nói tới.','Học từ đồng nghĩa: đề thường diễn đạt lại thay vì lặp lại từ trong bài.']
+  }[skill];
+  const lvl = pct >= 85 ? 'Rất chắc tay. Thử bộ khó hơn hoặc giới hạn thời gian chặt hơn.' : pct >= 60 ? 'Nền tảng tốt; xem kỹ ' + wrong + ' câu sai để thấy bẫy thường gặp.' : 'Cần củng cố kỹ năng này. Làm lại sau khi đọc giải thích, rồi chuyển sang bộ tiếp theo.';
+  return esc(lvl) + '<br><b>Gợi ý:</b> ' + esc(tips[pct >= 85 ? 2 : wrong % 3]);
+}
+function runCtest(e, skill, s, run){
+  const parts = []; let k = 0;
+  const html = esc(s.text).replace(/\[\[(.+?)\]\]/g, (m, miss) => { parts.push(miss); return `<input type="text" id="c${k++}" autocomplete="off" aria-label="chữ còn thiếu">`; });
+  run.innerHTML = `<div class="card runner ctest"><h3>${esc(s.title)}</h3><p class="muted">${esc(s.instr)}</p><p>${html}</p><div class="bar"><button class="pri" id="submit">Nộp bài</button></div><div id="res"></div></div>`;
+  $('#submit').onclick = () => {
+    let ok = 0;
+    parts.forEach((m, i) => { const inp = $('#c' + i); const good = norm(inp.value) === norm(m); if (good) ok++; inp.style.outline = '2px solid ' + (good ? 'var(--ok)' : 'var(--bad)'); if (!good) inp.value = inp.value + ' → ' + m; inp.disabled = true; });
+    const pct = Math.round(ok / parts.length * 100), band = estimate(e.id, skill, pct);
+    $('#submit').disabled = true;
+    $('#res').innerHTML = `<div class="result"><div class="big">${ok}/${parts.length}</div><p>${pct}% · ${band}</p><p>Dạng Complete the Words kiểm tra từ vựng và ngữ pháp trong ngữ cảnh: đọc cả câu, đoán từ loại trước khi điền chữ.</p></div>`;
+    record({exam:e.id, skill, setId:s.id, title:s.title, score:ok, total:parts.length, pct, band}); addXP(ok * 2 + 10, s.title);
+  };
+}
+
+/* ----- Viết ----- */
+function paneW(p, e){
+  const tasks = PRACTICE[e.id].writing;
+  p.innerHTML = `<h2>Luyện Viết · ${e.name}</h2>
+    <p class="muted">Bấm giờ theo đề thật, đếm từ tự động, sau đó AI chấm theo tiêu chí ở thẻ "Chấm điểm & rubric" và chỉ ra lỗi cụ thể. ${cap.sample ? '' : '<b>Chấm AI chưa sẵn sàng ở đây</b>: trong bản xem trước, chấm AI chạy khi mở trang trên claude.ai; trên thangho.org cần máy chủ chấm (xem "Kỹ thuật & nguồn").'}</p>
+    <div class="grid4">${tasks.map((t, k) => `<div class="card"><h3>${esc(t.title)}</h3><p class="small muted">${t.minutes} phút${t.minWords ? ' · tối thiểu ' + t.minWords + ' từ' : ''}</p><button class="pri" data-k="${k}">Mở đề</button></div>`).join('')}</div><div id="run" style="margin-top:22px"></div>`;
+  p.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const t = tasks[+b.dataset.k]; t.build ? runBuild(e, t) : runWrite(e, t); $('#run').scrollIntoView({behavior:'smooth'}); });
+}
+function chartHTML(c){
+  const max = 100;
+  return `<div class="card" style="margin:12px 0"><div class="small muted">${c.cols.map((x, i) => `<span class="tag" style="${i ? 'background:var(--accent);color:#fff' : 'background:var(--brand);color:#fff'}">${x}</span>`).join(' ')}</div>
+    ${c.rows.map(r => `<div style="margin:8px 0"><div class="small">${esc(r[0])}</div>${[r[1], r[2]].map((v, i) => `<div class="hbar" style="grid-template-columns:3.5em minmax(0,1fr) 3em;margin:2px 0"><span class="small muted">${c.cols[i]}</span><span class="t"><i class="${i ? 'b' : ''}" style="width:${v / max * 100}%"></i></span><b>${v}%</b></div>`).join('')}</div>`).join('')}
+    <p class="note">${esc(c.note)}</p></div>`;
+}
+function runWrite(e, t){
+  const run = $('#run'); clearTimers();
+  run.innerHTML = `<div class="card runner"><div class="bar" style="justify-content:space-between"><h3 style="margin:0">${esc(t.title)}</h3><span class="timer" id="clock">${fmtTime(t.minutes * 60)}</span></div>
+    <div class="prompt">${esc(t.prompt)}</div>${t.chart ? chartHTML(t.chart) : ''}
+    <div class="bar"><button class="acc" id="start">Bắt đầu tính giờ</button><span class="wc" id="wc">0 từ</span></div>
+    <textarea id="essay" placeholder="Viết bài của bạn bằng tiếng Anh…" aria-label="Bài viết"></textarea>
+    <div class="bar"><button class="pri" id="grade">Nộp và chấm bằng AI</button><button class="ghost" id="self">Tự chấm theo checklist</button></div><div id="res"></div></div>`;
+  const ta = $('#essay'), wc = $('#wc');
+  ta.value = drafts[t.id] || '';
+  const upd = () => { const n = words(ta.value); wc.textContent = n + ' từ' + (t.minWords && n < t.minWords ? ' · còn thiếu ' + (t.minWords - n) : ''); drafts[t.id] = ta.value; LS.set('drafts', drafts); };
+  ta.oninput = upd; upd();
+  let used = 0, stop = null;
+  $('#start').onclick = () => { $('#start').disabled = true; stop = countdown($('#clock'), t.minutes * 60, () => toast('Hết giờ theo đề thật. Bạn vẫn có thể nộp bài.')); };
+  $('#self').onclick = () => { $('#res').innerHTML = `<div class="result"><h3>Checklist tự chấm</h3><ul class="clean">${e.rubric.writing.map(r => `<li><b>${esc(r[0])}</b>: ${esc(r[1])}</li>`).join('')}</ul></div>`; };
+  $('#grade').onclick = async () => {
+    if (stop) used = stop();
+    const text = ta.value.trim();
+    if (words(text) < 20) return toast('Bài quá ngắn để chấm (dưới 20 từ).');
+    await aiGrade(e, 'writing', t, text, {words:words(text), minutes:Math.round(used / 60)}, $('#res'));
+  };
+}
+function runBuild(e, t){
+  const run = $('#run'); let i = 0, ok = 0;
+  const draw = () => {
+    if (i >= t.items.length) {
+      const pct = Math.round(ok / t.items.length * 100);
+      run.innerHTML = `<div class="card result"><div class="big">${ok}/${t.items.length}</div><p>${pct}% · ${estimate(e.id, 'writing', pct)}</p><p>Build a Sentence chấm đúng/sai. Mẹo: tìm động từ chính trước, rồi chủ ngữ và trợ động từ.</p></div>`;
+      record({exam:e.id, skill:'writing', setId:t.id, title:t.title, score:ok, total:t.items.length, pct, band:estimate(e.id, 'writing', pct)}); addXP(ok * 2 + 10, t.title); return;
+    }
+    const it = t.items[i], pool = it.w.map((w, k) => ({w, k})).sort(() => Math.random() - .5), pick = [];
+    run.innerHTML = `<div class="card runner"><h3>${esc(t.title)} · ${i + 1}/${t.items.length}</h3><p class="muted">${esc(it.ctx)}</p><p>Sắp xếp các từ thành câu trả lời đúng.</p>
+      <div class="tiles" id="ans" aria-label="Câu của bạn"></div><div class="tiles" id="pool"></div>
+      <div class="bar"><button class="ghost" id="reset">Làm lại</button><button class="pri" id="check">Kiểm tra</button></div><div id="fb"></div></div>`;
+    const paint = () => {
+      $('#ans').innerHTML = pick.map((p, x) => `<button data-x="${x}">${esc(p.w)}</button>`).join('');
+      $('#pool').innerHTML = pool.filter(p => !pick.includes(p)).map(p => `<button data-k="${p.k}">${esc(p.w)}</button>`).join('');
+      $('#pool').querySelectorAll('button').forEach(b => b.onclick = () => { pick.push(pool.find(p => p.k === +b.dataset.k)); paint(); });
+      $('#ans').querySelectorAll('button').forEach(b => b.onclick = () => { pick.splice(+b.dataset.x, 1); paint(); });
+    };
+    paint();
+    $('#reset').onclick = () => { pick.length = 0; paint(); };
+    $('#check').onclick = () => {
+      const good = norm(pick.map(p => p.w).join(' ')) === norm(it.a); if (good) ok++;
+      $('#fb').innerHTML = `<div class="why"><b class="${good ? 'ok' : 'bad'}">${good ? 'Đúng.' : 'Chưa đúng.'}</b> Câu đúng: <i>${esc(it.a.charAt(0).toUpperCase() + it.a.slice(1))}${/^(where|what|when|who|how|did|do|is|are)/.test(it.a) ? '?' : '.'}</i></div><div class="bar" style="margin-top:8px"><button class="pri" id="nx">Tiếp</button></div>`;
+      $('#check').disabled = true; $('#nx').onclick = () => { i++; draw(); };
+    };
+  };
+  draw();
+}
+
+/* ----- Chấm AI ----- */
+const SCALE = {
+  ielts:{crit:'0-9 (step 0.5)', overall:'IELTS band 0-9 in steps of 0.5'},
+  toeic:{crit:'0-5', overall:'estimated TOEIC Writing/Speaking scaled score 0-200 (round to 10)'},
+  toefl:{crit:'1-6 (step 0.5)', overall:'TOEFL iBT 2026 band 1-6 in steps of 0.5'},
+  vstep:{crit:'0-10 (step 0.5)', overall:'VSTEP score 0-10 in steps of 0.5 (4.0-5.5 = level 3/B1, 6.0-8.0 = level 4/B2, 8.5-10 = level 5/C1)'}
+};
+function aiPrompt(e, kind, t, text, meta){
+  const crit = e.rubric[kind].map(r => `- ${r[0]}: ${r[1]}`).join('\n');
+  const sc = SCALE[e.id];
+  return `You are an experienced, fair and strict ${e.name} examiner. Score the candidate's ${kind} response using ONLY the public criteria below. Do not inflate scores. If the response is off-topic, memorised or far too short, score it low and say why.
+
+EXAM: ${e.name} (${e.full})
+TASK: ${t.title}
+TASK PROMPT:
+${t.prompt}${t.items && t.items.length ? '\nQUESTIONS/POINTS:\n' + t.items.join('\n') : ''}
+${t.chart ? 'CHART DATA (percent): ' + t.chart.rows.map(r => `${r[0]}: ${t.chart.cols[0]} ${r[1]}, ${t.chart.cols[1]} ${r[2]}`).join('; ') : ''}
+REQUIREMENTS: ${t.minWords ? 'minimum ' + t.minWords + ' words; ' : ''}${t.minutes ? 'time limit ' + t.minutes + ' minutes; ' : ''}${t.resp ? 'response time ' + t.resp + ' seconds; ' : ''}
+CRITERIA (score each on ${sc.crit}):
+${crit}
+${kind === 'speaking' ? 'NOTE: The response below is a transcript from speech recognition or typed by the learner. Ignore spelling and punctuation. You cannot hear pronunciation: for any pronunciation criterion give score null and explain that it needs audio. Judge fluency only from content, length and discourse markers, and say this is limited.' : ''}
+CANDIDATE RESPONSE (${meta.words} words${meta.seconds ? ', spoken for about ' + meta.seconds + ' seconds' : ''}${meta.minutes ? ', written in about ' + meta.minutes + ' minutes' : ''}):
+"""
+${text}
+"""
+
+Reply with JSON only, in this shape:
+{"overall": number, "overall_label": "short label using the scale: ${sc.overall}", "cefr": "A1|A2|B1|B2|C1|C2", "criteria": [{"name": "criterion name", "score": number or null, "comment_vi": "1-2 sentences in Vietnamese"}], "strengths_vi": ["up to 3 items in Vietnamese"], "issues": [{"quote": "exact words copied from the response", "fix": "corrected English", "why_vi": "short reason in Vietnamese"}], "improved_sample": "a better version of one paragraph or answer of the candidate, in English, keeping their ideas", "next_steps_vi": ["3 concrete practice steps in Vietnamese"], "confidence_vi": "one sentence in Vietnamese on the limits of this estimate"}
+Give at most 6 issues, choosing the most important.`;
+}
+async function aiGrade(e, kind, t, text, meta, out){
+  if (!cap.sample) {
+    out.innerHTML = `<div class="result"><b>Chưa chấm AI được ở đây.</b> Trong bản xem trước, chấm AI chạy khi Thầy và người được chia sẻ mở trang trên claude.ai. Trên thangho.org, phần này sẽ gọi máy chủ chấm (xem "Kỹ thuật & nguồn"). Bài của bạn đã được lưu nháp.</div>`;
+    return;
+  }
+  out.innerHTML = `<div class="result"><b>AI đang chấm theo rubric ${esc(e.name)}…</b> <span class="muted" id="aiw">Thường mất 15–40 giây.</span></div>`;
+  try {
+    let r;
+    if (PROD) { const res = await be.api('/grade', {prompt:aiPrompt(e, kind, t, text, meta), exam:e.id, kind, task:t.title}); r = res.result; if (typeof res.remaining === 'number') setTimeout(() => toast('Còn ' + Math.max(0, res.remaining) + ' lượt chấm AI hôm nay'), 2800); }
+    else r = await cap.sample.json(aiPrompt(e, kind, t, text, meta), {modelTier:'default'});
+    if (!r || typeof r !== 'object') throw {message:'Kết quả không đúng định dạng'};
+    out.innerHTML = '';
+    out.appendChild(renderAI(r, e));
+    const ov = Number(r.overall);
+    const pct = isFinite(ov) ? Math.round(ov / ({ielts:9, toeic:200, toefl:6, vstep:10}[e.id]) * 100) : null;
+    record({exam:e.id, skill:kind, setId:t.id, title:t.title, pct, band:String(r.overall_label || r.overall || ''), ai:true});
+    addXP(25, 'Bài ' + (kind === 'writing' ? 'viết' : 'nói') + ' được chấm');
+  } catch(err){
+    const m = PROD && err && err.message ? err.message : err && err.code === 'rate_limited' ? 'Đã chạm giới hạn lượt chấm, thử lại sau ít phút.' : err && err.code === 'not_granted' ? 'Chấm AI chưa được cho phép trên trang này.' : 'Chấm chưa thành công: ' + (err && err.message ? err.message : 'lỗi không rõ') + '. Thử lại sau.';
+    out.innerHTML = `<div class="result">${esc(m)}</div>`;
+  }
+}
+function renderAI(r, e){
+  const box = document.createElement('div'); box.className = 'result aiout';
+  const h = document.createElement('div'); h.className = 'big'; h.textContent = (r.overall ?? '—'); box.appendChild(h);
+  const lab = document.createElement('p'); lab.textContent = [r.overall_label, r.cefr ? 'CEFR ' + r.cefr : ''].filter(Boolean).join(' · '); box.appendChild(lab);
+  const sect = (title, arr, fn) => { if (!Array.isArray(arr) || !arr.length) return; const t = document.createElement('h3'); t.textContent = title; t.style.marginTop = '14px'; box.appendChild(t); arr.forEach(x => box.appendChild(fn(x))); };
+  sect('Điểm theo tiêu chí', r.criteria, c => { const d = document.createElement('div'); d.className = 'crit'; const a = document.createElement('div'); const b = document.createElement('b'); b.textContent = c.name || ''; a.appendChild(b); const s = document.createElement('div'); s.className = 'small muted'; s.textContent = c.comment_vi || ''; a.appendChild(s); const v = document.createElement('b'); v.textContent = c.score == null ? 'cần audio' : c.score; d.append(a, v); return d; });
+  sect('Điểm mạnh', r.strengths_vi, x => { const p = document.createElement('p'); p.textContent = '• ' + x; return p; });
+  sect('Lỗi cần sửa', r.issues, x => { const d = document.createElement('div'); d.className = 'issue'; const s = document.createElement('s'); s.textContent = x.quote || ''; const i = document.createElement('ins'); i.textContent = ' → ' + (x.fix || ''); const w = document.createElement('div'); w.className = 'small muted'; w.textContent = x.why_vi || ''; d.append(s, i, w); return d; });
+  if (r.improved_sample) { const t = document.createElement('h3'); t.textContent = 'Đoạn mẫu cải thiện'; t.style.marginTop = '14px'; const p = document.createElement('div'); p.className = 'prompt'; p.textContent = r.improved_sample; box.append(t, p); }
+  sect('Bước luyện tiếp theo', r.next_steps_vi, x => { const p = document.createElement('p'); p.textContent = '• ' + x; return p; });
+  const n = document.createElement('p'); n.className = 'note'; n.textContent = (r.confidence_vi || '') + ' Điểm AI là ước lượng để luyện tập, không thay thế giám khảo.'; box.appendChild(n);
+  return box;
+}
+
+/* ----- Nói ----- */
+function paneS(p, e){
+  const tasks = PRACTICE[e.id].speaking;
+  p.innerHTML = `<h2>Luyện Nói · ${e.name}</h2>
+    <p class="muted">Máy đọc câu hỏi, đếm giờ chuẩn bị và giờ nói theo đề thật. ${cap.dict ? 'Bấm "Nói" để máy chuyển giọng nói thành chữ, rồi AI chấm theo rubric.' : 'Trình duyệt này chưa nhận giọng nói; bạn có thể gõ lại câu trả lời để AI chấm nội dung, từ vựng và ngữ pháp.'} Phát âm cần file ghi âm nên AI chưa chấm phần này.</p>
+    <div class="grid4">${tasks.map((t, k) => `<div class="card"><h3>${esc(t.title)}</h3><p class="small muted">${t.prep ? 'Chuẩn bị ' + t.prep + ' giây · ' : ''}Nói ${t.resp >= 60 ? Math.round(t.resp / 60 * 10) / 10 + ' phút' : t.resp + ' giây'}${t.repeat ? '/câu' : ''}</p><button class="pri" data-k="${k}">Bắt đầu</button></div>`).join('')}</div><div id="run" style="margin-top:22px"></div>`;
+  p.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const t = tasks[+b.dataset.k]; t.repeat ? runRepeat(e, t) : runSpeak(e, t); $('#run').scrollIntoView({behavior:'smooth'}); });
+}
+let micT = null;
+function bindDict(){
+  if (!cap.dict || bindDict.done) return; bindDict.done = true;
+  cap.dict.onPartial(({text}) => { if (micT && micT.on) micT.ta.value = micT.base + text; });
+  cap.dict.onFinal(({text}) => { if (micT && micT.on) { micT.base += text + ' '; micT.ta.value = micT.base; micT.ta.dispatchEvent(new Event('input')); } });
+  cap.dict.onState(({state}) => { if (!micT) return; micT.on = state === 'listening'; micT.btn.textContent = micT.on ? '■ Dừng' : '● Nói'; micT.btn.classList.toggle('acc', micT.on); });
+}
+function micUI(ta, btn){
+  if (!cap.dict) { btn.style.display = 'none'; return {stop: async () => {}}; }
+  bindDict(); micT = {ta, btn, base:'', on:false};
+  const me = micT;
+  const stop = async () => { if (me.on) { try { await cap.dict.stop(); } catch(e){} } };
+  btn.onclick = () => {
+    if (me.on) return stop();
+    me.base = ta.value ? ta.value + ' ' : '';
+    cap.dict.start().catch(err => { if (err && err.code === 'not_granted') toast('Bạn chưa cho phép micro; hãy gõ câu trả lời.'); });
+  };
+  return {stop};
+}
+function runSpeak(e, t){
+  const run = $('#run'); clearTimers(); stopSpeak();
+  run.innerHTML = `<div class="card runner"><div class="bar" style="justify-content:space-between"><h3 style="margin:0">${esc(t.title)}</h3><span class="timer" id="clock">${fmtTime(t.prep || t.resp)}</span></div>
+    <div class="prompt">${esc(t.prompt)}${t.items.length ? '\n\n' + t.items.map(x => '• ' + x).join('\n') : ''}</div>
+    <div class="bar"><button class="ghost" id="hear">▶ Nghe giám khảo đọc</button><button class="acc" id="go">${t.prep ? 'Bắt đầu chuẩn bị' : 'Bắt đầu nói'}</button><button id="mic">● Nói</button><span class="small muted" id="phase"></span></div>
+    <textarea id="tr" placeholder="Lời nói của bạn sẽ hiện ở đây, hoặc gõ lại câu trả lời…" aria-label="Câu trả lời nói"></textarea>
+    <div class="bar"><button class="pri" id="grade">Chấm bằng AI</button><span class="wc" id="wc"></span></div><div id="res"></div></div>`;
+  const ta = $('#tr'); ta.value = drafts[t.id] || '';
+  ta.oninput = () => { drafts[t.id] = ta.value; LS.set('drafts', drafts); $('#wc').textContent = words(ta.value) + ' từ'; };
+  const mic = micUI(ta, $('#mic'));
+  $('#hear').onclick = () => speak([t.prompt, ...t.items.filter(x => !/^(Tranh|Gợi ý)/.test(x))].join(' ... '));
+  let spoke = 0, stop = null;
+  const talk = () => { $('#phase').textContent = cap.dict ? 'Đến lượt nói: bấm ● Nói để máy ghi lời' : 'Đến lượt nói: nói to, rồi gõ lại ý chính'; stop = countdown($('#clock'), t.resp, () => { $('#phase').textContent = 'Hết giờ'; mic.stop(); spoke = t.resp; }); };
+  $('#go').onclick = () => { $('#go').disabled = true; if (t.prep) { $('#phase').textContent = 'Đang chuẩn bị'; countdown($('#clock'), t.prep, talk); } else talk(); };
+  $('#grade').onclick = async () => { if (stop) spoke = spoke || stop(); await mic.stop(); const text = ta.value.trim(); if (words(text) < 10) return toast('Câu trả lời quá ngắn để chấm.'); await aiGrade(e, 'speaking', t, text, {words:words(text), seconds:spoke}, $('#res')); };
+}
+function lcsScore(a, b){
+  const x = norm(a).split(' '), y = norm(b).split(' ').filter(Boolean);
+  const m = Array.from({length:x.length + 1}, () => new Array(y.length + 1).fill(0));
+  for (let i = 1; i <= x.length; i++) for (let j = 1; j <= y.length; j++) m[i][j] = x[i - 1] === y[j - 1] ? m[i - 1][j - 1] + 1 : Math.max(m[i - 1][j], m[i][j - 1]);
+  return Math.round(m[x.length][y.length] / Math.max(x.length, y.length, 1) * 100);
+}
+function runRepeat(e, t){
+  const run = $('#run'); let i = 0; const scores = [];
+  const draw = () => {
+    if (i >= t.items.length) {
+      const pct = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+      run.innerHTML = `<div class="card result"><div class="big">${pct}%</div><p>Độ khớp trung bình khi nhắc lại · ${estimate(e.id, 'speaking', pct)}</p><p class="note">Máy so từng từ bạn nói với câu gốc. Bản thật chấm thêm phát âm và nhịp điệu.</p></div>`;
+      record({exam:e.id, skill:'speaking', setId:t.id, title:t.title, pct, band:estimate(e.id, 'speaking', pct)}); addXP(10 + Math.round(pct / 10), t.title); return;
+    }
+    run.innerHTML = `<div class="card runner"><h3>${esc(t.title)} · câu ${i + 1}/${t.items.length}</h3><p class="muted">${esc(t.prompt)}</p>
+      <div class="bar"><button class="acc" id="hear">▶ Nghe câu</button><button id="mic">● Nói</button></div>
+      <textarea id="tr" style="min-height:90px" placeholder="Câu bạn nhắc lại…" aria-label="Câu nhắc lại"></textarea>
+      <div class="bar"><button class="pri" id="chk">Chấm câu này</button></div><div id="fb"></div></div>`;
+    const ta = $('#tr'), mic = micUI(ta, $('#mic'));
+    $('#hear').onclick = () => speak(t.items[i]);
+    $('#chk').onclick = async () => {
+      await mic.stop(); const s = lcsScore(t.items[i], ta.value); scores.push(s);
+      $('#fb').innerHTML = `<div class="why"><b>${s}% khớp.</b> Câu gốc: <i>${esc(t.items[i])}</i></div><div class="bar" style="margin-top:8px"><button class="pri" id="nx">Câu tiếp</button></div>`;
+      $('#chk').disabled = true; $('#nx').onclick = () => { i++; draw(); };
+    };
+  };
+  draw();
+}
+
+/* ===== TỪ VỰNG ===== */
+let vGroup = 'all', vGame = 'flash';
+function viewVocab(el){
+  const learned = Object.values(S.vocab).filter(b => b >= 4).length;
+  el.innerHTML = `<div class="ehead" style="--c:var(--brand)"><div class="wrap"><h1>Từ vựng</h1><p>${VOCAB.length} từ thường gặp trong đề học thuật, công sở và đời sống. Bạn đã thuộc ${learned} từ.</p>
+    <div class="facts"><div>Thẻ ghi nhớ<b>Lặp lại ngắt quãng</b></div><div>Ghép cặp<b>Từ – nghĩa, tính giờ</b></div><div>Tốc độ 60 giây<b>Chọn nghĩa đúng</b></div><div>Nghe – viết<b>Chính tả</b></div></div></div></div>
+    <div class="wrap"><div class="tabs">${[['flash','Thẻ ghi nhớ'],['match','Ghép cặp'],['sprint','Tốc độ 60 giây'],['spell','Nghe – viết']].map(([k, t]) => `<button data-g="${k}" class="${vGame === k ? 'on' : ''}">${t}</button>`).join('')}
+    <select id="grp" aria-label="Nhóm từ" style="margin-left:auto"><option value="all">Tất cả</option><option value="ac">Học thuật (IELTS, TOEFL, VSTEP)</option><option value="bz">Công sở (TOEIC)</option><option value="dl">Đời sống</option></select></div>
+    <div id="game" style="padding:22px 0 40px"></div></div>`;
+  $('#grp').value = vGroup; $('#grp').onchange = () => { vGroup = $('#grp').value; viewVocab(el); };
+  el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { vGame = b.dataset.g; viewVocab(el); });
+  const list = VOCAB.filter(v => vGroup === 'all' || v[4] === vGroup);
+  ({flash:gFlash, match:gMatch, sprint:gSprint, spell:gSpell}[vGame])($('#game'), list);
+}
+function gFlash(box, list){
+  const pick = () => list.slice().sort((a, b) => (S.vocab[a[0]] || 0) - (S.vocab[b[0]] || 0) || Math.random() - .5)[0];
+  let w = pick(), flip = false;
+  const draw = () => {
+    box.innerHTML = `<div class="flash" id="fc" role="button" tabindex="0">${flip ? `<div><div class="w">${esc(w[2])}</div><p>${esc(w[3])}</p></div>` : `<div><div class="w">${esc(w[0])}</div><p>${esc(w[1])} · bấm để lật</p></div>`}</div>
+      <div class="bar" style="margin-top:14px;justify-content:center"><button class="ghost" id="say">▶ Phát âm</button><button id="again">Chưa nhớ</button><button class="pri" id="know">Đã nhớ</button></div>
+      <p class="small muted" style="text-align:center">Hộp ghi nhớ của từ này: ${S.vocab[w[0]] || 0}/5. Từ ở hộp thấp được ôn trước.</p>`;
+    $('#fc').onclick = $('#fc').onkeydown = ev => { if (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ') return; flip = !flip; draw(); };
+    $('#say').onclick = () => speak(w[0]);
+    $('#again').onclick = () => { S.vocab[w[0]] = 1; save(); w = pick(); flip = false; draw(); };
+    $('#know').onclick = () => { S.vocab[w[0]] = Math.min(5, (S.vocab[w[0]] || 0) + 1); save(); addXP(1); checkBadges(); w = pick(); flip = false; draw(); };
+  };
+  draw();
+}
+function gMatch(box, list){
+  const set = list.slice().sort(() => Math.random() - .5).slice(0, 6);
+  const L = set.map((w, k) => ({k, t:w[0]})).sort(() => Math.random() - .5), R = set.map((w, k) => ({k, t:w[2]})).sort(() => Math.random() - .5);
+  let sel = null, done = 0, t0 = Date.now(), miss = 0;
+  box.innerHTML = `<p class="muted">Ghép từ với nghĩa đúng. Càng nhanh, càng ít sai càng tốt.</p><div class="match">${L.map(x => `<button data-s="L" data-k="${x.k}">${esc(x.t)}</button>`).join('')}${''}</div><div class="match" style="margin-top:10px">${R.map(x => `<button data-s="R" data-k="${x.k}">${esc(x.t)}</button>`).join('')}</div><div id="mres"></div>`;
+  box.querySelectorAll('.match button').forEach(b => b.onclick = () => {
+    if (!sel || sel.dataset.s === b.dataset.s) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; }
+    if (sel.dataset.k === b.dataset.k) { sel.classList.add('done'); b.classList.add('done'); done++; } else { miss++; toast('Chưa đúng, thử lại'); }
+    sel.classList.remove('sel'); sel = null;
+    if (done === 6) { const s = Math.round((Date.now() - t0) / 1000); $('#mres').innerHTML = `<div class="result" style="margin-top:14px"><b>Xong trong ${s} giây, sai ${miss} lần.</b><div class="bar" style="margin-top:8px"><button class="pri" id="mag">Ván mới</button></div></div>`; addXP(10, 'Ghép cặp'); $('#mag').onclick = () => gMatch(box, list); }
+  });
+}
+function gSprint(box, list){
+  box.innerHTML = `<div class="card" style="text-align:center"><p>Chọn nghĩa đúng nhiều nhất có thể trong 60 giây.</p><button class="pri" id="sgo">Bắt đầu</button></div>`;
+  $('#sgo').onclick = () => {
+    let ok = 0, n = 0;
+    box.innerHTML = `<div class="bar" style="justify-content:space-between"><span class="timer" id="st">1:00</span><b id="sc">0 điểm</b></div><div id="sq"></div>`;
+    const next = () => {
+      const w = list[Math.floor(Math.random() * list.length)];
+      const o = VOCAB.filter(x => x[2] !== w[2]).sort(() => Math.random() - .5).slice(0, 3).map(x => x[2]); const a = Math.floor(Math.random() * 4); o.splice(a, 0, w[2]);
+      $('#sq').innerHTML = `<h2 style="margin-top:12px">${esc(w[0])}</h2><div class="opts">${o.map((x, k) => `<button data-k="${k}">${esc(x)}</button>`).join('')}</div>`;
+      $('#sq').querySelectorAll('button').forEach(b => b.onclick = () => { n++; if (+b.dataset.k === a) { ok++; S.vocab[w[0]] = Math.min(5, (S.vocab[w[0]] || 0) + 1); } $('#sc').textContent = ok + ' điểm'; next(); });
+    };
+    next();
+    countdown($('#st'), 60, () => { box.innerHTML = `<div class="result"><div class="big">${ok}</div><p>câu đúng / ${n} câu đã trả lời trong 60 giây.</p><button class="pri" id="sag">Chơi lại</button></div>`; save(); addXP(5 + ok, 'Tốc độ 60 giây'); $('#sag').onclick = () => gSprint(box, list); });
+  };
+}
+function gSpell(box, list){
+  const w = list[Math.floor(Math.random() * list.length)];
+  box.innerHTML = `<div class="card"><p>Nghe từ và gõ lại chính xác. Gợi ý nghĩa: <b>${esc(w[2])}</b></p><div class="bar"><button class="acc" id="pl">▶ Nghe từ</button><input type="text" id="sp" autocomplete="off" aria-label="Từ bạn nghe"><button class="pri" id="ck">Kiểm tra</button></div><div id="sfb"></div></div>`;
+  $('#pl').onclick = () => speak(w[0]);
+  $('#ck').onclick = () => { const ok = norm($('#sp').value) === norm(w[0]); $('#sfb').innerHTML = `<div class="why"><b class="${ok ? 'ok' : 'bad'}">${ok ? 'Đúng.' : 'Chưa đúng.'}</b> ${esc(w[0])} (${esc(w[1])}): ${esc(w[3])}</div><div class="bar" style="margin-top:8px"><button class="pri" id="sn">Từ khác</button></div>`; if (ok) addXP(2); $('#sn').onclick = () => gSpell(box, list); };
+}
+
+/* ===== QUY ĐỔI ===== */
+function viewCompare(el){
+  el.innerHTML = `<div class="ehead" style="--c:var(--brand)"><div class="wrap"><h1>Quy đổi điểm 4 kỳ thi</h1><p>Đặt cạnh nhau theo khung CEFR và Khung năng lực ngoại ngữ 6 bậc dùng cho Việt Nam. Đây là bảng tham khảo; mỗi trường, cơ quan có bảng quy đổi riêng.</p></div></div>
+  <section class="band"><div class="wrap">
+    <div class="scroll"><table><thead><tr><th class="name">CEFR</th><th>Khung VN</th><th>IELTS</th><th>TOEFL iBT (1–6 · 0–120)</th><th>TOEIC 4 kỹ năng (tối thiểu)</th><th>VSTEP (0–10)</th></tr></thead>
+    <tbody>${CONVERT.map(r => `<tr>${r.map((c, i) => `<td class="${i ? '' : 'name'}">${i ? esc(c) : '<b>' + esc(c) + '</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <ul class="clean small" style="margin-top:14px">
+      <li>IELTS: ielts.org nêu không có tương ứng một–một và band 5 nằm giữa B1 và B2; cột này theo cách đọc phổ biến của bảng IELTS–CEFR. [CK hình gốc]</li>
+      <li>TOEFL iBT: bảng thang 1–6 của ETS áp dụng từ 21/01/2026, kèm tổng 0–120 tương đương trong 2 năm chuyển tiếp. [ĐK]</li>
+      <li>TOEIC: mức tối thiểu theo bảng ETS; không có mức C2. [ĐK]</li>
+      <li>VSTEP: 4.0–5.5 Bậc 3, 6.0–8.0 Bậc 4, 8.5–10 Bậc 5. [ĐK]</li>
+    </ul>
+    <h2 style="margin-top:30px">Quy định Việt Nam cần biết (cập nhật ${CHECKED})</h2>
+    <div class="grid2">
+      <div class="card"><h3>Miễn thi Ngoại ngữ tốt nghiệp THPT 2026</h3><p>IELTS 4.0 · TOEFL iBT 45 · TOEFL ITP 450 · TOEIC 4 kỹ năng (Nghe 275, Đọc 275, Nói 120, Viết 120) · Cambridge B1 Preliminary/Business Preliminary/Linguaskill B1 · Aptis ESOL B1 · PEIC Level 2 · PTE Academic 43 · VEPT 43 · chứng chỉ Khung 6 bậc từ Bậc 3.</p><p class="src">Nguồn: Zing (tổng hợp quy chế 2026). Chưa đối chiếu văn bản gốc.</p></div>
+      <div class="card"><h3>Đào tạo thạc sĩ (Bậc 3)</h3><p>IELTS 4.0–5.0 · TOEFL iBT 30–45 (không nhận Home Edition) · TOEFL ITP 450–499 · TOEIC Nghe 275–399, Đọc 275–384, Nói 120–159, Viết 120–149 · Cambridge 140–159 · PTE Academic 43–58.</p><p class="src">Phụ lục Thông tư 23/2021/TT-BGDĐT, theo thông báo tuyển sinh ĐH Cần Thơ 2026. Chứng chỉ phải do đơn vị được Bộ GDĐT công nhận.</p></div>
+      <div class="card"><h3>Chứng chỉ theo Khung 6 bậc</h3><p>Thông tư 09/2026/TT-BGDĐT (26/02/2026, hiệu lực 15/4/2026) thay các Thông tư 23/2017, 24/2021, 27/2021; chứng chỉ không có thời hạn cố định, nơi sử dụng tự quy định. Từ 01/01/2027 các đơn vị tổ chức thi phải theo quy định mới.</p><p class="src">LuatVietnam, Giáo dục Việt Nam.</p></div>
+      <div class="card"><h3>Hiệu lực chứng chỉ quốc tế</h3><p>TOEIC: xác thực được trong 2 năm [ĐK]. IELTS, TOEFL iBT: thường 2 năm [CK hôm nay]. Nhiều trường ở Việt Nam yêu cầu chứng chỉ còn hạn tại thời điểm nộp.</p></div>
+    </div>
+  </div></section>`;
+}
+
+/* ===== LỘ TRÌNH ===== */
+function viewPath(el){
+  const pl = S.plan || {exam:'ielts', now:'', target:'', date:'', hours:6};
+  el.innerHTML = `<div class="ehead" style="--c:var(--brand)"><div class="wrap"><h1>Lộ trình của bạn</h1><p>Đặt mục tiêu, ngày thi và số giờ học mỗi tuần. Trang chia giai đoạn, giao việc từng tuần và theo dõi tiến bộ theo kết quả bài luyện.</p></div></div>
+  <section class="band"><div class="wrap grid2">
+    <form class="card" id="pf"><h3>Mục tiêu</h3>
+      <p><label for="pe">Kỳ thi</label><br><select id="pe">${EXAM_IDS.map(i => `<option value="${i}">${EXAMS[i].name}</option>`).join('')}</select></p>
+      <p><label for="pn">Trình độ hiện tại (ước lượng)</label><br><input id="pn" placeholder="ví dụ 5.0 hoặc 550"></p>
+      <p><label for="pt">Mục tiêu</label><br><input id="pt" placeholder="ví dụ 6.5 hoặc 750"></p>
+      <p><label for="pd">Ngày thi dự kiến</label><br><input id="pd" type="date"></p>
+      <p><label for="ph">Số giờ mỗi tuần</label><br><input id="ph" type="number" min="1" max="40"></p>
+      <button class="pri">Lập lộ trình</button></form>
+    <div id="plan"></div></div></section>`;
+  $('#pe').value = pl.exam; $('#pn').value = pl.now; $('#pt').value = pl.target; $('#pd').value = pl.date; $('#ph').value = pl.hours;
+  $('#pf').onsubmit = ev => { ev.preventDefault(); S.plan = {exam:$('#pe').value, now:$('#pn').value, target:$('#pt').value, date:$('#pd').value, hours:+$('#ph').value || 6, done:(S.plan && S.plan.done) || {}}; save(); drawPlan(); toast('Đã lưu lộ trình'); };
+  drawPlan();
+}
+function drawPlan(){
+  const box = $('#plan'); const pl = S.plan;
+  if (!pl) { box.innerHTML = '<div class="card"><h3>Chưa có lộ trình</h3><p class="muted">Điền mục tiêu bên trái. Nếu chưa biết trình độ, làm một bộ Nghe và một bộ Đọc trước để có điểm ước lượng.</p></div>'; return; }
+  const e = EXAMS[pl.exam]; const weeks = pl.date ? Math.max(1, Math.ceil((new Date(pl.date) - new Date()) / (7 * 864e5))) : 8;
+  const skAvg = Object.keys(SKILLS).map(sk => { const a = S.attempts.filter(x => x.exam === pl.exam && x.skill === sk && x.pct != null).slice(0, 5); return [sk, a.length ? Math.round(a.reduce((s, x) => s + x.pct, 0) / a.length) : null]; });
+  const weak = skAvg.filter(x => x[1] != null).sort((a, b) => a[1] - b[1])[0];
+  const p1 = Math.max(1, Math.round(weeks * .3)), p2 = Math.max(1, Math.round(weeks * .4)), p3 = Math.max(1, weeks - p1 - p2);
+  const tasks = [
+    ['Thử thách mỗi ngày (5 câu)', '7 lần/tuần'], ['Từ vựng: 20 thẻ ghi nhớ', '5 lần/tuần'],
+    ['1 bộ Nghe ' + e.name, '2 lần/tuần'], ['1 bộ Đọc ' + e.name, '2 lần/tuần'],
+    ['1 bài Viết có chấm AI', '1–2 lần/tuần'], ['1 bài Nói có chấm', '2 lần/tuần']
+  ];
+  pl.done = pl.done || {}; const wk = dayKey().slice(0, 8) + Math.ceil(new Date().getDate() / 7);
+  box.innerHTML = `<div class="card"><h3>${e.name}: ${esc(pl.now || '?')} → ${esc(pl.target || '?')} trong ${weeks} tuần</h3>
+    <div class="steps"><div><b>Giai đoạn 1 · Nền tảng (${p1} tuần)</b><br><span class="small muted">Nắm thể thức, từ vựng cốt lõi, ngữ pháp thường gặp; làm mỗi dạng bài một lần.</span></div>
+    <div><b>Giai đoạn 2 · Kỹ năng (${p2} tuần)</b><br><span class="small muted">Tập trung kỹ năng yếu${weak ? ' (hiện là ' + SKILLS[weak[0]] + ' ' + weak[1] + '%)' : ''}; viết và nói có chấm AI mỗi tuần.</span></div>
+    <div><b>Giai đoạn 3 · Luyện đề (${p3} tuần)</b><br><span class="small muted">Làm bài theo giờ thật, ôn lỗi lặp lại, đề mẫu chính thức ở thẻ "Tài liệu chính thức".</span></div></div>
+    <h3 style="margin-top:18px">Việc tuần này (${pl.hours} giờ)</h3>
+    ${tasks.map((t, k) => `<label class="radio" style="margin:6px 0"><span style="display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:10px;padding:8px 12px;width:100%"><input type="checkbox" data-k="${k}" ${pl.done[wk + k] ? 'checked' : ''}> ${esc(t[0])} <span class="muted small" style="margin-left:auto">${t[1]}</span></span></label>`).join('')}
+    <h3 style="margin-top:18px">Tiến bộ theo kỹ năng</h3>${skAvg.map(([sk, v]) => `<div class="hbar" style="--c:${e.color}"><span>${SKILLS[sk]}</span><span class="t"><i style="width:${v || 0}%"></i></span><b>${v == null ? '—' : v + '%'}</b></div>`).join('')}
+    <p class="note">Lộ trình gợi ý theo quy tắc chung, không thay thế tư vấn của giáo viên.</p></div>`;
+  box.querySelectorAll('input[type=checkbox]').forEach(c => c.onchange = () => { pl.done[wk + c.dataset.k] = c.checked; save(); if (c.checked) addXP(3); });
+}
+
+/* ===== XẾP HẠNG ===== */
+let rTab = 'xp', rUnsub = null;
+function viewRank(el){
+  el.innerHTML = `<div class="ehead" style="--c:var(--brand)"><div class="wrap"><h1>Xếp hạng</h1><p>Hai bảng: <b>Chuyên môn</b> (điểm trung bình 30 bài gần nhất) và <b>Tương tác</b> (XP và chuỗi ngày). Huy hiệu ghi nhận cột mốc học tập.</p></div></div>
+    <div class="wrap"><div class="tabs"><button data-r="xp" class="${rTab === 'xp' ? 'on' : ''}">Tương tác</button><button data-r="expert" class="${rTab === 'expert' ? 'on' : ''}">Chuyên môn</button></div><div id="rk" class="rank" style="padding:20px 0 40px"></div></div>`;
+  el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { rTab = b.dataset.r; viewRank(el); });
+  const box = $('#rk');
+  if (rUnsub) { try { rUnsub(); } catch(e){} rUnsub = null; }
+  if (PROD) {
+    box.innerHTML = `<div class="card" style="margin-bottom:16px"><label for="nk">Biệt danh trên bảng xếp hạng</label><div class="bar"><input id="nk" maxlength="24" value="${esc(S.nick || '')}"><label><input type="checkbox" id="sb" ${S.showBoard !== false ? 'checked' : ''}> Hiện tôi trên bảng</label><button class="pri" id="nks">Lưu</button></div></div><div id="rl"><p class="muted">Đang tải…</p></div>`;
+    $('#nks').onclick = () => { S.nick = $('#nk').value.trim().slice(0, 24); S.showBoard = $('#sb').checked; save(); flush(); toast('Đã lưu'); setTimeout(() => viewRank(el), 1200); };
+    be.sb.from('leaderboard').select('user_id,nickname,xp,streak,expert').order(rTab, {ascending:false}).limit(50).then(({data, error}) => {
+      const rl = $('#rl'); if (!rl) return;
+      if (error) { rl.innerHTML = '<p class="muted">Chưa tải được bảng xếp hạng.</p>'; return; }
+      if (!data.length) { rl.innerHTML = '<p class="muted">Chưa ai đặt biệt danh. Đặt biệt danh ở trên để lên bảng.</p>'; return; }
+      const ol = document.createElement('ol');
+      data.forEach((r, k) => { const li = document.createElement('li'); if (r.user_id === cap.uid) li.className = 'me'; const n = document.createElement('span'); n.className = 'n'; n.textContent = k + 1; const nm = document.createElement('span'); nm.textContent = r.nickname; const sub = document.createElement('div'); sub.className = 'small muted'; sub.textContent = 'chuỗi ' + (r.streak || 0) + ' ngày'; nm.appendChild(sub); const v = document.createElement('b'); v.textContent = rTab === 'xp' ? (r.xp || 0) + ' XP' : (r.expert || 0) + '%'; li.append(n, nm, v); ol.appendChild(li); });
+      rl.innerHTML = ''; rl.appendChild(ol);
+    });
+    return;
+  }
+  if (!cap.db) { box.innerHTML = `<ol><li class="me"><span class="n">1</span><span>Bạn</span><b>${rTab === 'xp' ? S.xp + ' XP' : expertScore() + '%'}</b></li></ol><p class="note" style="margin-top:12px">Bảng xếp hạng chung cần đăng nhập thành viên. Trong bản xem trước, bảng chạy khi mở trang trên claude.ai; trên thangho.org sẽ dùng tài khoản thành viên của trang.</p>`; return; }
+  box.innerHTML = '<p class="muted">Đang tải…</p>';
+  const to = setTimeout(() => { box.innerHTML = '<p class="muted">Chưa tải được bảng xếp hạng. Thử lại sau.</p>'; }, 10000);
+  try {
+    rUnsub = cap.db.collection('board').orderBy(rTab, 'desc').limit(50).onSnapshot(async snap => {
+      clearTimeout(to);
+      const rows = snap.docs.map(d => ({id:d.id, ...d.data()}));
+      let names = {}; try { names = cap.user ? await cap.user.profiles(rows.map(r => r.id)) : {}; } catch(e){}
+      box.innerHTML = rows.length ? '<ol></ol>' : '<p class="muted">Chưa có ai trên bảng. Làm một bài để lên bảng.</p>';
+      const ol = box.querySelector('ol');
+      rows.forEach((r, k) => { const li = document.createElement('li'); if (r.id === cap.uid) li.className = 'me'; const n = document.createElement('span'); n.className = 'n'; n.textContent = k + 1; const nm = document.createElement('span'); nm.textContent = (names[r.id] && names[r.id].name) || 'Thành viên'; const sub = document.createElement('div'); sub.className = 'small muted'; sub.textContent = `chuỗi ${r.streak || 0} ngày · ${r.badges || 0} huy hiệu · ${r.n || 0} bài`; nm.appendChild(sub); const v = document.createElement('b'); v.textContent = rTab === 'xp' ? (r.xp || 0) + ' XP' : (r.expert || 0) + '%'; li.append(n, nm, v); ol && ol.appendChild(li); });
+    }, () => { clearTimeout(to); box.innerHTML = '<p class="muted">Không đọc được bảng xếp hạng.</p>'; });
+  } catch(e){ clearTimeout(to); box.innerHTML = '<p class="muted">Không đọc được bảng xếp hạng.</p>'; }
+}
+
+/* ===== THỐNG KÊ (chủ trang) ===== */
+async function viewStats(el){
+  el.innerHTML = `<div class="ehead" style="--c:var(--brand)"><div class="wrap"><h1>Thống kê truy cập</h1><p>Số thành viên, số lần đăng nhập, thời gian tương tác và quốc gia. Chỉ chủ trang thấy mục này.</p></div></div><div class="wrap" id="st" style="padding:22px 0 40px"></div>`;
+  const box = $('#st');
+  if (!cap.owner) { box.innerHTML = '<p class="muted">Mục này chỉ dành cho chủ trang.</p>'; return; }
+  if (PROD) {
+    try {
+      const d = await be.api('/stats'); const mx = Math.max(1, ...d.days.map(x => x[1])); const tot = Math.max(1, d.members);
+      box.innerHTML = `<div class="grid4"><div class="card"><div class="big">${d.members}/${d.roster}</div>đã đăng nhập / trong danh sách</div><div class="card"><div class="big">${d.sessions}</div>phiên học (60 ngày)</div><div class="card"><div class="big">${Math.round(d.seconds / 360) / 10}</div>giờ tương tác</div><div class="card"><div class="big">${d.grades60}</div>bài chấm AI (60 ngày)</div></div>
+        <div class="grid2" style="margin-top:20px"><div class="card"><h3>Phút tương tác 14 ngày qua</h3><div class="cols">${d.days.map(x => `<div style="height:${x[1] / mx * 100}%" title="${esc(x[0])}: ${Math.round(x[1] / 60)} phút, ${x[2]} người"><span>${esc(String(x[0]).slice(8))}</span></div>`).join('')}</div></div>
+        <div class="card"><h3>Theo quốc gia</h3>${Object.entries(d.countries).sort((a, b) => b[1] - a[1]).map(([c, n]) => `<div class="hbar"><span>${esc(c)}</span><span class="t"><i style="width:${n / tot * 100}%"></i></span><b>${n}</b></div>`).join('')}<p class="note">Mã quốc gia do Cloudflare xác định, không lưu địa chỉ IP.</p></div></div>
+        <h3 style="margin-top:20px">Sinh viên</h3><div class="scroll"><table class="stack"><thead><tr><th>Tên</th><th>Lớp</th><th>Phiên</th><th>Phút</th><th>XP</th><th>Điểm TB</th><th>Quốc gia</th><th>Lần cuối</th></tr></thead><tbody>${d.list.sort((a, b) => String(b.last).localeCompare(String(a.last))).map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.classCode)}</td><td>${r.sessions}</td><td>${Math.round(r.seconds / 60)}</td><td>${r.xp}</td><td>${r.expert}%</td><td>${esc(r.country)}</td><td>${esc(r.last)}</td></tr>`).join('')}</tbody></table></div>
+        <p class="note">Token AI 60 ngày: ${d.tokens60.i} vào, ${d.tokens60.o} ra.</p>`;
+    } catch(e){ box.innerHTML = '<p class="muted">' + esc(e.message || 'Chưa đọc được thống kê.') + '</p>'; }
+    return;
+  }
+  if (!cap.db) { box.innerHTML = `<p>Thống kê của riêng trình duyệt này: ${S.sessions} phiên, ${Math.round(S.seconds / 60)} phút, quốc gia ước tính ${esc(country)}.</p>`; return; }
+  try {
+    const snap = await cap.db.collection('visits').get();
+    const rows = snap.docs.map(d => ({id:d.id, ...d.data()}));
+    const tot = rows.reduce((a, r) => ({s:a.s + (r.sessions || 0), t:a.t + (r.seconds || 0)}), {s:0, t:0});
+    const byC = {}; rows.forEach(r => byC[r.country || 'Không rõ'] = (byC[r.country || 'Không rõ'] || 0) + 1);
+    const days = []; for (let i = 13; i >= 0; i--) { const k = dayKey(new Date(Date.now() - i * 864e5)); days.push([k, rows.reduce((a, r) => a + ((r.days || {})[k] || 0), 0), rows.filter(r => (r.days || {})[k]).length]); }
+    const mx = Math.max(1, ...days.map(d => d[1]));
+    let names = {}; try { names = await cap.user.profiles(rows.map(r => r.id)); } catch(e){}
+    box.innerHTML = `<div class="grid4"><div class="card"><div class="big">${rows.length}</div>thành viên</div><div class="card"><div class="big">${tot.s}</div>lượt đăng nhập (phiên)</div><div class="card"><div class="big">${Math.round(tot.t / 3600 * 10) / 10}</div>giờ tương tác</div><div class="card"><div class="big">${rows.length ? Math.round(tot.t / 60 / rows.length) : 0}</div>phút trung bình/người</div></div>
+      <div class="grid2" style="margin-top:20px"><div class="card"><h3>Phút tương tác 14 ngày qua</h3><div class="cols">${days.map(d => `<div style="height:${d[1] / mx * 100}%" title="${d[0]}: ${Math.round(d[1] / 60)} phút, ${d[2]} người"><span>${d[0].slice(8)}</span></div>`).join('')}</div><p class="note" style="margin-top:26px">Quốc gia ước tính theo múi giờ của thiết bị.</p></div>
+      <div class="card"><h3>Theo quốc gia</h3>${Object.entries(byC).sort((a, b) => b[1] - a[1]).map(([c, n]) => `<div class="hbar"><span>${esc(c)}</span><span class="t"><i style="width:${n / rows.length * 100}%"></i></span><b>${n}</b></div>`).join('')}</div></div>
+      <h3 style="margin-top:20px">Thành viên</h3><div class="scroll"><table class="stack"><thead><tr><th>Tên</th><th>Phiên</th><th>Phút</th><th>Quốc gia</th><th>Lần cuối</th></tr></thead><tbody>${rows.sort((a, b) => (b.last || 0) - (a.last || 0)).map(r => `<tr><td>${esc((names[r.id] && names[r.id].name) || 'Thành viên')}</td><td>${r.sessions || 0}</td><td>${Math.round((r.seconds || 0) / 60)}</td><td>${esc(r.country || '')}</td><td>${r.last ? new Date(r.last).toLocaleString('vi-VN') : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  } catch(e){ box.innerHTML = '<p class="muted">Chưa đọc được thống kê.</p>'; }
+}
+
+/* ===== KỸ THUẬT & NGUỒN ===== */
+function viewAbout(el){
+  if (PROD) {
+    el.innerHTML = `<div class="ehead" style="--c:var(--brand)"><div class="wrap"><h1>Nguồn & dữ liệu</h1><p>Thông tin kỳ thi lấy từ trang chính thức, kiểm ngày ${CHECKED}. Bài luyện do trang tự soạn theo dạng thức đề, không phải đề chính thức.</p></div></div>
+    <section class="band"><div class="wrap grid2"><div class="card"><h3>Chấm AI</h3><ul class="clean"><li>Bài Viết và Nói được chấm bằng Claude (Anthropic) theo tiêu chí công khai của từng kỳ thi.</li><li>Mỗi bạn có ${CFG.dailyLimit || 3} lượt chấm AI mỗi ngày.</li><li>Điểm AI là ước lượng để luyện tập, không thay thế giám khảo.</li></ul></div>
+    <div class="card"><h3>Dữ liệu cá nhân</h3><ul class="clean"><li>Trang lưu email, biệt danh, kết quả luyện tập, thời gian học và quốc gia truy cập (không lưu địa chỉ IP).</li><li>Bài viết, lời nói gửi chấm được chuyển tới dịch vụ AI để chấm.</li><li>Muốn xóa tài khoản và dữ liệu, bạn liên hệ Thầy.</li></ul></div></div></section>
+    <section class="band alt"><div class="wrap"><h2>Nguồn đã kiểm</h2><ul class="clean small">${SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div></section>`;
+    return;
+  }
+  el.innerHTML = `<div class="ehead" style="--c:var(--brand)"><div class="wrap"><h1>Kỹ thuật & nguồn</h1><p>Bản xem trước chạy trên claude.ai. Bản công khai trên thangho.org cần thêm tài khoản và máy chủ nhỏ cho đăng nhập, thống kê, xếp hạng và chấm AI.</p></div></div>
+  <section class="band"><div class="wrap grid2">
+    <div class="card"><h3>Chạy được ngay trên web tĩnh (GitHub Pages)</h3><ul class="clean"><li>Thông tin 4 kỳ thi, rubric, quy đổi, link tài liệu</li><li>Luyện Nghe và Đọc chấm tự động, nhận xét ngay</li><li>Thử thách mỗi ngày, game từ vựng, chuỗi ngày, XP, huy hiệu, lộ trình</li><li>Lưu tiến bộ trong trình duyệt của người học</li><li>Giọng đọc của trình duyệt cho bài nghe</li></ul></div>
+    <div class="card"><h3>Cần dịch vụ bên ngoài</h3><ul class="clean"><li>Đăng nhập thành viên, đồng bộ nhiều thiết bị</li><li>Thống kê đăng nhập, thời gian, quốc gia</li><li>Bảng xếp hạng chung</li><li>Chấm Viết và Nói bằng AI (cần khóa API, phải để ở máy chủ)</li></ul></div>
+  </div></section>
+  <section class="band alt"><div class="wrap"><h2>Kiến trúc đề xuất</h2>
+    <div class="steps"><div><b>1. Trang tĩnh Hugo</b> tại thangho.org/english/: toàn bộ nội dung và bài luyện như bản xem trước.</div>
+    <div><b>2. Supabase</b> (đăng nhập email/Google + cơ sở dữ liệu Postgres): hồ sơ, tiến bộ, xếp hạng, nhật ký phiên. Gói miễn phí: 50.000 người dùng hoạt động/tháng, 500 MB dữ liệu; dự án tạm dừng sau 1 tuần không hoạt động; gói Pro từ 25 USD/tháng.</div>
+    <div><b>3. Cloudflare Worker</b> làm máy chủ chấm: nhận bài, kiểm tra đăng nhập và hạn mức, gọi API Claude, trả kết quả; đọc quốc gia từ máy chủ. Gói miễn phí 100.000 yêu cầu/ngày; gói trả phí từ 5 USD/tháng.</div>
+    <div><b>4. API Claude</b> chấm theo rubric công khai. Giá theo bảng Anthropic (10/12/2026): Claude Opus 5.6 4 USD/20 USD cho 1 triệu token vào/ra; Sonnet 5.6 2/10 USD. Ước tính 0,04–0,08 USD/bài với Opus 5.6, 0,02–0,04 USD với Sonnet 5.6 [ước tính]. Opus 5.6 yêu cầu lưu dữ liệu 30 ngày phía Anthropic.</div>
+    <div><b>5. Nói</b>: bản đầu chấm từ bản chép lời (trình duyệt nhận giọng nói). Muốn chấm phát âm cần dịch vụ chấm phát âm có phí, quyết định sau.</div></div>
+    <h3 style="margin-top:20px">Ước tính chi phí hằng tháng</h3>
+    <div class="scroll"><table><thead><tr><th class="name">Kịch bản</th><th>Bài chấm AI/tháng</th><th>Hạ tầng</th><th>API (Opus 5.6)</th></tr></thead><tbody>
+      <tr><td class="name">Thử nghiệm (lớp của Thầy)</td><td>300</td><td>0 USD (gói miễn phí)</td><td>≈ 12–24 USD</td></tr>
+      <tr><td class="name">Mở rộng (vài lớp UEH)</td><td>2.000</td><td>0–5 USD</td><td>≈ 80–160 USD</td></tr>
+      <tr><td class="name">Công khai</td><td>10.000</td><td>30 USD (Supabase Pro + Worker)</td><td>≈ 400–800 USD</td></tr>
+    </tbody></table></div>
+    <p class="note">Ước tính của Na; giới hạn lượt chấm mỗi người/ngày và trần chi tiêu tháng giữ chi phí trong ngân sách Thầy chọn.</p>
+    <h3 style="margin-top:20px">Dữ liệu cá nhân</h3><ul class="clean"><li>Chỉ thu tên hiển thị, email đăng nhập, kết quả học, thời gian và quốc gia (không lưu địa chỉ IP).</li><li>Có trang đồng ý và chính sách bảo vệ dữ liệu theo pháp luật Việt Nam; người học xóa được tài khoản.</li><li>Bài viết, lời nói gửi AI để chấm; cần ghi rõ cho người học.</li><li>Bảng xếp hạng dùng biệt danh, người học tự chọn có hiện hay không.</li><li>Người dưới 18 tuổi cần cân nhắc thêm sự đồng ý của phụ huynh.</li></ul>
+  </div></section>
+  <section class="band"><div class="wrap"><h2>Nguồn đã kiểm (${CHECKED})</h2><ul class="clean small">${SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>
+  <p class="note">Bài luyện do Na soạn theo dạng thức từng kỳ thi; không sao chép đề chính thức. Số liệu biểu đồ trong bài luyện là số minh họa.</p></div></section>`;
+}
+
+/* ===== Khởi động ===== */
+const hot = window.claude && window.claude.hot;
+if (hot) { hot.snapshot(() => ({drafts})); hot.ready(d => { if (d && d.drafts) { drafts = Object.assign(drafts, d.drafts); LS.set('drafts', drafts); } }); }
+if (PROD) prodInit(); else route();
+}

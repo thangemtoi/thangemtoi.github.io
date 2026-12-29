@@ -354,7 +354,7 @@ a.card:hover{border-color:var(--co)}
 .pchip b{font-size:10.5px;letter-spacing:.04em;padding:1px 6px;border-radius:999px;background:var(--sun);color:#1d1a05}
 
 /* Mỗi mục menu một màu riêng (12 màu trải đều vòng màu, đều sáng để đọc rõ trên nền xanh đậm) */
-.m1{--nc:#ffffff}.m2{--nc:#ffe066}.m3{--nc:#ffb366}.m4{--nc:#ff9a8f}.m5{--nc:#ff8fc8}.m6{--nc:#e7a3ff}.m7{--nc:#b8adff}.m8{--nc:#8fd0ff}.m9{--nc:#6ff0e0}.m10{--nc:#8ff59b}.m11{--nc:#d6f774}.m12{--nc:#ffd6a8}
+.m1{--nc:#ffffff}.m2{--nc:#ffe066}.m3{--nc:#ffb366}.m4{--nc:#ff9a8f}.m5{--nc:#ff8fc8}.m6{--nc:#e7a3ff}.m7{--nc:#b8adff}.m8{--nc:#8fd0ff}.m9{--nc:#6ff0e0}.m10{--nc:#8ff59b}.m11{--nc:#d6f774}.m12{--nc:#ffd6a8}.m13{--nc:#c9f2ff}
 .mlist a[class^="m"]{border-left:5px solid var(--nc)}
 
 /* Lịch 2027: dòng thời gian ngang theo nhóm (cá nhân, UEH, công khai) */
@@ -388,3 +388,12 @@ a.card:hover{border-color:var(--co)}
 .tl-leg{margin-top:10px}
 .le:target{outline:3px solid var(--sun);outline-offset:2px}
 @media(max-width:700px){.tl-grid{--lw:96px}.tl-lab{font-size:13px;padding:8px}}
+
+/* Thẻ Phòng luyện thi tiếng Anh ở mục Dành cho sinh viên */
+.el-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:22px;padding:20px 22px;border-radius:20px;background:#2340d8;color:#fff;text-decoration:none}
+.el-card b{display:block;font-size:22px;line-height:1.2}
+.el-card .el-sub{display:block;margin-top:6px;opacity:.92}
+.el-card .el-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.el-card .el-tags span{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.16)}
+.el-card .el-go{font-weight:800;background:#ff5a36;color:#fff;border-radius:12px;padding:12px 16px;white-space:nowrap}
+@media(max-width:640px){.el-card{grid-template-columns:1fr}}
