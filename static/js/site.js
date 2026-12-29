@@ -6,6 +6,7 @@
     b.dataset.l=l;document.documentElement.lang=l;
     if(bv){bv.setAttribute("aria-pressed",l==="vi");be.setAttribute("aria-pressed",l==="en");}
     document.title=l==="vi"?tVi:tEn;
+    document.querySelectorAll("img[data-alt-en]").forEach(function(i){if(i.dataset.altVi===undefined)i.dataset.altVi=i.alt;i.alt=l==="en"?i.dataset.altEn:i.dataset.altVi});
     try{localStorage.setItem("hmt-lang",l)}catch(_){}
   }
   var start="vi";

@@ -1,4 +1,5 @@
 {{- $home := "/" | relURL -}}
+{{- $here := .RelPermalink -}}
 {{- $items := slice
   (dict "h" (printf "%s#gioi-thieu" $home) "v" "Giới thiệu" "e" "About" "c" "m1")
   (dict "h" ("/courses/" | relURL) "v" "Giảng dạy" "e" "Teaching" "c" "m2")
@@ -16,11 +17,11 @@
 <header>
   <a class="mono" href="{{ $home }}"><b>HMT</b><span class="v">Hồ Minh Thắng</span><span class="e">Ho Minh Thang</span></a>
   <nav class="nav" aria-label="Menu">
-    {{- range $items }}<a class="{{ .c }}" href="{{ .h }}">{{ partial "bi.html" . }}</a>{{ end -}}
+    {{- range $items }}<a class="{{ .c }}" href="{{ .h }}"{{ if and (not (strings.Contains .h "#")) (strings.HasPrefix $here .h) }} aria-current="page"{{ end }}>{{ partial "bi.html" . }}</a>{{ end -}}
   </nav>
   <details class="menu">
     <summary><span class="v">Menu</span><span class="e">Menu</span></summary>
-    <div class="mlist">{{ range $items }}<a class="{{ .c }}" href="{{ .h }}">{{ partial "bi.html" . }}</a>{{ end }}</div>
+    <div class="mlist">{{ range $items }}<a class="{{ .c }}" href="{{ .h }}"{{ if and (not (strings.Contains .h "#")) (strings.HasPrefix $here .h) }} aria-current="page"{{ end }}>{{ partial "bi.html" . }}</a>{{ end }}</div>
   </details>
   <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
     <button id="lvi" type="button" aria-pressed="true">VI</button>

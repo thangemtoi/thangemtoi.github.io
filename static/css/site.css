@@ -103,7 +103,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pk);outline-offset:
 .res{background:var(--pkband);color:var(--pkink)}
 .rgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);margin-top:26px}
 .int{display:flex;flex-wrap:wrap;gap:10px}
-.int span{padding:10px 16px;border-radius:16px;font-weight:700;background:light-dark(#fff,#4a1a2d);border:2px solid var(--pk)}
+.int>span{padding:10px 16px;border-radius:16px;font-weight:700;background:light-dark(#fff,#4a1a2d);border:2px solid var(--pk)}
 .pub{background:light-dark(#fff,#3d1526);border-radius:20px;padding:18px;margin-bottom:12px;border-left:8px solid var(--pk)}
 .pub h3{font-size:17px}
 .pub p{font-size:14px;margin-top:6px;opacity:.85}
@@ -117,7 +117,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pk);outline-offset:
 .cc .ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--sun);color:#1d1a05}
 .cc .ic svg{width:22px;height:22px}
 .cc small{display:block;color:#c9ccf5;font-size:13px}
-.cc span{font-weight:700;overflow-wrap:anywhere}
+.cc span{font-weight:700;overflow-wrap:break-word}
 .copy{margin-left:auto;flex:none;font:inherit;font-size:14px;font-weight:700;border:0;border-radius:99px;min-height:40px;padding:0 14px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
 footer{background:var(--co2);color:#c9ccf5;font-size:14px;text-align:center;padding:20px 16px}
 
@@ -142,8 +142,8 @@ footer{background:var(--co2);color:#c9ccf5;font-size:14px;text-align:center;padd
 .mlist a{color:var(--nc,#fff);text-decoration:none;font-weight:700;padding:12px 14px;border-radius:10px}
 .mlist a:hover{background:rgba(255,255,255,.14)}
 .nav a{flex:0 0 auto}.nav{min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
-@media(max-width:1380px){header{padding-left:20px;padding-right:20px}.nav{gap:3px}.nav a{font-size:12.5px;padding:5px 7px}}
-@media(max-width:1240px){header{flex-wrap:wrap;row-gap:6px}.nav{order:3;flex:1 0 100%;margin-left:0;justify-content:safe center;padding:2px 0 4px}}
+@media(max-width:1600px){header{padding-left:20px;padding-right:20px}.nav{gap:3px}.nav a{font-size:12.5px;padding:5px 7px}}
+@media(max-width:1300px){header{flex-wrap:wrap;row-gap:6px}.nav{order:3;flex:1 0 100%;margin-left:0;justify-content:safe center;padding:2px 0 4px}}
 @media(max-width:700px){.nav{display:none}.menu{display:block;margin-left:auto}}
 
 .more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:800;text-decoration:none;border-bottom:3px solid currentColor;padding-bottom:2px}
@@ -291,8 +291,8 @@ a.card:hover{border-color:var(--co)}
 @media(min-width:860px){.vtrack{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
 .vcol{display:grid;gap:18px;min-width:0}
 .vcol>.vcard+.vcard{display:none}
-.vcard{position:relative;margin:0;border-radius:24px;padding:24px 22px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 0 rgba(20,28,143,.18)}
-.vmark{position:absolute;top:-6px;right:16px;font:800 92px/1 Georgia,serif;opacity:.25}
+.vcard{position:relative;margin:0;border-radius:24px;padding:48px 22px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 0 rgba(20,28,143,.18)}
+.vmark{position:absolute;top:-8px;right:16px;font:800 92px/1 Georgia,serif;opacity:.25}
 .vtitle{font-weight:800;font-size:17px;line-height:1.25;max-width:85%;margin:0}
 .vcard blockquote{margin:0;font-size:17.5px;line-height:1.5;font-weight:600}
 .vcard blockquote.long{font-size:15.5px;font-weight:500}
@@ -397,3 +397,13 @@ a.card:hover{border-color:var(--co)}
 .el-card .el-tags span{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.16)}
 .el-card .el-go{font-weight:800;background:#ff5a36;color:#fff;border-radius:12px;padding:12px 16px;white-space:nowrap}
 @media(max-width:640px){.el-card{grid-template-columns:1fr}}
+
+/* Sửa hiển thị 12/2026 */
+.mono{flex:none;white-space:nowrap}
+.nav{padding:5px 4px}
+.nav a[aria-current=page]{background:var(--sun);color:#141733;box-shadow:none}
+.mlist a[aria-current=page]{background:rgba(255,255,255,.16)}
+.more+.more{margin-left:20px}
+h1{font-size:clamp(36px,6vw,54px)}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto}

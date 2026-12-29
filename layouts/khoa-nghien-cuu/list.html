@@ -4,7 +4,7 @@
 <section class="band rc-hero"><div class="wrap rc-hgrid">
 <div>
 <a class="crumb rc-crumb" href="{{ "/" | relURL }}">← <span class="v">Trang chủ</span><span class="e">Home</span></a>
-<p class="rc-kicker">{{ $rc.org }} · <span class="v">Khóa ngắn hạn · 3 ngày 2 đêm · Đà Lạt 2027</span><span class="e">Short course · 3 days, 2 nights · Da Lat 2027</span></p>
+<p class="rc-kicker">{{ partial "bi.html" (dict "v" $rc.org "e" ($rc.org_en | default $rc.org)) }} · <span class="v">Khóa ngắn hạn · 3 ngày 2 đêm · Đà Lạt 2027</span><span class="e">Short course · 3 days, 2 nights · Da Lat 2027</span></p>
 <h1>UEH Research Camp</h1>
 <p class="rc-sub"><span class="v">Kỹ năng Nghiên cứu Kinh tế – Kinh doanh cho sinh viên đại học và học viên cao học</span><span class="e">Research skills in economics and business for undergraduate and master's students</span></p>
 <p class="rc-lead"><span class="v">Đi trọn một vòng nghiên cứu: từ ý tưởng, câu hỏi nghiên cứu, thiết kế định lượng hoặc định tính, đến bản thảo nộp được hội thảo sinh viên, giải thưởng hoặc tạp chí. Học tập trung ở Đà Lạt, làm tiếp 8 tuần cùng người hướng dẫn.</span><span class="e">Go through a full research cycle: from an idea and a research question, through a quantitative or qualitative design, to a draft you can submit to a student conference, an award or a journal. Learn together in Da Lat, then keep working for eight weeks with a mentor.</span></p>
@@ -14,7 +14,7 @@
 </div></div>
 <aside class="rc-price">
 <p class="rc-pname"><span class="v">Học phí</span><span class="e">Tuition fee</span></p>
-<p class="rc-amount"><b>{{ $rc.fee }}</b> đ</p>
+<p class="rc-amount"><span class="v"><b>{{ $rc.fee }}</b> đ</span><span class="e"><b>{{ $rc.fee_en | default $rc.fee }}</b> VND</span></p>
 <ul class="rc-mini">
 <li><b>{{ $rc.dates }}</b> <span class="v">học tập trung tại Đà Lạt (dự kiến)</span><span class="e">in Da Lat (planned)</span></li>
 <li><b>4</b> <span class="v">chuyên đề, 2 buổi lab, pitch</span><span class="e">modules, 2 labs and a pitch</span></li>
@@ -27,7 +27,7 @@
 <section class="band" id="mo-hinh"><div class="wrap">
 <h2><span class="v">Mô hình 1 + 3 + 8</span><span class="e">The 1 + 3 + 8 model</span></h2>
 <p class="lead"><span class="v">Một buổi định hướng trực tuyến, ba ngày học tập trung, tám tuần biến đề cương thành bài viết.</span><span class="e">One online orientation, three days together, eight weeks to turn a proposal into a paper.</span></p>
-<img class="rc-fig" src="{{ "images/research-camp/mo_hinh_1_3_8.jpg" | relURL }}" alt="Mô hình 1 + 3 + 8" loading="lazy">
+<img class="rc-fig" src="{{ "images/research-camp/mo_hinh_1_3_8.jpg" | relURL }}" alt="Mô hình 1 + 3 + 8" data-alt-en="The 1 + 3 + 8 model" loading="lazy">
 </div></section>
 
 <section class="band rc-alt" id="chuong-trinh"><div class="wrap">
@@ -59,7 +59,7 @@
 <section class="band" id="lich"><div class="wrap">
 <h2><span class="v">Ba ngày ở Đà Lạt</span><span class="e">Three days in Da Lat</span></h2>
 <p class="lead"><span class="v">Khoảng 19 giờ học trực tiếp; buổi tối làm việc nhóm cùng mentor; ngày cuối trình bày đề cương. Ngày cụ thể trong khoảng 24–28/6/2027 sẽ được xác nhận.</span><span class="e">About 19 contact hours; evening team labs with mentors; proposal pitches on the last day. Exact days within 24–28 June 2027 will be confirmed.</span></p>
-<img class="rc-fig" src="{{ "images/research-camp/lich_3_ngay.jpg" | relURL }}" alt="Lịch 3 ngày" loading="lazy">
+<img class="rc-fig" src="{{ "images/research-camp/lich_3_ngay.jpg" | relURL }}" alt="Lịch 3 ngày" data-alt-en="Three-day schedule" loading="lazy">
 </div></section>
 
 <section class="band rc-alt" id="lo-trinh"><div class="wrap">
@@ -74,12 +74,12 @@
 <li><b><span class="v">22/8/2027</span><span class="e">22 Aug 2027</span></b><span><span class="v">Nộp bản thảo hoàn chỉnh</span><span class="e">Full draft due</span></span></li>
 <li><b><span class="v">28/8/2027</span><span class="e">28 Aug 2027</span></b><span><span class="v">Demo day, chứng nhận, giải bài tốt nhất</span><span class="e">Demo day, certificates, best paper prize</span></span></li>
 </ol>
-<p class="rc-note"><span class="v">Các mốc là dự kiến và có thể điều chỉnh; lịch chính thức gửi qua email cho học viên được chọn. Khóa học do {{ $rc.org }} tổ chức.</span><span class="e">Dates are planned and may change; the final schedule is emailed to selected participants. The course is organised by {{ $rc.org }}.</span></p>
+<p class="rc-note"><span class="v">Các mốc là dự kiến và có thể điều chỉnh; lịch chính thức gửi qua email cho học viên được chọn. Khóa học do {{ $rc.org }} tổ chức.</span><span class="e">Dates are planned and may change; the final schedule is emailed to selected participants. The course is organised by {{ $rc.org_en | default $rc.org }}.</span></p>
 </div></section>
 
 <section class="band" id="quy-trinh"><div class="wrap">
 <h2><span class="v">Từ đăng ký đến thành quả</span><span class="e">From registration to results</span></h2>
-<img class="rc-fig" src="{{ "images/research-camp/quy_trinh.jpg" | relURL }}" alt="Quy trình 6 bước" loading="lazy">
+<img class="rc-fig" src="{{ "images/research-camp/quy_trinh.jpg" | relURL }}" alt="Quy trình 6 bước" data-alt-en="Six-step process" loading="lazy">
 <div class="rc-two">
 <div class="rc-box"><h3><span class="v">Bạn nhận được</span><span class="e">What you get</span></h3><ul>
 <li><span class="v">Đề cương và bản thảo bài báo của nhóm</span><span class="e">Your team's proposal and full draft</span></li>
@@ -97,7 +97,7 @@
 <section class="band rc-alt" id="dau-ra"><div class="wrap">
 <h2><span class="v">Nộp bài ở đâu?</span><span class="e">Where to submit</span></h2>
 <p class="lead"><span class="v">Bắt đầu ở bậc vừa sức, nhận góp ý, rồi phát triển bài lên bậc cao hơn.</span><span class="e">Start at a level that fits, get feedback, then develop the paper further.</span></p>
-<img class="rc-fig" src="{{ "images/research-camp/bac_thang_dau_ra.jpg" | relURL }}" alt="Bậc thang đầu ra" loading="lazy">
+<img class="rc-fig" src="{{ "images/research-camp/bac_thang_dau_ra.jpg" | relURL }}" alt="Bậc thang đầu ra" data-alt-en="Where to submit, step by step" loading="lazy">
 <ul class="rc-outs">
 <li><b>SR-ICYREB</b> <span class="v">Hội thảo quốc tế Sinh viên nghiên cứu Kinh tế và Kinh doanh, UEH chủ trì cùng 10 trường</span><span class="e">International Student Research Conference on Economics and Business, hosted by UEH with 10 universities</span></li>
 <li><b>Euréka</b> <span class="v">Giải thưởng Sinh viên nghiên cứu khoa học, có lĩnh vực Kinh tế</span><span class="e">Student research award, including an economics field</span></li>

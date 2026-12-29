@@ -166,7 +166,7 @@
    <div class="int">{{ range $pr.interests }}<span>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</span>{{ end }}</div>
    {{- with $pr.metrics }}
    <h3 style="margin:26px 0 10px"><span class="v">Chỉ số học thuật</span><span class="e">Research metrics</span></h3>
-   <div class="mgrid">{{ range . }}<div class="metric"><b>{{ .value }}</b>{{ partial "bi.html" (dict "v" .label "e" .label_en) }}</div>{{ end }}</div>
+   <div class="mgrid">{{ range . }}<div class="metric"><b>{{ partial "bi.html" (dict "v" .value "e" (.value_en | default .value)) }}</b>{{ partial "bi.html" (dict "v" .label "e" .label_en) }}</div>{{ end }}</div>
    <p class="small" style="margin-top:6px">{{ with $pr.metrics_note }}<span class="v">{{ . }}</span><span class="e">{{ $pr.metrics_note_en | default . }}</span>{{ else }}<span class="v">Số liệu ngày {{ $pr.metrics_date }}.</span><span class="e">As of {{ $pr.metrics_date }}.</span>{{ end }}</p>
    {{- end }}
    <h3 style="margin:26px 0 10px"><span class="v">Hoạt động học thuật</span><span class="e">Academic service</span></h3>
@@ -238,7 +238,7 @@
   <div class="cc cc-phone"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><span><small><span class="v">Di động · Zalo · WhatsApp · Viber</span><span class="e">Mobile · Zalo · WhatsApp · Viber</span></small><a href="tel:{{ $pr.phone }}" style="text-decoration:none">{{ $pr.phone_display }}</a><span class="apps"><a href="tel:{{ $pr.phone }}"><span class="v">Gọi</span><span class="e">Call</span></a>{{ with $pr.zalo }}<a href="https://zalo.me/{{ . }}">Zalo</a><a href="https://wa.me/{{ . }}">WhatsApp</a>{{ end }}<a href="{{ printf "viber://chat?number=%%2B%s" (strings.TrimPrefix "+" $pr.phone) | safeURL }}">Viber</a></span></span></div>
   <div class="cc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><a href="mailto:{{ $mail }}" style="text-decoration:none"><small><span class="v">Email công việc</span><span class="e">Work email</span></small><span>{{ $mail }}</span></a><button class="copy" type="button" data-c="{{ $mail }}"><span class="v">Chép</span><span class="e">Copy</span></button></div>
   {{ with $pr.email_personal }}<div class="cc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><a href="mailto:{{ . }}" style="text-decoration:none"><small><span class="v">Email cá nhân</span><span class="e">Personal email</span></small><span>{{ . }}</span></a><button class="copy" type="button" data-c="{{ . }}"><span class="v">Chép</span><span class="e">Copy</span></button></div>{{ end }}
-  {{ with $pr.facebook }}<div class="cc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5v4h3v7h4v-7h3l1-4h-4V7.5a.5.5 0 0 1 .5-.5H16V3z"/></svg></span><a href="{{ . }}" target="_blank" rel="noopener" style="text-decoration:none"><small>Facebook</small><span>facebook.com/thangalemtoi</span></a></div>{{ end }}
+  {{ with $pr.facebook }}<div class="cc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5v4h3v7h4v-7h3l1-4h-4V7.5a.5.5 0 0 1 .5-.5H16V3z"/></svg></span><a href="{{ . }}" target="_blank" rel="noopener" style="text-decoration:none"><small>Facebook</small><span>facebook.com/<wbr>thangalemtoi</span></a></div>{{ end }}
   <div class="cc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small><span class="v">Văn phòng</span><span class="e">Office</span></small>{{ partial "bi.html" (dict "v" $pr.office "e" $pr.office_en) }}</span></div>
  </div>
  <p class="note" id="copied" aria-live="polite"></p>
@@ -264,9 +264,9 @@
  </form>
  {{- if $rc.show_home }}</div>
  <a class="rc-card" href="{{ "khoa-nghien-cuu/" | relURL }}">
-  <span class="rc-ph"><img src="{{ "images/research-camp/ueh_nhom_nghien_cuu.jpg" | relURL }}" alt="Nhóm sinh viên nghiên cứu UEH tại Liên hoan Nghiên cứu Khoa học Sinh viên UEH 2022" width="800" height="533" loading="lazy"><span class="rc-credit"><span class="v">Ảnh: UEH</span><span class="e">Photo: UEH</span></span></span>
+  <span class="rc-ph"><img src="{{ "images/research-camp/ueh_nhom_nghien_cuu.jpg" | relURL }}" alt="Nhóm sinh viên nghiên cứu UEH tại Liên hoan Nghiên cứu Khoa học Sinh viên UEH 2022" data-alt-en="UEH student research team at the UEH Student Research Festival 2022" width="800" height="533" loading="lazy"><span class="rc-credit"><span class="v">Ảnh: UEH</span><span class="e">Photo: UEH</span></span></span>
   <span class="rc-cbody">
-   <span class="rc-ck">{{ $rc.org }} · <span class="v">Khóa ngắn hạn</span><span class="e">Short course</span></span>
+   <span class="rc-ck">{{ partial "bi.html" (dict "v" $rc.org "e" ($rc.org_en | default $rc.org)) }} · <span class="v">Khóa ngắn hạn</span><span class="e">Short course</span></span>
    {{- if $rc.form_url }}
    <span class="rc-dl"><span class="v">Hạn đăng ký: {{ $rc.deadline }}</span><span class="e">{{ $rc.apply_en }}</span></span>{{ end }}
    <span class="rc-ct">UEH Research Camp</span>

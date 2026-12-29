@@ -197,6 +197,7 @@ metrics:
     label: chỉ số i10 (Google Scholar)
     label_en: i10-index (Google Scholar)
   - value: "1.925"
+    value_en: "1,925"
     label: lượt đọc trên ResearchGate
     label_en: reads on ResearchGate
 
