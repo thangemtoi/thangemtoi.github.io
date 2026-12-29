@@ -92,11 +92,12 @@ async function prodInit(){
 }
 async function prodAfterAuth(){
   if (!be.session) { be.me = null; cap.uid = null; cap.owner = false; return viewLogin($('#app')); }
-  try { be.me = await be.api('/me'); } catch(e){ be.me = null; }
+  let meErr = '';
+  try { be.me = await be.api('/me'); } catch(e){ be.me = null; meErr = (e && e.code) ? ('mã ' + e.code + (e.message ? ': ' + e.message : '')) : 'không gọi được máy chủ, có thể máy chủ đang lỗi'; }
   if (!be.me || !be.me.allowed) {
     const em = be.session.user.email; let listed = false;
     if (be.me) { try { const {data} = await be.sb.rpc('is_allowed_email', {e:em}); listed = !!data; } catch(e){} }
-    return viewLogin($('#app'), !be.me ? 'Bạn đã đăng nhập (' + em + ') nhưng chưa kết nối được máy chủ chấm. Thử lại sau ít phút.'
+    return viewLogin($('#app'), !be.me ? 'Bạn đã đăng nhập (' + em + ') nhưng chưa kết nối được máy chủ chấm (' + meErr + '). Thử lại sau ít phút.'
       : listed ? 'Bạn đã đăng nhập (' + em + ') và email có trong danh sách lớp, nhưng máy chủ chấm chưa đọc được danh sách. Lỗi cài đặt phía máy chủ (khóa SUPABASE_SECRET_KEY), không phải do tài khoản. Bấm "Thử lại" sau khi sửa.'
       : 'Bạn đã đăng nhập (' + em + ') nhưng email này chưa có trong danh sách lớp. Liên hệ Thầy để được thêm.');
   }
