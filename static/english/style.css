@@ -142,3 +142,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(
 .note{font-size:13px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:600px){table{font-size:13px}.scroll .name{position:sticky;inset-inline-start:0;width:36vw;background:var(--bg)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.hbar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}}
+/* Đề mẫu: tiêu đề nhóm câu, tranh minh họa */
+.qh{margin:18px 0 8px;padding:10px 12px;border-left:4px solid var(--brand);background:rgba(35,64,216,.06);border-radius:8px}
+.pic{margin:10px 0;max-width:560px}
+.pic svg{width:100%;height:auto;display:block;border-radius:10px;border:1px solid rgba(0,0,0,.08);background:#fff}
+.passage h3{margin-top:0}
