@@ -93,7 +93,13 @@ async function prodInit(){
 async function prodAfterAuth(){
   if (!be.session) { be.me = null; cap.uid = null; cap.owner = false; return viewLogin($('#app')); }
   try { be.me = await be.api('/me'); } catch(e){ be.me = null; }
-  if (!be.me || !be.me.allowed) { return viewLogin($('#app'), be.me ? 'Email ' + be.session.user.email + ' chưa có trong danh sách lớp. Liên hệ Thầy để được thêm.' : 'Chưa kết nối được máy chủ. Thử tải lại trang.'); }
+  if (!be.me || !be.me.allowed) {
+    const em = be.session.user.email; let listed = false;
+    if (be.me) { try { const {data} = await be.sb.rpc('is_allowed_email', {e:em}); listed = !!data; } catch(e){} }
+    return viewLogin($('#app'), !be.me ? 'Bạn đã đăng nhập (' + em + ') nhưng chưa kết nối được máy chủ chấm. Thử lại sau ít phút.'
+      : listed ? 'Bạn đã đăng nhập (' + em + ') và email có trong danh sách lớp, nhưng máy chủ chấm chưa đọc được danh sách. Lỗi cài đặt phía máy chủ (khóa SUPABASE_SECRET_KEY), không phải do tài khoản. Bấm "Thử lại" sau khi sửa.'
+      : 'Bạn đã đăng nhập (' + em + ') nhưng email này chưa có trong danh sách lớp. Liên hệ Thầy để được thêm.');
+  }
   cap.uid = be.session.user.id; cap.owner = !!be.me.admin; cap.sample = {prod:true};
   cap.me = {name:S.nick || be.session.user.email.split('@')[0]};
   try {
@@ -111,7 +117,7 @@ function viewLogin(el, msg){
     <form class="daily" id="lf"><h3>Đăng nhập</h3>${msg ? `<p class="bad">${esc(msg)}</p>` : ''}
       <p><label for="le">Email</label><br><input id="le" type="email" autocomplete="email" required style="width:100%"></p>
       ${mode === 'password' ? '<p><label for="lp">Mật khẩu</label><br><input id="lp" type="password" autocomplete="current-password" minlength="8" required style="width:100%"></p>' : ''}
-      <div class="bar"><button class="pri">${mode === 'password' ? 'Đăng nhập' : 'Gửi link đăng nhập'}</button>${mode === 'password' ? '<button type="button" class="ghost" id="lsu">Tạo tài khoản lần đầu</button>' : ''}${be.session ? '<button type="button" class="ghost" id="lo">Đăng xuất</button>' : ''}</div>
+      <div class="bar"><button class="pri">${mode === 'password' ? 'Đăng nhập' : 'Gửi link đăng nhập'}</button>${mode === 'password' ? '<button type="button" class="ghost" id="lsu">Tạo tài khoản lần đầu</button>' : ''}${be.session ? '<button type="button" class="ghost" id="lr">Thử lại</button><button type="button" class="ghost" id="lo">Đăng xuất</button>' : ''}</div>
       ${mode === 'password' ? '<p class="small muted" style="margin-top:10px">Lần đầu: nhập email trong danh sách lớp, đặt mật khẩu từ 8 ký tự rồi bấm "Tạo tài khoản lần đầu". Quên mật khẩu: liên hệ Thầy để được đặt lại.</p>' : ''}<div id="lm" class="small" style="margin-top:10px"></div></form></div></div>
     <section class="band"><div class="wrap"><p class="note">Trang lưu tên hiển thị, email, kết quả luyện tập, thời gian học và quốc gia truy cập để theo dõi tiến bộ. Bài viết và lời nói bạn gửi chấm được chuyển tới dịch vụ AI để chấm điểm. Liên hệ Thầy nếu muốn xóa dữ liệu.</p></div></section>`;
   const lm = $('#lm');
@@ -120,7 +126,7 @@ function viewLogin(el, msg){
     ev.preventDefault(); const email = $('#le').value.trim().toLowerCase(); lm.textContent = 'Đang kiểm tra…';
     try {
       if (!(await check(email))) { lm.textContent = 'Email này chưa có trong danh sách lớp. Liên hệ Thầy để được thêm.'; return; }
-      if (mode === 'password') { const {error} = await be.sb.auth.signInWithPassword({email, password:$('#lp').value}); lm.textContent = error ? 'Sai email hoặc mật khẩu.' : ''; }
+      if (mode === 'password') { const {error} = await be.sb.auth.signInWithPassword({email, password:$('#lp').value}); if (error) lm.textContent = 'Sai email hoặc mật khẩu.'; else { lm.textContent = 'Đã đăng nhập, đang mở…'; be.session = (await be.sb.auth.getSession()).data.session; prodAfterAuth(); } }
       else { const {error} = await be.sb.auth.signInWithOtp({email, options:{emailRedirectTo:location.origin + location.pathname}}); lm.textContent = error ? 'Chưa gửi được: ' + error.message : 'Đã gửi link đăng nhập tới ' + email + '. Mở email và bấm link (kiểm tra cả thư rác).'; }
     } catch(e){ lm.textContent = 'Lỗi kết nối, thử lại sau.'; }
   };
@@ -128,9 +134,12 @@ function viewLogin(el, msg){
     const email = $('#le').value.trim().toLowerCase(), pw = $('#lp').value;
     if (pw.length < 8) { lm.textContent = 'Mật khẩu cần ít nhất 8 ký tự.'; return; }
     try { if (!(await check(email))) { lm.textContent = 'Email này chưa có trong danh sách lớp.'; return; }
-      const {error} = await be.sb.auth.signUp({email, password:pw}); lm.textContent = error ? 'Chưa tạo được: ' + error.message : 'Đã tạo tài khoản.'; } catch(e){ lm.textContent = 'Lỗi kết nối, thử lại sau.'; }
+      const {data, error} = await be.sb.auth.signUp({email, password:pw});
+      if (error) lm.textContent = /already|registered|exists/i.test(error.message) ? 'Tài khoản này đã có. Nhập mật khẩu đã đặt rồi bấm "Đăng nhập".' : 'Chưa tạo được: ' + error.message;
+      else { lm.textContent = 'Đã tạo tài khoản, đang mở…'; if (data && data.session) { be.session = data.session; prodAfterAuth(); } } } catch(e){ lm.textContent = 'Lỗi kết nối, thử lại sau.'; }
   };
   const lo = $('#lo'); if (lo) lo.onclick = () => be.sb.auth.signOut();
+  const lr = $('#lr'); if (lr) lr.onclick = () => { lm.textContent = 'Đang thử lại…'; prodAfterAuth(); };
 }
 
 /* Quốc gia ước tính theo múi giờ (bản công khai sẽ lấy từ máy chủ) */
