@@ -253,7 +253,7 @@ function stopSpeak(){ speakToken++; try { cap.tts && cap.tts.stop(); } catch(e){
 
 /* ===== Điều hướng ===== */
 const cur = {view:'home', exam:null, tab:'overview'};
-const NAV = [['home','Trang chủ'],['ielts','IELTS'],['toeic','TOEIC'],['toefl','TOEFL iBT'],['vstep','VSTEP'],['vocab','Từ vựng'],['cob1','COB1'],['compare','Quy đổi điểm'],['path','Lộ trình'],['rank','Xếp hạng'],['stats','Thống kê'],['about', PROD ? 'Nguồn & dữ liệu' : 'Kỹ thuật & nguồn']];
+const NAV = [['home','Trang chủ'],['ielts','IELTS'],['toeic','TOEIC'],['toefl','TOEFL iBT'],['vstep','VSTEP'],['vocab','Từ vựng'],['cob1','COB1'],['ctd1','CTD1'],['compare','Quy đổi điểm'],['path','Lộ trình'],['rank','Xếp hạng'],['stats','Thống kê'],['about', PROD ? 'Nguồn & dữ liệu' : 'Kỹ thuật & nguồn']];
 function route(){
   if (PROD && !(be.me && be.me.allowed)) return;
   stopSpeak(); clearTimers();
@@ -263,7 +263,7 @@ function route(){
   if (EXAM_IDS.includes(a)) { cur.view = 'exam'; cur.exam = a; cur.tab = b || 'overview'; }
   else { cur.view = NAV.some(n => n[0] === a) ? a : 'home'; cur.exam = null; }
   $('#nav').innerHTML = NAV.filter(n => n[0] !== 'stats' || cap.owner).map(([k, t]) => `<a href="#${k}" class="${(cur.exam || cur.view) === k ? 'on' : ''}">${t}</a>`).join('');
-  const v = {home:viewHome, exam:viewExam, vocab:viewVocab, cob1:viewCob1, compare:viewCompare, path:viewPath, rank:viewRank, stats:viewStats, about:viewAbout}[cur.view];
+  const v = {home:viewHome, exam:viewExam, vocab:viewVocab, cob1:viewCob1, ctd1:viewCtd1, compare:viewCompare, path:viewPath, rank:viewRank, stats:viewStats, about:viewAbout}[cur.view];
   v($('#app'));
   renderWho();
 }
@@ -716,12 +716,12 @@ function runRepeat(e, t){
 
 /* ===== TỪ VỰNG ===== */
 let vGroup = LS.get('vgroup', 'all'), vUnit = LS.get('vunit', 'all'), vGame = 'flash';
-const VGROUPS = [['all','Tất cả'],['tatq','TATQ · Tiếng Anh tổng quát (Business Partner B1)'],['cob1','COB1 · Tiếng Anh lĩnh vực Kinh doanh HP1'],['cob2','COB2 · Tiếng Anh lĩnh vực Kinh doanh HP2'],['ac','Học thuật (IELTS, TOEFL, VSTEP)'],['bz','Công sở (TOEIC)'],['dl','Đời sống'],['mon','Các môn khác (Du lịch – Khách sạn, Thuyết trình)']];
+const VGROUPS = [['all','Tất cả'],['tatq','TATQ · Tiếng Anh tổng quát (Business Partner B1)'],['cob1','COB1 · Tiếng Anh lĩnh vực Kinh doanh HP1'],['cob2','COB2 · Tiếng Anh lĩnh vực Kinh doanh HP2'],['ctd1','CTD1 · English for Technology, Communication, and Design 1'],['ac','Học thuật (IELTS, TOEFL, VSTEP)'],['bz','Công sở (TOEIC)'],['dl','Đời sống'],['mon','Các môn khác (Du lịch – Khách sạn, Thuyết trình)']];
 function viewVocab(el){
   const units = [...new Set(VOCAB.filter(v => v[4] === vGroup && v[5]).map(v => v[5]))];
   if (!units.includes(vUnit)) vUnit = 'all';
   const learned = Object.values(S.vocab).filter(b => b >= 4).length;
-  el.innerHTML = `<div class="ehead" style="--c:var(--brand)"><div class="wrap"><h1>Từ vựng</h1><p>${VOCAB.length} từ, chia theo lớp Thầy dạy ở UEH (TATQ, COB1, COB2) và theo nhóm thi (học thuật, công sở, đời sống). Bạn đã thuộc ${learned} từ.</p>
+  el.innerHTML = `<div class="ehead" style="--c:var(--brand)"><div class="wrap"><h1>Từ vựng</h1><p>${VOCAB.length} từ, chia theo lớp Thầy dạy ở UEH (TATQ, COB1, COB2, CTD1) và theo nhóm thi (học thuật, công sở, đời sống). Bạn đã thuộc ${learned} từ.</p>
     <div class="facts"><div>Thẻ ghi nhớ<b>Lặp lại ngắt quãng</b></div><div>Ghép cặp<b>Từ – nghĩa, tính giờ</b></div><div>Tốc độ 60 giây<b>Chọn nghĩa đúng</b></div><div>Nghe – viết<b>Chính tả</b></div></div></div></div>
     <div class="wrap"><div class="tabs">${[['flash','Thẻ ghi nhớ'],['match','Ghép cặp'],['sprint','Tốc độ 60 giây'],['spell','Nghe – viết']].map(([k, t]) => `<button data-g="${k}" class="${vGame === k ? 'on' : ''}">${t}</button>`).join('')}
     <select id="grp" aria-label="Nhóm từ" style="margin-left:auto">${VGROUPS.map(([k, t]) => `<option value="${k}">${t} (${k === 'all' ? VOCAB.length : VOCAB.filter(v => v[4] === k).length})</option>`).join('')}</select>${units.length ? `<select id="unit" aria-label="Bài"><option value="all">Cả học phần</option>${units.map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join('')}</select>` : ''}</div>
@@ -944,8 +944,16 @@ function viewAbout(el){
   <p class="note">Bài luyện do Na soạn theo dạng thức từng kỳ thi; không sao chép đề chính thức. Số liệu biểu đồ trong bài luyện là số minh họa.</p></div></section>`;
 }
 
-/* ===== COB1 · BÀI GIẢNG VÀ QUIZ TỪ VỰNG UNIT 1–6 ===== */
-let cobU = LS.get('cobU') == null ? 1 : +LS.get('cobU'), cobMode = LS.get('cobM') || 'lecture', cobSlide = 0;
+/* ===== COB1, CTD1 · BÀI GIẢNG VÀ QUIZ TỪ VỰNG UNIT 1–6 ===== */
+const COURSES = {
+  cob1:{key:'cob1', label:'COB1', data:'COB1', color:'#0f6b5c', uKey:'cobU', mKey:'cobM', lKey:'cobL', wb:n => 'Word Bank (' + n + '.5)',
+    name:'Tiếng Anh lĩnh vực Kinh doanh HP1 (ENG513197)', src:'Từ vựng lấy từ phần Vocabulary và Word Bank của 6 bài trong học liệu Khoa.'},
+  ctd1:{key:'ctd1', label:'CTD1', data:'CTD1', color:'#2f4fa8', uKey:'ctdU', mKey:'ctdM', lKey:'ctdL', wb:() => 'Word Bank',
+    name:'English for Technology, Communication, and Design 1 (TCD1)', src:'Từ vựng lấy từ phần Vocabulary và Word Bank của 6 bài trong Coursebook của Khoa.'}
+};
+let cobC = COURSES.cob1, cobU = 1, cobMode = 'lecture', cobSlide = 0;
+cobUse('cob1');
+function cobUse(k){ cobC = COURSES[k]; cobU = LS.get(cobC.uKey) == null ? 1 : +LS.get(cobC.uKey); cobMode = LS.get(cobC.mKey) || 'lecture'; }
 function cobItems(units){
   const out = [];
   units.forEach(u => {
@@ -957,7 +965,7 @@ function cobItems(units){
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function cobQuestions(items, n, pool){
   pool = pool || items;
-  const distract = (it, f) => shuffle(pool.filter(x => x !== it && f(x) !== f(it) && x.kind === it.kind)).slice(0, 3).map(f);
+  const distract = (it, f) => [...new Set(shuffle(pool.filter(x => x !== it && f(x) !== f(it) && x.kind === it.kind)).map(f))].slice(0, 3);
   const qs = [];
   shuffle(items).forEach((it, k) => {
     const types = ['vi', 'def', 'listen', 'spell'];
@@ -976,22 +984,24 @@ function cobQuestions(items, n, pool){
   return qs.slice(0, n);
 }
 const cobNorm = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9&' -]/g, '').replace(/\s+/g, ' ').trim();
-function viewCob1(el){
-  const U = window.COB1 || [];
-  if (!U.length) { el.innerHTML = '<div class="wrap"><p>Chưa tải được dữ liệu COB1.</p></div>'; return; }
+function viewCob1(el){ if (cobC !== COURSES.cob1) { cobUse('cob1'); cobSlide = 0; } viewCourse(el); }
+function viewCtd1(el){ if (cobC !== COURSES.ctd1) { cobUse('ctd1'); cobSlide = 0; } viewCourse(el); }
+function viewCourse(el){
+  const C = cobC, U = window[C.data] || [];
+  if (!U.length) { el.innerHTML = `<div class="wrap"><p>Chưa tải được dữ liệu ${C.label}.</p></div>`; return; }
   const all = cobU === 0;
   const unit = U.find(u => u.n === cobU) || U[0];
-  el.innerHTML = `<div class="ehead" style="--c:#0f6b5c"><div class="wrap"><h1>COB1 · Ôn tập từ vựng Unit 1–6</h1>
-    <p>Tiếng Anh lĩnh vực Kinh doanh HP1 (ENG513197). Từ vựng lấy từ phần Vocabulary và Word Bank của 6 bài trong học liệu Khoa. Mỗi bài có bài giảng, luyện tập có giải thích ngay, và bài kiểm tra tính giờ.</p>
+  el.innerHTML = `<div class="ehead" style="--c:${C.color}"><div class="wrap"><h1>${C.label} · Ôn tập từ vựng Unit 1–6</h1>
+    <p>${C.name}. ${C.src} Mỗi bài có bài giảng, luyện tập có giải thích ngay, và bài kiểm tra tính giờ.</p>
     <div class="facts"><div>6 bài<b>${U.reduce((s, u) => s + u.C.length + u.W.length, 0)} từ và cụm từ</b></div><div>Bài giảng<b>Thẻ trình chiếu, có phát âm</b></div><div>Luyện tập<b>5 dạng câu, sửa ngay</b></div><div>Kiểm tra<b>20 câu/bài · 30 câu tổng hợp</b></div></div></div></div>
-    <div class="wrap"><div class="tabs" style="--c:#0f6b5c">${U.map(u => `<button data-u="${u.n}" class="${cobU === u.n ? 'on' : ''}">Unit ${u.n}</button>`).join('')}<button data-u="0" class="${all ? 'on' : ''}">Ôn tập tổng hợp</button></div>
+    <div class="wrap"><div class="tabs" style="--c:${C.color}">${U.map(u => `<button data-u="${u.n}" class="${cobU === u.n ? 'on' : ''}">Unit ${u.n}</button>`).join('')}<button data-u="0" class="${all ? 'on' : ''}">Ôn tập tổng hợp</button></div>
     ${all ? '' : `<div class="bar" style="margin:14px 0 4px;flex-wrap:wrap">${[['lecture','Bài giảng'],['list','Danh sách từ'],['practice','Luyện tập'],['test','Kiểm tra']].map(([k, t]) => `<button data-m="${k}" class="${cobMode === k ? 'pri' : 'ghost'}">${t}</button>`).join('')}</div>`}
     <div id="cob" style="padding:12px 0 44px"></div></div>`;
-  el.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { cobU = +b.dataset.u; LS.set('cobU', cobU); cobSlide = 0; stopSpeak(); clearTimers(); viewCob1(el); });
-  el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { cobMode = b.dataset.m; LS.set('cobM', cobMode); cobSlide = 0; stopSpeak(); clearTimers(); viewCob1(el); });
+  el.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { cobU = +b.dataset.u; LS.set(C.uKey, cobU); cobSlide = 0; stopSpeak(); clearTimers(); viewCourse(el); });
+  el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { cobMode = b.dataset.m; LS.set(C.mKey, cobMode); cobSlide = 0; stopSpeak(); clearTimers(); viewCourse(el); });
   const box = $('#cob');
-  if (all) return cobTest(box, cobItems(U), 30, 25, 'Ôn tập tổng hợp Unit 1–6', 'cob1-all');
-  ({lecture:cobLecture, list:cobList, practice:cobPractice, test:(b, u) => cobTest(b, cobItems([u]), 20, 15, `Kiểm tra Unit ${u.n} · ${u.title}`, 'cob1-u' + u.n)}[cobMode] || cobLecture)(box, unit);
+  if (all) return cobTest(box, cobItems(U), 30, 25, `Ôn tập tổng hợp ${C.label} Unit 1–6`, C.key + '-all');
+  ({lecture:cobLecture, list:cobList, practice:cobPractice, test:(b, u) => cobTest(b, cobItems([u]), 20, 15, `Kiểm tra ${C.label} Unit ${u.n} · ${u.title}`, C.key + '-u' + u.n)}[cobMode] || cobLecture)(box, unit);
 }
 function cobSay(t){ speak([['W', t]]); }
 function cobLecture(box, u){
@@ -1003,7 +1013,7 @@ function cobLecture(box, u){
   if (s.kind === 'intro') body = `<div style="text-align:center;padding:18px 6px"><div class="note">UNIT ${u.n}</div><h2 style="font-size:clamp(30px,5vw,46px);margin:.2em 0">${esc(u.title)}</h2><p style="font-size:20px">${esc(u.vi)}</p><p class="muted">${esc(u.skills)}</p>
     <div class="result" style="text-align:left;max-width:640px;margin:18px auto 0"><b>Trọng tâm từ vựng</b><p>${esc(u.focus)}</p><p class="note">${u.C.length} cụm từ ở phần Vocabulary và ${u.W.length} từ ở phần Word Bank. Bấm 🔊 để nghe phát âm.</p></div></div>`;
   else if (s.kind === 'C') body = `<h3>Từ và cụm từ trọng tâm (${u.n}.1 Vocabulary)</h3><div class="grid4">${s.c.map(c => `<div class="card"><div class="bar" style="justify-content:space-between;align-items:flex-start"><h3 style="margin:0;font-size:22px">${esc(c[0])}</h3><button class="ghost" data-say="${esc(c[0])}" aria-label="Nghe">🔊</button></div><p style="font-size:18px;margin:.4em 0"><b>${esc(c[2])}</b></p><p class="small muted">${esc(c[1])}</p>${c[3] ? `<p class="small" style="border-top:1px solid var(--line);padding-top:8px">${esc(c[3]).replace('___', '<b>' + esc(c[0]) + '</b>')}</p>` : ''}</div>`).join('')}</div>`;
-  else if (s.kind === 'W') body = `<h3>Word Bank (${u.n}.5)</h3><div class="grid4">${s.w.map(w => `<div class="card"><div class="bar" style="justify-content:space-between;align-items:flex-start"><div><h3 style="margin:0;font-size:22px">${esc(w[0])} <span class="note">(${esc(w[1])})</span></h3><div class="muted">${esc(w[2])}</div></div><button class="ghost" data-say="${esc(w[0])}" aria-label="Nghe">🔊</button></div><p style="font-size:18px;margin:.4em 0"><b>${esc(w[4])}</b></p><p class="small muted">${esc(w[3])}</p><p class="small" style="border-top:1px solid var(--line);padding-top:8px"><i>${esc(w[5])}</i></p></div>`).join('')}</div>`;
+  else if (s.kind === 'W') body = `<h3>${cobC.wb(u.n)}</h3><div class="grid4">${s.w.map(w => `<div class="card"><div class="bar" style="justify-content:space-between;align-items:flex-start"><div><h3 style="margin:0;font-size:22px">${esc(w[0])} <span class="note">(${esc(w[1])})</span></h3><div class="muted">${esc(w[2])}</div></div><button class="ghost" data-say="${esc(w[0])}" aria-label="Nghe">🔊</button></div><p style="font-size:18px;margin:.4em 0"><b>${esc(w[4])}</b></p><p class="small muted">${esc(w[3])}</p><p class="small" style="border-top:1px solid var(--line);padding-top:8px"><i>${esc(w[5])}</i></p></div>`).join('')}</div>`;
   else body = `<div style="text-align:center;padding:18px 6px"><h2>Mẹo nhớ Unit ${u.n}</h2><div class="result" style="text-align:left;max-width:640px;margin:12px auto">${esc(u.tip)}</div><p class="muted">Học xong bài giảng, hãy luyện tập rồi làm bài kiểm tra 20 câu.</p><div class="bar" style="justify-content:center"><button class="pri" id="goP">Luyện tập ngay</button><button class="ghost" id="goT">Làm bài kiểm tra</button></div></div>`;
   box.innerHTML = `<div class="card" style="min-height:360px">${body}</div>
     <div class="bar" style="justify-content:space-between;margin-top:12px"><button class="ghost" id="prv" ${cobSlide ? '' : 'disabled'}>← Trước</button><span class="muted">Thẻ ${cobSlide + 1}/${slides.length}</span><button class="pri" id="nxt" ${cobSlide < slides.length - 1 ? '' : 'disabled'}>Tiếp →</button></div>
@@ -1014,12 +1024,12 @@ function cobLecture(box, u){
   const gp = $('#goP'), gt = $('#goT');
   if (gp) gp.onclick = () => document.querySelector('[data-m="practice"]').click();
   if (gt) gt.onclick = () => document.querySelector('[data-m="test"]').click();
-  if (s.kind === 'end' && !S['cobL' + u.n]) { S['cobL' + u.n] = 1; save(); addXP(10, 'Học xong bài giảng Unit ' + u.n); }
+  if (s.kind === 'end' && !S[cobC.lKey + u.n]) { S[cobC.lKey + u.n] = 1; save(); addXP(10, `Học xong bài giảng ${cobC.label} Unit ` + u.n); }
 }
 function cobList(box, u){
   box.innerHTML = `<p class="muted">Toàn bộ từ vựng Unit ${u.n}. Bấm vào từ để nghe phát âm. Có thể in trang này để ôn.</p>
     <h3>${u.n}.1 Vocabulary · từ và cụm từ</h3><div class="scroll"><table class="stack"><thead><tr><th>Cụm từ</th><th>Nghĩa</th><th>Định nghĩa</th></tr></thead><tbody>${u.C.map(c => `<tr><td><a href="javascript:void 0" data-say="${esc(c[0])}"><b>${esc(c[0])}</b></a></td><td>${esc(c[2])}</td><td class="small">${esc(c[1])}</td></tr>`).join('')}</tbody></table></div>
-    <h3>${u.n}.5 Word Bank</h3><div class="scroll"><table class="stack"><thead><tr><th>Từ</th><th>Phiên âm</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody>${u.W.map(w => `<tr><td><a href="javascript:void 0" data-say="${esc(w[0])}"><b>${esc(w[0])}</b></a> <span class="note">(${esc(w[1])})</span></td><td>${esc(w[2])}</td><td>${esc(w[4])}</td><td class="small"><i>${esc(w[5])}</i></td></tr>`).join('')}</tbody></table></div>`;
+    <h3>${cobC.wb(u.n)}</h3><div class="scroll"><table class="stack"><thead><tr><th>Từ</th><th>Phiên âm</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody>${u.W.map(w => `<tr><td><a href="javascript:void 0" data-say="${esc(w[0])}"><b>${esc(w[0])}</b></a> <span class="note">(${esc(w[1])})</span></td><td>${esc(w[2])}</td><td>${esc(w[4])}</td><td class="small"><i>${esc(w[5])}</i></td></tr>`).join('')}</tbody></table></div>`;
   box.querySelectorAll('[data-say]').forEach(a => a.onclick = () => cobSay(a.dataset.say));
 }
 function cobAsk(box, q, num, total, onAnswer, instant){
@@ -1044,7 +1054,7 @@ function cobPractice(box, u){
   const next = () => {
     if (i >= qs.length) {
       const sc = res.filter(Boolean).length, pct = Math.round(sc / qs.length * 100);
-      addXP(5 + sc, 'Luyện tập COB1 Unit ' + u.n);
+      addXP(5 + sc, `Luyện tập ${cobC.label} Unit ` + u.n);
       const wrong = qs.filter((q, k) => !res[k]);
       box.innerHTML = `<div class="result"><div class="big">${sc}/${qs.length}</div><p><b>${pct}%</b>. ${pct >= 80 ? 'Rất tốt. Thử bài kiểm tra 20 câu nhé.' : 'Ôn lại các từ dưới đây rồi luyện thêm một lượt.'}</p>
         ${wrong.length ? `<h3>Từ cần ôn</h3><ul>${wrong.map(q => `<li><b>${esc(q.it.t)}</b> ${esc(q.it.ipa)}: ${esc(q.it.vi)}</li>`).join('')}</ul>` : ''}
@@ -1066,7 +1076,7 @@ function cobTest(box, items, n, minutes, title, id){
     const end = () => {
       if (done) return; done = true; const used = stopClock(); stopSpeak();
       const sc = res.filter(Boolean).length, pct = Math.round(sc / qs.length * 100);
-      record({exam:'cob1', skill:'vocab', setId:id, title, pct, band:sc + '/' + qs.length});
+      record({exam:cobC.key, skill:'vocab', setId:id, title, pct, band:sc + '/' + qs.length});
       addXP(10 + sc * 2, title);
       box.innerHTML = `<div class="result"><div class="big">${sc}/${qs.length}</div><p><b>${pct}%</b> · thời gian ${fmtTime(used)}</p><div class="bar"><button class="pri" id="again">Làm đề mới</button></div></div>
         <h3 style="margin-top:20px">Đáp án và giải thích</h3>${qs.map((q, k) => `<div class="card" style="margin:8px 0;border-left:5px solid var(--${res[k] ? 'ok' : 'bad'})"><p class="small muted">Câu ${k + 1}</p><p>${esc(q.q)}</p><p>${res[k] ? '<b class="ok">Đúng</b>' : `<b class="bad">Sai</b>. Bạn chọn: ${esc(q.given || '(bỏ trống)')}`} · Đáp án: <b>${esc(q.ty === 'spell' ? q.ans : q.o[q.a])}</b></p><p class="small">${esc(q.why)}</p></div>`).join('')}`;
