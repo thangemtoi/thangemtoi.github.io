@@ -90,6 +90,16 @@ async function prodInit(){
   be.sb.auth.onAuthStateChange((ev, sess) => { const had = !!be.session; be.session = sess; if (!!sess !== had) prodAfterAuth(); });
   prodAfterAuth();
 }
+function diagText(d){
+  if (!d) return 'Chẩn đoán: máy chủ chưa chạy bản mã mới nhất.';
+  const k = d.keyKind, e = String(d.dbError || '');
+  if (k === 'missing') return 'Chẩn đoán: ô SUPABASE_SECRET_KEY đang trống.';
+  if (k === 'sb_publishable') return 'Chẩn đoán: ô SUPABASE_SECRET_KEY đang chứa khóa publishable; cần khóa bắt đầu bằng sb_secret_.';
+  if (d.keyHasSpace) return 'Chẩn đoán: khóa SUPABASE_SECRET_KEY có khoảng trắng hoặc xuống dòng thừa (dài ' + d.keyLength + ' ký tự).';
+  if (/invalid api key|unregistered|jwt/i.test(e)) return 'Chẩn đoán: Supabase báo khóa không hợp lệ (' + e + '); khóa có thể thiếu ký tự, đã bị xóa hoặc thuộc dự án khác. Loại khóa: ' + k + ', dài ' + d.keyLength + ' ký tự.';
+  if (e === 'empty') return 'Chẩn đoán: khóa đọc được cơ sở dữ liệu nhưng không thấy email này; có thể khóa thuộc dự án Supabase khác. Loại khóa: ' + k + '.';
+  return 'Chẩn đoán: ' + e + ' (loại khóa: ' + k + ', dài ' + d.keyLength + ' ký tự).';
+}
 async function prodAfterAuth(){
   if (!be.session) { be.me = null; cap.uid = null; cap.owner = false; return viewLogin($('#app')); }
   let meErr = '';
@@ -98,7 +108,7 @@ async function prodAfterAuth(){
     const em = be.session.user.email; let listed = false;
     if (be.me) { try { const {data} = await be.sb.rpc('is_allowed_email', {e:em}); listed = !!data; } catch(e){} }
     return viewLogin($('#app'), !be.me ? 'Bạn đã đăng nhập (' + em + ') nhưng chưa kết nối được máy chủ chấm (' + meErr + '). Thử lại sau ít phút.'
-      : listed ? 'Bạn đã đăng nhập (' + em + ') và email có trong danh sách lớp, nhưng máy chủ chấm chưa đọc được danh sách. Lỗi cài đặt phía máy chủ (khóa SUPABASE_SECRET_KEY), không phải do tài khoản. Bấm "Thử lại" sau khi sửa.'
+      : listed ? 'Bạn đã đăng nhập (' + em + ') và email có trong danh sách lớp, nhưng máy chủ chấm chưa đọc được danh sách. Lỗi cài đặt phía máy chủ, không phải do tài khoản. ' + diagText(be.me.diag) + ' Bấm "Thử lại" sau khi sửa.'
       : 'Bạn đã đăng nhập (' + em + ') nhưng email này chưa có trong danh sách lớp. Liên hệ Thầy để được thêm.');
   }
   cap.uid = be.session.user.id; cap.owner = !!be.me.admin; cap.sample = {prod:true};
