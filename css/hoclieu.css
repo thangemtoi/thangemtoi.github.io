@@ -1,0 +1,16 @@
+.hl-how{margin-top:22px;padding:20px 22px;border-radius:22px;background:var(--card);border:2px solid var(--co)}
+.hl-how h2{display:flex;align-items:center;gap:10px;font-size:20px;margin:0 0 10px}
+.hl-how ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.hl-note{margin-top:12px;font-size:14px;color:var(--soft)}
+.hl-gh{margin-top:38px}
+.hl-lock{width:16px;height:16px;flex:none;fill:currentColor}
+.hl-how h2 .hl-lock{width:22px;height:22px;color:var(--co)}
+.hl-who{font-size:14px}
+.hl-slots{display:grid;gap:8px;margin-top:4px}
+.hl-slot{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border-radius:14px;background:var(--co);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+a.hl-slot:hover{filter:brightness(1.08)}
+.hl-slot.off{background:transparent;color:var(--soft);border:2px dashed var(--line)}
+.hl-go,.hl-soon{margin-left:auto;font-size:13px}
+.hl-soon{font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.hl-foot{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:auto;padding-top:8px;font-size:14px;font-weight:700}
+.hl-foot a{color:var(--co)}
