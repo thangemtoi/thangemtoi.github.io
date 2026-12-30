@@ -1,7 +1,8 @@
-# Học liệu theo môn.
-# Mỗi ô link: dán đường link thư mục Google Drive hoặc danh sách phát YouTube ĐÃ GIỚI HẠN NGƯỜI XEM
-# (Drive: "Bị hạn chế" hoặc "UEH"; YouTube: "Riêng tư"). Để trống thì trang hiện "Sắp có".
-# Không dán link thư mục đang để "Bất kỳ ai có đường liên kết", vì khi đó ai thấy link cũng mở được.
+# Học liệu theo môn: danh sách môn hiển thị trên thangho.org/hoc-lieu/.
+# KHÔNG dán đường link tài liệu vào tệp này: kho GitHub là công khai.
+# Link tài liệu được thêm sau khi đăng nhập bằng tài khoản giảng viên (nút "+ Thêm tài liệu" trên từng thẻ môn),
+# và lưu trong bảng course_materials trên Supabase, chỉ sinh viên trong danh sách lớp mới xem được.
+# Các ô slides/readings/videos bên dưới không còn được dùng.
 groups:
   - id: ueh
     vi: Học phần tại UEH

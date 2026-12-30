@@ -8,12 +8,17 @@
  <div class="hl-how">
   <h2>{{ $lock }}<span class="v">Cách mở học liệu</span><span class="e">How to open the materials</span></h2>
   <ol>
-   <li><span class="v">Bấm nút tài liệu của môn bạn học.</span><span class="e">Tap the material button for your course.</span></li>
-   <li><span class="v">Google sẽ yêu cầu đăng nhập. Học phần tại UEH: dùng email UEH. Các môn khác: dùng đúng email bạn đã đăng ký với tôi.</span><span class="e">Google will ask you to sign in. UEH courses: use your UEH email. Other courses: use the email you registered with me.</span></li>
-   <li><span class="v">Nếu Google báo "Bạn cần quyền truy cập", hãy bấm "Yêu cầu quyền truy cập" ngay trên trang đó, hoặc gửi email cho tôi bằng nút ở cuối mỗi thẻ.</span><span class="e">If Google says you need access, press "Request access" on that page, or email me with the button at the bottom of each card.</span></li>
+   <li><span class="v">Đăng nhập bằng tài khoản English Lab: đúng email đã đăng ký với tôi và mật khẩu bạn đặt. Đã đăng nhập English Lab trên máy này thì vào thẳng.</span><span class="e">Sign in with your English Lab account: the email you registered with me and the password you set. If you are already signed in to English Lab on this device, you go straight in.</span></li>
+   <li><span class="v">Bấm tài liệu của môn bạn học.</span><span class="e">Tap the material for your course.</span></li>
+   <li><span class="v">Không vào được hoặc thiếu tài liệu: bấm "Xin quyền truy cập" ở cuối thẻ môn để gửi email cho tôi.</span><span class="e">Can't get in or something is missing: use "Request access" at the bottom of the course card to email me.</span></li>
   </ol>
-  <p class="hl-note"><span class="v">Trang này công khai, nhưng tài liệu không nằm trên trang này: chúng được lưu trên Google Drive và YouTube, và chỉ người được cấp quyền mới mở được.</span><span class="e">This page is public, but the materials are not stored here: they live on Google Drive and YouTube and open only for people who have been given access.</span></p>
+  <p class="hl-note"><span class="v">Đường link tài liệu không nằm trên trang công khai; trang chỉ lấy về sau khi bạn đăng nhập và email của bạn có trong danh sách lớp.</span><span class="e">Material links are not on the public page; they are loaded only after you sign in and your email is on a class list.</span></p>
  </div>
+ <div class="hl-gate" id="hlGate" aria-live="polite">
+  <noscript><p><span class="v">Cần bật JavaScript để đăng nhập.</span><span class="e">JavaScript is needed to sign in.</span></p></noscript>
+  <p class="hl-wait"><span class="v">Đang kiểm tra đăng nhập…</span><span class="e">Checking sign-in…</span></p>
+ </div>
+ <div id="hlBody" hidden>
  {{- range $d.groups }}{{ $g := . }}
  {{- $cs := where $d.courses "group" $g.id }}
  {{- if $cs }}
@@ -24,11 +29,11 @@
    {{ with .level }}<span class="tag tq">{{ partial "bi.html" (dict "v" . "e" $c.level_en) }}</span>{{ end }}
    <h3>{{ partial "bi.html" (dict "v" .vi "e" .en) }}</h3>
    {{ with .who }}<p class="hl-who"><span class="v">Dành cho: </span><span class="e">For: </span>{{ partial "bi.html" (dict "v" . "e" $c.who_en) }}</p>{{ end }}
-   <div class="hl-slots">
-   {{- range $slots }}{{ $u := index $c .k }}
-    {{- if $u }}<a class="hl-slot" href="{{ $u }}" target="_blank" rel="noopener">{{ $lock }}{{ partial "bi.html" . }}<span class="hl-go">↗</span></a>
-    {{- else }}<span class="hl-slot off">{{ $lock }}{{ partial "bi.html" . }}<span class="hl-soon"><span class="v">Sắp có</span><span class="e">Coming soon</span></span></span>{{ end }}
+   <div class="hl-slots" data-course="{{ .en | urlize }}">
+   {{- range $slots }}
+    <div class="hl-slotgrp" data-slot="{{ .k }}"><span class="hl-slot off">{{ $lock }}{{ partial "bi.html" . }}<span class="hl-soon"><span class="v">Sắp có</span><span class="e">Coming soon</span></span></span></div>
    {{- end }}
+    <div class="hl-slotgrp" data-slot="other" hidden></div>
    </div>
    <div class="hl-foot">
     {{ with .lms }}<a href="{{ . }}" target="_blank" rel="noopener"><span class="v">Lớp trên LMS UEH</span><span class="e">Class on UEH LMS</span> ↗</a>{{ end }}
@@ -39,5 +44,9 @@
  </div>
  {{- end }}
  {{- end }}
+ </div>
 </div></section>
+<script src="{{ "english/supabase.min.js" | relURL }}" defer></script>
+<script src="{{ "english/config.js" | relURL }}" defer></script>
+<script src="{{ "js/hoclieu.js" | relURL }}" defer></script>
 {{ end }}

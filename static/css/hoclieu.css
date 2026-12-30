@@ -14,3 +14,28 @@ a.hl-slot:hover{filter:brightness(1.08)}
 .hl-soon{font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 .hl-foot{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:auto;padding-top:8px;font-size:14px;font-weight:700}
 .hl-foot a{color:var(--co)}
+.hl-gate{margin-top:22px}
+.hl-wait{color:var(--soft)}
+.hl-login{max-width:520px;padding:22px;border-radius:22px;background:var(--card);border:2px solid var(--line);display:grid;gap:8px}
+.hl-login h2{display:flex;align-items:center;gap:10px;font-size:20px;margin:0}
+.hl-login h2 .hl-lock{width:22px;height:22px;color:var(--co)}
+.hl-login label{font-weight:700;font-size:14px;margin-top:4px}
+.hl-login input{font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:#141733;width:100%;box-sizing:border-box}
+.hl-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:6px}
+.hl-row a{color:var(--co);font-weight:700;font-size:14px}
+.hl-row .btn{border:0;cursor:pointer;font:inherit;font-weight:800}
+.hl-sub{font-size:14px;color:var(--soft);margin:0}
+.hl-bad{color:#c0392b;font-weight:700}
+.hl-msg{font-size:14px;margin:0;min-height:1em}
+.hl-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:22px;padding:10px 16px;border-radius:16px;background:var(--card);border:2px solid var(--line);font-size:14px}
+.hl-ghost{font:inherit;font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;border:2px solid var(--co);background:transparent;color:var(--co);cursor:pointer}
+.hl-slotgrp{display:grid;gap:6px}
+.hl-sl{margin:4px 0 0;font-size:13px;font-weight:800;color:var(--soft)}
+.hl-item{display:flex;gap:6px;align-items:stretch}
+.hl-item .hl-slot{flex:1}
+.hl-del{border:2px solid var(--line);background:transparent;color:var(--soft);border-radius:12px;width:40px;font-size:20px;cursor:pointer}
+.hl-add{margin-top:8px;font-size:14px}
+.hl-add summary{cursor:pointer;font-weight:700;color:var(--co)}
+.hl-add form{display:grid;gap:6px;margin-top:6px}
+.hl-add input,.hl-add select{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;color:#141733}
+.hl-add .btn{border:0;cursor:pointer;min-height:40px;justify-self:start}
