@@ -442,7 +442,7 @@ function estimate(exam, skill, pct){
 }
 function paneLR(p, e){
   const skill = cur.tab, sets = PRACTICE[e.id][skill];
-  p.innerHTML = `${e.id === 'ielts' && skill === 'listening' ? mockCards(p) : ''}${e.id === 'ielts' && skill === 'reading' ? rmockCards() : ''}${e.id === 'toeic' ? tmockCards() : ''}${e.id === 'vstep' ? vmockCards() : ''}<h2>Luyện ${SKILLS[skill]} · ${e.name}</h2>
+  p.innerHTML = `${e.id === 'ielts' && skill === 'listening' ? mockCards(p) : ''}${e.id === 'ielts' && skill === 'reading' ? rmockCards() : ''}${e.id === 'toeic' ? tmockCards() : ''}${e.id === 'vstep' ? vmockCards() : ''}${e.id === 'toefl' ? fmockCards() : ''}<h2>Luyện ${SKILLS[skill]} · ${e.name}</h2>
     <p class="muted">${skill === 'listening' ? 'Bài nghe được đọc bằng giọng tổng hợp. Chỉnh tốc độ đọc bên dưới. Sau khi nộp bài, bạn xem đáp án, giải thích và bản chép lời.' : 'Làm bài, nộp và xem giải thích từng câu ngay.'} Điểm ước lượng chỉ để tham khảo, vì bộ câu ngắn hơn đề thật.</p>
     ${skill === 'listening' ? `<div class="bar" style="margin-bottom:12px"><label for="rate">Tốc độ đọc</label><select id="rate">${[0.8, 0.9, 1, 1.1].map(r => `<option value="${r}" ${r == rate ? 'selected' : ''}>${r}×</option>`).join('')}</select></div>` : ''}
     <div class="grid4">${sets.map((s, k) => { const best = S.attempts.filter(a => a.setId === s.id).map(a => a.pct); return `<div class="card"><h3>${esc(s.title)}</h3><p class="small muted">${(s.qs ? qCount(s) : (s.items || []).length) || (s.text ? (s.text.match(/\[\[/g) || []).length : 0)} câu${best.length ? ' · tốt nhất ' + Math.max(...best) + '%' : ''}</p><button class="pri" data-k="${k}">Làm bài</button></div>`; }).join('')}</div>
@@ -451,7 +451,7 @@ function paneLR(p, e){
   p.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { runSet(e, skill, sets[+b.dataset.k]); $('#run').scrollIntoView({behavior:'smooth'}); });
   p.querySelectorAll('button[data-mock]').forEach(b => b.onclick = () => { runMock(window.IELTS_MOCK[+b.dataset.mock]); $('#run').scrollIntoView({behavior:'smooth'}); });
   p.querySelectorAll('button[data-rmock]').forEach(b => b.onclick = () => { runRMock(window.IELTS_READ[+b.dataset.rmock]); $('#run').scrollIntoView({behavior:'smooth'}); });
-  vmockBind(p);
+  vmockBind(p); fmockBind(p);
   p.querySelectorAll('button[data-tmock]').forEach(b => b.onclick = () => { runTMock(window.TOEIC_MOCK[+b.dataset.tmock], b.dataset.tm); $('#run').scrollIntoView({behavior:'smooth'}); });
 }
 const isQ = q => q.t !== 'h';
@@ -533,11 +533,11 @@ function runCtest(e, skill, s, run){
 /* ----- Viết ----- */
 function paneW(p, e){
   const tasks = PRACTICE[e.id].writing;
-  p.innerHTML = `${e.id === 'ielts' ? wmockCards() : ''}${e.id === 'vstep' ? vmockCards() : ''}<h2>Luyện Viết · ${e.name}</h2>
+  p.innerHTML = `${e.id === 'ielts' ? wmockCards() : ''}${e.id === 'vstep' ? vmockCards() : ''}${e.id === 'toefl' ? fmockCards() : ''}<h2>Luyện Viết · ${e.name}</h2>
     <p class="muted">Bấm giờ theo đề thật, đếm từ tự động, sau đó AI chấm theo tiêu chí ở thẻ "Chấm điểm & rubric" và chỉ ra lỗi cụ thể. ${cap.sample ? '' : '<b>Chấm AI chưa sẵn sàng ở đây</b>: trong bản xem trước, chấm AI chạy khi mở trang trên claude.ai; trên thangho.org cần máy chủ chấm (xem "Kỹ thuật & nguồn").'}</p>
     <div class="grid4">${tasks.map((t, k) => `<div class="card"><h3>${esc(t.title)}</h3><p class="small muted">${t.minutes} phút${t.minWords ? ' · tối thiểu ' + t.minWords + ' từ' : ''}</p><button class="pri" data-k="${k}">Mở đề</button></div>`).join('')}</div><div id="run" style="margin-top:22px"></div>`;
   p.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const t = tasks[+b.dataset.k]; t.build ? runBuild(e, t) : runWrite(e, t); $('#run').scrollIntoView({behavior:'smooth'}); });
-  vmockBind(p);
+  vmockBind(p); fmockBind(p);
   p.querySelectorAll('button[data-wmock]').forEach(b => b.onclick = () => { runWMock(window.IELTS_WRITE[+b.dataset.wmock]); $('#run').scrollIntoView({behavior:'smooth'}); });
 }
 function chartHTML(c){
@@ -665,11 +665,11 @@ function renderAI(r, e){
 /* ----- Nói ----- */
 function paneS(p, e){
   const tasks = PRACTICE[e.id].speaking;
-  p.innerHTML = `${e.id === 'ielts' ? smockCards() : ''}${e.id === 'vstep' ? vmockCards() : ''}<h2>Luyện Nói · ${e.name}</h2>
+  p.innerHTML = `${e.id === 'ielts' ? smockCards() : ''}${e.id === 'vstep' ? vmockCards() : ''}${e.id === 'toefl' ? fmockCards() : ''}<h2>Luyện Nói · ${e.name}</h2>
     <p class="muted">Máy đọc câu hỏi, đếm giờ chuẩn bị và giờ nói theo đề thật. ${cap.dict ? 'Bấm "Nói" để máy chuyển giọng nói thành chữ, rồi AI chấm theo rubric.' : 'Trình duyệt này chưa nhận giọng nói; bạn có thể gõ lại câu trả lời để AI chấm nội dung, từ vựng và ngữ pháp.'} Phát âm cần file ghi âm nên AI chưa chấm phần này.</p>
     <div class="grid4">${tasks.map((t, k) => `<div class="card"><h3>${esc(t.title)}</h3><p class="small muted">${t.prep ? 'Chuẩn bị ' + t.prep + ' giây · ' : ''}Nói ${t.resp >= 60 ? Math.round(t.resp / 60 * 10) / 10 + ' phút' : t.resp + ' giây'}${t.repeat ? '/câu' : ''}</p><button class="pri" data-k="${k}">Bắt đầu</button></div>`).join('')}</div><div id="run" style="margin-top:22px"></div>`;
   p.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const t = tasks[+b.dataset.k]; t.repeat ? runRepeat(e, t) : runSpeak(e, t); $('#run').scrollIntoView({behavior:'smooth'}); });
-  vmockBind(p);
+  vmockBind(p); fmockBind(p);
   p.querySelectorAll('button[data-smock]').forEach(b => b.onclick = () => { runSMock(window.IELTS_SPEAK[+b.dataset.smock]); $('#run').scrollIntoView({behavior:'smooth'}); });
 }
 let micT = null;
@@ -1968,6 +1968,322 @@ function runVS(t){
           ${(r.next_steps_vi || []).map(s => `<p>• ${esc(s)}</p>`).join('')}<p class="note">Nhận xét dựa trên chữ máy nhận được, nên có thể sai khi máy nghe nhầm. Điểm AI chỉ để luyện tập.</p></div>`;
         if (isFinite(ov)) record({exam:'vstep', skill:'speaking', setId:t.id + ':S', title:t.title + ' · VSTEP Nói (AI)', pct:Math.round(ov * 10), vs:ov, band:'VSTEP ' + ov.toFixed(1) + '/10', ai:true});
       } catch(err){ $('#sgrade').disabled = false; o.innerHTML = `<div class="result">${esc(err && err.message ? err.message : 'Chấm chưa thành công. Thử lại sau.')}</div>`; }
+    };
+  };
+}
+
+/* ===== TOEFL iBT (định dạng từ 01/2026) · ĐỀ THI THỬ ĐẦY ĐỦ ===== */
+/* Đọc và Nghe thích ứng 2 chặng (định tuyến → chặng khó hoặc chặng dễ); Viết và Nói tuyến tính. ETS không công bố số câu từng chặng và cách quy đổi điểm thô, nên Na mô phỏng: ≥ 60% đúng ở chặng định tuyến thì vào chặng khó. Band 1–6 theo bảng quy đổi 0–30 → 1–6 của ETS (ets.org/toefl/institutions/ibt/score-scale-update.html). */
+const TF_BAND = {
+  R:[1,1,1.5,2,2.5,2.5,3,3,3,3,3,3,3.5,3.5,3.5,3.5,3.5,3.5,4,4,4,4,4.5,4.5,5,5,5,5.5,5.5,6,6],
+  L:[1,1,1.5,1.5,2,2,2.5,2.5,2.5,3,3,3,3,3.5,3.5,3.5,3.5,4,4,4,4.5,4.5,5,5,5,5,5.5,5.5,6,6,6],
+  W:[1,1,1,1.5,1.5,1.5,1.5,2,2,2,2,2.5,2.5,3,3,3.5,3.5,4,4,4,4,4.5,4.5,4.5,5,5,5,5.5,5.5,6,6],
+  S:[1,1,1,1,1,1.5,1.5,1.5,1.5,1.5,2,2,2,2.5,2.5,2.5,3,3,3.5,3.5,4,4,4,4.5,4.5,5,5,5.5,6,6,6]
+};
+const TFK = {R:'Đọc', L:'Nghe', W:'Viết', S:'Nói'};
+const tfBand = (k, s30) => TF_BAND[k][Math.max(0, Math.min(30, Math.round(s30)))];
+const tfCefr = b => b >= 6 ? 'C2' : b >= 5 ? 'C1' : b >= 4 ? 'B2' : b >= 3 ? 'B1' : b >= 2 ? 'A2' : 'A1';
+const tfLower = 22; /* điểm 0–30 tối đa khi vào chặng dễ (mô phỏng) */
+function tfLast(t){ const o = {}; ['R', 'L', 'W', 'S'].forEach(k => { const a = S.attempts.find(x => x.setId === t.id + ':' + k && typeof x.tf === 'number'); if (a) o[k] = a; }); return o; }
+function fmockCards(){
+  const T = window.TOEFL_MOCK || []; if (!T.length) return '';
+  return `<div class="card" style="margin-bottom:22px;border-left:6px solid var(--c,var(--brand))"><h3 style="margin-top:0">Đề thi thử TOEFL iBT theo định dạng mới (từ 01/2026) · ${T.length} đề</h3>
+    <p class="small"><b>Đọc</b> (khoảng 30 phút): Complete the Words, Read in Daily Life, Read an Academic Passage. <b>Nghe</b> (khoảng 29 phút): Listen and Choose a Response, Listen to a Conversation, an Announcement, an Academic Talk; mỗi bài nghe một lần. Hai phần này <b>thích ứng 2 chặng</b>: làm tốt chặng đầu thì sang chặng khó. <b>Viết</b> (23 phút): Build a Sentence, Write an Email, Write for an Academic Discussion. <b>Nói</b> (khoảng 8 phút): Listen and Repeat, Take an Interview. Điểm mỗi phần và điểm chung theo thang band 1–6 của ETS, kèm điểm 0–120 tương đương.</p>
+    <p class="small muted">ETS không công bố số câu từng chặng và cách đổi điểm thô, nên cách chia chặng và quy đổi ở đây là Na mô phỏng; điểm chỉ là ước lượng. Bài đọc, bài nghe và đề do Na soạn mới, không lấy từ đề của ETS.</p>
+    <div class="grid4">${T.map((t, k) => { const l = tfLast(t), ks = Object.keys(l), all = ks.length === 4, ov = all ? Math.round((l.R.tf + l.L.tf + l.W.tf + l.S.tf) / 4 * 2) / 2 : null, s120 = all ? l.R.s30 + l.L.s30 + l.W.s30 + l.S.s30 : null;
+      return `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}${ks.length ? '<br>Gần nhất: ' + ks.map(x => TFK[x] + ' ' + l[x].tf.toFixed(1)).join(' · ') : ''}${ov != null ? `<br><b>Band chung ${ov.toFixed(1)} (${tfCefr(ov)}) · khoảng ${s120}/120</b>` : ''}</p>
+        <div class="bar" style="flex-wrap:wrap;gap:6px">${['R', 'L', 'W', 'S'].map(x => `<button class="${x === 'R' ? 'pri' : 'ghost'}" data-fm="${k}" data-fk="${x}" style="min-height:36px;padding:4px 10px">${TFK[x]}</button>`).join('')}</div></div>`; }).join('')}</div></div>`;
+}
+function fmockBind(p){
+  p.querySelectorAll('button[data-fm]').forEach(b => b.onclick = () => { const t = window.TOEFL_MOCK[+b.dataset.fm]; ({R:runFR, L:runFL, W:runFW, S:runFS})[b.dataset.fk](t); $('#run').scrollIntoView({behavior:'smooth'}); });
+}
+const tfVocab = t => `<h3>Từ vựng trong đề</h3><div class="scroll"><table class="stack"><thead><tr><th>Từ / cụm từ</th><th>Nghĩa tiếng Việt</th><th>Trong đề</th></tr></thead><tbody>${t.vocab.map(v => `<tr><td><a href="javascript:void 0" data-say="${esc(v[0])}"><b>${esc(v[0])}</b></a></td><td>${esc(v[1])}</td><td class="small"><i>${esc(v[2])}</i></td></tr>`).join('')}</tbody></table></div>`;
+const tfSay = el => el.querySelectorAll('[data-say]').forEach(a => a.onclick = () => speak([['W1', a.dataset.say]]));
+const tfSpk = sp => (sp[0] === 'W' ? 'Nữ' : 'Nam') + ({1:' (giọng Bắc Mỹ)', 2:' (giọng Anh)', 3:' (giọng Úc)', 4:' (giọng Canada)'}[sp[1]] || '');
+const tfPct = (k, s30) => `<b>${tfBand(k, s30).toFixed(1)}</b> (${tfCefr(tfBand(k, s30))}) · khoảng ${s30}/30 theo thang cũ`;
+/* Câu trắc nghiệm */
+const tfQ = (q, id) => `<div class="q" id="fq${id}"><div class="qt">${esc(q.q)}</div><div class="radio" style="flex-direction:column;align-items:stretch">${q.o.map((o, k) => `<label><input type="radio" name="fq${id}" value="${k}"> <b>${LET[k]}</b>&nbsp; ${esc(o)}</label>`).join('')}</div><div class="fb"></div></div>`;
+const tfGet = (run, id) => { const c = run.querySelector(`input[name="fq${id}"]:checked`); return c ? +c.value : -1; };
+function tfMarkQ(run, q, id){
+  const v = tfGet(run, id), ok = v === q.a, box = run.querySelector('#fq' + id); if (!box) return ok;
+  box.classList.add(ok ? 'correct' : 'wrong');
+  box.querySelector('.fb').innerHTML = `<div class="why">${ok ? '<b class="ok">Đúng.</b>' : `<b class="bad">Chưa đúng.</b> ${v < 0 ? 'Bạn chưa chọn.' : 'Bạn chọn ' + LET[v] + '.'}`} Đáp án: <b>${LET[q.a]}. ${esc(q.o[q.a])}</b><br>${esc(q.why)}${q.ev ? `<br><span class="small">Dẫn chứng: <i>“${esc(q.ev)}”</i></span>` : ''}</div>`;
+  return ok;
+}
+
+/* ----- ĐỌC ----- */
+function tfReadBlocks(blocks, pre){ /* pre: tiền tố id */
+  let n = 0;
+  return blocks.map((b, bi) => {
+    if (b.k === 'ctw') { const inp = b.toks.map(x => x.t !== undefined ? esc(x.t) : `${esc(x.pre)}<input type="text" class="cw" data-cw="${pre}${bi}_${n++}" maxlength="${x.miss.length}" size="${Math.max(2, x.miss.length)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="chữ còn thiếu" style="width:${1.1 + x.miss.length * 0.72}em;min-height:30px;padding:0 3px;margin:0 1px;font-family:monospace">`).join('');
+      return `<div class="fblock" data-b="${bi}"><p class="small muted">Complete the Words · Fill in the missing letters in the paragraph.</p><div class="card passage" style="line-height:2.3">${esc(b.first)} ${inp}</div></div>`; }
+    if (b.k === 'daily') return `<div class="fblock" data-b="${bi}"><p class="small muted">Read in Daily Life · ${esc(b.type)}</p><div class="split"><div class="card passage" style="white-space:pre-wrap">${esc(b.x)}</div><div>${b.qs.map((q, j) => tfQ(q, `${pre}${bi}_${j}`)).join('')}</div></div></div>`;
+    return `<div class="fblock" data-b="${bi}"><p class="small muted">Read an Academic Passage</p><div class="split"><div class="card passage"><h3>${esc(b.title)}</h3><p>${esc(b.x)}</p></div><div>${b.qs.map((q, j) => tfQ(q, `${pre}${bi}_${j}`)).join('')}</div></div></div>`;
+  }).join('');
+}
+function tfReadScore(run, blocks, pre, show){
+  let ok = 0, tot = 0, n = 0;
+  blocks.forEach((b, bi) => {
+    if (b.k === 'ctw') { b.toks.forEach(x => { if (x.t !== undefined) return; const el = run.querySelector(`[data-cw="${pre}${bi}_${n++}"]`); const good = el && el.value.trim().toLowerCase() === x.miss.toLowerCase(); tot++; if (good) ok++; if (show && el) { el.disabled = true; el.style.outline = '2px solid ' + (good ? 'var(--ok)' : 'var(--bad)'); if (!good) el.title = x.w; } });
+      if (show) run.querySelector(`.fblock[data-b="${bi}"][data-m="${pre}"]`)?.insertAdjacentHTML('beforeend', `<div class="why small">Đáp án: ${b.toks.filter(x => x.t === undefined).map(x => `${esc(x.pre)}<b>${esc(x.miss)}</b>`).join(', ')}. Mẹo: xác định từ loại cần điền (danh từ, động từ, giới từ…) từ ngữ cảnh rồi mới hoàn thành chữ.</div>`); return; }
+    b.qs.forEach((q, j) => { tot++; if (show ? tfMarkQ(run, q, `${pre}${bi}_${j}`) : tfGet(run, `${pre}${bi}_${j}`) === q.a) ok++; });
+  });
+  return {ok, tot};
+}
+function tfModuleRun(run, opt){ /* chạy một chặng: hiện từng khối, có quay lại trong chặng, hết giờ thì tự nộp */
+  return new Promise(res => {
+    const {blocks, pre, mins, title, html} = opt; let i = 0, done = false;
+    run.innerHTML = `<div class="card runner"><div class="bar" style="justify-content:space-between;flex-wrap:wrap"><div><b>${esc(title)}</b> · <span id="fstat" class="small"></span></div><span class="timer" id="fclock"></span></div>
+      <div id="fbody">${html}</div><div class="bar" style="margin-top:12px"><button class="ghost" id="fprev">◀ Câu trước</button><button class="pri" id="fnext">Tiếp ▶</button></div></div>`;
+    run.querySelectorAll('.fblock').forEach(d => d.dataset.m = pre);
+    const all = [...run.querySelectorAll('.fblock')];
+    const show = () => { all.forEach((d, k) => d.style.display = k === i ? '' : 'none'); $('#fstat').textContent = `phần ${i + 1}/${all.length}`; $('#fprev').disabled = i === 0; $('#fnext').textContent = i === all.length - 1 ? 'Kết thúc chặng' : 'Tiếp ▶'; };
+    const fin = () => { if (done) return; done = true; const used = stop(); res(used); };
+    const stop = countdown($('#fclock'), mins * 60, fin, '⏱ ');
+    $('#fprev').onclick = () => { if (i > 0) { i--; show(); } };
+    $('#fnext').onclick = () => { if (i < all.length - 1) { i++; show(); } else if (confirm('Kết thúc chặng này? Bạn sẽ không quay lại được.')) fin(); };
+    show();
+  });
+}
+function runFR(t){
+  const run = $('#run'); clearTimers(); stopSpeak();
+  run.innerHTML = `<div class="card runner"><h2 style="margin-top:0">${esc(t.title)} · Reading</h2><p class="muted">${esc(t.theme)}</p>
+    <ul class="clean"><li>Phần Đọc gồm 2 chặng. <b>Chặng 1</b> (9 phút): 1 đoạn Complete the Words và 2 bài Read in Daily Life. Kết quả chặng 1 quyết định <b>chặng 2</b>: chặng khó (21 phút, 35 câu) hoặc chặng dễ (18 phút, 30 câu), có thêm bài Read an Academic Passage.</li>
+    <li>Complete the Words: gõ các chữ còn thiếu vào từng ô; mỗi ô vừa đủ số chữ cần điền.</li><li>Trong một chặng, bạn có thể quay lại câu trước. Hết giờ, chặng tự kết thúc.</li>
+    <li>Đề thật có thêm câu không tính điểm; ở đây câu nào cũng tính.</li></ul><button class="pri" id="fstart">Bắt đầu</button></div>`;
+  $('#fstart').onclick = async () => {
+    const R = t.R, keep = document.createElement('div'); keep.style.display = 'none';
+    let used = await tfModuleRun(run, {blocks:R.r1, pre:'a', mins:9, title:t.title + ' · Reading · Chặng 1', html:tfReadBlocks(R.r1, 'a')});
+    const s1 = tfReadScore(run, R.r1, 'a', false), up = s1.ok / s1.tot >= 0.6, M = up ? R.up : R.lo;
+    const k1 = run.querySelector('#fbody').innerHTML; const vals1 = [...run.querySelectorAll('#fbody input')].map(x => x.type === 'radio' ? x.checked : x.value);
+    toast(up ? 'Bạn vào chặng khó.' : 'Bạn vào chặng dễ.');
+    used += await tfModuleRun(run, {blocks:M, pre:'b', mins:up ? 21 : 18, title:t.title + ' · Reading · Chặng 2 (' + (up ? 'khó' : 'dễ') + ')', html:tfReadBlocks(M, 'b')});
+    const k2 = run.querySelector('#fbody').innerHTML, vals2 = [...run.querySelectorAll('#fbody input')].map(x => x.type === 'radio' ? x.checked : x.value);
+    run.innerHTML = `<div class="card runner"><h2 style="margin-top:0">${esc(t.title)} · Reading · Kết quả</h2><div id="fres"></div><h3>Chặng 1</h3><div id="fm1">${k1}</div><h3>Chặng 2 (${up ? 'khó' : 'dễ'})</h3><div id="fm2">${k2}</div></div>`;
+    [...run.querySelectorAll('#fm1 input')].forEach((x, k) => { if (x.type === 'radio') x.checked = vals1[k]; else x.value = vals1[k]; });
+    [...run.querySelectorAll('#fm2 input')].forEach((x, k) => { if (x.type === 'radio') x.checked = vals2[k]; else x.value = vals2[k]; });
+    run.querySelectorAll('.fblock').forEach(d => d.style.display = '');
+    run.querySelectorAll('#fm1 .fblock').forEach(d => d.dataset.m = 'a'); run.querySelectorAll('#fm2 .fblock').forEach(d => d.dataset.m = 'b');
+    const a = tfReadScore(run, R.r1, 'a', true), b = tfReadScore(run, M, 'b', true);
+    run.querySelectorAll('input').forEach(x => x.disabled = true);
+    const ok = a.ok + b.ok, tot = a.tot + b.tot, s30 = Math.round((up ? 30 : tfLower) * ok / tot), band = tfBand('R', s30);
+    $('#fres').innerHTML = `<div class="result"><div class="big">${band.toFixed(1)}</div><p>Band Đọc ước tính ${tfPct('R', s30)} · ${ok}/${tot} câu đúng (chặng 1: ${a.ok}/${a.tot}, chặng 2 ${up ? 'khó' : 'dễ'}: ${b.ok}/${b.tot}) · thời gian ${fmtTime(used)}</p>
+      <p class="small">${up ? 'Bạn vào chặng khó nên có thể đạt band cao nhất.' : 'Bạn vào chặng dễ; trong bài thi thật, chặng dễ giới hạn mức band tối đa. Ở đây Na giới hạn khoảng 4,5.'} Quy đổi là mô phỏng: ETS không công bố cách đổi điểm thô.</p>${tfVocab(t)}
+      <div class="bar"><button class="ghost" id="fagain">Làm lại</button></div></div>`;
+    tfSay(run); $('#fagain').onclick = () => runFR(t);
+    record({exam:'toefl', skill:'reading', setId:t.id + ':R', title:t.title + ' · TOEFL Đọc', score:ok, total:tot, pct:Math.round(ok / tot * 100), tf:band, s30, band:'TOEFL band ' + band.toFixed(1)});
+    addXP(ok * 2 + 20, 'Hoàn thành ' + t.title + ' Đọc');
+  };
+}
+
+/* ----- NGHE ----- */
+function tfListenBlock(run, b, id, secs){ /* phát một lần rồi hiện câu hỏi; hết giờ trả lời tự chuyển */
+  return new Promise(async res => {
+    const box = $('#fbody'); const label = {lcr:'Listen and Choose a Response', conv:'Listen to a Conversation', ann:'Listen to an Announcement', talk:'Listen to an Academic Talk'}[b.k];
+    box.innerHTML = `<p class="small muted">${label}${b.ctx ? ' · ' + esc(b.ctx) : ''}</p><div class="card" style="text-align:center;padding:26px"><b>🎧 Đang phát…</b><div class="small muted">Bài nghe chỉ phát một lần.</div></div>`;
+    $('#fnext').disabled = true;
+    const ok = await speak(b.s.map(l => [l[0], l[1]]));
+    if (!ok) toast('Không phát được âm thanh trên trình duyệt này. Hãy thử Chrome hoặc Edge.');
+    box.innerHTML = `<p class="small muted">${label}</p>${b.qs.map((q, j) => tfQ(q, id + '_' + j)).join('')}`;
+    $('#fnext').disabled = false;
+    let fired = false; const go = () => { if (fired) return; fired = true; stop(); res(b.qs.map((q, j) => tfGet(run, id + '_' + j))); };
+    const stop = countdown($('#fqclock'), secs, go, '✎ ');
+    $('#fnext').onclick = go;
+  });
+}
+function runFL(t){
+  const run = $('#run'); clearTimers(); stopSpeak();
+  run.innerHTML = `<div class="card runner"><h2 style="margin-top:0">${esc(t.title)} · Listening</h2><p class="muted">${esc(t.theme)}</p>
+    <ul class="clean"><li>Phần Nghe gồm 2 chặng. <b>Chặng 1</b>: 10 câu Listen and Choose a Response, 3 hội thoại, 2 thông báo, 2 bài giảng ngắn. Kết quả chặng 1 quyết định <b>chặng 2</b> khó hoặc dễ.</li>
+    <li>Mỗi bài chỉ phát <b>một lần</b>; câu hỏi hiện sau khi nghe xong và <b>không quay lại được</b>, như đề thật. Listen and Choose a Response: câu nói không hiện trên màn hình.</li>
+    <li>Giọng đọc gồm Bắc Mỹ, Anh và Úc (tùy giọng có trên máy). Nên dùng tai nghe.</li></ul>
+    <div class="bar"><label for="frate">Tốc độ đọc</label><select id="frate">${[0.9, 1, 1.1].map(r => `<option value="${r}" ${r == rate ? 'selected' : ''}>${r}×</option>`).join('')}</select><button class="pri" id="fstart">Bắt đầu</button></div></div>`;
+  $('#frate').onchange = () => { rate = +$('#frate').value; LS.set('rate', rate); };
+  $('#fstart').onclick = async () => {
+    const L = t.L, ans = {r1:[], m2:[]}; let stopped = false;
+    const frame = title => { run.innerHTML = `<div class="card runner"><div class="bar" style="justify-content:space-between;flex-wrap:wrap"><div><b>${esc(title)}</b> · <span id="fstat" class="small"></span></div><span><span class="timer" id="fqclock"></span> <span class="timer" id="fclock"></span></span></div><div id="fbody"></div><div class="bar" style="margin-top:12px"><button class="pri" id="fnext">Tiếp ▶</button><button class="ghost" id="fquit">Dừng bài thi</button></div></div>`; $('#fquit').onclick = () => { if (confirm('Dừng bài nghe và xem kết quả phần đã làm?')) { stopped = true; stopSpeak(); } }; };
+    const doModule = async (blocks, key, title) => { frame(title); const t0 = Date.now(); const tick = setInterval(() => { const el = $('#fclock'); if (el) el.textContent = '⏱ ' + fmtTime(Math.round((Date.now() - t0) / 1000)); }, 1000); timers.push(tick);
+      for (let i = 0; i < blocks.length && !stopped; i++) { $('#fstat').textContent = `bài ${i + 1}/${blocks.length}`; ans[key].push(await tfListenBlock(run, blocks[i], key + i, blocks[i].k === 'lcr' ? 15 : 20 * blocks[i].qs.length)); }
+      clearInterval(tick); };
+    await doModule(L.r1, 'r1', t.title + ' · Listening · Chặng 1');
+    const cnt = (blocks, a) => blocks.reduce((s, b, i) => s + b.qs.reduce((x, q, j) => x + ((a[i] || [])[j] === q.a ? 1 : 0), 0), 0), tot = blocks => blocks.reduce((s, b) => s + b.qs.length, 0);
+    const s1 = cnt(L.r1, ans.r1), up = s1 / tot(L.r1) >= 0.6, M = up ? L.up : L.lo;
+    if (!stopped) { toast(up ? 'Bạn vào chặng khó.' : 'Bạn vào chặng dễ.'); await doModule(M, 'm2', t.title + ' · Listening · Chặng 2 (' + (up ? 'khó' : 'dễ') + ')'); }
+    clearTimers(); stopSpeak();
+    const s2 = cnt(M, ans.m2), ok = s1 + s2, all = tot(L.r1) + tot(M), s30 = Math.round((up ? 30 : tfLower) * ok / all), band = tfBand('L', s30);
+    const review = (blocks, a, key) => blocks.map((b, i) => `<div class="card" style="margin:10px 0"><p class="small muted">${esc({lcr:'Listen and Choose a Response', conv:'Conversation', ann:'Announcement', talk:'Academic Talk'}[b.k])}${b.ctx ? ' · ' + esc(b.ctx) : ''}</p>${b.qs.map((q, j) => tfQ(q, 'v' + key + i + '_' + j)).join('')}<details><summary>Bản chép lời</summary>${b.s.map(([sp, x]) => `<p><b>${tfSpk(sp)}:</b> ${esc(x)}</p>`).join('')}</details></div>`).join('');
+    run.innerHTML = `<div class="card runner"><h2 style="margin-top:0">${esc(t.title)} · Listening · Kết quả</h2><div class="result"><div class="big">${band.toFixed(1)}</div><p>Band Nghe ước tính ${tfPct('L', s30)} · ${ok}/${all} câu đúng (chặng 1: ${s1}/${tot(L.r1)}, chặng 2 ${up ? 'khó' : 'dễ'}: ${s2}/${tot(M)})</p><p class="small">${up ? '' : 'Bạn vào chặng dễ, nên band tối đa ở đây khoảng 5. '}Quy đổi là mô phỏng: ETS không công bố cách đổi điểm thô.</p></div>
+      <h3>Chặng 1</h3>${review(L.r1, ans.r1, 'a')}<h3>Chặng 2</h3>${review(M, ans.m2, 'b')}${tfVocab(t)}<div class="bar"><button class="ghost" id="fagain">Làm lại</button></div></div>`;
+    [['a', L.r1, ans.r1], ['b', M, ans.m2]].forEach(([key, blocks, a]) => blocks.forEach((b, i) => b.qs.forEach((q, j) => { const v = (a[i] || [])[j]; const el = run.querySelector(`input[name="fqv${key}${i}_${j}"][value="${v}"]`); if (el) el.checked = true; tfMarkQ(run, q, 'v' + key + i + '_' + j); })));
+    run.querySelectorAll('input').forEach(x => x.disabled = true); tfSay(run); $('#fagain').onclick = () => runFL(t);
+    record({exam:'toefl', skill:'listening', setId:t.id + ':L', title:t.title + ' · TOEFL Nghe', score:ok, total:all, pct:Math.round(ok / all * 100), tf:band, s30, band:'TOEFL band ' + band.toFixed(1)});
+    addXP(ok * 2 + 20, 'Hoàn thành ' + t.title + ' Nghe');
+  };
+}
+
+/* ----- VIẾT ----- */
+function tfWPrompt(t, em, di){
+  const W = t.W;
+  return `You are a strict, experienced TOEFL iBT writing rater using the official ETS rubrics for the 2026 test. Score each response on the 0-5 scale (whole numbers).
+Write an Email (0-5): 5 = effective, clearly expressed, consistent facility in language, all tasks fully addressed with appropriate tone; 4 = mostly effective and easily understood, few errors; 3 = generally accomplishes the task, some noticeable errors; 2 = an attempt but mostly ineffective; 1 = ineffective attempt, very little elaboration; 0 = blank, off-topic, not English, or copied.
+Write for an Academic Discussion (0-5): 5 = relevant, very clearly expressed contribution, well elaborated, varied grammar and vocabulary; 4 = relevant contribution, easy to understand, adequate elaboration; 3 = mostly relevant and mostly understandable, limited elaboration; 2 = attempt to contribute, ideas hard to follow; 1 = ineffective attempt, few coherent ideas; 0 = blank, off-topic, not English, or copied.
+Penalise memorised or generic text that does not answer the prompt, and copying the student posts.
+
+EMAIL TASK: ${W.email.sit} Write an email to ${W.email.to}. In your email, do the following: ${W.email.bullets.join('; ')}. (7 minutes)
+CANDIDATE EMAIL:
+${em || '(blank)'}
+
+ACADEMIC DISCUSSION: ${W.disc.prof[0]}: ${W.disc.prof[1]}
+${W.disc.st.map(s => s[0] + ': ' + s[1]).join('\n')}
+CANDIDATE POST (aim 100+ words, 10 minutes):
+${di || '(blank)'}
+
+Reply with JSON only: {"email":{"score":0-5,"comment_vi":"2 sentences in Vietnamese","issues":[{"quote":"exact words","fix":"better English","why_vi":"short reason"}]},"discussion":{"score":0-5,"comment_vi":"...","issues":[...]},"strengths_vi":["..."],"next_steps_vi":["3 concrete steps in Vietnamese"]}. At most 4 issues per task.`;
+}
+function runFW(t){
+  const run = $('#run'); clearTimers(); stopSpeak();
+  const W = t.W;
+  run.innerHTML = `<div class="card runner"><h2 style="margin-top:0">${esc(t.title)} · Writing</h2><p class="muted">${esc(t.theme)}</p>
+    <ul class="clean"><li><b>Build a Sentence</b> (10 câu, khoảng 6 phút): bấm các mảnh từ để xếp thành câu trả lời đúng ngữ pháp và hợp ngữ cảnh; có một mảnh thừa.</li>
+    <li><b>Write an Email</b> (7 phút) và <b>Write for an Academic Discussion</b> (10 phút, nên viết từ 100 từ). Hết giờ, ô viết tự khóa.</li><li>AI chấm hai bài viết theo thang 0–5 của ETS (1 lượt chấm AI). Điểm thô 0–20 quy về band 1–6.</li></ul><button class="pri" id="fstart">Bắt đầu</button></div>`;
+  $('#fstart').onclick = async () => {
+    const R = seeded(t.id + 'w'), shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const got = [];
+    /* Build a Sentence */
+    await new Promise(res => {
+      let i = 0, fired = false;
+      run.innerHTML = `<div class="card runner"><div class="bar" style="justify-content:space-between"><div><b>${esc(t.title)} · Build a Sentence</b> · <span id="fstat" class="small"></span></div><span class="timer" id="fclock"></span></div><div id="fbody"></div><div class="bar" style="margin-top:12px"><button class="ghost" id="fclear">Xóa câu</button><button class="pri" id="fnext">Tiếp ▶</button></div></div>`;
+      const fin = () => { if (fired) return; fired = true; stop(); res(); };
+      const stop = countdown($('#fclock'), 6 * 60, () => { while (got.length < W.bas.length) got.push(''); fin(); }, '⏱ ');
+      let cur = [], pool = [];
+      const draw = () => {
+        const b = W.bas[i]; $('#fstat').textContent = `câu ${i + 1}/${W.bas.length}`;
+        $('#fbody').innerHTML = `<p class="small muted">Make an appropriate sentence.</p><div class="card"><p>💬 ${esc(b.ctx)}</p><p style="min-height:46px;border-bottom:2px solid var(--line,#bbb);padding:6px 0">↩ ${cur.map((p, k) => `<button class="ghost" data-out="${k}" style="min-height:34px;margin:2px">${esc(p)}</button>`).join('') || '<span class="muted">bấm các mảnh bên dưới…</span>'}</p>
+          <div>${pool.map((p, k) => p == null ? '' : `<button data-in="${k}" style="min-height:34px;margin:3px">${esc(p)}</button>`).join('')}</div></div>`;
+        $('#fbody').querySelectorAll('[data-in]').forEach(x => x.onclick = () => { cur.push(pool[+x.dataset.in]); pool[+x.dataset.in] = null; draw(); });
+        $('#fbody').querySelectorAll('[data-out]').forEach(x => x.onclick = () => { const p = cur.splice(+x.dataset.out, 1)[0]; const k = pool.indexOf(null); pool[k] = p; draw(); });
+      };
+      const load = () => { const b = W.bas[i]; cur = []; pool = shuf([...b.pieces, b.dist]); draw(); };
+      $('#fclear').onclick = load;
+      $('#fnext').onclick = () => { got.push(cur.join(' ')); i++; if (i >= W.bas.length) fin(); else load(); };
+      load();
+    });
+    const basOk = W.bas.map((b, i) => norm(got[i] || '') === norm(b.pieces.join(' ')));
+    /* Email + Discussion */
+    const key = 'fw_' + t.id, dr = LS.get(key, {e:'', d:''});
+    const write = (title, mins, prompt, field, min) => new Promise(res => {
+      let fired = false;
+      run.innerHTML = `<div class="card runner"><div class="bar" style="justify-content:space-between"><div><b>${esc(t.title)} · ${title}</b> · <span id="fwc" class="small">0 từ</span></div><span class="timer" id="fclock"></span></div><div class="prompt">${prompt}</div><textarea id="fta" spellcheck="false" style="min-height:${min ? 300 : 240}px" aria-label="${title}"></textarea><div class="bar"><button class="pri" id="fnext">Xong, sang phần tiếp</button></div></div>`;
+      const ta = $('#fta'); ta.value = dr[field] || '';
+      const upd = () => { const n = words(ta.value); $('#fwc').textContent = n + ' từ' + (min && n < min ? ' · nên viết ít nhất ' + min : ''); dr[field] = ta.value; LS.set(key, dr); }; ta.oninput = upd; upd();
+      const fin = () => { if (fired) return; fired = true; stop(); ta.readOnly = true; res(ta.value.trim()); };
+      const stop = countdown($('#fclock'), mins * 60, fin, '⏱ ');
+      $('#fnext').onclick = fin;
+    });
+    const em = await write('Write an Email', 7, `${esc(W.email.sit)}\n\nWrite an email to ${esc(W.email.to)}. In your email, do the following:\n${W.email.bullets.map(b => '• ' + esc(b)).join('\n')}\n\nWrite as much as you can and in complete sentences.`, 'e', 0);
+    const di = await write('Write for an Academic Discussion', 10, `Your professor is teaching a class on ${esc(W.disc.course)}. Write a post responding to the professor's question.\n\nIn your response, you should:\n• express and support your opinion\n• make a contribution to the discussion in your own words\n\nAn effective response will contain at least 100 words.\n\n<b>${esc(W.disc.prof[0])}</b>: ${esc(W.disc.prof[1])}\n\n${W.disc.st.map(s => `<b>${esc(s[0])}</b>: ${esc(s[1])}`).join('\n\n')}`, 'd', 100);
+    const nb = basOk.filter(Boolean).length;
+    run.innerHTML = `<div class="card runner"><h2 style="margin-top:0">${esc(t.title)} · Writing · Kết quả</h2><div id="fres"><div class="result"><b>Build a Sentence: ${nb}/10 câu đúng.</b></div></div>
+      <h3>Build a Sentence</h3>${W.bas.map((b, i) => `<div class="q ${basOk[i] ? 'correct' : 'wrong'}"><div class="qt">${i + 1}. ${esc(b.ctx)}</div><div class="why">${basOk[i] ? '<b class="ok">Đúng.</b>' : `<b class="bad">Chưa đúng.</b> Bạn xếp: <i>${esc(got[i] || '(trống)')}</i>.`} Đáp án: <b>${esc(b.pieces.join(' '))}</b> (mảnh thừa: <s>${esc(b.dist)}</s>).<br>${esc(b.why)}</div></div>`).join('')}
+      <div class="bar"><button class="pri" id="fgrade">Chấm 2 bài viết bằng AI</button><button class="ghost" id="fmodel">Xem bài mẫu</button></div><div id="fai"></div></div>`;
+    const models = () => { $('#fai').insertAdjacentHTML('beforeend', `<div class="result" style="margin-top:12px"><h3>Bài mẫu Write an Email (Na viết)</h3><div class="prompt">${esc(W.email.model)}</div><h3>Bài mẫu Academic Discussion</h3><div class="prompt">${esc(W.disc.model)}</div>${tfVocab(t)}<p class="note">Bài mẫu chỉ để tham khảo cách triển khai ý; đừng học thuộc.</p></div>`); $('#fmodel').disabled = true; tfSay(run); };
+    $('#fmodel').onclick = models;
+    $('#fgrade').onclick = async () => {
+      const o = $('#fai');
+      if (words(em) < 20 && words(di) < 20) return toast('Bài viết quá ngắn để chấm.');
+      if (!PROD && !cap.sample) { o.innerHTML = '<div class="result">Chấm AI chạy trên thangho.org khi đăng nhập. Bạn vẫn xem được bài mẫu.</div>'; return; }
+      $('#fgrade').disabled = true; o.innerHTML = '<div class="result"><b>AI đang chấm theo thang ETS…</b> <span class="muted">Thường mất 20–60 giây.</span></div>';
+      try {
+        const prompt = tfWPrompt(t, em, di); let r;
+        if (PROD) { const res = await be.api('/grade', {prompt, exam:'toefl', kind:'writing', task:t.title + ' · Writing mock'}); r = res.result; if (typeof res.remaining === 'number') setTimeout(() => toast('Còn ' + Math.max(0, res.remaining) + ' lượt chấm AI hôm nay'), 2800); }
+        else r = await cap.sample.json(prompt, {modelTier:'default'});
+        if (!r || !r.email || !r.discussion) throw {message:'Kết quả không đúng định dạng'};
+        const se = Math.max(0, Math.min(5, Math.round(+r.email.score || 0))), sd = Math.max(0, Math.min(5, Math.round(+r.discussion.score || 0))), raw = nb + se + sd, s30 = Math.round(raw * 1.5), band = tfBand('W', s30);
+        const part = (n, x, s) => `<h3 style="margin-top:14px">${n}: ${s}/5</h3><p class="small">${esc(x.comment_vi || '')}</p>${(x.issues || []).map(s => `<div class="issue"><s>${esc(s.quote)}</s><ins> → ${esc(s.fix)}</ins><div class="small muted">${esc(s.why_vi)}</div></div>`).join('')}`;
+        o.innerHTML = `<div class="result aiout"><div class="big">${band.toFixed(1)}</div><p>Band Viết ước tính ${tfPct('W', s30)} · điểm thô ${raw}/20 (Build a Sentence ${nb}/10, Email ${se}/5, Discussion ${sd}/5)</p>${part('Write an Email', r.email, se)}${part('Academic Discussion', r.discussion, sd)}${(r.strengths_vi || []).map(s => `<p>✓ ${esc(s)}</p>`).join('')}${(r.next_steps_vi || []).map(s => `<p>• ${esc(s)}</p>`).join('')}<p class="note">Điểm AI là ước lượng để luyện tập; ETS chấm bằng AI kết hợp quy trình riêng.</p></div>`;
+        record({exam:'toefl', skill:'writing', setId:t.id + ':W', title:t.title + ' · TOEFL Viết', pct:Math.round(raw / 20 * 100), tf:band, s30, band:'TOEFL band ' + band.toFixed(1), ai:true});
+        addXP(40, 'Hoàn thành ' + t.title + ' Viết'); if (!$('#fmodel').disabled) models();
+      } catch(err){ $('#fgrade').disabled = false; o.innerHTML = `<div class="result">${esc(err && err.message ? err.message : 'Chấm chưa thành công. Thử lại sau.')}</div>`; }
+    };
+  };
+}
+
+/* ----- NÓI ----- */
+const tfRepPts = p => p >= 97 ? 5 : p >= 85 ? 4 : p >= 65 ? 3 : p >= 40 ? 2 : p > 0 ? 1 : 0;
+function tfSPrompt(t, ans){
+  return `You are a strict TOEFL iBT speaking rater using the official ETS rubric for "Take an Interview" (2026 test). You see transcripts made by browser speech recognition, so ignore spelling and punctuation; you cannot hear pronunciation. Score each of the four answers 0-5: 5 = fully addresses the question, clear and fluent, well elaborated; 4 = addresses the question, reasonably clear, some elaboration; 3 = addresses the question with limited elaboration and/or clarity; 2 = an attempt to address the question; 1 = minimally addresses the question; 0 = no response or unrelated. Each answer had 45 seconds; very short answers cannot score above 2.
+Context: ${t.S.int.intro}
+${ans.map((a, i) => `Q${i + 1}: ${a.q}\nA${i + 1} (${a.secs}s): ${a.text || '(no answer)'}`).join('\n')}
+Reply with JSON only: {"answers":[{"score":0-5,"comment_vi":"1-2 sentences in Vietnamese"}, ... 4 items],"issues":[{"quote":"exact words","fix":"better English","why_vi":"short reason"}],"better_answer":"a stronger 80-110 word answer to question 4 keeping the candidate's view","next_steps_vi":["3 steps in Vietnamese"]}. At most 5 issues.`;
+}
+function runFS(t){
+  const run = $('#run'); clearTimers(); stopSpeak();
+  const P = t.S;
+  run.innerHTML = `<div class="card runner"><h2 style="margin-top:0">${esc(t.title)} · Speaking</h2><p class="muted">${esc(t.theme)}</p>
+    <ul class="clean"><li><b>Listen and Repeat</b>: 7 câu, mỗi câu nghe một lần rồi nhắc lại chính xác; có 8–12 giây để nói. Câu sau dài hơn câu trước.</li>
+    <li><b>Take an Interview</b>: 4 câu hỏi, mỗi câu 45 giây trả lời, không có thời gian chuẩn bị.</li>
+    <li>${cap.dict ? 'Máy tự bật micro để chuyển lời nói thành chữ. Hãy cho phép dùng micro khi trình duyệt hỏi.' : 'Trình duyệt này chưa nhận giọng nói (nên dùng Chrome hoặc Edge). Bạn vẫn luyện được: nói to rồi gõ lại câu vào ô.'} Phần nhắc lại máy tự chấm theo độ khớp từ; phần phỏng vấn do AI nhận xét (1 lượt chấm). Máy không chấm được phát âm.</li></ul>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="frec" checked> Ghi âm cả bài để nghe lại (file chỉ lưu trên máy của bạn)</label>
+    <div class="bar" style="margin-top:10px"><button class="pri" id="fstart">Bắt đầu</button></div></div>`;
+  $('#fstart').onclick = async () => {
+    let rec = null, chunks = [], stream = null, done = false;
+    if ($('#frec').checked && navigator.mediaDevices && window.MediaRecorder) { try { stream = await navigator.mediaDevices.getUserMedia({audio:true}); rec = new MediaRecorder(stream); rec.ondataavailable = ev => { if (ev.data && ev.data.size) chunks.push(ev.data); }; rec.start(1000); } catch(e){ rec = null; } }
+    run.innerHTML = `<div class="card runner"><div class="bar" style="justify-content:space-between"><div><b>${esc(t.title)} · Speaking</b> · <span id="fstat" class="small"></span>${rec ? ' · <span class="small" style="color:var(--accent)">● đang ghi âm</span>' : ''}</div><span class="timer" id="fclock"></span></div><div id="fbody" style="min-height:160px"></div>
+      <textarea id="fta" placeholder="Lời nói của bạn hiện ở đây; có thể gõ thêm hoặc sửa." aria-label="Câu trả lời" style="min-height:90px"></textarea><div class="bar"><button class="pri" id="fnext">Xong câu này</button><button class="ghost" id="fquit">Kết thúc sớm</button><span class="small muted" id="finfo"></span></div></div><div id="fres"></div>`;
+    const box = $('#fbody'), ta = $('#fta'); let cur = null, skip = null;
+    if (cap.dict) { bindDict(); micT = null; cap.dict.onPartial(({text}) => { if (cur && cur.on) ta.value = cur.base + text; }); cap.dict.onFinal(o => { if (cur && cur.on) { cur.base += o.text + ' '; ta.value = cur.base; } }); cap.dict.onState(({state}) => { if (cur) cur.on = state === 'listening'; }); }
+    const micOn = () => { if (!cap.dict) return; cur = {base:''}; cap.dict.start().then(() => { cur.on = true; }).catch(() => {}); };
+    const micOff = async () => { if (cap.dict && cur && cur.on) { try { await cap.dict.stop(); } catch(e){} } if (cur) cur.on = false; };
+    const wait = secs => new Promise(res => { let f = false; const fin = () => { if (f) return; f = true; stop(); res(); }; skip = fin; const stop = countdown($('#fclock'), secs, fin, '🎙 '); });
+    $('#fnext').onclick = () => { if (skip) skip(); };
+    $('#fquit').onclick = () => { if (confirm('Kết thúc bài nói?')) { done = true; stopSpeak(); if (skip) skip(); } };
+    const reps = [], ints = [];
+    box.innerHTML = `<p class="small muted">Listen and Repeat</p><p><i>${esc(P.rep.scene)}</i></p>`; $('#finfo').textContent = 'Đang nghe hướng dẫn…';
+    await speak([['W1', P.rep.scene]]);
+    for (let i = 0; i < P.rep.lines.length && !done; i++) {
+      const line = P.rep.lines[i]; ta.value = ''; $('#fstat').textContent = `Listen and Repeat ${i + 1}/7`;
+      box.innerHTML = `<p class="small muted">Listen and Repeat</p><p><i>${esc(P.rep.scene)}</i></p><div class="card" style="text-align:center;padding:22px"><b>🎧 Câu ${i + 1}</b></div>`;
+      $('#finfo').textContent = 'Nghe…'; await speak([['W2', line]]); if (done) break;
+      $('#finfo').textContent = cap.dict ? 'Nhắc lại ngay (micro đang bật)' : 'Nói to rồi gõ lại câu'; micOn();
+      await wait(Math.min(12, Math.max(8, Math.round(words(line) / 2) + 5))); await micOff();
+      reps.push({line, said:ta.value.trim(), pct:lcsScore(line, ta.value)});
+    }
+    if (!done) { box.innerHTML = `<p class="small muted">Take an Interview</p><p><i>${esc(P.int.intro)}</i></p>`; $('#finfo').textContent = 'Đang nghe giới thiệu…'; ta.value = ''; await speak([['W1', P.int.intro]]); }
+    for (let i = 0; i < P.int.qs.length && !done; i++) {
+      const q = P.int.qs[i]; ta.value = ''; $('#fstat').textContent = `Interview ${i + 1}/4`;
+      box.innerHTML = `<p class="small muted">Take an Interview</p><div class="card" style="padding:18px"><b>🎥 Interviewer:</b> <span class="muted">(câu hỏi chỉ phát bằng tiếng)</span></div>`;
+      $('#finfo').textContent = 'Người phỏng vấn đang hỏi…'; await speak([['M2', q]]); if (done) break;
+      $('#finfo').textContent = cap.dict ? 'Trả lời (micro đang bật)' : 'Nói to, gõ ý chính'; micOn(); const t0 = Date.now(); await wait(45); await micOff();
+      ints.push({q, text:ta.value.trim(), secs:Math.round((Date.now() - t0) / 1000)});
+    }
+    clearTimers(); stopSpeak(); await micOff(); bindDict.done = false; bindDict();
+    if (rec && rec.state !== 'inactive') await new Promise(r => { rec.onstop = r; rec.stop(); }); if (stream) stream.getTracks().forEach(x => x.stop());
+    $('#fnext').disabled = $('#fquit').disabled = true; $('#finfo').textContent = 'Bài nói đã kết thúc.';
+    const repPts = reps.map(r => tfRepPts(r.pct)), repSum = repPts.reduce((a, b) => a + b, 0);
+    const url = chunks.length ? URL.createObjectURL(new Blob(chunks, {type:(chunks[0].type || 'audio/webm')})) : '';
+    $('#fres').innerHTML = `<div class="result" style="margin-top:14px"><h3 style="margin-top:0">Listen and Repeat: ${repSum}/35</h3>${reps.map((r, i) => `<p class="small"><b>${i + 1}. ${repPts[i]}/5</b> (${r.pct}% khớp) · Câu gốc: <i>${esc(r.line)}</i><br>Bạn nói: ${esc(r.said || '(không nghe được)')}</p>`).join('')}
+      <p class="note">Máy so từng từ bạn nói với câu gốc rồi đổi sang thang 0–5 (5 = nhắc lại chính xác). ETS chấm thêm độ rõ và ngữ điệu.</p>
+      ${url ? `<audio controls src="${url}" style="width:100%"></audio><p><a href="${url}" download="${t.id}-speaking.webm">Tải file ghi âm</a> · file chỉ có trên máy bạn.</p>` : ''}
+      <details><summary>Câu trả lời phỏng vấn đã ghi</summary>${ints.map(a => `<p><b>${esc(a.q)}</b><br>${esc(a.text || '(không có lời)')}</p>`).join('')}</details>
+      <div class="bar"><button class="pri" id="fgrade">Chấm phần phỏng vấn bằng AI</button></div><div id="fai"></div></div>`;
+    record({exam:'toefl', skill:'speaking', setId:t.id + ':Sx', title:t.title + ' · TOEFL Nói (nhắc lại)', pct:Math.round(repSum / 35 * 100), band:repSum + '/35 Listen and Repeat'});
+    addXP(30, 'Hoàn thành ' + t.title + ' Nói');
+    $('#fgrade').onclick = async () => {
+      const o = $('#fai'); if (ints.reduce((a, b) => a + words(b.text), 0) < 30) return toast('Câu trả lời phỏng vấn quá ít để chấm.');
+      if (!PROD && !cap.sample) { o.innerHTML = '<div class="result">Chấm AI chạy trên thangho.org khi đăng nhập.</div>'; return; }
+      $('#fgrade').disabled = true; o.innerHTML = '<div class="result"><b>AI đang nhận xét…</b></div>';
+      try {
+        const prompt = tfSPrompt(t, ints); let r;
+        if (PROD) { const res = await be.api('/grade', {prompt, exam:'toefl', kind:'speaking', task:t.title + ' · Speaking mock'}); r = res.result; if (typeof res.remaining === 'number') setTimeout(() => toast('Còn ' + Math.max(0, res.remaining) + ' lượt chấm AI hôm nay'), 2800); }
+        else r = await cap.sample.json(prompt, {modelTier:'default'});
+        if (!r || !Array.isArray(r.answers)) throw {message:'Kết quả không đúng định dạng'};
+        const ip = [0, 1, 2, 3].map(i => Math.max(0, Math.min(5, Math.round(+((r.answers[i] || {}).score) || 0)))), raw = repSum + ip.reduce((a, b) => a + b, 0), s30 = Math.round(raw * 30 / 55), band = tfBand('S', s30);
+        o.innerHTML = `<div class="result aiout"><div class="big">${band.toFixed(1)}</div><p>Band Nói ước tính ${tfPct('S', s30)} · điểm thô ${raw}/55 (nhắc lại ${repSum}/35, phỏng vấn ${ip.reduce((a, b) => a + b, 0)}/20)</p>
+          ${ints.map((a, i) => `<div class="crit"><div><b>Câu ${i + 1}</b><div class="small muted">${esc((r.answers[i] || {}).comment_vi || '')}</div></div><b>${ip[i]}/5</b></div>`).join('')}
+          ${(r.issues || []).map(s => `<div class="issue"><s>${esc(s.quote)}</s><ins> → ${esc(s.fix)}</ins><div class="small muted">${esc(s.why_vi)}</div></div>`).join('')}
+          ${r.better_answer ? `<h3 style="margin-top:14px">Câu 4 của bạn, nói lại tốt hơn</h3><div class="prompt">${esc(r.better_answer)}</div>` : ''}${(r.next_steps_vi || []).map(s => `<p>• ${esc(s)}</p>`).join('')}${tfVocab(t)}<p class="note">Nhận xét dựa trên chữ máy nhận được; phát âm và ngữ điệu cần giám khảo nghe trực tiếp.</p></div>`;
+        tfSay(o); record({exam:'toefl', skill:'speaking', setId:t.id + ':S', title:t.title + ' · TOEFL Nói (AI)', pct:Math.round(raw / 55 * 100), tf:band, s30, band:'TOEFL band ' + band.toFixed(1), ai:true});
+      } catch(err){ $('#fgrade').disabled = false; o.innerHTML = `<div class="result">${esc(err && err.message ? err.message : 'Chấm chưa thành công. Thử lại sau.')}</div>`; }
     };
   };
 }
