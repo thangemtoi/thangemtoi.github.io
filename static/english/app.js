@@ -74,7 +74,7 @@ if (!(window.claude && window.claude.use)) {
     cap.dict = {
       onPartial: fn => h.p = fn, onFinal: fn => h.f = fn, onState: fn => h.s = fn,
       start(){ rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = true;
-        rec.onresult = ev => { let part = ''; for (let i = ev.resultIndex; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) h.f({text:r[0].transcript.trim()}); else part += r[0].transcript; } if (part) h.p({text:part}); };
+        rec.onresult = ev => { let part = ''; for (let i = ev.resultIndex; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) h.f({text:r[0].transcript.trim(), confidence:r[0].confidence}); else part += r[0].transcript; } if (part) h.p({text:part}); };
         rec.onend = () => h.s({state:'idle', reason:'stopped'}); rec.onerror = () => h.s({state:'idle', reason:'error'});
         rec.start(); h.s({state:'listening'}); return Promise.resolve(); },
       stop(){ try { rec && rec.stop(); } catch(e){} return Promise.resolve(); }
@@ -428,7 +428,7 @@ function estimate(exam, skill, pct){
 }
 function paneLR(p, e){
   const skill = cur.tab, sets = PRACTICE[e.id][skill];
-  p.innerHTML = `${e.id === 'ielts' && skill === 'listening' ? mockCards(p) : ''}<h2>Luyện ${SKILLS[skill]} · ${e.name}</h2>
+  p.innerHTML = `${e.id === 'ielts' && skill === 'listening' ? mockCards(p) : ''}${e.id === 'ielts' && skill === 'reading' ? rmockCards() : ''}<h2>Luyện ${SKILLS[skill]} · ${e.name}</h2>
     <p class="muted">${skill === 'listening' ? 'Bài nghe được đọc bằng giọng tổng hợp. Chỉnh tốc độ đọc bên dưới. Sau khi nộp bài, bạn xem đáp án, giải thích và bản chép lời.' : 'Làm bài, nộp và xem giải thích từng câu ngay.'} Điểm ước lượng chỉ để tham khảo, vì bộ câu ngắn hơn đề thật.</p>
     ${skill === 'listening' ? `<div class="bar" style="margin-bottom:12px"><label for="rate">Tốc độ đọc</label><select id="rate">${[0.8, 0.9, 1, 1.1].map(r => `<option value="${r}" ${r == rate ? 'selected' : ''}>${r}×</option>`).join('')}</select></div>` : ''}
     <div class="grid4">${sets.map((s, k) => { const best = S.attempts.filter(a => a.setId === s.id).map(a => a.pct); return `<div class="card"><h3>${esc(s.title)}</h3><p class="small muted">${(s.qs ? qCount(s) : (s.items || []).length) || (s.text ? (s.text.match(/\[\[/g) || []).length : 0)} câu${best.length ? ' · tốt nhất ' + Math.max(...best) + '%' : ''}</p><button class="pri" data-k="${k}">Làm bài</button></div>`; }).join('')}</div>
@@ -436,6 +436,7 @@ function paneLR(p, e){
   const r = $('#rate'); if (r) r.onchange = () => { rate = +r.value; LS.set('rate', rate); };
   p.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { runSet(e, skill, sets[+b.dataset.k]); $('#run').scrollIntoView({behavior:'smooth'}); });
   p.querySelectorAll('button[data-mock]').forEach(b => b.onclick = () => { runMock(window.IELTS_MOCK[+b.dataset.mock]); $('#run').scrollIntoView({behavior:'smooth'}); });
+  p.querySelectorAll('button[data-rmock]').forEach(b => b.onclick = () => { runRMock(window.IELTS_READ[+b.dataset.rmock]); $('#run').scrollIntoView({behavior:'smooth'}); });
 }
 const isQ = q => q.t !== 'h';
 const qCount = s => (s.qs || []).filter(isQ).length;
@@ -516,10 +517,11 @@ function runCtest(e, skill, s, run){
 /* ----- Viết ----- */
 function paneW(p, e){
   const tasks = PRACTICE[e.id].writing;
-  p.innerHTML = `<h2>Luyện Viết · ${e.name}</h2>
+  p.innerHTML = `${e.id === 'ielts' ? wmockCards() : ''}<h2>Luyện Viết · ${e.name}</h2>
     <p class="muted">Bấm giờ theo đề thật, đếm từ tự động, sau đó AI chấm theo tiêu chí ở thẻ "Chấm điểm & rubric" và chỉ ra lỗi cụ thể. ${cap.sample ? '' : '<b>Chấm AI chưa sẵn sàng ở đây</b>: trong bản xem trước, chấm AI chạy khi mở trang trên claude.ai; trên thangho.org cần máy chủ chấm (xem "Kỹ thuật & nguồn").'}</p>
     <div class="grid4">${tasks.map((t, k) => `<div class="card"><h3>${esc(t.title)}</h3><p class="small muted">${t.minutes} phút${t.minWords ? ' · tối thiểu ' + t.minWords + ' từ' : ''}</p><button class="pri" data-k="${k}">Mở đề</button></div>`).join('')}</div><div id="run" style="margin-top:22px"></div>`;
   p.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const t = tasks[+b.dataset.k]; t.build ? runBuild(e, t) : runWrite(e, t); $('#run').scrollIntoView({behavior:'smooth'}); });
+  p.querySelectorAll('button[data-wmock]').forEach(b => b.onclick = () => { runWMock(window.IELTS_WRITE[+b.dataset.wmock]); $('#run').scrollIntoView({behavior:'smooth'}); });
 }
 function chartHTML(c){
   const max = 100;
@@ -646,10 +648,11 @@ function renderAI(r, e){
 /* ----- Nói ----- */
 function paneS(p, e){
   const tasks = PRACTICE[e.id].speaking;
-  p.innerHTML = `<h2>Luyện Nói · ${e.name}</h2>
+  p.innerHTML = `${e.id === 'ielts' ? smockCards() : ''}<h2>Luyện Nói · ${e.name}</h2>
     <p class="muted">Máy đọc câu hỏi, đếm giờ chuẩn bị và giờ nói theo đề thật. ${cap.dict ? 'Bấm "Nói" để máy chuyển giọng nói thành chữ, rồi AI chấm theo rubric.' : 'Trình duyệt này chưa nhận giọng nói; bạn có thể gõ lại câu trả lời để AI chấm nội dung, từ vựng và ngữ pháp.'} Phát âm cần file ghi âm nên AI chưa chấm phần này.</p>
     <div class="grid4">${tasks.map((t, k) => `<div class="card"><h3>${esc(t.title)}</h3><p class="small muted">${t.prep ? 'Chuẩn bị ' + t.prep + ' giây · ' : ''}Nói ${t.resp >= 60 ? Math.round(t.resp / 60 * 10) / 10 + ' phút' : t.resp + ' giây'}${t.repeat ? '/câu' : ''}</p><button class="pri" data-k="${k}">Bắt đầu</button></div>`).join('')}</div><div id="run" style="margin-top:22px"></div>`;
   p.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const t = tasks[+b.dataset.k]; t.repeat ? runRepeat(e, t) : runSpeak(e, t); $('#run').scrollIntoView({behavior:'smooth'}); });
+  p.querySelectorAll('button[data-smock]').forEach(b => b.onclick = () => { runSMock(window.IELTS_SPEAK[+b.dataset.smock]); $('#run').scrollIntoView({behavior:'smooth'}); });
 }
 let micT = null;
 function bindDict(){
@@ -1095,7 +1098,7 @@ const mockBand = raw => MOCK_BAND.find(x => raw >= x[0])[1].toFixed(1);
 const LET = 'ABCDEFGHIJ';
 function mockFlat(t){ /* gắn số câu 1–40 cho từng câu hỏi */
   let n = 0; const out = [];
-  t.parts.forEach((p, pi) => p.groups.forEach((g, gi) => g.qs.forEach((q, qi) => {
+  (t.parts || t.passages).forEach((p, pi) => p.groups.forEach((g, gi) => g.qs.forEach((q, qi) => {
     const w = q.t === 'multi' ? q.a.length : 1; q._n = n + 1; q._w = w; q._p = pi; q._g = g; q._k = out.length; n += w; out.push(q);
   })));
   return {qs: out, total: n};
@@ -1104,6 +1107,7 @@ function mockNum(q){ return q._w > 1 ? q._n + '–' + (q._n + q._w - 1) : String
 function mockQHTML(q, g){
   const id = 'mq' + q._k, num = mockNum(q);
   if (q.t === 'gap') return `<div class="q" id="${id}"><div class="qt">${q.q.includes('______') ? esc(q.q).replace('______', `<b class="mnum">${num}</b> <input type="text" data-k="${q._k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${num}" style="width:min(100%,200px)">`) : `<b class="mnum">${num}</b> ${esc(q.q)} <input type="text" data-k="${q._k}" autocomplete="off" spellcheck="false" aria-label="Câu ${num}">`}</div><div class="fb"></div></div>`;
+  if (q.t === 'tf') return `<div class="q" id="${id}"><div class="qt"><b class="mnum">${num}</b> ${esc(q.q)} <select data-k="${q._k}" aria-label="Câu ${num}"><option value="">–</option>${(g.yn ? ['YES','NO','NOT GIVEN'] : ['TRUE','FALSE','NOT GIVEN']).map(o => `<option>${o}</option>`).join('')}</select></div><div class="fb"></div></div>`;
   if (q.t === 'match') return `<div class="q" id="${id}"><div class="qt"><b class="mnum">${num}</b> ${esc(q.q)} <select data-k="${q._k}" aria-label="Câu ${num}"><option value="">–</option>${g.opts.map(o => `<option value="${o[0]}">${o[0]}</option>`).join('')}</select></div><div class="fb"></div></div>`;
   const multi = q.t === 'multi';
   return `<div class="q" id="${id}"><div class="qt"><b class="mnum">${num}</b> ${esc(q.q)}</div><div class="radio" style="flex-direction:column;align-items:stretch">${q.o.map((o, k) => `<label><input type="${multi ? 'checkbox' : 'radio'}" name="mq${q._k}" value="${k}" data-k="${q._k}"> <b>${LET[k]}</b>&nbsp; ${esc(o)}</label>`).join('')}</div><div class="fb"></div></div>`;
@@ -1117,24 +1121,25 @@ function mockGroupHTML(g){
 }
 function mockAnswer(run, q){
   if (q.t === 'gap') return run.querySelector(`input[data-k="${q._k}"]`).value.trim();
-  if (q.t === 'match') return run.querySelector(`select[data-k="${q._k}"]`).value;
+  if (q.t === 'match' || q.t === 'tf') return run.querySelector(`select[data-k="${q._k}"]`).value;
   const c = [...run.querySelectorAll(`input[name="mq${q._k}"]:checked`)].map(x => +x.value);
   return q.t === 'multi' ? c : (c.length ? c[0] : -1);
 }
 function mockMark(q, given){
   if (q.t === 'gap') return q.a.some(a => norm(a) === norm(given)) ? 1 : 0;
-  if (q.t === 'match') return given === q.a ? 1 : 0;
+  if (q.t === 'match' || q.t === 'tf') return given === q.a ? 1 : 0;
   if (q.t === 'multi') return given.filter(k => q.a.includes(k)).length;
   return given === q.a ? 1 : 0;
 }
 function mockKey(q, g){
   if (q.t === 'gap') return q.a[0];
+  if (q.t === 'tf') return q.a;
   if (q.t === 'match') { const o = g.opts.find(x => x[0] === q.a); return q.a + (o && o[1] ? ' (' + o[1] + ')' : ''); }
   if (q.t === 'multi') return q.a.map(k => LET[k] + ' (' + q.o[k] + ')').join(', ');
   return LET[q.a] + ' (' + q.o[q.a] + ')';
 }
 function mockGiven(q, g, v){
-  if (q.t === 'gap' || q.t === 'match') return v || '(bỏ trống)';
+  if (q.t === 'gap' || q.t === 'match' || q.t === 'tf') return v || '(bỏ trống)';
   if (q.t === 'multi') return v.length ? v.map(k => LET[k]).join(', ') : '(bỏ trống)';
   return v >= 0 ? LET[v] : '(bỏ trống)';
 }
@@ -1205,6 +1210,271 @@ function runMock(t){
       }
       transfer();
     })();
+  };
+}
+
+/* ===== IELTS READING · ĐỀ THI THỬ ĐẦY ĐỦ (3 bài, 40 câu, 60 phút) ===== */
+const READ_BAND = [[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[0,2]];
+const readBand = raw => READ_BAND.find(x => raw >= x[0])[1].toFixed(1);
+function rmockCards(){
+  const T = window.IELTS_READ || []; if (!T.length) return '';
+  return `<div class="card" style="margin-bottom:22px;border-left:6px solid var(--c,var(--brand))"><h3 style="margin-top:0">Đề thi thử Đọc IELTS Academic đầy đủ · ${T.length} đề</h3>
+    <p class="small">Mỗi đề 3 bài đọc, 40 câu, 60 phút đếm ngược, đủ các dạng câu như đề thật: True/False/Not Given, Yes/No/Not Given, nối tiêu đề, nối thông tin, hoàn thành câu và tóm tắt, trắc nghiệm. Nộp bài xong có band ước tính, giải thích từng câu kèm câu dẫn chứng trong bài và bảng từ vựng Anh – Việt. Bài đọc và câu hỏi do Na soạn mới, không lấy từ sách Cambridge.</p>
+    <div class="grid4">${T.map((t, k) => { const best = S.attempts.filter(a => a.setId === t.id).map(a => a.score); return `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}${best.length ? `<br>Tốt nhất: ${Math.max(...best)}/40 · band ${readBand(Math.max(...best))}` : ''}</p><button class="pri" data-rmock="${k}">Vào phòng thi</button></div>`; }).join('')}</div></div>`;
+}
+function runRMock(t){
+  const run = $('#run'); clearTimers(); stopSpeak();
+  const {qs, total} = mockFlat(t);
+  run.innerHTML = `<div class="card runner"><h2 style="margin-top:0">${esc(t.title)} · IELTS Academic Reading</h2><p class="muted">${esc(t.theme)}</p>
+    <ul class="clean"><li>3 bài đọc, ${total} câu, <b>60 phút</b>. Không có thời gian chép đáp án riêng như bài thi giấy, nên hãy ghi đáp án ngay.</li><li>Nên dành khoảng 17, 20 và 23 phút cho bài 1, 2 và 3, vì bài sau khó hơn.</li><li>Câu điền từ phải đúng chính tả và đúng giới hạn số từ trong đề. Câu True/False/Not Given chọn trong danh sách.</li><li>Hết giờ, bài tự nộp.</li></ul>
+    <button class="pri" id="rstart">Bắt đầu làm bài</button></div>`;
+  $('#rstart').onclick = () => {
+    let done = false;
+    run.innerHTML = `<div class="card runner">
+      <div class="bar" style="justify-content:space-between;flex-wrap:wrap"><div><b>${esc(t.title)}</b> · <span id="mstat" class="small">Đang làm bài</span></div><span class="timer" id="mclock"></span></div>
+      <div class="tabs" id="mtabs" style="top:60px">${t.passages.map((p, i) => `<button data-p="${i}">Bài ${i + 1}</button>`).join('')}</div>
+      ${t.passages.map((p, i) => `<div class="mpart" data-pp="${i}" style="display:none"><div class="split"><div class="card passage"><p class="small muted">READING PASSAGE ${i + 1}</p><h3>${esc(p.title)}</h3>${p.sub ? `<p><i>${esc(p.sub)}</i></p>` : ''}${p.paras.map(x => typeof x === 'string' ? `<p>${esc(x)}</p>` : `<p><b>${esc(x[0])}</b>&nbsp; ${esc(x[1])}</p>`).join('')}</div><div>${p.groups.map(mockGroupHTML).join('')}</div></div></div>`).join('')}
+      <div class="small muted" id="mmap" style="margin:16px 0 8px;line-height:2"></div>
+      <div class="bar"><button class="pri" id="msubmit">Nộp bài</button></div></div><div id="mres"></div>`;
+    const show = i => { run.querySelectorAll('.mpart').forEach(d => d.style.display = +d.dataset.pp === i ? '' : 'none'); run.querySelectorAll('#mtabs button').forEach(b => b.classList.toggle('on', +b.dataset.p === i)); };
+    run.querySelectorAll('#mtabs button').forEach(b => b.onclick = () => show(+b.dataset.p));
+    const map = () => { $('#mmap').innerHTML = 'Đã trả lời: ' + qs.map(q => { const v = mockAnswer(run, q); const on = Array.isArray(v) ? v.length : (v !== '' && v !== -1); return `<a href="javascript:void 0" data-go="${q._k}" style="display:inline-block;min-width:30px;text-align:center;border-radius:6px;margin:1px;padding:0 4px;${on ? 'background:var(--brand);color:#fff' : 'background:var(--soft)'}">${mockNum(q)}</a>`; }).join(''); run.querySelectorAll('[data-go]').forEach(a => a.onclick = () => { const q = qs[+a.dataset.go]; show(q._p); $('#mq' + q._k).scrollIntoView({behavior:'smooth', block:'center'}); }); };
+    const rbox = run.querySelector('.runner'); rbox.addEventListener('change', map); rbox.addEventListener('input', () => { clearTimeout(rbox._mt); rbox._mt = setTimeout(map, 400); });
+    run.querySelectorAll('input[type=checkbox]').forEach(c => c.addEventListener('change', () => { const q = qs[+c.dataset.k], on = run.querySelectorAll(`input[name="mq${q._k}"]:checked`); if (on.length > q._w) c.checked = false; }));
+    show(0); map();
+    const stopClock = countdown($('#mclock'), 60 * 60, () => submit(), '⏱ ');
+    const submit = () => {
+      if (done) return; done = true; const used = stopClock(); clearTimers();
+      let raw = 0; const per = [0, 0, 0], marks = [];
+      qs.forEach(q => { const v = mockAnswer(run, q), m = mockMark(q, v); raw += m; per[q._p] += m; marks.push([v, m]); });
+      const band = readBand(raw), cnt = [0, 0, 0]; qs.forEach(q => cnt[q._p] += q._w);
+      run.querySelector('#msubmit').disabled = true;
+      run.querySelectorAll('.mpart input, .mpart select').forEach(x => x.disabled = true);
+      qs.forEach((q, i) => { const [v, m] = marks[i], box = $('#mq' + q._k); box.classList.add(m === q._w ? 'correct' : 'wrong'); box.querySelector('.fb').innerHTML = `<div class="why">${m === q._w ? '<b class="ok">Đúng.</b>' : `<b class="bad">${m ? 'Đúng ' + m + '/' + q._w + '.' : 'Chưa đúng.'}</b> Bạn trả lời: ${esc(mockGiven(q, q._g, v))}.`} Đáp án: <b>${esc(mockKey(q, q._g))}</b>.<br>${esc(q.why)}${q.ev ? `<br><span class="small">Trong bài: <i>“${esc(q.ev)}”</i></span>` : ''}</div>`; });
+      $('#mstat').textContent = 'Đã nộp bài. Giải thích hiện dưới từng câu.';
+      $('#mres').innerHTML = `<div class="result" style="margin-top:14px"><div class="big">${raw}/${total}</div><p><b>Band ước tính ${band}</b> (Academic) · Bài 1: ${per[0]}/${cnt[0]} · Bài 2: ${per[1]}/${cnt[1]} · Bài 3: ${per[2]}/${cnt[2]} · thời gian ${fmtTime(used)}</p>
+        <p class="small">Band quy đổi theo bảng điểm Đọc Academic thường dùng, chỉ để tham khảo. ${raw >= 30 ? 'Kết quả tốt. Xem lại câu sai để biết mình hay nhầm ở dạng nào.' : raw >= 23 ? 'Nền tảng khá. Lỗi thường gặp ở câu Not Given và câu diễn đạt bằng từ đồng nghĩa.' : 'Hãy luyện kỹ năng đọc lướt và tìm từ khóa, rồi làm lại đề này sau một tuần.'} Bấm từng bài ở trên để xem giải thích dưới mỗi câu.</p>
+        <h3>Từ vựng trong đề</h3><div class="scroll"><table class="stack"><thead><tr><th>Từ / cụm từ</th><th>Nghĩa tiếng Việt</th><th>Trong bài</th></tr></thead><tbody>${t.vocab.map(v => `<tr><td><a href="javascript:void 0" data-say="${esc(v[0])}"><b>${esc(v[0])}</b></a> <span class="note">(${esc(v[1])})</span></td><td>${esc(v[2])}</td><td class="small"><i>${esc(v[3])}</i></td></tr>`).join('')}</tbody></table></div>
+        <p class="note">Đề do Na soạn mới theo dạng thức IELTS Academic Reading; không phải đề chính thức và không lấy nội dung từ sách đã xuất bản.</p>
+        <div class="bar" style="margin-top:10px"><button class="ghost" id="magain">Làm lại đề này</button></div></div>`;
+      $('#mres').querySelectorAll('[data-say]').forEach(a => a.onclick = () => speak([['W', a.dataset.say]]));
+      $('#magain').onclick = () => runRMock(t);
+      record({exam:'ielts', skill:'reading', setId:t.id, title:t.title + ' · IELTS Reading', score:raw, total, pct:Math.round(raw / total * 100), band:'band ' + band});
+      addXP(raw * 2 + 20, 'Hoàn thành ' + t.title + ' Reading');
+      $('#mres').scrollIntoView({behavior:'smooth'});
+    };
+    $('#msubmit').onclick = () => { if (!confirm('Nộp bài bây giờ?')) return; submit(); };
+  };
+}
+
+/* ===== IELTS WRITING · ĐỀ THI THỬ ĐẦY ĐỦ (Task 1 + Task 2, 60 phút) ===== */
+const roundBand = x => Math.round(x * 2) / 2;
+function wmockCards(){
+  const T = window.IELTS_WRITE || []; if (!T.length) return '';
+  return `<div class="card" style="margin-bottom:22px;border-left:6px solid var(--c,var(--brand))"><h3 style="margin-top:0">Đề thi thử Viết IELTS Academic đầy đủ · ${T.length} đề</h3>
+    <p class="small">Mỗi đề gồm Task 1 (mô tả biểu đồ, bảng, quy trình hoặc bản đồ, tối thiểu 150 từ) và Task 2 (bài luận, tối thiểu 250 từ), làm chung trong 60 phút như thi thật. Nộp bài, AI chấm cả hai bài theo 4 tiêu chí IELTS trong một lượt và tính band tổng (Task 2 tính gấp đôi Task 1). Sau khi nộp, bạn xem được bài mẫu band cao do Na viết. Đề và biểu đồ do Na soạn mới.</p>
+    <div class="grid4">${T.map((t, k) => `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}</p><button class="pri" data-wmock="${k}">Vào phòng thi</button></div>`).join('')}</div></div>`;
+}
+function wmockPrompt(t, a1, a2, mins){
+  const crit = (key) => key === 1 ? 'Task Achievement; Coherence and Cohesion; Lexical Resource; Grammatical Range and Accuracy' : 'Task Response; Coherence and Cohesion; Lexical Resource; Grammatical Range and Accuracy';
+  const cut = (s, n) => s.length > n ? s.slice(0, n) + ' [...]' : s;
+  return `You are a strict, experienced IELTS Academic Writing examiner. Score BOTH tasks using the public IELTS Writing band descriptors (bands 0-9 in steps of 0.5). Do not inflate. Penalise answers under the word limit, off-topic or memorised text. In Task 1, check that the key features and figures are reported accurately and that there is a clear overview; no opinions should be given.
+
+TASK 1 PROMPT: ${t.t1.prompt}
+TASK 1 VISUAL CONTENT: ${t.t1.imgAlt}
+CANDIDATE TASK 1 (${words(a1)} words, minimum 150):
+"""
+${cut(a1, 3200)}
+"""
+
+TASK 2 PROMPT: ${t.t2.prompt}
+CANDIDATE TASK 2 (${words(a2)} words, minimum 250):
+"""
+${cut(a2, 4200)}
+"""
+Total time used: about ${mins} minutes of 60.
+
+Reply with JSON only, in this shape:
+{"overall": number (Task 2 counts double: (task1 + 2*task2)/3, rounded to the nearest 0.5), "task1": {"band": number, "criteria": [{"name": "${crit(1).split('; ').join('|')}", "score": number, "comment_vi": "1-2 sentences in Vietnamese"}], "issues": [{"quote": "exact words from the answer", "fix": "corrected English", "why_vi": "short reason in Vietnamese"}]}, "task2": {"band": number, "criteria": [{"name": "${crit(2).split('; ').join('|')}", "score": number, "comment_vi": "..."}], "issues": [{"quote": "...", "fix": "...", "why_vi": "..."}]}, "strengths_vi": ["up to 3 items in Vietnamese"], "next_steps_vi": ["3 concrete steps in Vietnamese"], "cefr": "A2|B1|B2|C1|C2"}
+Give exactly 4 criteria per task, and at most 4 issues per task.`;
+}
+function runWMock(t){
+  const run = $('#run'); clearTimers(); stopSpeak();
+  const key = 'wm_' + t.id, dr = LS.get(key, {a1:'', a2:''});
+  run.innerHTML = `<div class="card runner"><h2 style="margin-top:0">${esc(t.title)} · IELTS Academic Writing</h2><p class="muted">${esc(t.theme)}</p>
+    <ul class="clean"><li>Task 1 tối thiểu 150 từ, nên dành khoảng 20 phút. Task 2 tối thiểu 250 từ, khoảng 40 phút.</li><li>Tổng thời gian <b>60 phút</b>, đồng hồ đếm ngược. Hết giờ, ô viết bị khóa và bạn có thể nộp để chấm.</li><li>AI chấm cả hai bài trong một lượt, dùng 1 trong ${PROD ? 'số lượt chấm AI mỗi ngày' : 'các lượt chấm'} của bạn.</li><li>Bài đang viết được lưu nháp trên máy này.</li></ul>
+    <button class="pri" id="wstart">Bắt đầu làm bài</button></div>`;
+  $('#wstart').onclick = () => {
+    let done = false;
+    run.innerHTML = `<div class="card runner"><div class="bar" style="justify-content:space-between;flex-wrap:wrap"><div><b>${esc(t.title)}</b> · <span id="wstat" class="small">Đang làm bài</span></div><span class="timer" id="wclock"></span></div>
+      <div class="tabs" id="wtabs" style="top:60px"><button data-p="0">Task 1</button><button data-p="1">Task 2</button></div>
+      <div class="wpart" data-pp="0"><p class="small muted" style="margin-top:12px">WRITING TASK 1 · You should spend about 20 minutes on this task.</p><div class="prompt">${esc(t.t1.prompt)}\n\nWrite at least 150 words.</div><div class="pic">${t.t1.img}</div>
+        <div class="bar"><span class="wc" id="wc1">0 từ</span></div><textarea id="wa1" spellcheck="false" placeholder="Task 1…" aria-label="Bài viết Task 1"></textarea></div>
+      <div class="wpart" data-pp="1" style="display:none"><p class="small muted" style="margin-top:12px">WRITING TASK 2 · You should spend about 40 minutes on this task.</p><div class="prompt">Write about the following topic:\n\n${esc(t.t2.prompt)}\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.</div>
+        <div class="bar"><span class="wc" id="wc2">0 từ</span></div><textarea id="wa2" spellcheck="false" placeholder="Task 2…" aria-label="Bài viết Task 2" style="min-height:360px"></textarea></div>
+      <div class="bar"><button class="pri" id="wsubmit">Nộp và chấm bằng AI</button><button class="ghost" id="wmodel" style="display:none">Xem bài mẫu</button></div><div id="wres"></div></div>`;
+    const show = i => { run.querySelectorAll('.wpart').forEach(d => d.style.display = +d.dataset.pp === i ? '' : 'none'); run.querySelectorAll('#wtabs button').forEach(b => b.classList.toggle('on', +b.dataset.p === i)); };
+    run.querySelectorAll('#wtabs button').forEach(b => b.onclick = () => show(+b.dataset.p)); show(0);
+    const a1 = $('#wa1'), a2 = $('#wa2'); a1.value = dr.a1 || ''; a2.value = dr.a2 || '';
+    const upd = () => { const n1 = words(a1.value), n2 = words(a2.value); $('#wc1').textContent = n1 + ' từ' + (n1 < 150 ? ' · còn thiếu ' + (150 - n1) : ''); $('#wc2').textContent = n2 + ' từ' + (n2 < 250 ? ' · còn thiếu ' + (250 - n2) : ''); LS.set(key, {a1:a1.value, a2:a2.value}); };
+    a1.oninput = a2.oninput = upd; upd();
+    let used = 0;
+    const stopClock = countdown($('#wclock'), 60 * 60, () => { a1.readOnly = a2.readOnly = true; $('#wstat').textContent = 'Hết giờ. Bấm Nộp để chấm.'; toast('Hết 60 phút.'); }, '⏱ ');
+    const models = () => { $('#wres').insertAdjacentHTML('beforeend', `<div class="result" style="margin-top:14px"><h3>Bài mẫu Task 1 (Na viết, tham khảo band 8+)</h3><div class="prompt">${esc(t.t1.model)}</div><p class="note">${words(t.t1.model)} từ</p><h3>Bài mẫu Task 2</h3><div class="prompt">${esc(t.t2.model)}</div><p class="note">${words(t.t2.model)} từ. Bài mẫu chỉ là một cách viết; đừng học thuộc để chép vào bài thi.</p></div>`); $('#wmodel').style.display = 'none'; };
+    $('#wmodel').onclick = models;
+    $('#wsubmit').onclick = async () => {
+      const x1 = a1.value.trim(), x2 = a2.value.trim();
+      if (words(x1) < 30 || words(x2) < 50) return toast('Bài quá ngắn để chấm (Task 1 cần ít nhất 30 từ, Task 2 ít nhất 50 từ).');
+      if (!done) { used = stopClock(); done = true; clearTimers(); }
+      a1.readOnly = a2.readOnly = true; $('#wmodel').style.display = '';
+      const out = $('#wres');
+      if (!PROD && !cap.sample) { out.innerHTML = '<div class="result"><b>Chưa chấm AI được ở đây.</b> Chấm AI chạy trên thangho.org khi đăng nhập. Bài của bạn đã được lưu nháp; bạn vẫn xem được bài mẫu.</div>'; return; }
+      out.innerHTML = '<div class="result"><b>AI đang chấm hai bài theo tiêu chí IELTS…</b> <span class="muted">Thường mất 20–60 giây.</span></div>';
+      $('#wsubmit').disabled = true;
+      try {
+        const prompt = wmockPrompt(t, x1, x2, Math.round(used / 60));
+        let r;
+        if (PROD) { const res = await be.api('/grade', {prompt, exam:'ielts', kind:'writing', task:t.title + ' · Writing mock'}); r = res.result; if (typeof res.remaining === 'number') setTimeout(() => toast('Còn ' + Math.max(0, res.remaining) + ' lượt chấm AI hôm nay'), 2800); }
+        else r = await cap.sample.json(prompt, {modelTier:'default'});
+        if (!r || !r.task1 || !r.task2) throw {message:'Kết quả không đúng định dạng'};
+        const b1 = Number(r.task1.band), b2 = Number(r.task2.band);
+        const ov = isFinite(b1) && isFinite(b2) ? roundBand((b1 + 2 * b2) / 3) : Number(r.overall);
+        const part = (name, x) => `<h3 style="margin-top:14px">${name}: band ${esc(x.band)}</h3>${(x.criteria || []).map(c => `<div class="crit"><div><b>${esc(c.name)}</b><div class="small muted">${esc(c.comment_vi)}</div></div><b>${esc(c.score)}</b></div>`).join('')}${(x.issues || []).map(s => `<div class="issue"><s>${esc(s.quote)}</s><ins> → ${esc(s.fix)}</ins><div class="small muted">${esc(s.why_vi)}</div></div>`).join('')}`;
+        out.innerHTML = `<div class="result aiout"><div class="big">${ov.toFixed(1)}</div><p>Band Viết ước tính · Task 1: ${esc(b1)} · Task 2: ${esc(b2)}${r.cefr ? ' · CEFR ' + esc(r.cefr) : ''}</p>${part('Task 1', r.task1)}${part('Task 2', r.task2)}
+          ${(r.strengths_vi || []).length ? `<h3 style="margin-top:14px">Điểm mạnh</h3>${r.strengths_vi.map(s => `<p>• ${esc(s)}</p>`).join('')}` : ''}${(r.next_steps_vi || []).length ? `<h3 style="margin-top:14px">Bước luyện tiếp theo</h3>${r.next_steps_vi.map(s => `<p>• ${esc(s)}</p>`).join('')}` : ''}
+          <p class="note">Điểm AI là ước lượng để luyện tập, không thay thế giám khảo.</p></div>`;
+        record({exam:'ielts', skill:'writing', setId:t.id, title:t.title + ' · IELTS Writing', pct:Math.round(ov / 9 * 100), band:'band ' + ov.toFixed(1), ai:true});
+        addXP(40, 'Hoàn thành ' + t.title + ' Writing');
+        models();
+      } catch(err){
+        $('#wsubmit').disabled = false;
+        out.innerHTML = `<div class="result">${esc(err && err.message ? err.message : 'Chấm chưa thành công. Thử lại sau.')} Bạn vẫn xem được bài mẫu.</div>`;
+      }
+    };
+  };
+}
+
+/* ===== IELTS SPEAKING · ĐỀ THI THỬ ĐẦY ĐỦ (Part 1–3) ===== */
+function smockCards(){
+  const T = window.IELTS_SPEAK || []; if (!T.length) return '';
+  return `<div class="card" style="margin-bottom:22px;border-left:6px solid var(--c,var(--brand))"><h3 style="margin-top:0">Đề thi thử Nói IELTS đầy đủ · ${T.length} đề</h3>
+    <p class="small">Mỗi đề gồm Part 1 (câu hỏi về bản thân, 4–5 phút), Part 2 (thẻ đề, 1 phút chuẩn bị, nói tối đa 2 phút) và Part 3 (thảo luận, 4–5 phút). Giám khảo đọc câu hỏi bằng giọng máy, máy đếm giờ từng câu và chuyển lời nói thành chữ. Bạn có thể ghi âm cả bài để nghe lại và tải về (chỉ lưu trên máy của bạn). Cuối bài, AI nhận xét theo 4 tiêu chí; phát âm chỉ có ước lượng thô từ độ rõ khi máy nhận giọng. Đề do Na soạn mới.</p>
+    <div class="grid4">${T.map((t, k) => `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}</p><button class="pri" data-smock="${k}">Vào phòng thi</button></div>`).join('')}</div></div>`;
+}
+function smockSteps(t){
+  const st = [];
+  st.push({part:1, say:'Good morning. My name is Anna, and I will be your examiner today. In this first part, I would like to ask you some questions about yourself.', intro:true});
+  t.p1.forEach(g => { st.push({part:1, say:'Let us talk about ' + g.topic + '.', intro:true}); g.qs.forEach(q => st.push({part:1, q, secs:30})); });
+  st.push({part:2, say:'Now I am going to give you a topic, and I would like you to talk about it for one to two minutes. Before you talk, you will have one minute to think about what you are going to say. You can make some notes if you wish. Here is your topic. ' + t.p2.card, prep:60});
+  st.push({part:2, q:t.p2.card, secs:120, long:true, say:'All right. Remember, you have one to two minutes for this, so do not worry if I stop you. I will tell you when the time is up. Can you start speaking now, please?'});
+  t.p2.follow.forEach(q => st.push({part:2, q, secs:20}));
+  st.push({part:3, say:'We have been talking about ' + t.p2.link + '. I would like to discuss with you one or two more general questions related to this.', intro:true});
+  t.p3.forEach(g => { st.push({part:3, say:'Let us consider ' + g.topic + '.', intro:true}); g.qs.forEach(q => st.push({part:3, q, secs:60})); });
+  st.push({part:3, say:'Thank you. That is the end of the speaking test.', intro:true, end:true});
+  return st;
+}
+function smockPrompt(t, ans, meta){
+  const cut = (s, n) => s.length > n ? s.slice(0, n) + ' [...]' : s;
+  let body = ans.map(a => `[Part ${a.part}] Q: ${a.q}\nA (${a.secs}s): ${a.text || '(no answer)'}`).join('\n');
+  body = cut(body, 9500);
+  return `You are a strict, experienced IELTS Speaking examiner. Below are transcripts of a full mock IELTS Speaking test (Parts 1, 2 and 3), produced by browser speech recognition or typed by the learner. Ignore spelling and punctuation, and remember that recognition errors may appear. Score Fluency and Coherence, Lexical Resource, and Grammatical Range and Accuracy on bands 0-9 in steps of 0.5, using the public IELTS descriptors. Judge fluency from length of answers, development, discourse markers and the speaking rate given. You cannot hear the candidate: for Pronunciation give score null and explain that it needs a human examiner; the page shows a separate rough estimate.
+
+Speaking rate measured by the page: about ${meta.wpm} words per minute across ${meta.secs} seconds of answers.
+Part 2 cue card: ${t.p2.card} (${t.p2.points.join('; ')})
+
+TRANSCRIPT:
+${body}
+
+Reply with JSON only:
+{"overall": number (average of the three scored criteria, rounded to 0.5), "criteria": [{"name": "Fluency and Coherence", "score": number, "comment_vi": "1-2 sentences in Vietnamese"}, {"name": "Lexical Resource", "score": number, "comment_vi": "..."}, {"name": "Grammatical Range and Accuracy", "score": number, "comment_vi": "..."}, {"name": "Pronunciation", "score": null, "comment_vi": "..."}], "part_feedback_vi": ["one sentence each for Part 1, Part 2 and Part 3, in Vietnamese"], "issues": [{"quote": "exact words from the transcript", "fix": "better English", "why_vi": "short reason in Vietnamese"}], "better_part2": "an improved version of the candidate's Part 2 answer in English, keeping their ideas, about 180 words", "next_steps_vi": ["3 concrete steps in Vietnamese"], "cefr": "A2|B1|B2|C1|C2"}
+Give at most 6 issues.`;
+}
+function runSMock(t){
+  const run = $('#run'); clearTimers(); stopSpeak();
+  run.innerHTML = `<div class="card runner"><h2 style="margin-top:0">${esc(t.title)} · IELTS Speaking</h2><p class="muted">${esc(t.theme)}</p>
+    <ul class="clean"><li>Bài thi khoảng 11–14 phút, theo đúng 3 phần. Giám khảo (giọng máy) đọc từng câu hỏi; đồng hồ đếm giờ trả lời: Part 1 khoảng 30 giây/câu, Part 2 nói tối đa 2 phút sau 1 phút chuẩn bị, Part 3 khoảng 1 phút/câu.</li>
+    <li>${cap.dict ? 'Máy tự bật micro sau mỗi câu hỏi để chuyển lời nói thành chữ. Hãy cho phép dùng micro khi trình duyệt hỏi.' : 'Trình duyệt này chưa nhận giọng nói (nên dùng Chrome hoặc Edge). Bạn vẫn luyện được: nói to, rồi gõ ý chính vào ô trả lời.'}</li>
+    <li>Nói xong sớm thì bấm <b>Câu tiếp</b>. Hết giờ, máy tự chuyển câu.</li><li>Dùng tai nghe để giọng giám khảo không lẫn vào micro.</li></ul>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="srec" checked> Ghi âm cả bài để nghe lại và tải về (file chỉ lưu trên máy của bạn, không gửi lên mạng)</label>
+    <div class="bar" style="margin-top:10px"><label for="srate">Tốc độ đọc</label><select id="srate">${[0.9, 1, 1.1].map(r => `<option value="${r}" ${r == rate ? 'selected' : ''}>${r}×</option>`).join('')}</select><button class="pri" id="sstart">Bắt đầu thi</button></div></div>`;
+  $('#srate').onchange = () => { rate = +$('#srate').value; LS.set('rate', rate); };
+  $('#sstart').onclick = async () => {
+    const steps = smockSteps(t), ans = []; let rec = null, chunks = [], stream = null, done = false;
+    if ($('#srec').checked && navigator.mediaDevices && window.MediaRecorder) {
+      try { stream = await navigator.mediaDevices.getUserMedia({audio:true}); rec = new MediaRecorder(stream); rec.ondataavailable = ev => { if (ev.data && ev.data.size) chunks.push(ev.data); }; rec.start(1000); }
+      catch(e){ toast('Không bật được ghi âm; bài thi vẫn tiếp tục.'); rec = null; }
+    }
+    run.innerHTML = `<div class="card runner"><div class="bar" style="justify-content:space-between;flex-wrap:wrap"><div><b>${esc(t.title)}</b> · <span id="spart" class="small">Part 1</span>${rec ? ' · <span class="small" style="color:var(--accent)">● đang ghi âm</span>' : ''}</div><span class="timer" id="sclock"></span></div>
+      <div id="sbox" style="min-height:220px"></div>
+      <textarea id="str" placeholder="Lời nói của bạn hiện ở đây; có thể gõ thêm hoặc sửa." aria-label="Câu trả lời" style="min-height:110px"></textarea>
+      <div class="bar"><button class="ghost" id="srep">▶ Nghe lại câu hỏi</button><button class="pri" id="snext">Câu tiếp</button><button class="ghost" id="sstop">Kết thúc sớm</button><span class="small muted" id="sinfo"></span></div></div><div id="sres"></div>`;
+    const box = $('#sbox'), ta = $('#str'); let tok = 0, confs = [], cur = null, stopC = null, curStart = 0;
+    if (cap.dict) {
+      bindDict(); micT = null;
+      cap.dict.onPartial(({text}) => { if (cur && cur.on) ta.value = cur.base + text; });
+      cap.dict.onFinal(o => { if (cur && cur.on) { cur.base += o.text + ' '; ta.value = cur.base; if (typeof o.confidence === 'number' && o.confidence > 0) confs.push(o.confidence); } });
+      cap.dict.onState(({state}) => { if (cur) cur.on = state === 'listening'; });
+    }
+    const micOn = () => { if (!cap.dict) return; cur = cur || {base:''}; cur.base = ''; cap.dict.start().then(() => { cur.on = true; }).catch(() => {}); };
+    const micOff = async () => { if (cap.dict && cur && cur.on) { try { await cap.dict.stop(); } catch(e){} } if (cur) cur.on = false; };
+    let skip = null;
+    const waitOrSkip = secs => new Promise(res => { let fired = false; const fin = () => { if (fired) return; fired = true; if (stopC) stopC(); res(); }; skip = fin; stopC = countdown($('#sclock'), secs, fin); });
+    $('#snext').onclick = () => { if (skip) skip(); };
+    $('#srep').onclick = () => { if (box.dataset.q) speak([['W', box.dataset.q]]); };
+    $('#sstop').onclick = () => { if (confirm('Kết thúc bài thi và xem nhận xét?')) { done = true; stopSpeak(); if (skip) skip(); } };
+    for (let i = 0; i < steps.length && !done; i++) {
+      const s = steps[i]; $('#spart').textContent = 'Part ' + s.part; ta.value = '';
+      if (s.prep) {
+        box.dataset.q = ''; box.innerHTML = `<div class="prompt"><b>${esc(t.p2.card)}</b>\n\nYou should say:\n${t.p2.points.map(p => '• ' + p).join('\n')}</div><p class="small muted">Chuẩn bị 1 phút: ghi chú vào ô bên dưới nếu muốn.</p>`;
+        $('#sinfo').textContent = 'Giám khảo đang đọc…'; await speak([['W', s.say]]); if (done) break;
+        $('#sinfo').textContent = 'Thời gian chuẩn bị'; ta.placeholder = 'Ghi chú (không chấm)…'; await waitOrSkip(60); ta.placeholder = 'Lời nói của bạn hiện ở đây; có thể gõ thêm hoặc sửa.'; continue;
+      }
+      if (s.intro) { box.dataset.q = s.say; box.innerHTML = `<p class="muted"><i>${esc(s.say)}</i></p>`; $('#sinfo').textContent = 'Giám khảo đang nói…'; await speak([['W', s.say]]); continue; }
+      box.dataset.q = s.q;
+      box.innerHTML = s.long ? `<div class="prompt"><b>${esc(t.p2.card)}</b>\n\nYou should say:\n${t.p2.points.map(p => '• ' + p).join('\n')}</div>` : `<h3 style="font-size:22px">${esc(s.q)}</h3>`;
+      $('#sinfo').textContent = 'Giám khảo đang hỏi…'; await speak([['W', s.say || s.q]]); if (done) break;
+      $('#sinfo').textContent = cap.dict ? 'Mời bạn trả lời (micro đang bật)' : 'Mời bạn trả lời (nói to, gõ ý chính)';
+      micOn(); curStart = Date.now(); await waitOrSkip(s.secs); await micOff();
+      ans.push({part:s.part, q:s.q, text:ta.value.trim(), secs:Math.round((Date.now() - curStart) / 1000)});
+    }
+    clearTimers(); stopSpeak(); await micOff(); bindDict.done = false; bindDict();
+    if (rec && rec.state !== 'inactive') { await new Promise(r => { rec.onstop = r; rec.stop(); }); }
+    if (stream) stream.getTracks().forEach(x => x.stop());
+    $('#snext').disabled = $('#srep').disabled = $('#sstop').disabled = true; $('#sinfo').textContent = 'Bài thi đã kết thúc.';
+    const secs = ans.reduce((a, b) => a + b.secs, 0), wordsN = ans.reduce((a, b) => a + words(b.text), 0), wpm = secs ? Math.round(wordsN / secs * 60) : 0;
+    const conf = confs.length ? confs.reduce((a, b) => a + b, 0) / confs.length : null;
+    const pron = conf == null ? null : conf >= 0.92 ? '7 trở lên' : conf >= 0.85 ? 'khoảng 6–7' : conf >= 0.75 ? 'khoảng 5–6' : 'dưới 5';
+    const url = chunks.length ? URL.createObjectURL(new Blob(chunks, {type:(chunks[0].type || 'audio/webm')})) : '';
+    const out = $('#sres');
+    out.innerHTML = `<div class="result" style="margin-top:14px"><h3 style="margin-top:0">Kết quả ghi nhận</h3>
+      <p>${ans.length} câu trả lời · ${wordsN} từ máy nhận được · tốc độ khoảng <b>${wpm} từ/phút</b> (người nói lưu loát thường 120–160).</p>
+      <p><b>Phát âm (ước lượng thô):</b> ${conf == null ? 'không có dữ liệu, vì trình duyệt không trả về độ tin cậy khi nhận giọng.' : `độ rõ trung bình khi máy nhận giọng ${Math.round(conf * 100)}%, tương ứng thô với band phát âm ${pron}.`} Đây không phải chấm phát âm thật: máy chỉ đo mức nó nghe ra từ của bạn, không đánh giá trọng âm, ngữ điệu hay âm cuối.</p>
+      ${url ? `<p><b>Bản ghi âm của bạn:</b></p><audio controls src="${url}" style="width:100%"></audio><p><a href="${url}" download="${t.id}-speaking.webm">Tải file ghi âm</a> · file chỉ có trên máy bạn và mất khi tải lại trang.</p>` : ''}
+      <details><summary>Câu trả lời đã ghi</summary>${ans.map(a => `<p><b>Part ${a.part} · ${esc(a.q)}</b><br>${esc(a.text || '(không có lời)')}</p>`).join('')}</details>
+      <div class="bar"><button class="pri" id="sgrade">Nhận xét bằng AI (1 lượt chấm)</button><button class="ghost" id="smodel">Xem gợi ý trả lời của Na</button></div><div id="sai"></div></div>`;
+    $('#smodel').onclick = () => { $('#sai').insertAdjacentHTML('beforeend', `<div class="result" style="margin-top:12px"><h3>Gợi ý trả lời Part 2 (Na viết)</h3><div class="prompt">${esc(t.p2.model)}</div><h3>Từ và cụm từ hữu ích</h3><ul class="clean">${t.vocab.map(v => `<li><b>${esc(v[0])}</b>: ${esc(v[1])}. <i>${esc(v[2])}</i></li>`).join('')}</ul><p class="note">Gợi ý chỉ để tham khảo ý và từ vựng; đừng học thuộc.</p></div>`); $('#smodel').disabled = true; };
+    record({exam:'ielts', skill:'speaking', setId:t.id, title:t.title + ' · IELTS Speaking', pct:null, band:wpm + ' từ/phút'});
+    addXP(30, 'Hoàn thành ' + t.title + ' Speaking');
+    $('#sgrade').onclick = async () => {
+      if (wordsN < 40) return toast('Câu trả lời quá ít để chấm (cần ít nhất 40 từ).');
+      const o = $('#sai');
+      if (!PROD && !cap.sample) { o.innerHTML = '<div class="result">Chấm AI chạy trên thangho.org khi đăng nhập.</div>'; return; }
+      $('#sgrade').disabled = true; o.innerHTML = '<div class="result"><b>AI đang nhận xét…</b> <span class="muted">Thường mất 20–60 giây.</span></div>';
+      try {
+        const prompt = smockPrompt(t, ans, {wpm, secs});
+        let r;
+        if (PROD) { const res = await be.api('/grade', {prompt, exam:'ielts', kind:'speaking', task:t.title + ' · Speaking mock'}); r = res.result; if (typeof res.remaining === 'number') setTimeout(() => toast('Còn ' + Math.max(0, res.remaining) + ' lượt chấm AI hôm nay'), 2800); }
+        else r = await cap.sample.json(prompt, {modelTier:'default'});
+        if (!r || !r.criteria) throw {message:'Kết quả không đúng định dạng'};
+        o.innerHTML = `<div class="result aiout"><div class="big">${esc(r.overall)}</div><p>Band ước tính cho 3 tiêu chí có thể chấm từ chữ${r.cefr ? ' · CEFR ' + esc(r.cefr) : ''}${pron ? ' · phát âm ước lượng thô ' + pron : ''}</p>
+          ${r.criteria.map(c => `<div class="crit"><div><b>${esc(c.name)}</b><div class="small muted">${esc(c.comment_vi)}</div></div><b>${c.score == null ? 'cần giám khảo' : esc(c.score)}</b></div>`).join('')}
+          ${(r.part_feedback_vi || []).map(s => `<p>• ${esc(s)}</p>`).join('')}
+          ${(r.issues || []).map(s => `<div class="issue"><s>${esc(s.quote)}</s><ins> → ${esc(s.fix)}</ins><div class="small muted">${esc(s.why_vi)}</div></div>`).join('')}
+          ${r.better_part2 ? `<h3 style="margin-top:14px">Part 2 của bạn, viết lại tốt hơn</h3><div class="prompt">${esc(r.better_part2)}</div>` : ''}
+          ${(r.next_steps_vi || []).map(s => `<p>• ${esc(s)}</p>`).join('')}<p class="note">Nhận xét dựa trên chữ máy nhận được, nên có thể sai khi máy nghe nhầm. Điểm AI chỉ để luyện tập.</p></div>`;
+        record({exam:'ielts', skill:'speaking', setId:t.id + '-ai', title:t.title + ' · Speaking (AI)', pct:isFinite(+r.overall) ? Math.round(+r.overall / 9 * 100) : null, band:'band ' + r.overall, ai:true});
+      } catch(err){ $('#sgrade').disabled = false; o.innerHTML = `<div class="result">${esc(err && err.message ? err.message : 'Chấm chưa thành công. Thử lại sau.')}</div>`; }
+    };
   };
 }
 
