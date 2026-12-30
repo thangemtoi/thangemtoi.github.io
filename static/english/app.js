@@ -221,16 +221,30 @@ function chunkText(text){
   return out;
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
+/* Chọn giọng: chữ đầu M nam, W nữ, N người dẫn; số sau là giọng vùng: 1 Mỹ, 2 Anh, 3 Úc, 4 Canada (không có thì dùng giọng gần nhất). */
+const V_FEM = /female|zira|susan|libby|sonia|samantha|karen|aria|jenny|hazel|natasha|catherine|moira|tessa|fiona|victoria|allison|ava|serena|kate|emma|olivia|michelle|clara|sara|nicole|amy|joanna|salli|kimberly|ivy|kendra|freya|elsa|hollie|maisie|abbie|bella|heather|linda|google us english|annette|carly|tina|isla/i;
+const V_MAL = /\bmale\b|david|george|ryan|daniel|guy|mark|james|thomas|william|oliver|arthur|fred|alex|tom\b|aaron|lee\b|gordon|brian|russell|matthew|joey|justin|liam|connor|christopher|eric|roger|steffan|andrew|brandon|davis|tony|jason|william|duncan|ken\b|neil|darren|rishi/i;
+const V_ACC = {'1':/en[-_]US/i, '2':/en[-_]GB/i, '3':/en[-_](AU|NZ)/i, '4':/en[-_](CA|IE)/i};
+let vCache = {};
+function pickVoice(sp){
+  sp = String(sp || 'M'); if (vCache[sp] !== undefined && vCache._n === speechSynthesis.getVoices().length) return vCache[sp];
+  const all = speechSynthesis.getVoices(), vs = all.filter(v => /^en/i.test(v.lang)); if (vCache._n !== all.length) vCache = {_n: all.length};
+  const g = sp[0], acc = V_ACC[sp[1]] || (g === 'N' ? V_ACC['1'] : null);
+  const isF = v => V_FEM.test(v.name) && !V_MAL.test(v.name), isM = v => V_MAL.test(v.name) && !/female/i.test(v.name);
+  const want = g === 'W' ? isF : g === 'M' ? isM : (() => true);
+  const pool = acc ? vs.filter(v => acc.test(v.lang)) : vs;
+  const v = pool.find(want) || (acc ? null : null) || vs.find(x => want(x) && (!acc || acc.test(x.lang))) || vs.find(want) || pool[0] || vs[0] || null;
+  return (vCache[sp] = v);
+}
 async function sayOne(text, sp, tok){
   if (tok !== speakToken) return false;
   if (cap.tts) {
-    try { await cap.tts.speak([{text, voice: sp === 'W' ? 'airy' : sp === 'N' ? 'bright' : 'rounded', language:'en', rate}]); return true; }
+    try { await cap.tts.speak([{text, voice: sp[0] === 'W' ? 'airy' : sp === 'N' ? 'bright' : 'rounded', language:'en', rate}]); return true; }
     catch(e){ if (e && e.code === 'not_granted') cap.tts = null; else return true; }
   }
   if ('speechSynthesis' in window) {
-    const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
-    const pickV = sp === 'W' ? (vs.find(v => /female|zira|susan|libby|sonia|samantha|karen|aria|jenny/i.test(v.name)) || vs[1 % (vs.length || 1)]) : sp === 'N' ? (vs[2] || vs[0]) : (vs.find(v => /male|david|george|ryan|daniel|guy|mark/i.test(v.name)) || vs[0]);
-    await new Promise(res => { const u = new SpeechSynthesisUtterance(text); u.lang = pickV ? pickV.lang : 'en-GB'; u.rate = rate * 0.95; if (pickV) u.voice = pickV; u.onend = u.onerror = res; speechSynthesis.speak(u); });
+    const pickV = pickVoice(sp);
+    await new Promise(res => { const u = new SpeechSynthesisUtterance(text); u.lang = pickV ? pickV.lang : ({'1':'en-US','2':'en-GB','3':'en-AU'}[String(sp)[1]] || 'en-US'); u.rate = rate * 0.95; u.pitch = sp[0] === 'W' ? 1.08 : sp[0] === 'N' ? 1 : 0.92; if (pickV) u.voice = pickV; u.onend = u.onerror = res; speechSynthesis.speak(u); });
     return true;
   }
   return null;
@@ -428,7 +442,7 @@ function estimate(exam, skill, pct){
 }
 function paneLR(p, e){
   const skill = cur.tab, sets = PRACTICE[e.id][skill];
-  p.innerHTML = `${e.id === 'ielts' && skill === 'listening' ? mockCards(p) : ''}${e.id === 'ielts' && skill === 'reading' ? rmockCards() : ''}<h2>Luyện ${SKILLS[skill]} · ${e.name}</h2>
+  p.innerHTML = `${e.id === 'ielts' && skill === 'listening' ? mockCards(p) : ''}${e.id === 'ielts' && skill === 'reading' ? rmockCards() : ''}${e.id === 'toeic' ? tmockCards() : ''}<h2>Luyện ${SKILLS[skill]} · ${e.name}</h2>
     <p class="muted">${skill === 'listening' ? 'Bài nghe được đọc bằng giọng tổng hợp. Chỉnh tốc độ đọc bên dưới. Sau khi nộp bài, bạn xem đáp án, giải thích và bản chép lời.' : 'Làm bài, nộp và xem giải thích từng câu ngay.'} Điểm ước lượng chỉ để tham khảo, vì bộ câu ngắn hơn đề thật.</p>
     ${skill === 'listening' ? `<div class="bar" style="margin-bottom:12px"><label for="rate">Tốc độ đọc</label><select id="rate">${[0.8, 0.9, 1, 1.1].map(r => `<option value="${r}" ${r == rate ? 'selected' : ''}>${r}×</option>`).join('')}</select></div>` : ''}
     <div class="grid4">${sets.map((s, k) => { const best = S.attempts.filter(a => a.setId === s.id).map(a => a.pct); return `<div class="card"><h3>${esc(s.title)}</h3><p class="small muted">${(s.qs ? qCount(s) : (s.items || []).length) || (s.text ? (s.text.match(/\[\[/g) || []).length : 0)} câu${best.length ? ' · tốt nhất ' + Math.max(...best) + '%' : ''}</p><button class="pri" data-k="${k}">Làm bài</button></div>`; }).join('')}</div>
@@ -437,6 +451,7 @@ function paneLR(p, e){
   p.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { runSet(e, skill, sets[+b.dataset.k]); $('#run').scrollIntoView({behavior:'smooth'}); });
   p.querySelectorAll('button[data-mock]').forEach(b => b.onclick = () => { runMock(window.IELTS_MOCK[+b.dataset.mock]); $('#run').scrollIntoView({behavior:'smooth'}); });
   p.querySelectorAll('button[data-rmock]').forEach(b => b.onclick = () => { runRMock(window.IELTS_READ[+b.dataset.rmock]); $('#run').scrollIntoView({behavior:'smooth'}); });
+  p.querySelectorAll('button[data-tmock]').forEach(b => b.onclick = () => { runTMock(window.TOEIC_MOCK[+b.dataset.tmock], b.dataset.tm); $('#run').scrollIntoView({behavior:'smooth'}); });
 }
 const isQ = q => q.t !== 'h';
 const qCount = s => (s.qs || []).filter(isQ).length;
@@ -1475,6 +1490,163 @@ function runSMock(t){
         record({exam:'ielts', skill:'speaking', setId:t.id + '-ai', title:t.title + ' · Speaking (AI)', pct:isFinite(+r.overall) ? Math.round(+r.overall / 9 * 100) : null, band:'band ' + r.overall, ai:true});
       } catch(err){ $('#sgrade').disabled = false; o.innerHTML = `<div class="result">${esc(err && err.message ? err.message : 'Chấm chưa thành công. Thử lại sau.')}</div>`; }
     };
+  };
+}
+
+/* ===== TOEIC LISTENING & READING · ĐỀ THI THỬ ĐẦY ĐỦ (7 phần, 200 câu) ===== */
+/* Quy đổi điểm thô sang thang 5–495 mỗi kỹ năng: nội suy theo các mốc thường dùng, chỉ để tham khảo. */
+const TL_SC = [[0,5],[10,30],[20,80],[30,125],[40,175],[50,235],[60,295],[70,355],[80,410],[90,465],[95,490],[100,495]];
+const TR_SC = [[0,5],[10,15],[20,60],[30,110],[40,160],[50,215],[60,270],[70,330],[80,385],[90,440],[95,470],[100,495]];
+function tScale(tab, raw, max){
+  const r = raw * 100 / (max || 100);
+  for (let i = 1; i < tab.length; i++) { const [a, x] = tab[i - 1], [b, y] = tab[i]; if (r <= b) return Math.min(495, Math.max(5, Math.round((x + (y - x) * (r - a) / (b - a)) / 5) * 5)); }
+  return 495;
+}
+const TPART = ['Part 1 · Mô tả tranh', 'Part 2 · Hỏi – đáp', 'Part 3 · Hội thoại', 'Part 4 · Bài nói ngắn', 'Part 5 · Hoàn thành câu', 'Part 6 · Hoàn thành đoạn văn', 'Part 7 · Đọc hiểu'];
+const TDIR = [
+  'Part 1. In this part, you will look at a photograph and hear four short statements about it. Choose the one statement that best describes what you see. The statements are spoken only once, and they are not printed in your test book.',
+  'Part 2. In this part, you will hear a question or a statement, followed by three responses. Choose the best response to the question or statement. You will hear them only once, and they are not printed in your test book.',
+  'Part 3. In this part, you will hear conversations between two or more people. After each conversation, you will answer three questions about what the speakers say. The conversations are spoken only once.',
+  'Part 4. In this part, you will hear short talks given by a single speaker. After each talk, you will answer three questions about what the speaker says. The talks are spoken only once.'];
+/* Dựng đề: gắn số câu 1–200, tạo kịch bản đọc cho từng nhóm câu */
+function tBuild(t){
+  if (t._b) return t._b;
+  const parts = [0, 1, 2, 3, 4, 5, 6].map(i => ({i, groups:[]})), qs = []; let n = 0;
+  const add = (pi, g) => { g.qs.forEach(q => { q._n = ++n; q._p = pi; q._g = g; q._k = qs.length; qs.push(q); }); g._p = pi; parts[pi].groups.push(g); return g; };
+  const nm = (a, b) => a === b ? 'Question ' + a : 'Questions ' + a + ' through ' + b;
+  t.L1.forEach(x => { const g = add(0, {k:'p1', file:x[0], img:x[1], by:x[2], qs:[{o:x[3], a:x[4], why:x[5], hide:1}]}); const v = x[6] || 'M1';
+    g.script = [['N', 'Number ' + g.qs[0]._n + '. Look at photograph number ' + g.qs[0]._n + ' in your test book.'], ...x[3].map((s, k) => [v, LET[k] + '. ' + s]), ['PAUSE', 5]]; });
+  t.L2.forEach(x => { const g = add(1, {k:'p2', qs:[{q:x[1], o:x[3], a:x[4], why:x[5], hide:1}]});
+    g.script = [['N', 'Number ' + g.qs[0]._n + '.'], [x[0], x[1]], ...x[3].map((s, k) => [x[2], LET[k] + '. ' + s]), ['PAUSE', 5]]; });
+  [['L3', 2, 'conversation'], ['L4', 3, 'talk']].forEach(([key, pi, def]) => t[key].forEach(x => {
+    const g = add(pi, {k:'p34', s:x.s, gr:x.g || '', gk:x.gk || '', kind:x.k || def, three:new Set(x.s.map(l => l[0])).size > 2,
+      qs:x.q.map(q => ({q:q[0], o:q[1], a:q[2], why:q[3], ev:q[4]}))});
+    const a = g.qs[0]._n, b = g.qs[g.qs.length - 1]._n;
+    g.intro = nm(a, b) + ' refer to the following ' + g.kind + (g.three ? ' with three speakers' : '') + (g.gk ? ' and ' + g.gk : '') + '.';
+    g.script = [['N', g.intro], ...x.s, ...g.qs.flatMap(q => [['N', 'Number ' + q._n + '. ' + q.q], ['PAUSE', g.gr ? 12 : 8]])];
+  }));
+  add(4, {k:'p5', qs:t.R5.map(x => ({q:x[0], o:x[1], a:x[2], why:x[3]}))});
+  t.R6.forEach(x => add(5, {k:'p6', kind:x.k, h:x.h || '', x:x.x, qs:x.q.map(q => ({o:q[0], a:q[1], why:q[2], ev:q[3]}))}));
+  t.R7.forEach(x => { const g = add(6, {k:'p7', d:x.d, qs:x.q.map(q => ({q:q[0], o:q[1], a:q[2], why:q[3], ev:q[4]}))});
+    const a = g.qs[0]._n, b = g.qs[g.qs.length - 1]._n, ks = x.d.map(d => d.k);
+    g.intro = nm(a, b) + ' refer to the following ' + (ks.length === 1 ? ks[0] : ks.length === 2 ? ks[0] + ' and ' + ks[1] : ks.slice(0, -1).join(', ') + ', and ' + ks[ks.length - 1]) + '.'; });
+  return (t._b = {parts, qs});
+}
+const tPara = s => esc(s).replace(/\[(\d)\]/g, '<b>[$1]</b>').split(/\n\n+/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+function tQHTML(q, num){
+  const id = 'tq' + q._k;
+  const opts = q.o.map((o, k) => `<label><input type="radio" name="tq${q._k}" value="${k}" data-k="${q._k}"> <b>(${LET[k]})</b>${q.hide ? `<span class="thid" style="display:none">&nbsp; ${esc(o)}</span>` : '&nbsp; ' + esc(o)}</label>`).join('');
+  return `<div class="q" id="${id}"><div class="qt"><b class="mnum">${num || q._n}</b> ${q.hide ? (q._g.k === 'p2' ? '<span class="muted">Mark your answer.</span><span class="thid" style="display:none"> ' + esc(q.q) + '</span>' : '') : esc(q.q || '')}</div><div class="radio" style="${q.hide ? '' : 'flex-direction:column;align-items:stretch'}">${opts}</div><div class="fb"></div></div>`;
+}
+function tGroupHTML(g){
+  if (g.k === 'p1') return `<div class="tg" id="tg${g.qs[0]._k}"><div class="pic" style="max-width:560px;margin:10px 0 4px"><img src="${esc(g.img)}" alt="Ảnh câu ${g.qs[0]._n}" loading="lazy" style="width:100%;border-radius:10px;display:block"></div><div class="note" style="margin-bottom:6px">Ảnh: ${esc(g.by)} · Unsplash, CC0 (Wikimedia Commons)</div>${tQHTML(g.qs[0])}</div>`;
+  if (g.k === 'p2') return `<div class="tg" id="tg${g.qs[0]._k}">${tQHTML(g.qs[0])}</div>`;
+  if (g.k === 'p34') return `<div class="tg" id="tg${g.qs[0]._k}" style="margin-top:18px"><div class="qh"><b>${esc(g.intro)}</b></div>${g.gr ? `<div class="card small" style="margin:8px 0;max-width:560px">${g.gr}</div>` : ''}${g.qs.map(q => tQHTML(q)).join('')}<details class="tscript" style="display:none"><summary>Bản chép lời</summary>${g.s.map(([sp, x]) => `<p><b>${tSpk(sp, g)}:</b> ${esc(x)}</p>`).join('')}</details></div>`;
+  if (g.k === 'p5') return g.qs.map(q => tQHTML(q)).join('');
+  if (g.k === 'p6') { const a = g.qs[0]._n;
+    return `<div class="tg split" style="margin-top:18px"><div class="card passage"><p class="small muted">Questions ${a}–${a + g.qs.length - 1} refer to the following ${esc(g.kind)}.</p>${g.h ? `<p class="small">${esc(g.h).replace(/\n/g, '<br>')}</p>` : ''}${tPara(g.x).replace(/\{(\d)\}/g, (m, d) => `<b class="mnum">-- ${a + +d - 1} --</b>`)}</div><div>${g.qs.map(q => tQHTML(q)).join('')}</div></div>`; }
+  return `<div class="tg split" style="margin-top:18px"><div class="card passage"><p class="small muted">${esc(g.intro)}</p>${g.d.map(d => `<div style="margin-bottom:16px;padding-bottom:10px;border-bottom:1px dashed var(--line,#ccc)">${d.t ? `<h3>${esc(d.t)}</h3>` : ''}${d.h ? `<p class="small">${esc(d.h).replace(/\n/g, '<br>')}</p>` : ''}${d.g || ''}${d.x ? tPara(d.x) : ''}</div>`).join('')}</div><div>${g.qs.map(q => tQHTML(q)).join('')}</div></div>`;
+}
+function tSpk(sp, g){
+  if (sp === 'N') return 'Người dẫn';
+  const acc = {1:'giọng Mỹ', 2:'giọng Anh', 3:'giọng Úc', 4:'giọng Canada'}[sp[1]] || '';
+  const who = sp[0] === 'W' ? 'Nữ' : 'Nam';
+  if (g && g.s) { const same = [...new Set(g.s.map(l => l[0]))].filter(x => x[0] === sp[0]); if (same.length > 1) return who + ' ' + (same.indexOf(sp) + 1) + (acc ? ' (' + acc + ')' : ''); }
+  return who + (acc ? ' (' + acc + ')' : '');
+}
+function tmockCards(){
+  const T = window.TOEIC_MOCK || []; if (!T.length) return '';
+  const best = (t, sk) => { const a = S.attempts.filter(x => x.setId === t.id + ':' + sk).map(x => x.scaled || 0); return a.length ? Math.max(...a) : null; };
+  return `<div class="card" style="margin-bottom:22px;border-left:6px solid var(--c,var(--brand))"><h3 style="margin-top:0">Đề thi thử TOEIC Listening &amp; Reading đầy đủ · ${T.length} đề</h3>
+    <p class="small">Mỗi đề 200 câu theo cấu trúc đề thi hiện hành: Nghe 4 phần, 100 câu, khoảng 45 phút, mỗi câu chỉ nghe một lần; Đọc 3 phần, 100 câu, 75 phút. Giọng đọc Mỹ, Anh, Úc thay phiên nhau như đề thật (tùy giọng có sẵn trên máy). Nộp bài xong có điểm ước tính 5–495 cho mỗi kỹ năng, giải thích từng câu bằng tiếng Việt kèm lời thoại hoặc câu dẫn chứng, và bảng từ vựng. Câu hỏi, kịch bản và bài đọc do Na soạn mới; ảnh Part 1 là ảnh CC0 trên Wikimedia Commons, ghi nguồn dưới mỗi ảnh.</p>
+    <div class="grid4">${T.map((t, k) => { const l = best(t, 'L'), r = best(t, 'R'); return `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}${l != null || r != null ? `<br>Tốt nhất: Nghe ${l ?? '–'} · Đọc ${r ?? '–'}` : ''}</p><div class="bar" style="flex-wrap:wrap;gap:6px"><button class="pri" data-tmock="${k}" data-tm="LR">Đề đầy đủ</button><button class="ghost" data-tmock="${k}" data-tm="L">Chỉ Nghe</button><button class="ghost" data-tmock="${k}" data-tm="R">Chỉ Đọc</button></div></div>`; }).join('')}</div></div>`;
+}
+function runTMock(t, mode){
+  const run = $('#run'); clearTimers(); stopSpeak();
+  const {parts, qs} = tBuild(t);
+  const useL = mode.includes('L'), useR = mode.includes('R');
+  const pIdx = [...(useL ? [0, 1, 2, 3] : []), ...(useR ? [4, 5, 6] : [])];
+  const nQ = pIdx.reduce((s, i) => s + parts[i].groups.reduce((a, g) => a + g.qs.length, 0), 0);
+  run.innerHTML = `<div class="card runner"><h2 style="margin-top:0">${esc(t.title)} · TOEIC ${useL && useR ? 'Listening & Reading' : useL ? 'Listening' : 'Reading'}</h2><p class="muted">${esc(t.theme)}</p>
+    <ul class="clean">${useL ? `<li><b>Nghe:</b> 4 phần, 100 câu, khoảng 45 phút. Mỗi câu chỉ phát <b>một lần</b>, không dừng, không tua lại. Part 1 và Part 2 không in sẵn các phương án; bạn chỉ chọn chữ cái A, B, C, D. Part 3 và Part 4 có câu hỏi in sẵn, nên đọc trước câu hỏi trong lúc người dẫn giới thiệu.</li>` : ''}
+    ${useR ? `<li><b>Đọc:</b> 3 phần, 100 câu, <b>75 phút</b>. Nên làm Part 5 khoảng 10 phút, Part 6 khoảng 8 phút, để dành gần 55 phút cho Part 7.${useL ? ' Phần Đọc chỉ mở sau khi phần Nghe kết thúc, như thi thật.' : ''}</li>` : ''}
+    <li>Bài tự nộp khi hết giờ. Câu bỏ trống tính là sai, không bị trừ điểm, vì vậy đừng để trống câu nào.</li><li>Nên dùng tai nghe, giữ nguyên trang trong lúc thi và bấm <b>Thử âm thanh</b> trước khi bắt đầu.</li></ul>
+    <div class="bar" style="flex-wrap:wrap">${useL ? `<label for="trate">Tốc độ đọc</label><select id="trate">${[0.9, 1, 1.1].map(r => `<option value="${r}" ${r == rate ? 'selected' : ''}>${r}×</option>`).join('')}</select><button class="ghost" id="ttest">Thử âm thanh</button>` : ''}<button class="pri" id="tstart">Bắt đầu thi</button></div></div>`;
+  if (useL) { $('#trate').onchange = () => { rate = +$('#trate').value; LS.set('rate', rate); }; $('#ttest').onclick = () => speak([['M1', 'This is an American voice.'], ['W2', 'This is a British voice.'], ['M3', 'And this is an Australian voice.']]); }
+  $('#tstart').onclick = () => {
+    let done = false, phase = useL ? 'L' : 'R', stopClock = () => 0, usedL = 0, usedR = 0, cur = pIdx[0];
+    run.innerHTML = `<div class="card runner">
+      <div class="bar" style="justify-content:space-between;flex-wrap:wrap"><div><b>${esc(t.title)}</b> · <span id="tstat" class="small">Đang chuẩn bị…</span></div><span class="timer" id="tclock"></span></div>
+      <div class="tabs" id="ttabs" style="top:60px">${pIdx.map(i => `<button data-p="${i}" ${i >= 4 && useL ? 'disabled' : ''}>Part ${i + 1}</button>`).join('')}</div>
+      ${pIdx.map(i => `<div class="tpart" data-pp="${i}" style="display:none"><p class="small muted" style="margin-top:12px"><b>${TPART[i]}.</b> ${i === 0 ? 'Nghe bốn câu mô tả, chọn câu mô tả đúng nhất bức ảnh.' : i === 1 ? 'Nghe câu hỏi hoặc câu nói và ba lời đáp, chọn lời đáp phù hợp nhất.' : i === 2 ? 'Nghe hội thoại, trả lời ba câu hỏi in sẵn cho mỗi hội thoại.' : i === 3 ? 'Nghe bài nói của một người, trả lời ba câu hỏi in sẵn.' : i === 4 ? 'Chọn từ hoặc cụm từ phù hợp nhất để hoàn thành câu.' : i === 5 ? 'Chọn từ, cụm từ hoặc câu phù hợp nhất cho mỗi chỗ trống trong đoạn văn.' : 'Đọc các văn bản và chọn câu trả lời đúng nhất.'}</p>${parts[i].groups.map(tGroupHTML).join('')}</div>`).join('')}
+      <div class="small muted" id="tmap" style="margin:16px 0 8px;line-height:2"></div>
+      <div class="bar"><button class="pri" id="tsubmit">Nộp bài</button></div></div><div id="tres"></div>`;
+    const show = i => { cur = i; run.querySelectorAll('.tpart').forEach(d => d.style.display = +d.dataset.pp === i ? '' : 'none'); run.querySelectorAll('#ttabs button').forEach(b => b.classList.toggle('on', +b.dataset.p === i)); };
+    run.querySelectorAll('#ttabs button').forEach(b => b.onclick = () => { if (!b.disabled) show(+b.dataset.p); });
+    const mine = qs.filter(q => pIdx.includes(q._p));
+    const ans = q => { const c = run.querySelector(`input[name="tq${q._k}"]:checked`); return c ? +c.value : -1; };
+    const map = () => { $('#tmap').innerHTML = 'Đã trả lời: ' + mine.filter(q => phase === 'R' || !useL || q._p < 4 || done).map(q => `<a href="javascript:void 0" data-go="${q._k}" style="display:inline-block;min-width:30px;text-align:center;border-radius:6px;margin:1px;padding:0 3px;${ans(q) >= 0 ? 'background:var(--brand);color:#fff' : 'background:var(--soft)'}">${q._n}</a>`).join('');
+      run.querySelectorAll('[data-go]').forEach(a => a.onclick = () => { const q = qs[+a.dataset.go]; if (phase === 'L' && q._p >= 4) return; show(q._p); $('#tq' + q._k).scrollIntoView({behavior:'smooth', block:'center'}); }); };
+    run.querySelector('.runner').addEventListener('change', map);
+    show(pIdx[0]); map();
+    const startR = () => {
+      if (done) return; phase = 'R'; usedL = stopClock();
+      run.querySelectorAll('#ttabs button').forEach(b => b.disabled = false);
+      show(4); map(); $('#tstat').textContent = 'Phần Đọc: 75 phút';
+      stopClock = countdown($('#tclock'), 75 * 60, () => submit(), '⏱ ');
+      run.querySelector('.tpart[data-pp="4"]').scrollIntoView({behavior:'smooth'});
+    };
+    const submit = () => {
+      if (done) return; done = true; stopSpeak();
+      const left = stopClock(); if (phase === 'L') usedL = left; else usedR = left; clearTimers();
+      const per = [0, 0, 0, 0, 0, 0, 0], cnt = [0, 0, 0, 0, 0, 0, 0]; let rawL = 0, rawR = 0;
+      run.querySelector('#tsubmit').disabled = true;
+      run.querySelectorAll('.tpart input').forEach(x => x.disabled = true);
+      run.querySelectorAll('.thid').forEach(x => x.style.display = '');
+      run.querySelectorAll('.tscript').forEach(x => x.style.display = '');
+      mine.forEach(q => { const v = ans(q), ok = v === q.a; cnt[q._p]++; if (ok) { per[q._p]++; if (q._p < 4) rawL++; else rawR++; }
+        const box = $('#tq' + q._k); box.classList.add(ok ? 'correct' : 'wrong');
+        const g = q._g, tr = g.k === 'p1' ? g.script.slice(1, 5).map(l => l[1]).join(' · ') : g.k === 'p2' ? g.script[1][1] + ' → ' + g.script.slice(2, 5).map(l => l[1]).join(' · ') : '';
+        box.querySelector('.fb').innerHTML = `<div class="why">${ok ? '<b class="ok">Đúng.</b>' : `<b class="bad">Chưa đúng.</b> Bạn chọn: ${v >= 0 ? '(' + LET[v] + ')' : '(bỏ trống)'}.`} Đáp án: <b>(${LET[q.a]}) ${esc(q.o[q.a])}</b>.<br>${esc(q.why)}${q.ev ? `<br><span class="small">${q._p < 4 ? 'Trong bài nghe' : 'Trong bài'}: <i>“${esc(q.ev)}”</i></span>` : ''}${tr ? `<br><span class="small">Lời đọc: <i>${esc(tr)}</i></span>` : ''}</div>`; });
+      const sL = tScale(TL_SC, rawL, 100), sR = tScale(TR_SC, rawR, 100);
+      $('#tstat').textContent = 'Đã nộp bài. Giải thích hiện dưới từng câu; bản chép lời Part 3–4 nằm dưới mỗi nhóm câu.';
+      const used = [...new Set(parts[0].groups.map(g => g.file))];
+      $('#tres').innerHTML = `<div class="result" style="margin-top:14px"><div class="big">${useL && useR ? (sL + sR) + '/990' : useL ? sL + '/495' : sR + '/495'}</div>
+        <p>${useL ? `<b>Nghe ước tính ${sL}/495</b> (đúng ${rawL}/100)` : ''}${useL && useR ? ' · ' : ''}${useR ? `<b>Đọc ước tính ${sR}/495</b> (đúng ${rawR}/100)` : ''}</p>
+        <div class="scroll"><table class="stack"><thead><tr><th>Phần</th><th>Đúng</th></tr></thead><tbody>${pIdx.map(i => `<tr><td>${TPART[i]}</td><td>${per[i]}/${cnt[i]}</td></tr>`).join('')}</tbody></table></div>
+        <p class="small">Điểm quy đổi theo bảng nội suy Na lập từ các mốc thường gặp; ETS quy đổi riêng cho từng đề, nên con số chỉ để tham khảo. ${(useL ? rawL : 0) + (useR ? rawR : 0) >= nQ * 0.8 ? 'Kết quả tốt. Hãy xem lại các câu sai để biết mình hay mắc bẫy nào.' : (useL ? rawL : 0) + (useR ? rawR : 0) >= nQ * 0.55 ? 'Nền tảng khá. Lỗi thường gặp nằm ở Part 2 (câu đáp gián tiếp), câu hỏi hàm ý ở Part 3–4 và bài đọc nhiều văn bản ở Part 7.' : 'Hãy luyện từng phần với bản chép lời và giải thích, rồi làm lại đề này sau một tuần.'}${useR ? ' Thời gian làm phần Đọc: ' + fmtTime(usedR) + '.' : ''}</p>
+        <h3>Từ vựng trong đề</h3><div class="scroll"><table class="stack"><thead><tr><th>Từ / cụm từ</th><th>Nghĩa tiếng Việt</th><th>Ví dụ trong đề</th></tr></thead><tbody>${t.vocab.map(v => `<tr><td><a href="javascript:void 0" data-say="${esc(v[0])}"><b>${esc(v[0])}</b></a></td><td>${esc(v[1])}</td><td class="small"><i>${esc(v[2] || '')}</i></td></tr>`).join('')}</tbody></table></div>
+        ${useL ? `<details><summary>Nguồn ảnh Part 1</summary><ul class="small">${parts[0].groups.map(g => `<li>Câu ${g.qs[0]._n}: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(g.file.replace(/ /g, '_'))}" target="_blank" rel="noopener">${esc(g.file)}</a>, tác giả ${esc(g.by)}, giấy phép CC0 (đăng trên Unsplash, lưu tại Wikimedia Commons).</li>`).join('')}</ul></details>` : ''}
+        <p class="note">Đề do Na soạn mới theo cấu trúc TOEIC Listening &amp; Reading; không phải đề chính thức của ETS và không lấy câu hỏi, lời thoại hay bài đọc từ sách đã xuất bản.</p>
+        <div class="bar" style="margin-top:10px"><button class="ghost" id="tagain">Làm lại đề này</button></div></div>`;
+      $('#tres').querySelectorAll('[data-say]').forEach(a => a.onclick = () => speak([['W1', a.dataset.say]]));
+      $('#tagain').onclick = () => runTMock(t, mode);
+      if (useL) record({exam:'toeic', skill:'listening', setId:t.id + ':L', title:t.title + ' · TOEIC Listening', score:rawL, total:100, pct:rawL, scaled:sL, band:'TOEIC ' + sL + '/495'});
+      if (useR) record({exam:'toeic', skill:'reading', setId:t.id + ':R', title:t.title + ' · TOEIC Reading', score:rawR, total:100, pct:rawR, scaled:sR, band:'TOEIC ' + sR + '/495'});
+      addXP((rawL + rawR) + 30, 'Hoàn thành ' + t.title);
+      $('#tres').scrollIntoView({behavior:'smooth'});
+    };
+    $('#tsubmit').onclick = () => { if (!confirm(phase === 'L' && useR ? 'Phần Nghe chưa xong và bạn chưa làm phần Đọc. Nộp bài bây giờ?' : 'Nộp bài bây giờ?')) return; submit(); };
+    if (!useL) { startR(); return; }
+    stopClock = countdown($('#tclock'), 47 * 60, () => {}, '🎧 ');
+    (async () => {
+      for (const pi of [0, 1, 2, 3]) {
+        if (done) return;
+        show(pi); $('#tstat').textContent = 'Part ' + (pi + 1) + ' · hướng dẫn';
+        let ok = await speak([['N', TDIR[pi]]]);
+        for (const g of parts[pi].groups) {
+          if (done || !ok) break;
+          const box = $('#tg' + g.qs[0]._k); if (box && cur === pi) box.scrollIntoView({behavior:'smooth', block:'start'});
+          $('#tstat').textContent = 'Part ' + (pi + 1) + ' · câu ' + g.qs[0]._n + (g.qs.length > 1 ? '–' + g.qs[g.qs.length - 1]._n : '');
+          ok = await speak(g.script);
+        }
+        if (done) return;
+        if (!ok) { $('#tstat').textContent = 'Không phát được bài nghe trên trình duyệt này. Hãy thử Chrome hoặc Edge.'; return; }
+      }
+      if (done) return;
+      if (useR) { await speak([['N', 'This is the end of the listening test. Turn to Part 5 in your test book.']]); startR(); }
+      else { usedL = stopClock(); $('#tstat').textContent = 'Bài nghe đã hết. Bạn có 2 phút để kiểm tra lại, sau đó bài tự nộp.'; stopClock = countdown($('#tclock'), 120, () => submit(), '✎ '); }
+    })();
   };
 }
 
