@@ -13,9 +13,14 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="https://thangho.org/">thangho.org <b>/</b> English Lab</a>
+  <div class="row1">
+    <a class="logo" href="https://thangho.org/">thangho.org <b>/</b> English Lab</a>
+    <div class="acct" id="acct">
+      <button type="button" class="acct-btn" id="acctBtn" aria-expanded="false" aria-controls="acctPop" aria-label="Tài khoản"><span class="av" id="av" aria-hidden="true">K</span><span class="who" id="who">Khách</span></button>
+      <div class="acct-pop" id="acctPop" hidden></div>
+    </div>
+  </div>
   <nav class="main" id="nav" aria-label="Mục chính"><a href="#home">Trang chủ</a></nav>
-  <span class="who" id="who">Khách</span>
 </div></header>
 <main id="app"><div class="wrap" style="padding:40px 0"><p>Đang tải phòng luyện thi…</p></div></main>
 <div id="toast" role="status" aria-live="polite"></div>

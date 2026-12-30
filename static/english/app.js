@@ -101,7 +101,7 @@ function diagText(d){
   return 'Chẩn đoán: ' + e + ' (loại khóa: ' + k + ', dài ' + d.keyLength + ' ký tự).';
 }
 async function prodAfterAuth(){
-  if (!be.session) { be.me = null; cap.uid = null; cap.owner = false; return viewLogin($('#app')); }
+  if (!be.session) { be.me = null; cap.uid = null; cap.owner = false; renderWho(); return viewLogin($('#app')); }
   let meErr = '';
   try { be.me = await be.api('/me'); } catch(e){ be.me = null; meErr = (e && e.code) ? ('mã ' + e.code + (e.message ? ': ' + e.message : '')) : 'không gọi được máy chủ, có thể máy chủ đang lỗi'; }
   if (!be.me || !be.me.allowed) {
@@ -284,10 +284,25 @@ function route(){
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 function renderWho(){
   const l = level(S.xp);
-  const name = cap.me && cap.me.name ? cap.me.name : (cap.user ? 'Thành viên' : 'Khách');
-  $('#who').textContent = (PROD && be.session ? (S.nick || be.session.user.email.split('@')[0]) : name) + ' · ' + S.xp + ' XP · chuỗi ' + S.streak + ' ngày · cấp ' + l.n;
-  if (PROD && be.session && !$('#logout')) { const b = document.createElement('button'); b.id = 'logout'; b.className = 'ghost'; b.textContent = 'Đăng xuất'; b.style.minHeight = '36px'; b.onclick = () => be.sb.auth.signOut(); $('#who').after(b); }
+  const guest = cap.me && cap.me.name ? cap.me.name : (cap.user ? 'Thành viên' : 'Khách');
+  const signed = PROD && be.session;
+  const name = signed ? (S.nick || be.session.user.email.split('@')[0]) : guest;
+  $('#av').textContent = (name.trim()[0] || 'K');
+  $('#who').innerHTML = `${esc(name)} <small>· ${S.xp} XP</small>`;
+  $('#acctBtn').title = name + ' · ' + S.xp + ' XP · chuỗi ' + S.streak + ' ngày · cấp ' + l.n;
+  const pop = $('#acctPop');
+  pop.innerHTML = `<div class="nm">${esc(name)}</div>${signed ? `<div class="em">${esc(be.session.user.email)}</div>` : ''}<dl><dt>Điểm</dt><dd>${S.xp} XP</dd><dt>Chuỗi</dt><dd>${S.streak} ngày liên tiếp</dd><dt>Cấp</dt><dd>${l.n}</dd></dl>${signed ? '<button class="ghost" id="logout" type="button">Đăng xuất</button>' : ''}`;
+  const lo = $('#logout'); if (lo) lo.onclick = () => { acctClose(); be.sb.auth.signOut(); };
 }
+function acctClose(){ const p = $('#acctPop'), b = $('#acctBtn'); if (p) p.hidden = true; if (b) b.setAttribute('aria-expanded', 'false'); }
+(function acctInit(){
+  const b = $('#acctBtn'), p = $('#acctPop'); if (!b) return;
+  b.onclick = e => { e.stopPropagation(); const open = p.hidden; p.hidden = !open; b.setAttribute('aria-expanded', String(open)); };
+  document.addEventListener('click', e => { if (!p.hidden && !$('#acct').contains(e.target)) acctClose(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') acctClose(); });
+  const top = document.querySelector('header.top'), setH = () => document.documentElement.style.setProperty('--hdr', top.offsetHeight + 'px');
+  setH(); if (window.ResizeObserver) new ResizeObserver(setH).observe(top); else addEventListener('resize', setH);
+})();
 
 /* ===== Hẹn giờ ===== */
 let timers = [];
