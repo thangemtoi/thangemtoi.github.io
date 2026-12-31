@@ -1,8 +1,32 @@
 // Dựng tts/queue.json từ các file đề trong static/english (chạy: node tts/make-queue.cjs pilot)
 const fs = require('fs'), path = require('path');
 const D = path.join(__dirname, '../static/english/'); global.window = {};
-for (const f of ['ielts-mock.js', 'toeic-mock.js']) new Function('window', fs.readFileSync(D + f, 'utf8'))(window);
+for (const f of ['practice.js', 'bank.js', 'ielts-mock.js', 'toeic-mock.js', 'vstep-mock.js', 'toefl-mock.js', 'final-mock.js']) new Function('window', fs.readFileSync(D + f, 'utf8'))(window);
+const {elNorm, elAudioKey} = require('./keys.cjs');
 const batch = process.argv[2] || 'pilot', items = [];
+let dir = 'audio-review';
+const isLine = x => Array.isArray(x) && x.length >= 2 && typeof x[0] === 'string' && (typeof x[1] === 'string' || x[0] === 'PAUSE') && /^(M|W|N)\d?$|^PAUSE$/.test(x[0]);
+function scripts(o, out = []){ if (!o || typeof o !== 'object') return out; if (Array.isArray(o) && o.length && o.every(isLine)) { out.push(o); return out; } for (const k in o) scripts(o[k], out); return out; }
+const seen = new Set();
+const addFull = (lines, set, title) => { lines = elNorm(lines); const id = elAudioKey(lines); if (seen.has(id)) return; seen.add(id); items.push({id, title, set, lines}); };
+if (batch !== 'pilot') dir = 'audio';
+if (batch === 'ielts') window.IELTS_MOCK.forEach(t => t.parts.forEach((p, i) => addFull(p.script, 'ielts', t.title + ' Part ' + (i + 1))));
+if (batch === 'vstep') window.VSTEP_MOCK.forEach(t => scripts(t.L).forEach((s, i) => addFull(s, 'default', t.title + ' Nghe ' + (i + 1))));
+if (batch === 'toefl') window.TOEFL_MOCK.forEach(t => scripts(t.L).forEach((s, i) => addFull(s, 'default', t.title + ' Listening ' + (i + 1))));
+if (batch === 'other') {
+  for (const ex in window.PRACTICE) scripts(window.PRACTICE[ex].listening || []).forEach((s, i) => addFull(s, ex === 'ielts' ? 'ielts' : 'default', 'Bài lẻ ' + ex + ' ' + (i + 1)));
+  for (const k in window.FINAL_MOCK) { const L = window.FINAL_MOCK[k].listening; ['p1', 'p2'].forEach(p => addFull([['N', L[p].intro], ['PAUSE', p === 'p1' ? 20 : 30]].concat(L[p].script), 'default', k.toUpperCase() + ' cuối kỳ ' + p)); }
+}
+if (batch === 'toeic1' || batch === 'toeic2') {
+  // Dựng kịch bản đúng như tBuild trong app.js (lấy nguyên mã từ app.js để không lệch)
+  const app = fs.readFileSync(D + 'app.js', 'utf8');
+  const grab = re => { const m = app.match(re); if (!m) throw new Error('Không tìm thấy ' + re); return m[0]; };
+  const code = grab(/const LET = [^\n]+/) + '\n' + grab(/const TDIR = \[[\s\S]*?\];/) + '\n' + grab(/function tBuild\(t\)\{[\s\S]*?\n\}/) + '\nreturn {TDIR, tBuild};';
+  const {TDIR, tBuild} = new Function(code)();
+  if (batch === 'toeic1') TDIR.forEach((d, i) => addFull([['N', d]], 'default', 'TOEIC hướng dẫn Part ' + (i + 1)));
+  if (batch === 'toeic1') addFull([['N', 'This is the end of the listening test. Turn to Part 5 in your test book.']], 'default', 'TOEIC kết thúc phần nghe');
+  (batch === 'toeic1' ? window.TOEIC_MOCK.slice(0, 5) : window.TOEIC_MOCK.slice(5)).forEach(t => tBuild(t).parts.slice(0, 4).forEach(p => p.groups.forEach(g => addFull(g.script, 'default', t.title + ' · ' + (g.intro || ('câu ' + g.qs[0]._n)))))) ;
+}
 if (batch === 'pilot') {
   const I = window.IELTS_MOCK[0];
   items.push({id: 'ielts-01-p1', group: 'IELTS Listening', title: 'IELTS ' + I.title + ' · Part 1 (' + I.parts[0].ctx + ')', set: 'ielts', lines: I.parts[0].script});
@@ -18,5 +42,5 @@ if (batch === 'pilot') {
   items.push({id: 'voices-default', group: 'Mẫu giọng', title: 'Mẫu các giọng dùng cho TOEIC, TOEFL, VSTEP (mỗi giọng một câu)', lines: S.flatMap(l => [l, ['PAUSE', 0.6]])});
   items.push({id: 'voices-ielts', group: 'Mẫu giọng', title: 'Mẫu giọng dùng cho IELTS (giọng Anh)', set: 'ielts', lines: [['N', 'This is the narrator for the IELTS listening tests.'], ['PAUSE', 0.6], ['W', 'This is the female speaker, with a British accent.'], ['PAUSE', 0.6], ['M', 'And this is the male speaker, also with a British accent.']]});
 }
-fs.writeFileSync(path.join(__dirname, 'queue.json'), JSON.stringify({batch, made: new Date().toISOString(), items}, null, 1));
+fs.writeFileSync(path.join(__dirname, 'queue.json'), JSON.stringify({batch, dir, made: new Date().toISOString(), items}));
 console.log(batch, items.length, 'mục,', items.reduce((s, it) => s + it.lines.filter(l => l[0] !== 'PAUSE').reduce((a, l) => a + l[1].length, 0), 0), 'ký tự');

@@ -249,9 +249,31 @@ async function sayOne(text, sp, tok){
   }
   return null;
 }
+/* Audio dựng sẵn bằng Google Cloud (Chirp 3 HD): phát MP3 nếu có, không có thì đọc bằng giọng trình duyệt như cũ */
+const cyrb53 = (str, seed = 0) => { let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed; for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); };
+const elAudioKey = lines => 'k' + cyrb53(JSON.stringify(lines.map(l => [l[0], l[1]])));
+let elAudioMap = null;
+const elAudioReady = fetch('audio/manifest.json').then(r => r.ok ? r.json() : null).then(m => { elAudioMap = m && m.items || null; }).catch(() => {});
+let elAud = null;
+function playMp3(e, tok, onStep){
+  return new Promise(res => {
+    if (!elAud) elAud = new Audio();
+    const a = elAud; let fin = false;
+    const end = v => { if (fin) return; fin = true; clearInterval(iv); a.onended = a.onerror = null; res(v); };
+    const iv = setInterval(() => { if (tok !== speakToken) { try { a.pause(); } catch(x){} end(false); } }, 150);
+    a.onended = () => end(tok === speakToken); a.onerror = () => end(null);
+    a.src = 'audio/' + e.f; a.playbackRate = rate; a.preservesPitch = true;
+    if (onStep) onStep('Đang phát');
+    const p = a.play(); if (p && p.catch) p.catch(() => end(null));
+  });
+}
 async function speak(lines, onStep){
   if (typeof lines === 'string') lines = [['M', lines]];
   stopSpeak(); const tok = ++speakToken;
+  if (!elAudioMap) await Promise.race([elAudioReady, wait(1500)]);
+  const key = elAudioKey(lines); if (window.__elRec) window.__elRec.push(key);
+  const hit = elAudioMap && elAudioMap[key];
+  if (hit && tok === speakToken) { const r = await playMp3(hit, tok, onStep); if (r !== null) return r; if (tok !== speakToken) return false; }
   if (!cap.tts && !('speechSynthesis' in window)) { toast('Trình duyệt này không đọc được tiếng Anh. Hãy mở bản chép lời.'); return false; }
   let prev = null;
   for (const [sp, text] of lines) {
@@ -263,7 +285,7 @@ async function speak(lines, onStep){
   }
   return tok === speakToken;
 }
-function stopSpeak(){ speakToken++; try { cap.tts && cap.tts.stop(); } catch(e){} try { speechSynthesis.cancel(); } catch(e){} }
+function stopSpeak(){ speakToken++; try { elAud && elAud.pause(); } catch(e){} try { cap.tts && cap.tts.stop(); } catch(e){} try { speechSynthesis.cancel(); } catch(e){} }
 
 /* ===== Điều hướng ===== */
 const cur = {view:'home', exam:null, tab:'overview'};
