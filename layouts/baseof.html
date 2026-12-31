@@ -24,6 +24,7 @@
 {{- $vc := substr (md5 (os.ReadFile "static/css/site.css")) 0 8 -}}
 <link rel="preload" href="{{ "fonts/be-vietnam-pro-400-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/be-vietnam-pro-400-vietnamese.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/be-vietnam-pro-700-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/be-vietnam-pro-800-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ "fonts/be-vietnam-pro.css" | relURL }}?v={{ $vf }}">
 <link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v={{ $vc }}">

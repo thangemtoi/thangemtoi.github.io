@@ -354,7 +354,7 @@ a.card:hover{border-color:var(--co)}
 .pchip b{font-size:10.5px;letter-spacing:.04em;padding:1px 6px;border-radius:999px;background:var(--sun);color:#1d1a05}
 
 /* Mỗi mục menu một màu riêng (12 màu trải đều vòng màu, đều sáng để đọc rõ trên nền xanh đậm) */
-.m1{--nc:#ffffff}.m2{--nc:#ffe066}.m3{--nc:#ffb366}.m4{--nc:#ff9a8f}.m5{--nc:#ff8fc8}.m6{--nc:#e7a3ff}.m7{--nc:#b8adff}.m8{--nc:#8fd0ff}.m9{--nc:#6ff0e0}.m10{--nc:#8ff59b}.m11{--nc:#d6f774}.m12{--nc:#ffd6a8}.m13{--nc:#c9f2ff}
+.m1{--nc:#ffffff}.m2{--nc:#ffe066}.m3{--nc:#ffb366}.m4{--nc:#ffafa6}.m5{--nc:#ffabd6}.m6{--nc:#ebb2ff}.m7{--nc:#c7bfff}.m8{--nc:#8fd0ff}.m9{--nc:#6ff0e0}.m10{--nc:#8ff59b}.m11{--nc:#d6f774}.m12{--nc:#ffd6a8}.m13{--nc:#c9f2ff}
 .mlist a[class^="m"]{border-left:5px solid var(--nc)}
 
 /* Lịch 2027: dòng thời gian ngang theo nhóm (cá nhân, UEH, công khai) */
