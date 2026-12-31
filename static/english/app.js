@@ -123,6 +123,7 @@ async function prodAfterAuth(){
   route();
 }
 function viewLogin(el, msg){
+  if(window.APEC_LAB) window.APEC_LAB.cleanup();
   const mode = CFG.authMode || 'otp';
   el.innerHTML = `<div class="hero"><div class="wrap"><div><h1>Phòng luyện thi tiếng Anh</h1><p class="lead">Dành cho sinh viên lớp TS. Hồ Minh Thắng. Đăng nhập bằng email đã đăng ký với Thầy.</p></div>
     <form class="daily" id="lf"><h3>Đăng nhập</h3>${msg ? `<p class="bad">${esc(msg)}</p>` : ''}
@@ -289,10 +290,10 @@ function stopSpeak(){ speakToken++; try { elAud && elAud.pause(); } catch(e){} t
 
 /* ===== Điều hướng ===== */
 const cur = {view:'home', exam:null, tab:'overview'};
-const NAV = [['home','Trang chủ'],['ielts','IELTS'],['toeic','TOEIC'],['toefl','TOEFL iBT'],['vstep','VSTEP'],['vocab','Từ vựng'],['cob1','COB1'],['cob2','COB2'],['ctd1','CTD1'],['ctd2','CTD2'],['compare','Quy đổi điểm'],['path','Lộ trình'],['rank','Xếp hạng'],['stats','Thống kê'],['about', PROD ? 'Nguồn & dữ liệu' : 'Kỹ thuật & nguồn']];
+const NAV = [['home','Trang chủ'],['ielts','IELTS'],['toeic','TOEIC'],['toefl','TOEFL iBT'],['vstep','VSTEP'],['vocab','Từ vựng'],['cob1','COB1'],['cob2','COB2'],['ctd1','CTD1'],['ctd2','CTD2'],['compare','Quy đổi điểm'],['path','Lộ trình'],['apec','APEC English'],['stats','Thống kê'],['about', PROD ? 'Nguồn & dữ liệu' : 'Kỹ thuật & nguồn']];
 /* Tải bộ đề thi thử khi mở đúng mục (giảm dung lượng lần mở đầu). Trả về Promise khi còn tệp chưa tải. */
 const EL_VER = ((document.querySelector('script[src*="app.js"]') || {}).src || '').split('v=')[1] || '';
-const EL_LAZY = {ielts:['ielts-mock','ielts-read','ielts-write','ielts-speak'], toeic:['toeic-mock'], vstep:['vstep-mock'], toefl:['toefl-mock'], cob1:['final-mock'], cob2:['final-mock'], ctd1:['final-mock'], ctd2:['final-mock']};
+const EL_LAZY = {ielts:['ielts-mock','ielts-read','ielts-write','ielts-speak'], toeic:['toeic-mock'], vstep:['vstep-mock'], toefl:['toefl-mock'], cob1:['final-mock'], cob2:['final-mock'], ctd1:['final-mock'], ctd2:['final-mock'], apec:['apec-data','apec']};
 const elDone = {}, elWait = {};
 function elNeed(k){
   const miss = (EL_LAZY[k] || []).filter(n => !elDone[n]);
@@ -305,16 +306,19 @@ function elNeed(k){
     document.head.appendChild(s);
   }))));
 }
+function viewApec(el){ if(window.APEC_LAB && window.APEC_DATA) window.APEC_LAB.render(el,cap.uid || 'guest'); else el.innerHTML='<div class="wrap" style="padding:36px 0">Đang tải APEC English…</div>'; }
 function route(){
+  if(window.APEC_LAB) window.APEC_LAB.cleanup();
   if (PROD && !(be.me && be.me.allowed)) return;
   stopSpeak(); clearTimers();
   if (micT && micT.on && cap.dict) cap.dict.stop().catch(() => {});
   const h = (location.hash || '#home').slice(1);
-  const [a, b] = h.split('-');
+  let [a, b] = h.split('-');
+  if(a === 'rank') a='apec';
   if (EXAM_IDS.includes(a)) { cur.view = 'exam'; cur.exam = a; cur.tab = b || 'overview'; }
   else { cur.view = NAV.some(n => n[0] === a) ? a : 'home'; cur.exam = null; }
   $('#nav').innerHTML = NAV.filter(n => n[0] !== 'stats' || cap.owner).map(([k, t]) => `<a href="#${k}" class="${(cur.exam || cur.view) === k ? 'on' : ''}">${t}</a>`).join('');
-  const v = {home:viewHome, exam:viewExam, vocab:viewVocab, cob1:viewCob1, cob2:viewCob2, ctd1:viewCtd1, ctd2:viewCtd2, compare:viewCompare, path:viewPath, rank:viewRank, stats:viewStats, about:viewAbout}[cur.view];
+  const v = {home:viewHome, exam:viewExam, vocab:viewVocab, cob1:viewCob1, cob2:viewCob2, ctd1:viewCtd1, ctd2:viewCtd2, compare:viewCompare, path:viewPath, apec:viewApec, stats:viewStats, about:viewAbout}[cur.view];
   v($('#app'));
   renderWho();
   const lz = elNeed(cur.exam || cur.view), hh = location.hash;
