@@ -12,6 +12,7 @@
   var SLOT_NAMES = {slides: ['Slide bài giảng', 'Lecture slides'], readings: ['Tài liệu đọc và bài tập', 'Readings and exercises'], videos: ['Video bài giảng', 'Lecture videos'], other: ['Tài liệu khác', 'Other materials']};
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
   function bi(v, e) { return '<span class="v">' + esc(v) + '</span><span class="e">' + esc(e) + '</span>'; }
+  function norm(k) { return String(k || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function safeUrl(u) { return /^https:\/\/[^\s"'<>]+$/i.test(u || '') ? u : null; }
 
   function showGate(html) { body.hidden = true; gate.hidden = false; gate.innerHTML = html; }
@@ -59,11 +60,11 @@
 
   function render(rows) {
     var by = {};
-    rows.forEach(function (r) { (by[r.course_key] = by[r.course_key] || {}); (by[r.course_key][r.slot] = by[r.course_key][r.slot] || []).push(r); });
+    rows.forEach(function (r) { var k = norm(r.course_key); (by[k] = by[k] || {}); (by[k][r.slot] = by[k][r.slot] || []).push(r); });
     document.querySelectorAll('.hl-slots[data-course]').forEach(function (box) {
-      var ck = box.getAttribute('data-course');
+      var ck = box.getAttribute('data-course'), nk = norm(ck);
       box.querySelectorAll('.hl-slotgrp').forEach(function (g) {
-        var slot = g.getAttribute('data-slot'), list = (by[ck] && by[ck][slot]) || [], nm = SLOT_NAMES[slot];
+        var slot = g.getAttribute('data-slot'), list = (by[nk] && by[nk][slot]) || [], nm = SLOT_NAMES[slot];
         if (!g.dataset.empty) g.dataset.empty = g.innerHTML;
         var html = list.map(function (r) {
           var u = safeUrl(r.url); if (!u) return '';
