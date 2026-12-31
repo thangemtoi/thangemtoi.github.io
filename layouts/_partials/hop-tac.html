@@ -1,7 +1,7 @@
 {{- /* Thư ngỏ kêu gọi hợp tác của UEH-LI. Nội dung: data/hop_tac.yaml. Tắt: open: false. */ -}}
 {{- $h := hugo.Data.hop_tac -}}
 {{- $pr := hugo.Data.profile -}}
-<link rel="stylesheet" href="{{ "css/hoptac.css" | relURL }}?v={{ now.Unix }}">
+<link rel="stylesheet" href="{{ "css/hoptac.css" | relURL }}?v={{ substr (md5 (os.ReadFile "static/css/hoptac.css")) 0 8 }}">
 <section class="band ht-hero" id="thu-ngo"><div class="wrap">
  <a class="crumb ht-crumb" href="{{ "/" | relURL }}">← <span class="v">Trang chủ</span><span class="e">Home</span></a>
  <p class="ht-kicker">{{ partial "bi.html" (dict "v" $h.kicker_vi "e" $h.kicker_en) }}</p>

@@ -1,5 +1,5 @@
 {{ define "main" }}
-<link rel="stylesheet" href="{{ "css/uehnews.css" | relURL }}?v={{ now.Unix }}">
+<link rel="stylesheet" href="{{ "css/uehnews.css" | relURL }}?v={{ substr (md5 (os.ReadFile "static/css/uehnews.css")) 0 8 }}">
 <section class="band"><div class="wrap">
  {{ partial "pagehead.html" . }}
  {{- $pages := .Pages.ByDate.Reverse -}}

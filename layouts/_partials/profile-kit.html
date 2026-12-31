@@ -1,6 +1,6 @@
 {{- /* Khối Hồ sơ giới thiệu: ảnh xem trước + nút mở thư mục Google Drive. Dữ liệu: data/profile_kit.yaml */ -}}
 {{- $k := hugo.Data.profile_kit -}}{{- with $k -}}{{- if and .show .drive_url -}}
-<link rel="stylesheet" href="{{ "css/profilekit.css" | relURL }}?v={{ now.Unix }}">
+<link rel="stylesheet" href="{{ "css/profilekit.css" | relURL }}?v={{ substr (md5 (os.ReadFile "static/css/profilekit.css")) 0 8 }}">
 <div class="pk-kit" id="ho-so-gioi-thieu">
  <div class="pk-head">
   <span class="tag">{{ partial "bi.html" (dict "v" "Dành cho đối tác" "e" "For partners") }}</span>

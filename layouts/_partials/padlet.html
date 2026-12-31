@@ -25,7 +25,7 @@
      <blockquote class="{{ if gt (len $q) 170 }}long{{ end }}">{{ $q }}</blockquote>
      <figcaption>
       <span class="vwho"><b>{{ with $p.nick_vi }}{{ partial "bi.html" (dict "v" . "e" ($p.nick_en | default .)) }}{{ else }}<span class="v">Sinh viên UEH</span><span class="e">UEH student</span>{{ end }}</b> · {{ partial "bi.html" (dict "v" $bd.name "e" $bd.name_en) }} · {{ substr $p.date 0 4 }}</span>
-      <a href="{{ $p.link }}" target="_blank" rel="noopener"><span class="v">Đọc trên Padlet</span><span class="e">Read on Padlet</span> ↗</a>
+      <a href="{{ $p.link }}" target="_blank" rel="noopener" aria-label="Padlet: {{ $p.title | default ($p.nick_vi | default "UEH") }} ↗"><span class="v">Đọc trên Padlet</span><span class="e">Read on Padlet</span> ↗</a>
      </figcaption>
     </figure>
     {{- end }}

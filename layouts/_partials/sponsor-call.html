@@ -1,7 +1,7 @@
 {{- /* Khung kêu gọi tài trợ GLoCALL 2027 trên trang Sự kiện. Tắt: data/glocall_sponsor.yaml -> open: false */ -}}
 {{- $s := hugo.Data.glocall_sponsor -}}
 {{- with site.GetPage "/events/glocall-2027" -}}{{- if $s.open -}}
-<link rel="stylesheet" href="{{ "css/glocall.css" | relURL }}?v={{ now.Unix }}">
+<link rel="stylesheet" href="{{ "css/glocall.css" | relURL }}?v={{ substr (md5 (os.ReadFile "static/css/glocall.css")) 0 8 }}">
 <a class="gc-banner" href="{{ .RelPermalink }}#tai-tro">
  <span class="gc-bl">
   <span class="gc-bk"><span class="v">Kêu gọi tài trợ</span><span class="e">Call for sponsors</span></span>

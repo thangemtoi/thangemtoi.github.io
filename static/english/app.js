@@ -268,6 +268,21 @@ function stopSpeak(){ speakToken++; try { cap.tts && cap.tts.stop(); } catch(e){
 /* ===== Điều hướng ===== */
 const cur = {view:'home', exam:null, tab:'overview'};
 const NAV = [['home','Trang chủ'],['ielts','IELTS'],['toeic','TOEIC'],['toefl','TOEFL iBT'],['vstep','VSTEP'],['vocab','Từ vựng'],['cob1','COB1'],['cob2','COB2'],['ctd1','CTD1'],['ctd2','CTD2'],['compare','Quy đổi điểm'],['path','Lộ trình'],['rank','Xếp hạng'],['stats','Thống kê'],['about', PROD ? 'Nguồn & dữ liệu' : 'Kỹ thuật & nguồn']];
+/* Tải bộ đề thi thử khi mở đúng mục (giảm dung lượng lần mở đầu). Trả về Promise khi còn tệp chưa tải. */
+const EL_VER = ((document.querySelector('script[src*="app.js"]') || {}).src || '').split('v=')[1] || '';
+const EL_LAZY = {ielts:['ielts-mock','ielts-read','ielts-write','ielts-speak'], toeic:['toeic-mock'], vstep:['vstep-mock'], toefl:['toefl-mock'], cob1:['final-mock'], cob2:['final-mock'], ctd1:['final-mock'], ctd2:['final-mock']};
+const elDone = {}, elWait = {};
+function elNeed(k){
+  const miss = (EL_LAZY[k] || []).filter(n => !elDone[n]);
+  if (!miss.length) return null;
+  return Promise.all(miss.map(n => elWait[n] || (elWait[n] = new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = n + '.js' + (EL_VER ? '?v=' + EL_VER : '');
+    s.onload = () => { elDone[n] = true; ok(); };
+    s.onerror = () => { delete elWait[n]; no(new Error(n)); };
+    document.head.appendChild(s);
+  }))));
+}
 function route(){
   if (PROD && !(be.me && be.me.allowed)) return;
   stopSpeak(); clearTimers();
@@ -280,6 +295,8 @@ function route(){
   const v = {home:viewHome, exam:viewExam, vocab:viewVocab, cob1:viewCob1, cob2:viewCob2, ctd1:viewCtd1, ctd2:viewCtd2, compare:viewCompare, path:viewPath, rank:viewRank, stats:viewStats, about:viewAbout}[cur.view];
   v($('#app'));
   renderWho();
+  const lz = elNeed(cur.exam || cur.view), hh = location.hash;
+  if (lz) lz.then(() => { if (location.hash === hh) route(); }).catch(() => toast('Chưa tải được bộ đề thi thử, hãy tải lại trang.'));
 }
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 function renderWho(){

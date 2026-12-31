@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://rxvftdibzeyqssntahjd.supabase.co wss://rxvftdibzeyqssntahjd.supabase.co; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 {{- $pr := hugo.Data.profile -}}
 {{- $tv := site.Title -}}{{- $te := site.Params.title_en -}}
 {{- if .IsHome -}}
@@ -18,10 +20,13 @@
 {{- end }}
 {{ partial "seo.html" (dict "page" . "tv" $tv "pr" $pr) }}
 <link rel="icon" href="{{ partial "u.html" $pr.photo }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v={{ now.Unix }}">
+{{- $vf := substr (md5 (os.ReadFile "static/fonts/be-vietnam-pro.css")) 0 8 -}}
+{{- $vc := substr (md5 (os.ReadFile "static/css/site.css")) 0 8 -}}
+<link rel="preload" href="{{ "fonts/be-vietnam-pro-400-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/be-vietnam-pro-400-vietnamese.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/be-vietnam-pro-800-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ "fonts/be-vietnam-pro.css" | relURL }}?v={{ $vf }}">
+<link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v={{ $vc }}">
 </head>
 <body data-l="vi" data-tvi="{{ $tv }}" data-ten="{{ $te }}">
 {{ partial "header.html" . }}
@@ -29,6 +34,6 @@
 {{ block "main" . }}{{ end }}
 </main>
 {{ partial "footer.html" . }}
-<script src="{{ "js/site.js" | relURL }}?v={{ now.Unix }}"></script>
+<script src="{{ "js/site.js" | relURL }}?v={{ substr (md5 (os.ReadFile "static/js/site.js")) 0 8 }}"></script>
 </body>
 </html>

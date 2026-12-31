@@ -5,7 +5,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--hdr,96px) + 12px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro","Be Vietnam Pro Fallback",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--brand)}:root[data-theme=dark] a,@media (prefers-color-scheme:dark){a{color:#8fa4ff}}
 h1,h2,h3{line-height:1.1;margin:0 0 .4em}
 h1{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.01em}

@@ -220,7 +220,7 @@
    {{- $news := first 3 (where site.RegularPages "Section" "news").ByDate.Reverse -}}
    {{- if $news }}<div class="cards" style="margin-top:0">{{ range $news }}{{ partial "card.html" . }}{{ end }}</div>
    {{- else }}{{ with hugo.Data.ueh_news }}
-   <link rel="stylesheet" href="{{ "css/uehnews.css" | relURL }}?v={{ now.Unix }}">
+   <link rel="stylesheet" href="{{ "css/uehnews.css" | relURL }}?v={{ substr (md5 (os.ReadFile "static/css/uehnews.css")) 0 8 }}">
    <ol class="un-list un-home">{{ range first 4 (sort .items "date" "desc") }}{{ $t := time .date }}
     <li class="un-i"><time datetime="{{ .date }}">{{ $t.Format "02/01/2006" }}</time><div class="un-b"><a class="un-t" href="{{ .url }}" target="_blank" rel="noopener">{{ partial "bi.html" (dict "v" .vi "e" .en) }} <span aria-hidden="true">↗</span></a><div class="un-m"><span class="un-src"><span class="v">Nguồn:</span><span class="e">Source:</span> {{ .src }}</span></div></div></li>{{ end }}
    </ol>
@@ -255,7 +255,7 @@
  <p class="note" id="copied" aria-live="polite"></p>
 
  {{- $rc := hugo.Data.research_camp }}
- {{- if $rc.show_home }}<link rel="stylesheet" href="{{ "css/researchcamp.css" | relURL }}?v={{ now.Unix }}">
+ {{- if $rc.show_home }}<link rel="stylesheet" href="{{ "css/researchcamp.css" | relURL }}?v={{ substr (md5 (os.ReadFile "static/css/researchcamp.css")) 0 8 }}">
  <div class="con-grid"><div class="con-left">{{ end }}
  <h3 style="margin-top:34px"><span class="v">Gửi lời nhắn</span><span class="e">Send a message</span></h3>
  <form class="form" id="cform" method="POST"

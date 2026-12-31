@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $p := .Params -}}
 {{- $s := hugo.Data.glocall_sponsor -}}
-<link rel="stylesheet" href="{{ "css/glocall.css" | relURL }}?v={{ now.Unix }}">
+<link rel="stylesheet" href="{{ "css/glocall.css" | relURL }}?v={{ substr (md5 (os.ReadFile "static/css/glocall.css")) 0 8 }}">
 <section class="band gc-hero"><div class="wrap">
  <a class="crumb gc-crumb" href="{{ with .Parent }}{{ .RelPermalink }}{{ end }}">← <span class="v">Sự kiện</span><span class="e">Events</span></a>
  <p class="gc-kicker">GLoCALL 2027 · go global, go local</p>

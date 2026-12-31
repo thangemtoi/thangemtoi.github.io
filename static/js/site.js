@@ -147,3 +147,12 @@
   var sc=g.parentNode, now=new Date();
   if(now.getFullYear()===y && sc.scrollWidth>sc.clientWidth){ sc.scrollLeft=Math.max(0,(g.scrollWidth-128)*(now.getMonth()/12)-40); }
 })();
+
+/* Bộ lọc bản tin UEH (trang News); chuyển từ script nội tuyến sang đây để dùng được CSP */
+(function(){var r=document.getElementById('ban-tin-ueh');if(!r)return;
+var bs=r.querySelectorAll('.un-f button');
+bs.forEach(function(b){b.addEventListener('click',function(){
+ bs.forEach(function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;
+ r.querySelectorAll('.un-i').forEach(function(li){var ok=f==='all'||(f==='named'&&li.dataset.n==='1')||li.dataset.u===f;li.hidden=!ok});
+ r.querySelectorAll('.un-y').forEach(function(s){s.hidden=!s.querySelector('.un-i:not([hidden])')});
+})});})();

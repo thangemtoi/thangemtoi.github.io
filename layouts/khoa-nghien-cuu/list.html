@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- $rc := hugo.Data.research_camp -}}
-<link rel="stylesheet" href="{{ "css/researchcamp.css" | relURL }}?v={{ now.Unix }}">
+<link rel="stylesheet" href="{{ "css/researchcamp.css" | relURL }}?v={{ substr (md5 (os.ReadFile "static/css/researchcamp.css")) 0 8 }}">
 <section class="band rc-hero"><div class="wrap rc-hgrid">
 <div>
 <a class="crumb rc-crumb" href="{{ "/" | relURL }}">← <span class="v">Trang chủ</span><span class="e">Home</span></a>
