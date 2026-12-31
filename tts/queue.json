@@ -1,0 +1,351 @@
+{
+ "batch": "pilot",
+ "made": "2026-12-31T12:17:44.406Z",
+ "items": [
+  {
+   "id": "ielts-01-p1",
+   "group": "IELTS Listening",
+   "title": "IELTS Đề 1 · Part 1 (A man phoning a community garden to book a volunteer day.)",
+   "set": "ielts",
+   "lines": [
+    [
+     "N",
+     "Part 1. You will hear a man phoning a community garden to book a place on a volunteer day. First, you have some time to look at questions 1 to 6."
+    ],
+    [
+     "PAUSE",
+     25
+    ],
+    [
+     "N",
+     "Now listen carefully and answer questions 1 to 6."
+    ],
+    [
+     "W",
+     "Good morning, Riverside Community Garden. This is Fiona."
+    ],
+    [
+     "M",
+     "Hi. I saw a poster about your volunteer days, and I would like to sign up for one."
+    ],
+    [
+     "W",
+     "Lovely. We are always glad of extra hands. Can I take your name?"
+    ],
+    [
+     "M",
+     "Yes, it is Tom Haldane."
+    ],
+    [
+     "W",
+     "Could you spell your surname for me?"
+    ],
+    [
+     "M",
+     "Sure. H, A, L, D, A, N, E."
+    ],
+    [
+     "W",
+     "Thank you. And your address, Tom?"
+    ],
+    [
+     "M",
+     "It is forty-two Elmfield Road. That is E, L, M, F, I, E, L, D."
+    ],
+    [
+     "W",
+     "Great. Now, we run volunteer days every Saturday and every Sunday this month."
+    ],
+    [
+     "M",
+     "I was going to say Saturday, but actually my brother is visiting that weekend. No, wait, he comes on the Sunday. So Saturday is out because I am helping him move flat on the Saturday. Let me make it the Sunday."
+    ],
+    [
+     "W",
+     "No problem, I will put you down for Sunday. The gates open at a quarter past nine, but the session itself starts at half past nine, after a short safety talk."
+    ],
+    [
+     "M",
+     "Half past nine. Fine. Do I need to bring tools?"
+    ],
+    [
+     "W",
+     "No, we have plenty of spades and forks, and we lend everyone gloves as well. The one thing we ask is that you bring your own bottle, because we have a tap for drinking water but we have stopped selling plastic ones."
+    ],
+    [
+     "M",
+     "Sensible. And what should I wear? I usually garden in trainers."
+    ],
+    [
+     "W",
+     "I would avoid trainers. The ground near the river gets very muddy, so please wear boots, the stronger the better."
+    ],
+    [
+     "N",
+     "Before you hear the rest of the recording, you have some time to look at questions 7 to 10."
+    ],
+    [
+     "PAUSE",
+     25
+    ],
+    [
+     "N",
+     "Now listen and answer questions 7 to 10."
+    ],
+    [
+     "M",
+     "Could you tell me what we will actually be doing on the day?"
+    ],
+    [
+     "W",
+     "Of course. In the morning, the main job is planting. We had hoped to plant vegetables, but it is the wrong time of year, so instead we will be putting in some young fruit trees along the north fence."
+    ],
+    [
+     "M",
+     "That sounds satisfying. And after lunch?"
+    ],
+    [
+     "W",
+     "After lunch we will be digging a pond. It will attract frogs and insects, so it is really good for wildlife. If digging is too heavy for you, you can help paint the shed instead."
+    ],
+    [
+     "M",
+     "I think I can manage the digging. What about lunch? Should I bring a sandwich?"
+    ],
+    [
+     "W",
+     "You can if you like, but most people have the soup we make in the garden kitchen. We do not charge for it as such, but there is a suggested donation of four pounds fifty. It used to be three pounds, but our costs went up."
+    ],
+    [
+     "M",
+     "That is fair. One last thing: is there parking?"
+    ],
+    [
+     "W",
+     "Our own car park is tiny, and the leisure centre next door does not allow us to use theirs any more. But the primary school opposite lets volunteers park there at weekends, so please park at the school."
+    ],
+    [
+     "M",
+     "Perfect. Thanks very much, Fiona. See you on Sunday."
+    ],
+    [
+     "N",
+     "That is the end of Part 1. You now have some time to check your answers."
+    ],
+    [
+     "PAUSE",
+     15
+    ]
+   ]
+  },
+  {
+   "id": "toeic-01-p3-1",
+   "group": "TOEIC Part 3",
+   "title": "TOEIC TOEIC Test 1 · Part 3 · câu 32–34",
+   "lines": [
+    [
+     "N",
+     "Questions 32 through 34 refer to the following conversation."
+    ],
+    [
+     "W1",
+     "Hi, this is Monica Reyes from Brightway Dental. I'm calling about the office chairs we ordered from your company last week. They were supposed to arrive yesterday, but nothing has come yet."
+    ],
+    [
+     "M2",
+     "I'm sorry about that, Ms. Reyes. Let me check your order. Hmm, it looks like the chairs are on back order because of high demand. The new delivery date is next Thursday."
+    ],
+    [
+     "W1",
+     "Next Thursday? That's a problem. We're opening our second clinic on Monday, and the waiting room will be empty."
+    ],
+    [
+     "M2",
+     "I understand. What I can do is send you twelve of our standard folding chairs on loan this Friday at no charge. You can use them until your order arrives."
+    ],
+    [
+     "N",
+     "Number 32. Why is the woman calling?"
+    ],
+    [
+     "PAUSE",
+     8
+    ],
+    [
+     "N",
+     "Number 33. What will happen on Monday?"
+    ],
+    [
+     "PAUSE",
+     8
+    ],
+    [
+     "N",
+     "Number 34. What does the man offer to do?"
+    ],
+    [
+     "PAUSE",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "toeic-01-p3-2",
+   "group": "TOEIC Part 3",
+   "title": "TOEIC TOEIC Test 1 · Part 3 · câu 35–37",
+   "lines": [
+    [
+     "N",
+     "Questions 35 through 37 refer to the following conversation."
+    ],
+    [
+     "M1",
+     "Excuse me, I'm checking in. The name is Daniel Kim. I booked a room with a view of the bay for three nights."
+    ],
+    [
+     "W2",
+     "Welcome, Mr. Kim. Let me see. Yes, I have your reservation. Unfortunately, the bay-view rooms on the upper floors are being renovated this week, so we've placed you in a garden-view room instead."
+    ],
+    [
+     "M1",
+     "Oh. I specifically chose this hotel for the view. I'm here for a photography assignment."
+    ],
+    [
+     "W2",
+     "I completely understand. To make up for it, we'll take twenty percent off your room rate, and breakfast in our rooftop restaurant is included. You'll actually have a better view of the bay from up there."
+    ],
+    [
+     "N",
+     "Number 35. Where most likely are the speakers?"
+    ],
+    [
+     "PAUSE",
+     8
+    ],
+    [
+     "N",
+     "Number 36. What is the problem?"
+    ],
+    [
+     "PAUSE",
+     8
+    ],
+    [
+     "N",
+     "Number 37. What does the woman offer the man?"
+    ],
+    [
+     "PAUSE",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "voices-default",
+   "group": "Mẫu giọng",
+   "title": "Mẫu các giọng dùng cho TOEIC, TOEFL, VSTEP (mỗi giọng một câu)",
+   "lines": [
+    [
+     "N",
+     "Narrator, American English."
+    ],
+    [
+     "PAUSE",
+     0.6
+    ],
+    [
+     "W1",
+     "Female voice one, American English."
+    ],
+    [
+     "PAUSE",
+     0.6
+    ],
+    [
+     "M1",
+     "Male voice one, American English."
+    ],
+    [
+     "PAUSE",
+     0.6
+    ],
+    [
+     "W2",
+     "Female voice two, British English."
+    ],
+    [
+     "PAUSE",
+     0.6
+    ],
+    [
+     "M2",
+     "Male voice two, British English."
+    ],
+    [
+     "PAUSE",
+     0.6
+    ],
+    [
+     "W3",
+     "Female voice three, Australian English."
+    ],
+    [
+     "PAUSE",
+     0.6
+    ],
+    [
+     "M3",
+     "Male voice three, Australian English."
+    ],
+    [
+     "PAUSE",
+     0.6
+    ],
+    [
+     "W4",
+     "Female voice four, used for Canadian speakers."
+    ],
+    [
+     "PAUSE",
+     0.6
+    ],
+    [
+     "M4",
+     "Male voice four, used for Canadian speakers."
+    ],
+    [
+     "PAUSE",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "voices-ielts",
+   "group": "Mẫu giọng",
+   "title": "Mẫu giọng dùng cho IELTS (giọng Anh)",
+   "set": "ielts",
+   "lines": [
+    [
+     "N",
+     "This is the narrator for the IELTS listening tests."
+    ],
+    [
+     "PAUSE",
+     0.6
+    ],
+    [
+     "W",
+     "This is the female speaker, with a British accent."
+    ],
+    [
+     "PAUSE",
+     0.6
+    ],
+    [
+     "M",
+     "And this is the male speaker, also with a British accent."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "_note": "Giọng Google Cloud Chirp 3: HD cho English Lab. Mã người nói giống trong các file đề: số 1 = giọng Mỹ, 2 = Anh, 3 = Úc, 4 = Canada (dùng giọng Mỹ vì Chirp 3 HD chưa có en-CA). Bộ 'ielts' dùng cho N/W/M trong đề IELTS (giọng Anh).",
+  "rate": 1.0,
+  "sets": {
+    "default": {
+      "N":  ["en-US", "en-US-Chirp3-HD-Iapetus"],
+      "W":  ["en-US", "en-US-Chirp3-HD-Aoede"],
+      "M":  ["en-US", "en-US-Chirp3-HD-Charon"],
+      "W1": ["en-US", "en-US-Chirp3-HD-Aoede"],
+      "M1": ["en-US", "en-US-Chirp3-HD-Charon"],
+      "W2": ["en-GB", "en-GB-Chirp3-HD-Kore"],
+      "M2": ["en-GB", "en-GB-Chirp3-HD-Fenrir"],
+      "W3": ["en-AU", "en-AU-Chirp3-HD-Leda"],
+      "M3": ["en-AU", "en-AU-Chirp3-HD-Orus"],
+      "W4": ["en-US", "en-US-Chirp3-HD-Despina"],
+      "M4": ["en-US", "en-US-Chirp3-HD-Algenib"]
+    },
+    "ielts": {
+      "N": ["en-GB", "en-GB-Chirp3-HD-Sadaltager"],
+      "W": ["en-GB", "en-GB-Chirp3-HD-Zephyr"],
+      "M": ["en-GB", "en-GB-Chirp3-HD-Puck"]
+    }
+  }
+}
