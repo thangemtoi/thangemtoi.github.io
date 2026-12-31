@@ -4,6 +4,18 @@
 {{- $mail := $pr.email_work -}}
 {{- $booking := $pr.booking_url | default (printf "mailto:%s?subject=%s" $mail (replace ("Hẹn gặp / Appointment" | urlquery) "+" "%20")) -}}
 
+<!-- Happy Mentor: homepage-only access link, directly below the main navigation. -->
+<div style="background:var(--co2);padding:10px max(5vw,16px);text-align:center">
+ <div class="wrap">
+  <a href="https://mentor.thangho.org/" style="display:inline-flex;max-width:100%;box-sizing:border-box;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;min-height:50px;padding:12px 24px;border-radius:16px;background:var(--sun);color:#161b40;text-decoration:none;font-weight:800;font-size:clamp(15px,2vw,19px);line-height:1.35;box-shadow:0 4px 0 rgba(0,0,0,.23)">
+   <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l1.6-3.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="m10 11 1.5 1.5L15 9"/></svg>
+   <span><span class="v">Happy Mentor - Giải đáp mọi thắc mắc cho bạn!</span><span class="e">Happy Mentor – Answers to your questions!</span></span>
+   <span aria-hidden="true">↗</span>
+  </a>
+  <p style="margin:8px 0 0;color:#dfe2ff;font-size:12px"><span class="v">Bản dùng thử · Cần quyền truy cập</span><span class="e">Private preview · Access required</span></p>
+ </div>
+</div>
+
 <section class="hero band" id="top">
 <div class="wrap">
  <div class="hgrid">
