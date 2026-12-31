@@ -160,3 +160,15 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(
 .pic{margin:10px 0;max-width:560px}
 .pic svg{width:100%;height:auto;display:block;border-radius:10px;border:1px solid rgba(0,0,0,.08);background:#fff}
 .passage h3{margin-top:0}
+/* Đề cuối kỳ mẫu */
+.fmsec{border-top:2px solid var(--line);padding-top:10px;scroll-margin-top:120px}
+.fmsec h2{font-size:20px}
+.fmq{margin:10px 0 14px}
+.fmq p{margin:.2em 0 .4em}
+.fmopts{display:grid;gap:6px}
+.fmopts label{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border-radius:10px;padding:8px 12px;cursor:pointer}
+.fmopts input{margin-top:4px}
+.fmbox{display:flex;flex-wrap:wrap;gap:8px;border:2px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.fmbox span{background:var(--soft);border-radius:8px;padding:4px 10px;font-weight:600}
+.fmgap,.fmsum{line-height:2.2}
+.fmgap select,.fmin{font:inherit;padding:2px 6px;min-width:120px;max-width:100%}
