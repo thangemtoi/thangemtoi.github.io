@@ -2,9 +2,12 @@
 # named: true = bài có nêu tên Thầy (đã đọc bài gốc ngày 25/12/2026).
 # unit: li = Viện Ngôn ngữ – Quốc tế học; sfl = Khoa Ngoại ngữ.
 # src: nơi đăng (UEH, UEH-LI). Tóm tắt là lời của trang, không chép bài gốc.
-intro: "Danh sách liên kết tới bản tin chính thức trên trang UEH và Viện Ngôn ngữ – Quốc tế học. Bấm vào tên bài để đọc bản gốc."
-intro_en: "Links to official news on the UEH and UEH Language Institute websites. Click a title to read the original article (mostly in Vietnamese)."
+intro: "Bản tin chính thức từ UEH, Viện Ngôn ngữ – Quốc tế học, các trường đối tác và báo chí quốc tế. Bấm vào tên bài để đọc bản gốc."
+intro_en: "News from UEH, the UEH Language Institute, partner universities and international media. Click a title to read the original article."
 items:
+  # ---------- 2027 ----------
+  - {date: "2027-01-01", unit: li, src: "Mypl Ho Chi Minh (JP)", named: true, url: "https://hochiminh-ja.mypl.net/shop/00000388745/news?d=3530028",
+     vi: "Mypl Nhật Bản phỏng vấn TS. Hồ Minh Thắng về UEH Japan Day 2026 và hợp tác Việt–Nhật", en: "Japanese outlet Mypl interviews Dr Ho Minh Thang on UEH Japan Day and Vietnam–Japan cooperation"}
   # ---------- 2026 ----------
   - {date: "2026-12-04", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=ueh-japan-week-2026",
      vi: "UEH Japan Week 2026: chuỗi hoạt động văn hóa, giáo dục và nghề nghiệp Việt Nam – Nhật Bản", en: "UEH Japan Week 2026: Vietnam–Japan culture, education and careers"}
@@ -28,6 +31,8 @@ items:
      vi: "Công tác Nhật Bản: Thầy dẫn đoàn Viện tại Hokkaido, làm việc với chính quyền tỉnh, Hokkaido University và doanh nghiệp", en: "Japan working trip: led the Institute's delegation in Hokkaido, meeting the prefecture, Hokkaido University and companies"}
   - {date: "2026-10-09", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=executive-business-immersion-programme-in-vietnam-2026",
      vi: "Executive Business Immersion Programme 2026 cùng SUSS (Singapore)", en: "Executive Business Immersion Programme 2026 with SUSS (Singapore)"}
+  - {date: "2026-10-08", unit: li, src: "Kansai Gaidai University", named: true, url: "https://www.kansaigaidai.ac.jp/news/topics/id-18677/", url2: "https://prtimes.jp/main/html/rd/p/000000137.000151397.html", url2_label_vi: "Thông cáo báo chí", url2_label_en: "Press release",
+     vi: "Kansai Gaidai University công bố ký MOU với UEH: TS. Hồ Minh Thắng tại lễ ký", en: "Kansai Gaidai University announces the UEH MOU: Dr Ho Minh Thang at the signing"}
   - {date: "2026-10-05", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=dien-dan-quoc-gia-ve-vai-tro-cua-english-medium-instruction-emi-nam-2026",
      vi: "Thông báo Diễn đàn quốc gia về vai trò của EMI năm 2026", en: "Announcement: National Forum on the role of EMI 2026"}
   - {date: "2026-09-30", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=staff-pinnacle-programme-2026",

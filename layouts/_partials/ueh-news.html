@@ -3,7 +3,7 @@
 {{- $items := sort .items "date" "desc" -}}
 {{- $previews := hugo.Data.ueh_news_preview | default dict -}}
 <div class="un" id="ban-tin-ueh">
- <h2 class="un-h"><span class="v">Bản tin UEH, Viện Ngôn ngữ – Quốc tế học và Khoa Ngoại ngữ</span><span class="e">News from UEH, the Language Institute and the School of Foreign Languages</span></h2>
+ <h2 class="un-h"><span class="v">Bản tin UEH, đối tác quốc tế và báo chí</span><span class="e">News from UEH, international partners and media</span></h2>
  <p class="un-lead">{{ partial "bi.html" (dict "v" .intro "e" .intro_en) }}</p>
  <div class="un-f" role="group" aria-label="Lọc / Filter">
   <button type="button" class="on" data-f="all"><span class="v">Tất cả</span><span class="e">All</span> <b>{{ len $items }}</b></button>
@@ -29,7 +29,7 @@
       {{- if .named }}<span class="un-tag n"><span class="v">Có tên Thầy</span><span class="e">Mentions Dr Thang</span></span>{{ end -}}
       {{- if eq .unit "li" }}<span class="un-tag li"><span class="v">Viện LI</span><span class="e">Language Institute</span></span>{{ else }}<span class="un-tag sfl"><span class="v">Khoa Ngoại ngữ</span><span class="e">SFL</span></span>{{ end -}}
       <span class="un-src"><span class="v">Nguồn:</span><span class="e">Source:</span> {{ .src }}</span>
-      {{- with .url2 }} · <a class="un-src" href="{{ . }}" target="_blank" rel="noopener"><span class="v">Bản trên trang UEH</span><span class="e">UEH version</span> ↗</a>{{ end -}}
+      {{- if .url2 }} · <a class="un-src" href="{{ .url2 }}" target="_blank" rel="noopener"><span class="v">{{ .url2_label_vi | default "Bản trên trang UEH" }}</span><span class="e">{{ .url2_label_en | default "UEH version" }}</span> ↗</a>{{ end -}}
      </div>
     </div>
     {{ with $preview.image }}
