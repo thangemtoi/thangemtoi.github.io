@@ -465,12 +465,21 @@ function viewExam(el){
   const p = $('#pane');
   ({overview:paneOverview, scoring:paneScoring, value:paneValue, listening:paneLR, reading:paneLR, writing:paneW, speaking:paneS, links:paneLinks}[cur.tab] || paneOverview)(p, e);
 }
+function examTimeBar(e, r){
+  const nums = (r[1].match(/\d+(?:[.,]\d+)?/g) || []).map(n => Number(n.replace(',', '.')));
+  const isPractice = e.id === 'ielts' && r[0] === 'Speaking';
+  const minutes = isPractice ? [12,15] : nums;
+  const m = Math.max(0,...minutes);
+  const label = minutes.length > 1 ? minutes[0]+'–'+minutes[1]+'′' : (r[1].includes('≈')?'≈':'')+(minutes[0]||0)+'′';
+  return `<div class="hbar exam-time-bar" style="--c:${e.color}"><span>${r[0]}</span><span class="t"><i style="width:${Math.min(100, m / 75 * 100)}%"></i></span><b>${label}</b></div>`;
+}
 function paneOverview(p, e){
   p.innerHTML = `<h2>Cấu trúc bài thi</h2>
     <div class="scroll"><table class="stack"><thead><tr><th>Kỹ năng</th><th>Thời gian</th><th>Số phần / câu</th><th>Dạng bài</th></tr></thead><tbody>
     ${e.format.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>
     <h3 style="margin-top:24px">Thời gian từng kỹ năng</h3>
-    ${e.format.map(r => { const m = parseInt(r[1].replace(/[^\d]/g, '')) || 0; return `<div class="hbar" style="--c:${e.color}"><span>${r[0]}</span><span class="t"><i style="width:${Math.min(100, m / 75 * 100)}%"></i></span><b>${m}′</b></div>`; }).join('')}
+    ${e.format.map(r => examTimeBar(e,r)).join('')}
+    ${e.id === 'ielts' ? '<p class="small muted">Speaking: 12–15 phút khi luyện tại English Lab; thời lượng IELTS chính thức là 11–14 phút.</p>' : ''}
     <p class="src" style="margin-top:16px">Nguồn: tài liệu chính thức ở thẻ "Tài liệu chính thức", kiểm ngày ${CHECKED}. [ĐK] đã kiểm trên trang gốc, [CK] chưa kiểm được hôm nay, [SL] suy luận.</p>
     <div class="bar" style="margin-top:12px"><a href="#${e.id}-listening"><button class="pri">Luyện Nghe</button></a><a href="#${e.id}-reading"><button class="pri">Luyện Đọc</button></a><a href="#${e.id}-writing"><button class="ghost">Luyện Viết</button></a><a href="#${e.id}-speaking"><button class="ghost">Luyện Nói</button></a></div>`;
 }
@@ -725,12 +734,21 @@ function renderAI(r, e){
 }
 
 /* ----- Nói ----- */
+function teacherSpeakingOption(){
+  return `<button type="button" class="ghost teacher-speaking-choice" data-teacher-speaking aria-expanded="false">Tùy chọn thầy Thắng chấm – 10.000đ/bài</button><div class="teacher-speaking-panel" data-teacher-speaking-panel hidden><strong>Thầy Thắng chấm: 10.000đ/bài Nói</strong><p>Nhận điểm và nhận xét trực tiếp. Tính năng nộp bài và thanh toán đang được hoàn thiện; chưa chuyển khoản ở thời điểm này.</p></div>`;
+}
 function paneS(p, e){
   const tasks = PRACTICE[e.id].speaking;
   p.innerHTML = `${e.id === 'ielts' ? smockCards() : ''}${e.id === 'vstep' ? vmockCards() : ''}${e.id === 'toefl' ? fmockCards() : ''}<h2>Luyện Nói · ${e.name}</h2>
     <p class="muted">Máy đọc câu hỏi, đếm giờ chuẩn bị và giờ nói theo đề thật. ${cap.dict ? 'Bấm "Nói" để máy chuyển giọng nói thành chữ, rồi AI chấm theo rubric.' : 'Trình duyệt này chưa nhận giọng nói; bạn có thể gõ lại câu trả lời để AI chấm nội dung, từ vựng và ngữ pháp.'} Phát âm cần file ghi âm nên AI chưa chấm phần này.</p>
     <div class="grid4">${tasks.map((t, k) => `<div class="card"><h3>${esc(t.title)}</h3><p class="small muted">${t.prep ? 'Chuẩn bị ' + t.prep + ' giây · ' : ''}Nói ${t.resp >= 60 ? Math.round(t.resp / 60 * 10) / 10 + ' phút' : t.resp + ' giây'}${t.repeat ? '/câu' : ''}</p><button class="pri" data-k="${k}">Bắt đầu</button></div>`).join('')}</div><div id="run" style="margin-top:22px"></div>${gradingGuide()}`;
   p.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const t = tasks[+b.dataset.k]; t.repeat ? runRepeat(e, t) : runSpeak(e, t); $('#run').scrollIntoView({behavior:'smooth'}); });
+  p.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-teacher-speaking]'); if (!b) return;
+    const panel = b.parentElement.querySelector('[data-teacher-speaking-panel]'); if (!panel) return;
+    panel.hidden = !panel.hidden; b.setAttribute('aria-expanded', String(!panel.hidden));
+    if (!panel.hidden) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
   vmockBind(p); fmockBind(p);
   p.querySelectorAll('button[data-smock]').forEach(b => b.onclick = () => { runSMock(window.IELTS_SPEAK[+b.dataset.smock]); $('#run').scrollIntoView({behavior:'smooth'}); });
 }
@@ -759,7 +777,7 @@ function runSpeak(e, t){
     <div class="prompt">${esc(t.prompt)}${t.items.length ? '\n\n' + t.items.map(x => '• ' + x).join('\n') : ''}</div>${t.img ? `<div class="pic">${t.img}</div>` : ''}${t.read ? `<div class="card passage"><p>${esc(t.read)}</p></div>` : ''}
     <div class="bar"><button class="ghost" id="hear">▶ Nghe giám khảo đọc</button><button class="acc" id="go">${t.prep ? 'Bắt đầu chuẩn bị' : 'Bắt đầu nói'}</button><button id="mic">● Nói</button><span class="small muted" id="phase"></span></div>
     <textarea id="tr" placeholder="Lời nói của bạn sẽ hiện ở đây, hoặc gõ lại câu trả lời…" aria-label="Câu trả lời nói"></textarea>
-    <div class="bar"><button class="pri" id="grade">AI Mentor chấm miễn phí</button><span class="wc" id="wc"></span></div><div id="res"></div></div>`;
+    <div class="bar"><button class="pri" id="grade">AI Mentor chấm miễn phí</button>${teacherSpeakingOption()}<span class="wc" id="wc"></span></div><div id="res"></div></div>`;
   const ta = $('#tr'); ta.value = drafts[t.id] || '';
   ta.oninput = () => { drafts[t.id] = ta.value; LS.set('drafts', drafts); $('#wc').textContent = words(ta.value) + ' từ'; };
   const mic = micUI(ta, $('#mic'));
@@ -780,7 +798,7 @@ function runRepeat(e, t){
   const draw = () => {
     if (i >= t.items.length) {
       const pct = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
-      run.innerHTML = `<div class="card result"><div class="big">${pct}%</div><p>Độ khớp trung bình khi nhắc lại · ${estimate(e.id, 'speaking', pct)}</p><p class="note">Máy so từng từ bạn nói với câu gốc. Bản thật chấm thêm phát âm và nhịp điệu.</p></div>`;
+      run.innerHTML = `<div class="card result"><div class="big">${pct}%</div><p>Độ khớp trung bình khi nhắc lại · ${estimate(e.id, 'speaking', pct)}</p><p class="note">Máy so từng từ bạn nói với câu gốc. Bản thật chấm thêm phát âm và nhịp điệu.</p><div class="bar">${teacherSpeakingOption()}</div></div>`;
       record({exam:e.id, skill:'speaking', setId:t.id, title:t.title, pct, band:estimate(e.id, 'speaking', pct)}); addXP(10 + Math.round(pct / 10), t.title); return;
     }
     run.innerHTML = `<div class="card runner"><h3>${esc(t.title)} · câu ${i + 1}/${t.items.length}</h3><p class="muted">${esc(t.prompt)}</p>
@@ -1547,8 +1565,8 @@ function runSMock(t){
       <p><b>Phát âm (ước lượng thô):</b> ${conf == null ? 'không có dữ liệu, vì trình duyệt không trả về độ tin cậy khi nhận giọng.' : `độ rõ trung bình khi máy nhận giọng ${Math.round(conf * 100)}%, tương ứng thô với band phát âm ${pron}.`} Đây không phải chấm phát âm thật: máy chỉ đo mức nó nghe ra từ của bạn, không đánh giá trọng âm, ngữ điệu hay âm cuối.</p>
       ${url ? `<p><b>Bản ghi âm của bạn:</b></p><audio controls src="${url}" style="width:100%"></audio><p><a href="${url}" download="${t.id}-speaking.webm">Tải file ghi âm</a> · file chỉ có trên máy bạn và mất khi tải lại trang.</p>` : ''}
       <details><summary>Câu trả lời đã ghi</summary>${ans.map(a => `<p><b>Part ${a.part} · ${esc(a.q)}</b><br>${esc(a.text || '(không có lời)')}</p>`).join('')}</details>
-      <div class="bar"><button class="pri" id="sgrade">AI Mentor nhận xét (1 lượt chấm)</button><button class="ghost" id="smodel">Xem gợi ý trả lời của Na</button></div><div id="sai"></div></div>`;
-    $('#smodel').onclick = () => { $('#sai').insertAdjacentHTML('beforeend', `<div class="result" style="margin-top:12px"><h3>Gợi ý trả lời Part 2 (Na viết)</h3><div class="prompt">${esc(t.p2.model)}</div><h3>Từ và cụm từ hữu ích</h3><ul class="clean">${t.vocab.map(v => `<li><b>${esc(v[0])}</b>: ${esc(v[1])}. <i>${esc(v[2])}</i></li>`).join('')}</ul><p class="note">Gợi ý chỉ để tham khảo ý và từ vựng; đừng học thuộc.</p></div>`); $('#smodel').disabled = true; };
+      <div class="bar"><button class="pri" id="sgrade">AI Mentor nhận xét (1 lượt chấm)</button>${teacherSpeakingOption()}<button class="ghost small" id="smodel">Xem bài mẫu</button></div><div id="sai"></div></div>`;
+    $('#smodel').onclick = () => { $('#sai').insertAdjacentHTML('beforeend', `<div class="result" style="margin-top:12px"><h3>Gợi ý trả lời Part 2 (bài mẫu)</h3><div class="prompt">${esc(t.p2.model)}</div><h3>Từ và cụm từ hữu ích</h3><ul class="clean">${t.vocab.map(v => `<li><b>${esc(v[0])}</b>: ${esc(v[1])}. <i>${esc(v[2])}</i></li>`).join('')}</ul><p class="note">Gợi ý chỉ để tham khảo ý và từ vựng; đừng học thuộc.</p></div>`); $('#smodel').disabled = true; };
     record({exam:'ielts', skill:'speaking', setId:t.id, title:t.title + ' · IELTS Speaking', pct:null, band:wpm + ' từ/phút'});
     addXP(30, 'Hoàn thành ' + t.title + ' Speaking');
     $('#sgrade').onclick = async () => {
@@ -2022,8 +2040,8 @@ function runVS(t){
       <p><b>Phát âm (ước lượng thô):</b> ${conf == null ? 'không có dữ liệu, vì trình duyệt không trả về độ tin cậy khi nhận giọng.' : `độ rõ trung bình khi máy nhận giọng ${Math.round(conf * 100)}%, tương ứng thô với điểm phát âm ${pron}/10.`} Đây không phải chấm phát âm thật: máy chỉ đo mức nó nghe ra từ của bạn.</p>
       ${url ? `<p><b>Bản ghi âm của bạn:</b></p><audio controls src="${url}" style="width:100%"></audio><p><a href="${url}" download="${t.id}-speaking.webm">Tải file ghi âm</a> · file chỉ có trên máy bạn và mất khi tải lại trang.</p>` : ''}
       <details><summary>Câu trả lời đã ghi</summary>${ans.map(a => `<p><b>Phần ${a.part} · ${esc(a.q)}</b><br>${esc(a.text || '(không có lời)')}</p>`).join('')}</details>
-      <div class="bar"><button class="pri" id="sgrade">AI Mentor nhận xét (1 lượt chấm)</button><button class="ghost" id="smodel">Xem gợi ý trả lời của Na</button></div><div id="sai"></div></div>`;
-    $('#smodel').onclick = () => { $('#sai').insertAdjacentHTML('beforeend', `<div class="result" style="margin-top:12px"><h3>Gợi ý Phần 2 (Na viết)</h3><div class="prompt">${esc(P.p2.model)}</div><h3>Gợi ý Phần 3</h3><div class="prompt">${esc(P.p3.model)}</div>${vsVocab(t)}<p class="note">Gợi ý chỉ để tham khảo ý và từ vựng; đừng học thuộc.</p></div>`); $('#smodel').disabled = true; $('#sai').querySelectorAll('[data-say]').forEach(a => a.onclick = () => speak([['W2', a.dataset.say]])); };
+      <div class="bar"><button class="pri" id="sgrade">AI Mentor nhận xét (1 lượt chấm)</button>${teacherSpeakingOption()}<button class="ghost small" id="smodel">Xem bài mẫu</button></div><div id="sai"></div></div>`;
+    $('#smodel').onclick = () => { $('#sai').insertAdjacentHTML('beforeend', `<div class="result" style="margin-top:12px"><h3>Gợi ý Phần 2 (bài mẫu)</h3><div class="prompt">${esc(P.p2.model)}</div><h3>Gợi ý Phần 3</h3><div class="prompt">${esc(P.p3.model)}</div>${vsVocab(t)}<p class="note">Gợi ý chỉ để tham khảo ý và từ vựng; đừng học thuộc.</p></div>`); $('#smodel').disabled = true; $('#sai').querySelectorAll('[data-say]').forEach(a => a.onclick = () => speak([['W2', a.dataset.say]])); };
     record({exam:'vstep', skill:'speaking', setId:t.id + ':Sx', title:t.title + ' · VSTEP Nói', pct:null, band:wpm + ' từ/phút'});
     addXP(30, 'Hoàn thành ' + t.title + ' Nói');
     $('#sgrade').onclick = async () => {
@@ -2343,7 +2361,7 @@ function runFS(t){
       <p class="note">Máy so từng từ bạn nói với câu gốc rồi đổi sang thang 0–5 (5 = nhắc lại chính xác). ETS chấm thêm độ rõ và ngữ điệu.</p>
       ${url ? `<audio controls src="${url}" style="width:100%"></audio><p><a href="${url}" download="${t.id}-speaking.webm">Tải file ghi âm</a> · file chỉ có trên máy bạn.</p>` : ''}
       <details><summary>Câu trả lời phỏng vấn đã ghi</summary>${ints.map(a => `<p><b>${esc(a.q)}</b><br>${esc(a.text || '(không có lời)')}</p>`).join('')}</details>
-      <div class="bar"><button class="pri" id="fgrade">AI Mentor chấm phần phỏng vấn</button></div><div id="fai"></div></div>`;
+      <div class="bar"><button class="pri" id="fgrade">AI Mentor chấm phần phỏng vấn</button>${teacherSpeakingOption()}</div><div id="fai"></div></div>`;
     record({exam:'toefl', skill:'speaking', setId:t.id + ':Sx', title:t.title + ' · TOEFL Nói (nhắc lại)', pct:Math.round(repSum / 35 * 100), band:repSum + '/35 Listen and Repeat'});
     addXP(30, 'Hoàn thành ' + t.title + ' Nói');
     $('#fgrade').onclick = async () => {

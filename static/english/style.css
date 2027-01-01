@@ -201,3 +201,11 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(
 .badge-wall .badge .dot{width:33px;height:33px}.badge-wall .small{font-size:11px}.badge-wall .badge.got{border-color:var(--accent)}
 @media(max-width:1020px){.progress-exams{grid-template-columns:repeat(2,minmax(0,1fr))}.badge-wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.grading-guide{padding:14px}.grading-options{grid-template-columns:1fr;gap:9px}.progress-exams{grid-template-columns:1fr}.progress-exam{padding:14px}.badge-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.badge-wall .badge{gap:6px;min-height:82px}}
+/* Speaking choice and accurate time-range display */
+.exam-time-bar{grid-template-columns:minmax(0,11em) minmax(0,1fr) minmax(4.8em,auto)}
+.exam-time-bar>b{white-space:nowrap}
+.teacher-speaking-choice{border-color:color-mix(in srgb,#dc7328 66%,var(--line))!important}
+.teacher-speaking-panel{flex-basis:100%;width:100%;border:1px solid var(--line);border-left:4px solid #dc7328;border-radius:12px;background:var(--card);padding:12px 14px;font-size:14px}
+.teacher-speaking-panel[hidden]{display:none}
+.teacher-speaking-panel p{margin:5px 0 0;color:var(--mute)}
+@media(max-width:600px){.exam-time-bar{grid-template-columns:minmax(0,6.4em) minmax(0,1fr) minmax(4.8em,auto)}.teacher-speaking-choice{width:100%}}
