@@ -6,6 +6,6 @@
   </span>
   <span>
     <strong>{{ partial "bi.html" (dict "v" $p.Title "e" $p.Params.title_en) }}</strong>
-    <p>{{ with $p.Params.when }}{{ partial "bi.html" (dict "v" . "e" $p.Params.when_en) }} · {{ end }}{{ partial "bi.html" (dict "v" $p.Params.location "e" $p.Params.location_en) }}{{ with $p.Params.role }} · {{ partial "bi.html" (dict "v" . "e" $p.Params.role_en) }}{{ end }}</p>
+    <p>{{ if eq $p.Section "khoa-nghien-cuu" }}{{ partial "bi.html" (dict "v" $p.Params.lead "e" $p.Params.lead_en) }}{{ else }}{{ with $p.Params.when }}{{ partial "bi.html" (dict "v" . "e" $p.Params.when_en) }} · {{ end }}{{ partial "bi.html" (dict "v" $p.Params.location "e" $p.Params.location_en) }}{{ with $p.Params.role }} · {{ partial "bi.html" (dict "v" . "e" $p.Params.role_en) }}{{ end }}{{ end }}</p>
   </span>
 </a>

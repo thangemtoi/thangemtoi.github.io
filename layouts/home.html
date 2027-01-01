@@ -233,7 +233,7 @@
    {{- $evs := where site.RegularPages "Section" "events" -}}
    {{- $up := slice -}}
    {{- range $evs }}{{ if or .Date.IsZero (ge .Date (now.AddDate 0 0 -1)) }}{{ $up = $up | append . }}{{ end }}{{ end -}}
-   {{- with $up }}{{ range first 4 (sort . "Date") }}{{ partial "event.html" . }}{{ end }}
+   {{- with $up }}{{ range first 4 (sort . "Date") }}{{ partial "event.html" . }}{{ if eq .File.ContentBaseName "glocall-2027" }}{{ with site.GetPage "/khoa-nghien-cuu" }}{{ partial "event.html" . }}{{ end }}{{ end }}{{ end }}
    {{- else }}<p class="empty"><span class="v">Chưa có sự kiện sắp tới.</span><span class="e">No upcoming events.</span></p>{{ end }}
    <a class="more" href="{{ "/events/" | relURL }}"><span class="v">Tất cả sự kiện</span><span class="e">All events</span> →</a>
   </div>

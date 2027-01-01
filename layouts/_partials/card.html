@@ -1,5 +1,20 @@
 {{- $p := . -}}
-<a class="card" href="{{ $p.RelPermalink }}">
+<a class="card"{{ if eq $p.Section "courses" }} style="position:relative;isolation:isolate;background:linear-gradient(115deg,#fff 30%,#def5f2)"{{ end }} href="{{ $p.RelPermalink }}">
+  {{ if eq $p.Section "courses" }}
+  {{ $art := dict
+    "tieng-anh-kinh-doanh" "M21 11h70v44H21zM34 44l15-13 11 6 20-17m-12 0h12v12M8 90q0-21 16-21t16 21m-23-31a7 7 0 1 0 14 0a7 7 0 1 0-14 0M70 90q0-21 16-21t16 21M79 59a7 7 0 1 0 14 0a7 7 0 1 0-14 0M39 76h32"
+    "tieng-anh-du-lich-khach-san" "M12 85h88M53 84V30h40v54M61 40h4m12 0h5M61 51h4m12 0h5M61 62h4m12 0h5M68 84V72h10v12M33 84Q44 57 29 36Q13 32 9 50Q13 24 29 36Q33 17 49 24Q35 23 29 36Q17 17 10 26M60 17l36-9-14 14-9-6-13 1Z"
+    "dien-thuyet-truoc-cong-chung" "M42 25a14 14 0 0 1 28 0v22a14 14 0 0 1-28 0ZM33 41v6a23 23 0 0 0 46 0v-6M56 70v15M40 86h32M43 31h9m8 0h9M43 41h9m8 0h9M9 21l13 11M8 47h12M103 21L90 32m2 15h12"
+    "tieng-anh-cong-nghe-truyen-thong-thiet-ke" "M20 24h70v46H20zM20 70 8 82h94L90 70M45 36v22l19-11ZM76 44l20-32 7 5-22 32-9 5ZM28 61h8m33 0h13"
+    "phien-dich-thuong-mai" "M16 57V45a39 39 0 0 1 78 0v12M12 48h13v26H12zM86 48h13v26H86zM92 74q0 14-25 14M36 25h31v20H52l-9 7v-7h-7ZM54 55h23v17h-5v7l-8-7H54z"
+    "quan-ly-chuong-trinh-giang-day-tieng-anh" "M55 88Q36 77 12 81V49q23-3 43 8 20-11 43-8v32Q75 77 55 88V57M42 8h26v16H42zM55 24v10H25v8m30-8h30v8M21 62l23 5m22 0 23-5"
+  }}
+  {{ with index $art $p.File.ContentBaseName }}
+  <svg aria-hidden="true" viewBox="0 0 112 100" style="position:absolute;right:2%;bottom:4%;width:40%;max-height:92%;z-index:-1;pointer-events:none">
+   <circle cx="56" cy="50" r="45" fill="#16b8ae" opacity=".09"/>
+   <path d="{{ . }}" fill="none" stroke="#006665" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".19"/>
+  </svg>
+  {{ end }}{{ end }}
   {{- with $p.Params.image }}<img src="{{ partial "u.html" . }}" alt="" loading="lazy">{{ end }}
   {{- if not $p.Date.IsZero }}<span class="meta">{{ $p.Date.Format "02/01/2006" }}</span>{{ end }}
   <h3>{{ partial "bi.html" (dict "v" $p.Title "e" $p.Params.title_en) }}</h3>

@@ -66,7 +66,8 @@
   </div>
   <div class="ht-cbtns">
    <a class="ht-btn ht-pk" href="mailto:{{ $pr.email_work }}?subject={{ .subject | urlquery }}"><span class="v">Gửi email đề xuất hợp tác</span><span class="e">Email a partnership enquiry</span></a>
-   <a class="ht-btn ht-line" href="tel:{{ $pr.phone }}">{{ $pr.phone_display }}</a>
+   <a class="ht-btn ht-line" style="display:inline-flex;align-items:center;justify-content:center;gap:.5em;max-width:100%;box-sizing:border-box" href="https://zalo.me/{{ $pr.zalo }}" aria-label="Zalo · Thầy Thắng" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 21l1-5a9 9 0 1 1 4 4Z"/><path d="M8 9h8l-8 6h8"/></svg>Zalo</a>
+   <a class="ht-btn ht-line" style="display:inline-flex;align-items:center;justify-content:center;gap:.5em;max-width:100%;box-sizing:border-box" href="https://wa.me/{{ strings.TrimPrefix "+" $pr.phone }}" aria-label="WhatsApp · Thầy Thắng" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 21l1-5a9 9 0 1 1 4 4Z"/><path d="M8 8q0 8 8 8l1-2-3-1-1 1-3-3 1-1-1-3Z"/></svg>WhatsApp</a>
    <p class="ht-mail">{{ $pr.email_work }}</p>
    {{ with .institute_url }}<a class="ht-inst" href="{{ . }}" target="_blank" rel="noopener"><span class="v">Website Viện Ngôn ngữ – Quốc tế học ↗</span><span class="e">UEH Language Institute website ↗</span></a>{{ end }}
   </div>
