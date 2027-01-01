@@ -94,3 +94,5 @@ body[data-l=vi] .pc-btn.e,body[data-l=en] .pc-btn.v{display:none}
 .pc-price .pc-amount b{display:block;font-size:clamp(32px,4.4vw,49px);line-height:1.12;white-space:nowrap}.pc-price .pc-amount{font-size:18px}
 
 .pc-price .pc-365 b{font-size:clamp(72px,8vw,104px);line-height:1}.pc-fee-fixed{font-size:14px;font-weight:800;margin:12px 0 0;color:#4a4f73}
+
+.pc-application>summary.pc-application-summary{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;padding:0}.pc-fee-under{font-size:15px;font-weight:800;color:#e6e8ff;line-height:1.35}
