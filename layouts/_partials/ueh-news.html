@@ -1,6 +1,7 @@
 {{- /* Danh sách bản tin UEH / Viện LI / Khoa Ngoại ngữ, từ data/ueh_news.yaml */ -}}
 {{- with hugo.Data.ueh_news -}}
 {{- $items := sort .items "date" "desc" -}}
+{{- $previews := hugo.Data.ueh_news_preview | default dict -}}
 <div class="un" id="ban-tin-ueh">
  <h2 class="un-h"><span class="v">Bản tin UEH, Viện Ngôn ngữ – Quốc tế học và Khoa Ngoại ngữ</span><span class="e">News from UEH, the Language Institute and the School of Foreign Languages</span></h2>
  <p class="un-lead">{{ partial "bi.html" (dict "v" .intro "e" .intro_en) }}</p>
@@ -18,10 +19,12 @@
   <ol class="un-list">
   {{- range where $items "date" "ge" (printf "%s-01-01" $y) }}{{ if eq (substr .date 0 4) $y }}
    {{- $t := time .date -}}
-   <li class="un-i" data-u="{{ .unit }}" data-n="{{ if .named }}1{{ else }}0{{ end }}">
+   {{- $preview := index $previews .url | default dict -}}
+   <li class="un-i{{ if $preview.image }} un-with-thumb{{ end }}" data-u="{{ .unit }}" data-n="{{ if .named }}1{{ else }}0{{ end }}">
     <time datetime="{{ .date }}">{{ $t.Format "02/01" }}</time>
     <div class="un-b">
      <a class="un-t" href="{{ .url }}" target="_blank" rel="noopener">{{ partial "bi.html" (dict "v" .vi "e" .en) }} <span aria-hidden="true">↗</span></a>
+     {{ with $preview.summary_vi }}<p class="un-summary">{{ partial "bi.html" (dict "v" . "e" ($preview.summary_en | default .)) }}</p>{{ end }}
      <div class="un-m">
       {{- if .named }}<span class="un-tag n"><span class="v">Có tên Thầy</span><span class="e">Mentions Dr Thang</span></span>{{ end -}}
       {{- if eq .unit "li" }}<span class="un-tag li"><span class="v">Viện LI</span><span class="e">Language Institute</span></span>{{ else }}<span class="un-tag sfl"><span class="v">Khoa Ngoại ngữ</span><span class="e">SFL</span></span>{{ end -}}
@@ -29,6 +32,14 @@
       {{- with .url2 }} · <a class="un-src" href="{{ . }}" target="_blank" rel="noopener"><span class="v">Bản trên trang UEH</span><span class="e">UEH version</span> ↗</a>{{ end -}}
      </div>
     </div>
+    {{ with $preview.image }}
+    <figure class="un-thumb">
+      <a href="{{ $preview.image_source_url | default "#" }}" target="_blank" rel="noopener" aria-label="Ảnh nguồn / Source image">
+       <img src="{{ . | relURL }}" width="360" height="220" loading="lazy" decoding="async" alt="{{ $preview.alt_vi | default "Ảnh từ bài viết UEH" }}" data-alt-en="{{ $preview.alt_en | default "Photo from the UEH article" }}">
+      </a>
+      <figcaption><span class="v">Ảnh:</span><span class="e">Photo:</span> {{ $preview.credit | default "UEH" }}</figcaption>
+    </figure>
+    {{ end }}
    </li>
   {{- end }}{{ end }}
   </ol>
