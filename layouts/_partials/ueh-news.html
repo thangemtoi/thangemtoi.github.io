@@ -27,7 +27,7 @@
      {{ with $preview.summary_vi }}<p class="un-summary">{{ partial "bi.html" (dict "v" . "e" ($preview.summary_en | default .)) }}</p>{{ end }}
      <div class="un-m">
       {{- if .named }}<span class="un-tag n"><span class="v">Có tên Thầy</span><span class="e">Mentions Dr Thang</span></span>{{ end -}}
-      {{- if eq .unit "li" }}<span class="un-tag li"><span class="v">Viện LI</span><span class="e">Language Institute</span></span>{{ else }}<span class="un-tag sfl"><span class="v">Khoa Ngoại ngữ</span><span class="e">SFL</span></span>{{ end -}}
+      {{- if eq .unit "li" }}<span class="un-tag li"><span class="v">Viện LI</span><span class="e">Language Institute</span></span>{{ else if eq .unit "sfl" }}<span class="un-tag sfl"><span class="v">Khoa Ngoại ngữ</span><span class="e">SFL</span></span>{{ else }}<span class="un-tag related"><span class="v">Tin liên quan</span><span class="e">Related news</span></span>{{ end -}}
       <span class="un-src"><span class="v">Nguồn:</span><span class="e">Source:</span> {{ .src }}</span>
       {{- if .url2 }} · <a class="un-src" href="{{ .url2 }}" target="_blank" rel="noopener"><span class="v">{{ .url2_label_vi | default "Bản trên trang UEH" }}</span><span class="e">{{ .url2_label_en | default "UEH version" }}</span> ↗</a>{{ end -}}
      </div>

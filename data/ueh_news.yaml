@@ -29,6 +29,8 @@ items:
      vi: "Diễn đàn Quốc gia về EMI 2026 do Viện chủ trì", en: "National Forum on English-Medium Instruction 2026, hosted by the Institute"}
   - {date: "2026-10-15", unit: li, src: "UEH-LI", named: true, url: "https://li.ueh.edu.vn/post.php?slug=ueh-thuc-day-hop-tac-quoc-te-tai-nhat-ban-ket-noi-chinh-quyen-dai-hoc-va-doanh-nghiep-mo-rong-co-hoi-hoc-tap-va-nghien-cuu",
      vi: "Công tác Nhật Bản: Thầy dẫn đoàn Viện tại Hokkaido, làm việc với chính quyền tỉnh, Hokkaido University và doanh nghiệp", en: "Japan working trip: led the Institute's delegation in Hokkaido, meeting the prefecture, Hokkaido University and companies"}
+  - {date: "2026-10-14", unit: related, src: "UEH", named: false, url: "https://www.ueh.edu.vn/en/news/ueh-shares-its-model-of-an-innovation-driven-university-and-expands-partnership-networks-in-japan-79064",
+     vi: "Tin liên quan: UEH ký thư bày tỏ ý định hợp tác (LOI) với Đại học Kansai", en: "Related news: UEH and Kansai University sign a Letter of Intent"}
   - {date: "2026-10-09", unit: li, src: "UEH-LI", named: false, url: "https://li.ueh.edu.vn/post.php?slug=executive-business-immersion-programme-in-vietnam-2026",
      vi: "Executive Business Immersion Programme 2026 cùng SUSS (Singapore)", en: "Executive Business Immersion Programme 2026 with SUSS (Singapore)"}
   - {date: "2026-10-08", unit: li, src: "Kansai Gaidai University", named: true, url: "https://www.kansaigaidai.ac.jp/news/topics/id-18677/", url2: "https://prtimes.jp/main/html/rd/p/000000137.000151397.html", url2_label_vi: "Thông cáo báo chí", url2_label_en: "Press release",
