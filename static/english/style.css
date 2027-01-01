@@ -172,3 +172,32 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(
 .fmbox span{background:var(--soft);border-radius:8px;padding:4px 10px;font-weight:600}
 .fmgap,.fmsum{line-height:2.2}
 .fmgap select,.fmin{font:inherit;padding:2px 6px;min-width:120px;max-width:100%}
+
+
+/* English Lab: grading guide, skill progress and badges */
+.hero h1.english-heading{white-space:nowrap;font-size:clamp(17px,3.2vw,30px);letter-spacing:-.025em}
+.grading-guide{margin:0 0 24px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+#pane>.grading-guide{margin:24px 0 0}
+.grading-guide h2{font-size:clamp(21px,2.5vw,27px);margin-bottom:14px}
+.grading-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grading-option{border:1px solid var(--line);border-left:5px solid var(--guide-color);padding:14px 16px;border-radius:13px;background:color-mix(in srgb,var(--guide-color) 8%,var(--card))}
+.grading-ai{--guide-color:#128879}.grading-teacher{--guide-color:#dc7328}
+.grading-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.grading-top strong{font-size:17px}.grading-price{font-size:14px;font-weight:800;padding:3px 10px;background:var(--card);border-radius:999px;color:var(--ink)}
+.grading-option p{font-size:14px;margin-bottom:4px;color:var(--ink)}
+.grading-status{display:inline-block;font-size:12px;color:var(--mute);font-weight:600}
+.progress-section{display:grid;gap:26px}
+.progress-caption{color:var(--mute);font-size:14px}
+.progress-exams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.progress-exam{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--exam-color);border-radius:14px;padding:12px}
+.progress-exam h3{font-size:17px;margin-bottom:11px}
+.progress-skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.progress-skill{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:12px;gap:4px}
+.progress-skill>b{color:var(--ink);font-size:14px;line-height:1.2}.progress-skill small{font-size:10px;line-height:1.2;color:var(--mute)}
+.progress-stair{width:100%;max-width:62px;display:flex;align-items:end;gap:2px;height:38px}
+.progress-stair i{flex:1;height:calc(20% * var(--step));border-radius:2px 2px 0 0;background:linear-gradient(to top,var(--exam-color) var(--fill),var(--line) var(--fill))}
+.badge-wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.badge-wall .badge{background:var(--card);border:1px solid var(--line);padding:10px 9px;font-size:13px;min-height:75px}
+.badge-wall .badge .dot{width:33px;height:33px}.badge-wall .small{font-size:11px}.badge-wall .badge.got{border-color:var(--accent)}
+@media(max-width:1020px){.progress-exams{grid-template-columns:repeat(2,minmax(0,1fr))}.badge-wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.grading-guide{padding:14px}.grading-options{grid-template-columns:1fr;gap:9px}.progress-exams{grid-template-columns:1fr}.progress-exam{padding:14px}.badge-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.badge-wall .badge{gap:6px;min-height:82px}}
