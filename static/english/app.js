@@ -371,7 +371,7 @@ function dailySet(){
   return out;
 }
 function gradingGuide(){
-  return `<section class="grading-guide" aria-label="Hướng dẫn chấm thi"><h2>Hướng dẫn chấm thi</h2><div class="grading-options"><article class="grading-option grading-ai"><div class="grading-top"><strong>AI Mentor</strong><span class="grading-price">Miễn phí</span></div><p>Nghe, Đọc có điểm và giải thích ngay sau khi nộp. AI Mentor chấm Nói, Viết theo tiêu chí chấm, miễn phí trong hạn mức tài khoản.</p></article><article class="grading-option grading-teacher"><div class="grading-top"><strong>Thầy Thắng chấm</strong><span class="grading-price">10.000đ/bài</span></div><p>Chấm riêng từng bài Nói hoặc Viết, có điểm và nhận xét của thầy.</p><ol class="teacher-steps compact"><li>Hoàn thành bài và chọn Thầy Thắng chấm.</li><li>Lưu bài thành công, quét QR 10.000đ theo mã bài.</li><li>Tải minh chứng, chờ đối soát và nhận kết quả.</li></ol><span class="grading-status">Sắp mở · Chưa nhận thanh toán</span></article></div></section>`;
+  return `<section class="grading-guide" aria-label="Hướng dẫn chấm thi"><h2>Hướng dẫn chấm thi</h2><div class="grading-options"><article class="grading-option grading-ai"><div class="grading-top"><strong>AI Mentor</strong><span class="grading-price">Miễn phí</span></div><p>Nghe, Đọc có điểm và giải thích ngay sau khi nộp. AI Mentor chấm Nói, Viết theo tiêu chí chấm, miễn phí trong hạn mức tài khoản.</p></article><article class="grading-option grading-teacher"><div class="grading-top"><strong>Thầy Thắng chấm</strong><span class="grading-price">10.000đ/bài</span></div><p>Chấm riêng từng bài Nói hoặc Viết, có điểm và nhận xét của thầy.</p><ol class="teacher-steps compact"><li>Hoàn thành bài và chọn Thầy Thắng chấm.</li><li>Lưu bài thành công, quét QR 10.000đ theo mã bài.</li><li>Gửi minh chứng trong 15 phút từ lúc lưu bài, chờ đối soát và nhận kết quả.</li></ol><span class="grading-status">Sắp mở · Chưa nhận thanh toán</span></article></div></section>`;
 }
 function viewHome(el){
   const l = level(S.xp);
@@ -735,7 +735,7 @@ function renderAI(r, e){
 
 /* ----- Nói ----- */
 function teacherSpeakingOption(){
-  return `<button type="button" class="ghost teacher-speaking-choice" data-teacher-speaking aria-expanded="false">Tùy chọn thầy Thắng chấm – 10.000đ/bài</button><div class="teacher-speaking-panel grading-option grading-teacher" data-teacher-speaking-panel hidden><div class="grading-top"><strong>Thầy Thắng chấm</strong><span class="grading-price">10.000đ/bài Nói</span></div><div class="teacher-payment-grid"><div><p>Điểm và nhận xét riêng theo từng tiêu chí; xem kết quả ngay trên hệ thống sau khi thầy chấm.</p><ol class="teacher-steps"><li>Lưu bản ghi âm của bài thi và nhận mã bài.</li><li>Quét QR để chuyển đúng 10.000đ, ghi mã bài trong nội dung chuyển khoản.</li><li>Tải minh chứng và xác nhận đã thanh toán. Thầy đối soát và chấm bài.</li></ol><button type="button" disabled>Nộp bài và minh chứng (sắp mở)</button></div><div class="teacher-qr-lock" data-teacher-payment-slot><strong>QR thanh toán</strong><span class="teacher-qr-icon" aria-hidden="true">🔒</span><span>Chỉ hiện sau khi bài đã lưu thành công.</span><small>Chưa nhận thanh toán</small></div></div></div>`;
+  return `<button type="button" class="ghost teacher-speaking-choice" data-teacher-speaking aria-expanded="false">Tùy chọn thầy Thắng chấm – 10.000đ/bài</button><div class="teacher-speaking-panel grading-option grading-teacher" data-teacher-speaking-panel hidden><div class="grading-top"><strong>Thầy Thắng chấm</strong><span class="grading-price">10.000đ/bài Nói</span></div><div class="teacher-payment-grid"><div><p>Điểm và nhận xét riêng theo từng tiêu chí; xem kết quả ngay trên hệ thống sau khi thầy chấm.</p><ol class="teacher-steps"><li>Bấm Lưu file để lưu bản ghi âm và lấy mã bài.</li><li>Sau khi lưu thành công, quét QR 10.000đ và ghi mã bài khi chuyển khoản.</li><li>Gửi minh chứng trong 15 phút, thầy đối soát và chấm bài.</li></ol><p class="small">Khi mở dịch vụ, bản lưu tạm chưa có minh chứng sẽ hết hạn sau 15 phút. Hãy giữ bản ghi âm trên máy. Nếu đã chuyển tiền mà hết giờ, không chuyển lần hai; liên hệ thầy kèm mã bài và minh chứng.</p><button type="button" disabled>Lưu file (sắp mở)</button></div><div class="teacher-qr-lock" data-teacher-payment-slot><strong>QR thanh toán</strong><span class="teacher-qr-icon" aria-hidden="true">🔒</span><span>Chỉ hiện sau khi bài đã lưu thành công.</span><span>Thời hạn dự kiến: 15 phút sau khi lưu.</span><small>Chưa nhận thanh toán</small></div></div></div>`;
 }
 function paneS(p, e){
   const tasks = PRACTICE[e.id].speaking;
@@ -1756,17 +1756,28 @@ const vsScore = (raw, max) => vsR(raw / max * 10);
 const vsLevel = x => x >= 8.5 ? 'Bậc 5 (C1)' : x >= 6 ? 'Bậc 4 (B2)' : x >= 4 ? 'Bậc 3 (B1)' : 'Chưa đạt bậc 3';
 const VSK = {L:'Nghe', R:'Đọc', W:'Viết', S:'Nói'};
 function vsLast(t){
-  const o = {}; ['L', 'R', 'W', 'S'].forEach(k => { const a = S.attempts.find(x => x.setId === t.id + ':' + k && typeof x.vs === 'number'); if (a) o[k] = a.vs; }); return o;
+  const o = {}; ['L', 'R', 'W', 'S'].forEach(k => { const a = S.attempts.find(x => x.setId === t.id + ':' + k && typeof x.vs === 'number'); if (a && Number.isFinite(a.vs) && a.vs >= 0 && a.vs <= 10) o[k] = a.vs; }); return o;
 }
+function vsResultCard(t){
+  const marks = vsLast(t), keys = ['L','R','W','S'], valid = k => Number.isFinite(marks[k]) && marks[k] >= 0 && marks[k] <= 10;
+  const done = keys.filter(valid), missing = keys.filter(k=>!valid(k));
+  const avg = done.length === 4 ? vsR(done.reduce((a,k)=>a+marks[k],0)/4) : null;
+  const fmt = x => x.toFixed(1).replace('.', ',');
+  const advice = {L:'Nghe lại các câu sai cùng bản chép lời, luyện nhận diện từ khóa và cách diễn đạt tương đương.',R:'Đọc lướt ý chính, tìm từ khóa và đối chiếu câu dẫn chứng trước khi chọn đáp án.',W:'Luyện dàn ý, triển khai luận điểm có ví dụ và kiểm tra từ nối, ngữ pháp.',S:'Luyện trả lời đủ ý, thêm lý do và ví dụ cụ thể; ghi âm để tự nghe lại.'};
+  const weak = done.length ? [...done].sort((a,b)=>marks[a]-marks[b]).slice(0,2).filter(k=>marks[k]<8.5) : [];
+  return `<section class="vstep-result-card" aria-label="Kết quả đề thi thử VSTEP"><div class="vstep-result-heading"><h3>Kết quả · ${esc(t.title)}</h3><span>Ước lượng</span></div><div class="vstep-result-top"><div><small>Bậc ước lượng</small><strong>${avg===null?'Chưa đủ 4 kỹ năng':vsLevel(avg)}</strong></div><div class="vstep-result-total"><small>Điểm tổng / 10</small><strong>${avg===null?'—':fmt(avg)}</strong></div></div><div class="vstep-result-progress-label">${done.length}/4 kỹ năng đã có điểm</div><div class="vstep-result-bars">${keys.map(k=>`<div class="vstep-result-skill ${valid(k)&&marks[k]<6?'needs-practice':''}"><span>${VSK[k]}</span><span class="vstep-result-track" role="meter" aria-label="${VSK[k]}" aria-valuemin="0" aria-valuemax="10"${valid(k)?' aria-valuenow="'+marks[k]+'"':''}><i style="width:${valid(k)?marks[k]*10:0}%"></i></span><b>${valid(k)?fmt(marks[k]):'—'}</b></div>`).join('')}</div><div class="vstep-result-next"><b>Nên luyện tiếp</b>${missing.length?`<p>Hoàn thành ${missing.map(k=>VSK[k]).join(', ')} để hệ thống tính điểm tổng và bậc.</p>`:weak.length?weak.map(k=>`<p><b>${VSK[k]} (${fmt(marks[k])}/10):</b> ${advice[k]}</p>`).join(''):'<p>Duy trì luyện tập cả 4 kỹ năng và làm thêm đề có bấm giờ.</p>'}</div><small class="vstep-result-note">Điểm luyện tập từ lần chấm gần nhất của từng kỹ năng trong cùng đề, không phải kết quả cấp chứng chỉ. <a href="https://vstep.vnu.edu.vn/scores-levels/" target="_blank" rel="noopener noreferrer">Nguồn quy đổi bậc</a>.</small></section>`;
+}
+function vsShowResult(t, target){ if(target) target.insertAdjacentHTML('afterbegin',vsResultCard(t)); }
+
 function vmockCards(){
   const T = window.VSTEP_MOCK || []; if (!T.length) return '';
   return `<div class="card" style="margin-bottom:22px;border-left:6px solid var(--c,var(--brand))"><h3 style="margin-top:0">Đề thi thử VSTEP bậc 3–5 đầy đủ · ${T.length} đề</h3>
     <p class="small">Mỗi đề có đủ 4 kỹ năng theo định dạng VSTEP.3-5: <b>Nghe</b> 3 phần, 35 câu, khoảng 40 phút, nghe một lần; <b>Đọc</b> 4 bài, 40 câu, 60 phút; <b>Viết</b> thư/email tối thiểu 120 từ và bài luận tối thiểu 250 từ trong 60 phút; <b>Nói</b> 3 phần (giao tiếp xã hội, thảo luận giải pháp, phát triển chủ đề) khoảng 12 phút. Nghe và Đọc chấm tự động; Viết và Nói do AI nhận xét theo tiêu chí VSTEP. Mỗi kỹ năng quy về thang 10, điểm chung là trung bình 4 kỹ năng và quy ra bậc. Bài nghe, bài đọc và đề do Na soạn mới.</p>
     <div class="grid4 exam-mock-grid">${T.map((t, k) => { const l = vsLast(t), ks = Object.keys(l), avg = ks.length === 4 ? vsR((l.L + l.R + l.W + l.S) / 4) : null;
       return `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}${ks.length ? '<br>Gần nhất: ' + ks.map(x => VSK[x] + ' ' + l[x].toFixed(1)).join(' · ') : ''}${avg != null ? `<br><b>Trung bình ${avg.toFixed(1)} · ${vsLevel(avg)}</b>` : ''}</p>
-        <div class="exam-mock-skills">${['L', 'R', 'W', 'S'].map(x => `<button class="${x === 'L' ? 'pri' : 'ghost'}" data-vm="${k}" data-vk="${x}">${VSK[x]}</button>`).join('')}</div></div>`; }).join('')}</div></div>`;
+        <div class="exam-mock-skills">${['L', 'R', 'W', 'S'].map(x => `<button class="${x === 'L' ? 'pri' : 'ghost'}" data-vm="${k}" data-vk="${x}">${VSK[x]}</button>`).join('')}</div><button class="ghost vstep-result-link" data-vresult="${k}">Xem kết quả</button></div>`; }).join('')}</div></div>`;
 }
-function vmockBind(p){
+function vmockBind(p){ p.querySelectorAll("button[data-vresult]").forEach(b => b.onclick = () => { const t=window.VSTEP_MOCK[+b.dataset.vresult]; const r=$("#run"); clearTimers(); stopSpeak(); r.innerHTML=vsResultCard(t);r.scrollIntoView({behavior:"smooth"}); });
   p.querySelectorAll('button[data-vm]').forEach(b => b.onclick = () => { const t = window.VSTEP_MOCK[+b.dataset.vm]; ({L:runVL, R:runVR, W:runVW, S:runVS})[b.dataset.vk](t); $('#run').scrollIntoView({behavior:'smooth'}); });
 }
 const vsVocab = t => `<h3>Từ vựng trong đề</h3><div class="scroll"><table class="stack"><thead><tr><th>Từ / cụm từ</th><th>Nghĩa tiếng Việt</th><th>Trong đề</th></tr></thead><tbody>${t.vocab.map(v => `<tr><td><a href="javascript:void 0" data-say="${esc(v[0])}"><b>${esc(v[0])}</b></a></td><td>${esc(v[1])}</td><td class="small"><i>${esc(v[2])}</i></td></tr>`).join('')}</tbody></table></div>`;
@@ -1814,7 +1825,7 @@ function runVL(t){
         <p class="note">Đề do Na soạn mới theo định dạng VSTEP.3-5; không phải đề chính thức.</p><div class="bar" style="margin-top:10px"><button class="ghost" id="magain">Làm lại đề này</button></div></div>`;
       $('#mres').querySelectorAll('[data-say]').forEach(a => a.onclick = () => speak([['W2', a.dataset.say]]));
       $('#magain').onclick = () => runVL(t);
-      record({exam:'vstep', skill:'listening', setId:t.id + ':L', title:t.title + ' · VSTEP Nghe', score:raw, total, pct:Math.round(raw / total * 100), vs:sc, band:'VSTEP ' + sc.toFixed(1) + '/10'});
+      record({exam:'vstep', skill:'listening', setId:t.id + ':L', title:t.title + ' · VSTEP Nghe', score:raw, total, pct:Math.round(raw / total * 100), vs:sc, band:'VSTEP ' + sc.toFixed(1) + '/10'}); vsShowResult(t, $('#mres'));
       addXP(raw * 2 + 20, 'Hoàn thành ' + t.title + ' Nghe');
       $('#mres').scrollIntoView({behavior:'smooth'});
     };
@@ -1859,7 +1870,7 @@ function runVR(t){
         ${vsVocab(t)}<p class="note">Đề do Na soạn mới theo định dạng VSTEP.3-5; không phải đề chính thức.</p><div class="bar" style="margin-top:10px"><button class="ghost" id="magain">Làm lại đề này</button></div></div>`;
       $('#mres').querySelectorAll('[data-say]').forEach(a => a.onclick = () => speak([['W2', a.dataset.say]]));
       $('#magain').onclick = () => runVR(t);
-      record({exam:'vstep', skill:'reading', setId:t.id + ':R', title:t.title + ' · VSTEP Đọc', score:raw, total, pct:Math.round(raw / total * 100), vs:sc, band:'VSTEP ' + sc.toFixed(1) + '/10'});
+      record({exam:'vstep', skill:'reading', setId:t.id + ':R', title:t.title + ' · VSTEP Đọc', score:raw, total, pct:Math.round(raw / total * 100), vs:sc, band:'VSTEP ' + sc.toFixed(1) + '/10'}); vsShowResult(t, $('#mres'));
       addXP(raw * 2 + 20, 'Hoàn thành ' + t.title + ' Đọc');
       $('#mres').scrollIntoView({behavior:'smooth'});
     };
@@ -1934,7 +1945,7 @@ function runVW(t){
         out.innerHTML = `<div class="result aiout"><div class="big">${ov.toFixed(1)}</div><p>Điểm Viết ước tính trên thang 10 · ${vsLevel(ov)} nếu các kỹ năng khác tương đương · Task 1: ${s1.toFixed(1)} · Task 2: ${s2.toFixed(1)} (Task 2 tính gấp đôi)</p>${part('Task 1', r.task1, s1)}${part('Task 2', r.task2, s2)}
           ${(r.strengths_vi || []).length ? `<h3 style="margin-top:14px">Điểm mạnh</h3>${r.strengths_vi.map(s => `<p>• ${esc(s)}</p>`).join('')}` : ''}${(r.next_steps_vi || []).length ? `<h3 style="margin-top:14px">Bước luyện tiếp theo</h3>${r.next_steps_vi.map(s => `<p>• ${esc(s)}</p>`).join('')}` : ''}
           <p class="note">Điểm AI là ước lượng để luyện tập, không thay thế giám khảo VSTEP.</p></div>`;
-        record({exam:'vstep', skill:'writing', setId:t.id + ':W', title:t.title + ' · VSTEP Viết', pct:Math.round(ov * 10), vs:ov, band:'VSTEP ' + ov.toFixed(1) + '/10', ai:true});
+        record({exam:'vstep', skill:'writing', setId:t.id + ':W', title:t.title + ' · VSTEP Viết', pct:Math.round(ov * 10), vs:ov, band:'VSTEP ' + ov.toFixed(1) + '/10', ai:true}); vsShowResult(t, out);
         addXP(40, 'Hoàn thành ' + t.title + ' Viết');
         models();
       } catch(err){ $('#wsubmit').disabled = false; out.innerHTML = `<div class="result">${esc(err && err.message ? err.message : 'Chấm chưa thành công. Thử lại sau.')} Bạn vẫn xem được bài mẫu.</div>`; }
@@ -2062,7 +2073,7 @@ function runVS(t){
           ${(r.issues || []).map(s => `<div class="issue"><s>${esc(s.quote)}</s><ins> → ${esc(s.fix)}</ins><div class="small muted">${esc(s.why_vi)}</div></div>`).join('')}
           ${r.better_part2 ? `<h3 style="margin-top:14px">Phần 2 của bạn, nói lại tốt hơn</h3><div class="prompt">${esc(r.better_part2)}</div>` : ''}
           ${(r.next_steps_vi || []).map(s => `<p>• ${esc(s)}</p>`).join('')}<p class="note">Nhận xét dựa trên chữ máy nhận được, nên có thể sai khi máy nghe nhầm. Điểm AI chỉ để luyện tập.</p></div>`;
-        if (isFinite(ov)) record({exam:'vstep', skill:'speaking', setId:t.id + ':S', title:t.title + ' · VSTEP Nói (AI)', pct:Math.round(ov * 10), vs:ov, band:'VSTEP ' + ov.toFixed(1) + '/10', ai:true});
+        if (isFinite(ov)) record({exam:'vstep', skill:'speaking', setId:t.id + ':S', title:t.title + ' · VSTEP Nói (AI)', pct:Math.round(ov * 10), vs:ov, band:'VSTEP ' + ov.toFixed(1) + '/10', ai:true}); vsShowResult(t, o);
       } catch(err){ $('#sgrade').disabled = false; o.innerHTML = `<div class="result">${esc(err && err.message ? err.message : 'Chấm chưa thành công. Thử lại sau.')}</div>`; }
     };
   };

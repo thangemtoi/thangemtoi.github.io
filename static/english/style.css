@@ -236,3 +236,15 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(
 @media(max-width:580px){.exam-mock-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.exam-mock-grid>.card{padding:10px}.exam-mock-skills button{min-height:42px}}
 @media(max-width:340px){.exam-mock-grid{grid-template-columns:1fr}}
 .exam-mock-grid>.card>button{margin-top:auto;align-self:flex-start;font-size:13px;min-height:36px;padding:4px 10px}.exam-mock-skills-toeic button:first-child{grid-column:1/-1}
+/* VSTEP result scorecard: level, average, 4 scored skills, next practice */
+.vstep-result-card{max-width:720px;margin:12px auto 18px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 24px color-mix(in srgb,var(--brand) 10%,transparent)}
+.vstep-result-heading,.vstep-result-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.vstep-result-heading{margin-bottom:14px}.vstep-result-heading h3{font-size:17px;margin:0}.vstep-result-heading>span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);white-space:nowrap;color:var(--brand)}
+.vstep-result-top small{display:block;color:var(--mute);font-size:13px;margin-bottom:3px}.vstep-result-top strong{display:block;color:var(--brand);font-size:clamp(19px,3vw,30px);line-height:1.15}
+.vstep-result-total{text-align:right;flex-shrink:0}.vstep-result-total strong{font-size:clamp(27px,4vw,38px);color:var(--ink)}
+.vstep-result-progress-label{margin:14px 0 8px;color:var(--mute);font-size:12px}
+.vstep-result-bars{display:grid;gap:9px}.vstep-result-skill{display:grid;grid-template-columns:55px minmax(0,1fr) 44px;align-items:center;gap:8px;font-size:14px}
+.vstep-result-track{height:10px;border-radius:8px;overflow:hidden;background:var(--soft)}.vstep-result-track i{display:block;height:100%;background:#2563c9;border-radius:8px}.vstep-result-skill.needs-practice .vstep-result-track i{background:#d97706}.vstep-result-skill>b{text-align:right}
+.vstep-result-next{margin:17px 0 12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#dba13a 12%,var(--card));font-size:13px;line-height:1.45}.vstep-result-next>b{color:var(--warn)}.vstep-result-next p{margin:7px 0 0}.vstep-result-note{display:block;line-height:1.45;color:var(--mute);font-size:11px}
+.exam-mock-grid .vstep-result-link{display:block;width:100%;min-height:32px;font-size:12px;margin-top:7px;padding:4px 6px;text-align:center}
+@media(max-width:420px){.vstep-result-card{padding:14px}.vstep-result-heading,.vstep-result-top{gap:8px}.vstep-result-skill{grid-template-columns:42px minmax(0,1fr) 36px;gap:6px}}
