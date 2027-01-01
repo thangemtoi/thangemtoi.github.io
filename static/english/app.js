@@ -516,7 +516,7 @@ function paneLR(p, e){
   p.innerHTML = `${e.id === 'ielts' && skill === 'listening' ? mockCards(p) : ''}${e.id === 'ielts' && skill === 'reading' ? rmockCards() : ''}${e.id === 'toeic' ? tmockCards() : ''}${e.id === 'vstep' ? vmockCards() : ''}${e.id === 'toefl' ? fmockCards() : ''}<h2>Luyện ${SKILLS[skill]} · ${e.name}</h2>
     <p class="muted">${skill === 'listening' ? 'Bài nghe được đọc bằng giọng tổng hợp. Chỉnh tốc độ đọc bên dưới. Sau khi nộp bài, bạn xem đáp án, giải thích và bản chép lời.' : 'Làm bài, nộp và xem giải thích từng câu ngay.'} Điểm ước lượng chỉ để tham khảo, vì bộ câu ngắn hơn đề thật.</p>
     ${skill === 'listening' ? `<div class="bar" style="margin-bottom:12px"><label for="rate">Tốc độ đọc</label><select id="rate">${[0.8, 0.9, 1, 1.1].map(r => `<option value="${r}" ${r == rate ? 'selected' : ''}>${r}×</option>`).join('')}</select></div>` : ''}
-    <div class="grid4">${sets.map((s, k) => { const best = S.attempts.filter(a => a.setId === s.id).map(a => a.pct); return `<div class="card"><h3>${esc(s.title)}</h3><p class="small muted">${(s.qs ? qCount(s) : (s.items || []).length) || (s.text ? (s.text.match(/\[\[/g) || []).length : 0)} câu${best.length ? ' · tốt nhất ' + Math.max(...best) + '%' : ''}</p><button class="pri" data-k="${k}">Làm bài</button></div>`; }).join('')}</div>
+    <div class="grid4 exam-mock-grid">${sets.map((s, k) => { const best = S.attempts.filter(a => a.setId === s.id).map(a => a.pct); return `<div class="card"><h3>${esc(s.title)}</h3><p class="small muted">${(s.qs ? qCount(s) : (s.items || []).length) || (s.text ? (s.text.match(/\[\[/g) || []).length : 0)} câu${best.length ? ' · tốt nhất ' + Math.max(...best) + '%' : ''}</p><button class="pri" data-k="${k}">Làm bài</button></div>`; }).join('')}</div>
     <div id="run" style="margin-top:22px"></div>`;
   const r = $('#rate'); if (r) r.onchange = () => { rate = +r.value; LS.set('rate', rate); };
   p.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { runSet(e, skill, sets[+b.dataset.k]); $('#run').scrollIntoView({behavior:'smooth'}); });
@@ -606,7 +606,7 @@ function paneW(p, e){
   const tasks = PRACTICE[e.id].writing;
   p.innerHTML = `${e.id === 'ielts' ? wmockCards() : ''}${e.id === 'vstep' ? vmockCards() : ''}${e.id === 'toefl' ? fmockCards() : ''}<h2>Luyện Viết · ${e.name}</h2>
     <p class="muted">Bấm giờ theo đề thật, đếm từ tự động, sau đó AI chấm theo tiêu chí ở thẻ "Chấm điểm & rubric" và chỉ ra lỗi cụ thể. ${cap.sample ? '' : '<b>Chấm AI chưa sẵn sàng ở đây</b>: trong bản xem trước, chấm AI chạy khi mở trang trên claude.ai; trên thangho.org cần máy chủ chấm (xem "Kỹ thuật & nguồn").'}</p>
-    <div class="grid4">${tasks.map((t, k) => `<div class="card"><h3>${esc(t.title)}</h3><p class="small muted">${t.minutes} phút${t.minWords ? ' · tối thiểu ' + t.minWords + ' từ' : ''}</p><button class="pri" data-k="${k}">Mở đề</button></div>`).join('')}</div><div id="run" style="margin-top:22px"></div>`;
+    <div class="grid4 exam-mock-grid">${tasks.map((t, k) => `<div class="card"><h3>${esc(t.title)}</h3><p class="small muted">${t.minutes} phút${t.minWords ? ' · tối thiểu ' + t.minWords + ' từ' : ''}</p><button class="pri" data-k="${k}">Mở đề</button></div>`).join('')}</div><div id="run" style="margin-top:22px"></div>`;
   p.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const t = tasks[+b.dataset.k]; t.build ? runBuild(e, t) : runWrite(e, t); $('#run').scrollIntoView({behavior:'smooth'}); });
   vmockBind(p); fmockBind(p);
   p.querySelectorAll('button[data-wmock]').forEach(b => b.onclick = () => { runWMock(window.IELTS_WRITE[+b.dataset.wmock]); $('#run').scrollIntoView({behavior:'smooth'}); });
@@ -741,7 +741,7 @@ function paneS(p, e){
   const tasks = PRACTICE[e.id].speaking;
   p.innerHTML = `${e.id === 'ielts' ? smockCards() : ''}${e.id === 'vstep' ? vmockCards() : ''}${e.id === 'toefl' ? fmockCards() : ''}<h2>Luyện Nói · ${e.name}</h2>
     <p class="muted">Máy đọc câu hỏi, đếm giờ chuẩn bị và giờ nói theo đề thật. ${cap.dict ? 'Bấm "Nói" để máy chuyển giọng nói thành chữ, rồi AI chấm theo rubric.' : 'Trình duyệt này chưa nhận giọng nói; bạn có thể gõ lại câu trả lời để AI chấm nội dung, từ vựng và ngữ pháp.'} Phát âm cần file ghi âm nên AI chưa chấm phần này.</p>
-    <div class="grid4${e.id === 'vstep' ? ' vstep-speaking-cards' : ''}">${tasks.map((t, k) => `<div class="card"><h3>${esc(t.title)}</h3><p class="small muted">${t.prep ? 'Chuẩn bị ' + t.prep + ' giây · ' : ''}Nói ${t.resp >= 60 ? Math.round(t.resp / 60 * 10) / 10 + ' phút' : t.resp + ' giây'}${t.repeat ? '/câu' : ''}</p><button class="pri" data-k="${k}">Bắt đầu</button></div>`).join('')}</div><div id="run" style="margin-top:22px"></div>${gradingGuide()}`;
+    <div class="grid4${e.id === 'vstep' ? ' vstep-speaking-cards' : ' exam-mock-grid'}">${tasks.map((t, k) => `<div class="card"><h3>${esc(t.title)}</h3><p class="small muted">${t.prep ? 'Chuẩn bị ' + t.prep + ' giây · ' : ''}Nói ${t.resp >= 60 ? Math.round(t.resp / 60 * 10) / 10 + ' phút' : t.resp + ' giây'}${t.repeat ? '/câu' : ''}</p><button class="pri" data-k="${k}">Bắt đầu</button></div>`).join('')}</div><div id="run" style="margin-top:22px"></div>${gradingGuide()}`;
   p.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const t = tasks[+b.dataset.k]; t.repeat ? runRepeat(e, t) : runSpeak(e, t); $('#run').scrollIntoView({behavior:'smooth'}); });
   p.addEventListener('click', ev => {
     const b = ev.target.closest('[data-teacher-speaking]'); if (!b) return;
@@ -1261,7 +1261,7 @@ function mockCards(p){
   const T = window.IELTS_MOCK || []; if (!T.length) return '';
   return `<div class="card" style="margin-bottom:22px;border-left:6px solid var(--c,var(--brand))"><h3 style="margin-top:0">Đề thi thử Nghe IELTS đầy đủ · ${T.length} đề</h3>
     <p class="small">Mỗi đề 4 phần, 40 câu, mô phỏng dạng câu và độ khó của bộ Cambridge IELTS mới nhất. Nghe một lần trong khoảng 20–30 phút, sau đó có 10 phút kiểm tra và hoàn chỉnh đáp án. Nộp bài xong có band ước tính, giải thích từng câu kèm đoạn chép lời chứa đáp án và bảng từ vựng Anh – Việt. Kịch bản, câu hỏi và giọng đọc đều do Na soạn mới, không lấy từ sách Cambridge.</p>
-    <div class="grid4">${T.map((t, k) => { const best = S.attempts.filter(a => a.setId === t.id).map(a => a.score); return `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}${best.length ? `<br>Tốt nhất: ${Math.max(...best)}/40 · band ${mockBand(Math.max(...best))}` : ''}</p><button class="pri" data-mock="${k}">Vào phòng thi</button></div>`; }).join('')}</div></div>`;
+    <div class="grid4 exam-mock-grid">${T.map((t, k) => { const best = S.attempts.filter(a => a.setId === t.id).map(a => a.score); return `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}${best.length ? `<br>Tốt nhất: ${Math.max(...best)}/40 · band ${mockBand(Math.max(...best))}` : ''}</p><button class="pri" data-mock="${k}">Vào phòng thi</button></div>`; }).join('')}</div></div>`;
 }
 function runMock(t){
   const run = $('#run'); clearTimers(); stopSpeak();
@@ -1334,7 +1334,7 @@ function rmockCards(){
   const T = window.IELTS_READ || []; if (!T.length) return '';
   return `<div class="card" style="margin-bottom:22px;border-left:6px solid var(--c,var(--brand))"><h3 style="margin-top:0">Đề thi thử Đọc IELTS Academic đầy đủ · ${T.length} đề</h3>
     <p class="small">Mỗi đề 3 bài đọc, 40 câu, 60 phút đếm ngược, đủ các dạng câu như đề thật: True/False/Not Given, Yes/No/Not Given, nối tiêu đề, nối thông tin, hoàn thành câu và tóm tắt, trắc nghiệm. Nộp bài xong có band ước tính, giải thích từng câu kèm câu dẫn chứng trong bài và bảng từ vựng Anh – Việt. Bài đọc và câu hỏi do Na soạn mới, không lấy từ sách Cambridge.</p>
-    <div class="grid4">${T.map((t, k) => { const best = S.attempts.filter(a => a.setId === t.id).map(a => a.score); return `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}${best.length ? `<br>Tốt nhất: ${Math.max(...best)}/40 · band ${readBand(Math.max(...best))}` : ''}</p><button class="pri" data-rmock="${k}">Vào phòng thi</button></div>`; }).join('')}</div></div>`;
+    <div class="grid4 exam-mock-grid">${T.map((t, k) => { const best = S.attempts.filter(a => a.setId === t.id).map(a => a.score); return `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}${best.length ? `<br>Tốt nhất: ${Math.max(...best)}/40 · band ${readBand(Math.max(...best))}` : ''}</p><button class="pri" data-rmock="${k}">Vào phòng thi</button></div>`; }).join('')}</div></div>`;
 }
 function runRMock(t){
   const run = $('#run'); clearTimers(); stopSpeak();
@@ -1387,7 +1387,7 @@ function wmockCards(){
   const T = window.IELTS_WRITE || []; if (!T.length) return '';
   return `<div class="card" style="margin-bottom:22px;border-left:6px solid var(--c,var(--brand))"><h3 style="margin-top:0">Đề thi thử Viết IELTS Academic đầy đủ · ${T.length} đề</h3>
     <p class="small">Mỗi đề gồm Task 1 (mô tả biểu đồ, bảng, quy trình hoặc bản đồ, tối thiểu 150 từ) và Task 2 (bài luận, tối thiểu 250 từ), làm chung trong 60 phút như thi thật. Nộp bài, AI chấm cả hai bài theo 4 tiêu chí IELTS trong một lượt và tính band tổng (Task 2 tính gấp đôi Task 1). Sau khi nộp, bạn xem được bài mẫu band cao do Na viết. Đề và biểu đồ do Na soạn mới.</p>
-    <div class="grid4">${T.map((t, k) => `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}</p><button class="pri" data-wmock="${k}">Vào phòng thi</button></div>`).join('')}</div></div>`;
+    <div class="grid4 exam-mock-grid">${T.map((t, k) => `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}</p><button class="pri" data-wmock="${k}">Vào phòng thi</button></div>`).join('')}</div></div>`;
 }
 function wmockPrompt(t, a1, a2, mins){
   const crit = (key) => key === 1 ? 'Task Achievement; Coherence and Cohesion; Lexical Resource; Grammatical Range and Accuracy' : 'Task Response; Coherence and Cohesion; Lexical Resource; Grammatical Range and Accuracy';
@@ -1473,7 +1473,7 @@ function smockCards(){
   const T = window.IELTS_SPEAK || []; if (!T.length) return '';
   return `<div class="card" style="margin-bottom:22px;border-left:6px solid var(--c,var(--brand))"><h3 style="margin-top:0">Đề thi thử Nói IELTS đầy đủ · ${T.length} đề</h3>
     <p class="small">Mỗi đề gồm Part 1 (câu hỏi về bản thân, 4–5 phút), Part 2 (thẻ đề, 1 phút chuẩn bị, nói tối đa 2 phút) và Part 3 (thảo luận, 4–5 phút). Giám khảo đọc câu hỏi bằng giọng máy, máy đếm giờ từng câu và chuyển lời nói thành chữ. Bạn có thể ghi âm cả bài để nghe lại và tải về (chỉ lưu trên máy của bạn). Cuối bài, AI nhận xét theo 4 tiêu chí; phát âm chỉ có ước lượng thô từ độ rõ khi máy nhận giọng. Đề do Na soạn mới.</p>
-    <div class="grid4">${T.map((t, k) => `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}</p><button class="pri" data-smock="${k}">Vào phòng thi</button></div>`).join('')}</div></div>`;
+    <div class="grid4 exam-mock-grid">${T.map((t, k) => `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}</p><button class="pri" data-smock="${k}">Vào phòng thi</button></div>`).join('')}</div></div>`;
 }
 function smockSteps(t){
   const st = [];
@@ -1658,7 +1658,7 @@ function tmockCards(){
   const best = (t, sk) => { const a = S.attempts.filter(x => x.setId === t.id + ':' + sk).map(x => x.scaled || 0); return a.length ? Math.max(...a) : null; };
   return `<div class="card" style="margin-bottom:22px;border-left:6px solid var(--c,var(--brand))"><h3 style="margin-top:0">Đề thi thử TOEIC Listening &amp; Reading đầy đủ · ${T.length} đề</h3>
     <p class="small">Mỗi đề 200 câu theo cấu trúc đề thi hiện hành: Nghe 4 phần, 100 câu, khoảng 45 phút, mỗi câu chỉ nghe một lần; Đọc 3 phần, 100 câu, 75 phút. Giọng đọc Mỹ, Anh, Úc thay phiên nhau như đề thật (tùy giọng có sẵn trên máy). Nộp bài xong có điểm ước tính 5–495 cho mỗi kỹ năng, giải thích từng câu bằng tiếng Việt kèm lời thoại hoặc câu dẫn chứng, và bảng từ vựng. Câu hỏi, kịch bản và bài đọc do Na soạn mới; ảnh Part 1 là ảnh CC0 trên Wikimedia Commons, ghi nguồn dưới mỗi ảnh.</p>
-    <div class="grid4">${T.map((t, k) => { const l = best(t, 'L'), r = best(t, 'R'); return `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}${l != null || r != null ? `<br>Tốt nhất: Nghe ${l ?? '–'} · Đọc ${r ?? '–'}` : ''}</p><div class="bar" style="flex-wrap:wrap;gap:6px"><button class="pri" data-tmock="${k}" data-tm="LR">Đề đầy đủ</button><button class="ghost" data-tmock="${k}" data-tm="L">Chỉ Nghe</button><button class="ghost" data-tmock="${k}" data-tm="R">Chỉ Đọc</button></div></div>`; }).join('')}</div></div>`;
+    <div class="grid4 exam-mock-grid">${T.map((t, k) => { const l = best(t, 'L'), r = best(t, 'R'); return `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}${l != null || r != null ? `<br>Tốt nhất: Nghe ${l ?? '–'} · Đọc ${r ?? '–'}` : ''}</p><div class="exam-mock-skills exam-mock-skills-toeic"><button class="pri" data-tmock="${k}" data-tm="LR">Đề đầy đủ</button><button class="ghost" data-tmock="${k}" data-tm="L">Chỉ Nghe</button><button class="ghost" data-tmock="${k}" data-tm="R">Chỉ Đọc</button></div></div>`; }).join('')}</div></div>`;
 }
 function runTMock(t, mode){
   const run = $('#run'); clearTimers(); stopSpeak();
@@ -1762,9 +1762,9 @@ function vmockCards(){
   const T = window.VSTEP_MOCK || []; if (!T.length) return '';
   return `<div class="card" style="margin-bottom:22px;border-left:6px solid var(--c,var(--brand))"><h3 style="margin-top:0">Đề thi thử VSTEP bậc 3–5 đầy đủ · ${T.length} đề</h3>
     <p class="small">Mỗi đề có đủ 4 kỹ năng theo định dạng VSTEP.3-5: <b>Nghe</b> 3 phần, 35 câu, khoảng 40 phút, nghe một lần; <b>Đọc</b> 4 bài, 40 câu, 60 phút; <b>Viết</b> thư/email tối thiểu 120 từ và bài luận tối thiểu 250 từ trong 60 phút; <b>Nói</b> 3 phần (giao tiếp xã hội, thảo luận giải pháp, phát triển chủ đề) khoảng 12 phút. Nghe và Đọc chấm tự động; Viết và Nói do AI nhận xét theo tiêu chí VSTEP. Mỗi kỹ năng quy về thang 10, điểm chung là trung bình 4 kỹ năng và quy ra bậc. Bài nghe, bài đọc và đề do Na soạn mới.</p>
-    <div class="grid4">${T.map((t, k) => { const l = vsLast(t), ks = Object.keys(l), avg = ks.length === 4 ? vsR((l.L + l.R + l.W + l.S) / 4) : null;
+    <div class="grid4 exam-mock-grid">${T.map((t, k) => { const l = vsLast(t), ks = Object.keys(l), avg = ks.length === 4 ? vsR((l.L + l.R + l.W + l.S) / 4) : null;
       return `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}${ks.length ? '<br>Gần nhất: ' + ks.map(x => VSK[x] + ' ' + l[x].toFixed(1)).join(' · ') : ''}${avg != null ? `<br><b>Trung bình ${avg.toFixed(1)} · ${vsLevel(avg)}</b>` : ''}</p>
-        <div class="bar" style="flex-wrap:wrap;gap:6px">${['L', 'R', 'W', 'S'].map(x => `<button class="${x === 'L' ? 'pri' : 'ghost'}" data-vm="${k}" data-vk="${x}" style="min-height:36px;padding:4px 10px">${VSK[x]}</button>`).join('')}</div></div>`; }).join('')}</div></div>`;
+        <div class="exam-mock-skills">${['L', 'R', 'W', 'S'].map(x => `<button class="${x === 'L' ? 'pri' : 'ghost'}" data-vm="${k}" data-vk="${x}">${VSK[x]}</button>`).join('')}</div></div>`; }).join('')}</div></div>`;
 }
 function vmockBind(p){
   p.querySelectorAll('button[data-vm]').forEach(b => b.onclick = () => { const t = window.VSTEP_MOCK[+b.dataset.vm]; ({L:runVL, R:runVR, W:runVW, S:runVS})[b.dataset.vk](t); $('#run').scrollIntoView({behavior:'smooth'}); });
@@ -2086,9 +2086,9 @@ function fmockCards(){
   return `<div class="card" style="margin-bottom:22px;border-left:6px solid var(--c,var(--brand))"><h3 style="margin-top:0">Đề thi thử TOEFL iBT theo định dạng mới (từ 01/2026) · ${T.length} đề</h3>
     <p class="small"><b>Đọc</b> (khoảng 30 phút): Complete the Words, Read in Daily Life, Read an Academic Passage. <b>Nghe</b> (khoảng 29 phút): Listen and Choose a Response, Listen to a Conversation, an Announcement, an Academic Talk; mỗi bài nghe một lần. Hai phần này <b>thích ứng 2 chặng</b>: làm tốt chặng đầu thì sang chặng khó. <b>Viết</b> (23 phút): Build a Sentence, Write an Email, Write for an Academic Discussion. <b>Nói</b> (khoảng 8 phút): Listen and Repeat, Take an Interview. Điểm mỗi phần và điểm chung theo thang band 1–6 của ETS, kèm điểm 0–120 tương đương.</p>
     <p class="small muted">ETS không công bố số câu từng chặng và cách đổi điểm thô, nên cách chia chặng và quy đổi ở đây là Na mô phỏng; điểm chỉ là ước lượng. Bài đọc, bài nghe và đề do Na soạn mới, không lấy từ đề của ETS.</p>
-    <div class="grid4">${T.map((t, k) => { const l = tfLast(t), ks = Object.keys(l), all = ks.length === 4, ov = all ? Math.round((l.R.tf + l.L.tf + l.W.tf + l.S.tf) / 4 * 2) / 2 : null, s120 = all ? l.R.s30 + l.L.s30 + l.W.s30 + l.S.s30 : null;
+    <div class="grid4 exam-mock-grid">${T.map((t, k) => { const l = tfLast(t), ks = Object.keys(l), all = ks.length === 4, ov = all ? Math.round((l.R.tf + l.L.tf + l.W.tf + l.S.tf) / 4 * 2) / 2 : null, s120 = all ? l.R.s30 + l.L.s30 + l.W.s30 + l.S.s30 : null;
       return `<div class="card"><h3 style="margin:0">${esc(t.title)}</h3><p class="small muted">${esc(t.theme)}${ks.length ? '<br>Gần nhất: ' + ks.map(x => TFK[x] + ' ' + l[x].tf.toFixed(1)).join(' · ') : ''}${ov != null ? `<br><b>Band chung ${ov.toFixed(1)} (${tfCefr(ov)}) · khoảng ${s120}/120</b>` : ''}</p>
-        <div class="bar" style="flex-wrap:wrap;gap:6px">${['R', 'L', 'W', 'S'].map(x => `<button class="${x === 'R' ? 'pri' : 'ghost'}" data-fm="${k}" data-fk="${x}" style="min-height:36px;padding:4px 10px">${TFK[x]}</button>`).join('')}</div></div>`; }).join('')}</div></div>`;
+        <div class="exam-mock-skills">${['R', 'L', 'W', 'S'].map(x => `<button class="${x === 'R' ? 'pri' : 'ghost'}" data-fm="${k}" data-fk="${x}">${TFK[x]}</button>`).join('')}</div></div>`; }).join('')}</div></div>`;
 }
 function fmockBind(p){
   p.querySelectorAll('button[data-fm]').forEach(b => b.onclick = () => { const t = window.TOEFL_MOCK[+b.dataset.fm]; ({R:runFR, L:runFL, W:runFW, S:runFS})[b.dataset.fk](t); $('#run').scrollIntoView({behavior:'smooth'}); });
