@@ -1,5 +1,5 @@
 {{ define "main" }}
-<link rel="stylesheet" href="{{ "css/hoclieu.css" | relURL }}?v=20270101a">
+<link rel="stylesheet" href="{{ "css/hoclieu.css" | relURL }}?v=20270101b">
 {{- $d := hugo.Data.hoc_lieu -}}{{- $pr := hugo.Data.profile -}}
 {{- $lock := `<svg class="hl-lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>` | safeHTML -}}
 {{- $slots := slice (dict "k" "slides" "v" "Slide bài giảng" "e" "Lecture slides") (dict "k" "readings" "v" "Tài liệu đọc và bài tập" "e" "Readings and exercises") (dict "k" "videos" "v" "Video bài giảng" "e" "Lecture videos") -}}
@@ -15,8 +15,8 @@
    <div class="hl-member-card hl-paid"><span class="hl-kicker"><span class="v">NGƯỜI HỌC NGOÀI DANH SÁCH</span><span class="e">GENERAL LEARNERS</span></span>
     <strong class="hl-price"><span class="v">10.000đ</span><span class="e">VND 10,000</span> <small><span class="v">/ tài khoản</span><span class="e">/ account</span></small></strong>
     <p><span class="v">Chỉ một lần. Truy cập không giới hạn kho học liệu thành viên.</span><span class="e">One payment. Unlimited access to the member materials library.</span></p>
-    <div class="hl-trio"><span><b>1</b><span class="v">Tạo tài khoản</span><span class="e">Create account</span></span><span><b>2</b><span class="v">Quét QR</span><span class="e">Scan QR</span></span><span><b>3</b><span class="v">Gửi minh chứng</span><span class="e">Upload proof</span></span></div>
-    <p class="hl-launch-note"><span class="v">Sắp mở · Hệ thống tự cấp quyền sau khi lưu minh chứng. Hiện chưa nhận thanh toán.</span><span class="e">Coming soon · Access is unlocked automatically once proof is saved. Payments are not accepted yet.</span></p>
+    <div class="hl-account-cta"><button type="button" id="hlCreateAccount" disabled><span class="v">Tạo tài khoản</span><span class="e">Create account</span> <span aria-hidden="true">→</span></button><span class="hl-account-secondary"><span class="v">Có tài khoản rồi? Đăng nhập bên dưới.</span><span class="e">Already have an account? Sign in below.</span></span></div>
+    <p class="hl-launch-note"><span class="v">Sắp mở · Chưa nhận thanh toán.</span><span class="e">Coming soon · Payments are not accepted yet.</span></p>
    </div>
   </div>
   <p class="hl-note"><span class="v">Đăng nhập ở bên dưới. Học liệu lớp học phần được bảo vệ riêng; kho thành viên gồm các tài liệu và video có quyền chia sẻ. Không chuyển tiền trước khi hệ thống hiển thị QR chính thức.</span><span class="e">Sign in below. Class-specific materials remain protected; the membership includes materials and videos authorised for sharing. Do not transfer money until the system displays the official QR code.</span></p>
