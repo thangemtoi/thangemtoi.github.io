@@ -216,3 +216,12 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(
 .vstep-speaking-cards .small{font-size:12px;line-height:1.4;margin-bottom:10px}
 .vstep-speaking-cards button{margin-top:auto;padding-inline:12px;font-size:14px;min-height:38px}
 @media(max-width:600px){.vstep-speaking-cards button{min-height:44px}}
+/* Teacher grading: a single in-exam orange box with payment slot */
+.teacher-steps{margin:9px 0 12px;padding-left:1.4em;font-size:14px}
+.teacher-steps li{margin:4px 0;padding-left:2px}
+.teacher-steps.compact{font-size:12px;color:var(--mute);margin:8px 0}
+.teacher-speaking-panel.grading-teacher{background:color-mix(in srgb,#dc7328 8%,var(--card));border-left:5px solid #dc7328;padding:16px}
+.teacher-payment-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,200px);align-items:start;gap:16px}
+.teacher-qr-lock{min-height:174px;border:1px dashed color-mix(in srgb,#dc7328 70%,var(--line));border-radius:12px;background:var(--card);display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:12px;color:var(--mute)}
+.teacher-qr-lock strong{color:var(--ink);font-size:14px}.teacher-qr-icon{font-size:25px;line-height:1.2}.teacher-qr-lock small{color:var(--warn);font-weight:700}
+@media(max-width:600px){.teacher-payment-grid{grid-template-columns:1fr;gap:12px}.teacher-qr-lock{min-height:120px}}

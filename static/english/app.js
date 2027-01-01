@@ -371,7 +371,7 @@ function dailySet(){
   return out;
 }
 function gradingGuide(){
-  return `<section class="grading-guide" aria-label="Hướng dẫn chấm thi"><h2>Hướng dẫn chấm thi</h2><div class="grading-options"><article class="grading-option grading-ai"><div class="grading-top"><strong>AI Mentor</strong><span class="grading-price">Miễn phí</span></div><p>Chấm tự động bài Nói và Viết, nhận phản hồi theo tiêu chí chấm. Số lượt AI theo hạn mức của tài khoản.</p></article><article class="grading-option grading-teacher"><div class="grading-top"><strong>Thầy Thắng chấm</strong><span class="grading-price">10.000đ/bài</span></div><p>Chấm riêng từng bài Nói hoặc Viết, có điểm và nhận xét của thầy.</p><span class="grading-status">Sắp mở · Chưa nhận thanh toán</span></article></div></section>`;
+  return `<section class="grading-guide" aria-label="Hướng dẫn chấm thi"><h2>Hướng dẫn chấm thi</h2><div class="grading-options"><article class="grading-option grading-ai"><div class="grading-top"><strong>AI Mentor</strong><span class="grading-price">Miễn phí</span></div><p>Nghe, Đọc có điểm và giải thích ngay sau khi nộp. AI Mentor chấm Nói, Viết theo tiêu chí chấm, miễn phí trong hạn mức tài khoản.</p></article><article class="grading-option grading-teacher"><div class="grading-top"><strong>Thầy Thắng chấm</strong><span class="grading-price">10.000đ/bài</span></div><p>Chấm riêng từng bài Nói hoặc Viết, có điểm và nhận xét của thầy.</p><ol class="teacher-steps compact"><li>Hoàn thành bài và chọn Thầy Thắng chấm.</li><li>Lưu bài thành công, quét QR 10.000đ theo mã bài.</li><li>Tải minh chứng, chờ đối soát và nhận kết quả.</li></ol><span class="grading-status">Sắp mở · Chưa nhận thanh toán</span></article></div></section>`;
 }
 function viewHome(el){
   const l = level(S.xp);
@@ -735,7 +735,7 @@ function renderAI(r, e){
 
 /* ----- Nói ----- */
 function teacherSpeakingOption(){
-  return `<button type="button" class="ghost teacher-speaking-choice" data-teacher-speaking aria-expanded="false">Tùy chọn thầy Thắng chấm – 10.000đ/bài</button><div class="teacher-speaking-panel" data-teacher-speaking-panel hidden><strong>Thầy Thắng chấm: 10.000đ/bài Nói</strong><p>Nhận điểm và nhận xét trực tiếp. Tính năng nộp bài và thanh toán đang được hoàn thiện; chưa chuyển khoản ở thời điểm này.</p></div>`;
+  return `<button type="button" class="ghost teacher-speaking-choice" data-teacher-speaking aria-expanded="false">Tùy chọn thầy Thắng chấm – 10.000đ/bài</button><div class="teacher-speaking-panel grading-option grading-teacher" data-teacher-speaking-panel hidden><div class="grading-top"><strong>Thầy Thắng chấm</strong><span class="grading-price">10.000đ/bài Nói</span></div><div class="teacher-payment-grid"><div><p>Điểm và nhận xét riêng theo từng tiêu chí; xem kết quả ngay trên hệ thống sau khi thầy chấm.</p><ol class="teacher-steps"><li>Lưu bản ghi âm của bài thi và nhận mã bài.</li><li>Quét QR để chuyển đúng 10.000đ, ghi mã bài trong nội dung chuyển khoản.</li><li>Tải minh chứng và xác nhận đã thanh toán. Thầy đối soát và chấm bài.</li></ol><button type="button" disabled>Nộp bài và minh chứng (sắp mở)</button></div><div class="teacher-qr-lock" data-teacher-payment-slot><strong>QR thanh toán</strong><span class="teacher-qr-icon" aria-hidden="true">🔒</span><span>Chỉ hiện sau khi bài đã lưu thành công.</span><small>Chưa nhận thanh toán</small></div></div></div>`;
 }
 function paneS(p, e){
   const tasks = PRACTICE[e.id].speaking;
