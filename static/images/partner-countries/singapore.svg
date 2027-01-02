@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" preserveAspectRatio="xMidYMid slice" role="img">
+<title>Singapore — Marina Bay Sands</title><desc>Marina Bay skyline, three towers and roof SkyPark, Gardens by the Bay trees. Original decorative vector artwork, not a photograph.</desc>
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#aed9de"/><stop offset=".68" stop-color="#d9ead4"/><stop offset="1" stop-color="#f5f2e9"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#72b8b4" stop-opacity=".58"/><stop offset="1" stop-color="#72b8b4" stop-opacity=".96"/></linearGradient>
+ <radialGradient id="haze"><stop stop-color="#f3d9b1" stop-opacity=".76"/><stop offset="1" stop-color="#f3d9b1" stop-opacity="0"/></radialGradient>
+ <linearGradient id="mist" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".82"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b6d3dc"/><stop offset="1" stop-color="#426e87"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1000v430H0z"/>
+<ellipse cx="775" cy="136" rx="270" ry="193" fill="url(#haze)"/>
+<g fill="#fff" opacity=".35"><path d="M440 76q44-30 98-5t113 6q-53 14-121 8t-90-9z"/><path d="M706 43q59-30 108-9t135 4q-80 18-159 13t-84-8z"/><path d="M574 157q45-22 84-4t80 2q-82 19-164 2z"/></g>
+
+<circle cx="823" cy="113" r="66" fill="#f0d7a3" opacity=".79"/>
+<path d="M0 305L184 298 294 321 391 302 468 312 554 294 681 314 755 285 833 316 1000 305V430H0Z" fill="#93bcb6" opacity=".8"/>
+<g fill="#789ea7" opacity=".78"><path d="M446 322V246h27v76zm34 0V218h33v104zm42 0V265h24v57zm30 0V205h40v117zm49 0V240h24v82zm303 0V242h43v80zm49 0V220h33v102z"/></g>
+<g fill="#62919e" stroke="#c2d8dc" stroke-width="1.2">
+ <path d="M648 332l17-203h53l4 203z"/>
+ <path d="M731 332l9-207h54l12 207z"/>
+ <path d="M819 332l-10-199h55l26 199z"/>
+</g>
+<g stroke="#d3e5e2" opacity=".7" stroke-width="1.5"><path d="M663 158h55m-57 20h57m-61 20h61m-64 20h64m-67 20h67m-69 20h69m-71 20h71M736 158h62m-64 20h65m-66 20h66m-67 20h68m-69 20h70m-71 20h72m-73 20h74M814 158h55m-54 20h56m-55 20h58m-58 20h61m-60 20h62m-62 20h65m-64 20h66"/></g>
+<path d="M625 128Q624 108 672 106H866q43 3 64 14-18 22-73 22H671q-36-1-46-14z" fill="#467c89"/>
+<path d="M634 119q42-16 102-13h125q38 5 50 13-164 13-277 0z" fill="#93bea6"/>
+<g fill="#a9bfc0"><path d="M422 331q30-65 76-64t87 64z"/><path d="M535 331q28-42 54-42t54 42z"/></g>
+<g transform="translate(575 248) scale(0.72)" fill="none" stroke="#518e87">
+ <path d="M0 97l-7-58-24-25 12-9h38L31 14 7 39l-7 58" stroke-width="4" fill="#74b1a3" fill-opacity=".63"/>
+ <path d="M-26 13Q0 35 26 13M-24 4L0 39 24 4M-10 6L0 39 10 6M-32 14Q0-10 32 14" stroke-width="2.5"/>
+ <ellipse cx="0" cy="10" rx="32" ry="10" fill="#a1ccb1" fill-opacity=".57" stroke-width="2"/>
+</g><g transform="translate(920 225) scale(1.0)" fill="none" stroke="#518e87">
+ <path d="M0 97l-7-58-24-25 12-9h38L31 14 7 39l-7 58" stroke-width="4" fill="#74b1a3" fill-opacity=".63"/>
+ <path d="M-26 13Q0 35 26 13M-24 4L0 39 24 4M-10 6L0 39 10 6M-32 14Q0-10 32 14" stroke-width="2.5"/>
+ <ellipse cx="0" cy="10" rx="32" ry="10" fill="#a1ccb1" fill-opacity=".57" stroke-width="2"/>
+</g><g transform="translate(964 252) scale(0.76)" fill="none" stroke="#518e87">
+ <path d="M0 97l-7-58-24-25 12-9h38L31 14 7 39l-7 58" stroke-width="4" fill="#74b1a3" fill-opacity=".63"/>
+ <path d="M-26 13Q0 35 26 13M-24 4L0 39 24 4M-10 6L0 39 10 6M-32 14Q0-10 32 14" stroke-width="2.5"/>
+ <ellipse cx="0" cy="10" rx="32" ry="10" fill="#a1ccb1" fill-opacity=".57" stroke-width="2"/>
+</g>
+<path d="M0 353q176-14 376 0t624-1v78H0z" fill="url(#water)"/>
+<g stroke="#d6efeb" opacity=".65" stroke-width="3"><path d="M480 383h111m40-18h198m-95 39h164m-414 2h108"/></g>
+
+<path fill="url(#mist)" d="M0 0h1000v430H0z"/>
+</svg>

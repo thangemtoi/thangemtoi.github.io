@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" preserveAspectRatio="xMidYMid slice" role="img">
+<title>Japan — Mount Fuji and a torii</title><desc>Snow-covered Mount Fuji, rose dawn, cherry blossoms and a traditional red torii gate. Original decorative vector artwork, not a photograph.</desc>
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bbd6e4"/><stop offset=".68" stop-color="#f4cdc4"/><stop offset="1" stop-color="#f5f2e9"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#789db0" stop-opacity=".58"/><stop offset="1" stop-color="#789db0" stop-opacity=".96"/></linearGradient>
+ <radialGradient id="haze"><stop stop-color="#fce2b4" stop-opacity=".76"/><stop offset="1" stop-color="#fce2b4" stop-opacity="0"/></radialGradient>
+ <linearGradient id="mist" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".82"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b6d3dc"/><stop offset="1" stop-color="#426e87"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1000v430H0z"/>
+<ellipse cx="775" cy="136" rx="270" ry="193" fill="url(#haze)"/>
+<g fill="#fff" opacity=".35"><path d="M440 76q44-30 98-5t113 6q-53 14-121 8t-90-9z"/><path d="M706 43q59-30 108-9t135 4q-80 18-159 13t-84-8z"/><path d="M574 157q45-22 84-4t80 2q-82 19-164 2z"/></g>
+
+<circle cx="788" cy="107" r="61" fill="#e89ba4" opacity=".72"/>
+<path d="M0 308L188 269 280 294 389 241 465 282 543 246 664 302 742 259 835 303 930 265 1000 289V430H0Z" fill="#9bbabb" opacity=".64"/>
+<path d="M270 333Q480 267 565 174L675 65 790 179Q864 270 1000 327V430H270Z" fill="url(#mountain)"/>
+<path d="M565 174L675 65 790 179 758 161 734 175 711 145 687 159 673 146 654 165 634 150 612 172 595 158Z" fill="#fbfcf9"/>
+<path d="M675 65L699 157 755 226 850 310 1000 327V430H744L697 277 659 209 634 150 654 165Z" fill="#466d86" opacity=".38"/>
+<path d="M0 342Q202 316 398 346T715 334T1000 344V430H0Z" fill="url(#water)"/>
+<g stroke="#d7f1f0" opacity=".45"><path d="M410 376h150m52-21h140m-50 40h180m-430 14h100" stroke-width="3"/></g>
+<g transform="translate(825 206)">
+ <path d="M-63 170L-57 23h18l-1 147zm114 0L47 23h18l8 147z" fill="#a94551"/>
+ <path d="M-82 37Q0 48 88 37v17H-82Z" fill="#c9615f"/><path d="M-86 0Q0 14 91 0l5 14Q4 26-89 14z" fill="#9f3f50"/>
+ <path d="M-83 13Q0 24 93 13v11Q4 36-83 24z" fill="#a94b54"/><path d="M-3 23h16v18H-3z" fill="#c88d65"/>
+ <path d="M-68 171h36m79 0h36" stroke="#866f73" stroke-width="5" opacity=".5"/>
+</g>
+<path d="M1008 18q-54 38-86 67t-82 21M995 64q-25 50-43 70M968 35l-26 23M934 74l-24-20" fill="none" stroke="#916e81" stroke-width="5" stroke-linecap="round"/>
+<g fill="#dc839c" opacity=".94"><circle cx="914" cy="38" r="7"/><circle cx="908.4" cy="40" r="4.41"/><circle cx="919.6" cy="40" r="4.34"/><circle cx="914" cy="32.82" r="4.34"/></g><circle cx="914" cy="38" r="1.8" fill="#f5d9dc"/><g fill="#dc839c" opacity=".94"><circle cx="942" cy="57" r="8"/><circle cx="935.6" cy="59" r="5.04"/><circle cx="948.4" cy="59" r="4.96"/><circle cx="942" cy="51.08" r="4.96"/></g><circle cx="942" cy="57" r="1.8" fill="#f5d9dc"/><g fill="#dc839c" opacity=".94"><circle cx="958" cy="25" r="8"/><circle cx="951.6" cy="27" r="5.04"/><circle cx="964.4" cy="27" r="4.96"/><circle cx="958" cy="19.08" r="4.96"/></g><circle cx="958" cy="25" r="1.8" fill="#f5d9dc"/><g fill="#dc839c" opacity=".94"><circle cx="979" cy="46" r="10"/><circle cx="971.0" cy="48" r="6.3"/><circle cx="987.0" cy="48" r="6.2"/><circle cx="979" cy="38.6" r="6.2"/></g><circle cx="979" cy="46" r="1.8" fill="#f5d9dc"/><g fill="#dc839c" opacity=".94"><circle cx="929" cy="88" r="7"/><circle cx="923.4" cy="90" r="4.41"/><circle cx="934.6" cy="90" r="4.34"/><circle cx="929" cy="82.82" r="4.34"/></g><circle cx="929" cy="88" r="1.8" fill="#f5d9dc"/><g fill="#dc839c" opacity=".94"><circle cx="974" cy="78" r="8"/><circle cx="967.6" cy="80" r="5.04"/><circle cx="980.4" cy="80" r="4.96"/><circle cx="974" cy="72.08" r="4.96"/></g><circle cx="974" cy="78" r="1.8" fill="#f5d9dc"/><g fill="#dc839c" opacity=".94"><circle cx="896" cy="58" r="6"/><circle cx="891.2" cy="60" r="3.7800000000000002"/><circle cx="900.8" cy="60" r="3.7199999999999998"/><circle cx="896" cy="53.56" r="3.7199999999999998"/></g><circle cx="896" cy="58" r="1.8" fill="#f5d9dc"/><g fill="#dc839c" opacity=".94"><circle cx="991" cy="103" r="10"/><circle cx="983.0" cy="105" r="6.3"/><circle cx="999.0" cy="105" r="6.2"/><circle cx="991" cy="95.6" r="6.2"/></g><circle cx="991" cy="103" r="1.8" fill="#f5d9dc"/><g fill="#dc839c" opacity=".94"><circle cx="949" cy="112" r="6"/><circle cx="944.2" cy="114" r="3.7800000000000002"/><circle cx="953.8" cy="114" r="3.7199999999999998"/><circle cx="949" cy="107.56" r="3.7199999999999998"/></g><circle cx="949" cy="112" r="1.8" fill="#f5d9dc"/><g fill="#dc839c" opacity=".94"><circle cx="908" cy="104" r="6"/><circle cx="903.2" cy="106" r="3.7800000000000002"/><circle cx="912.8" cy="106" r="3.7199999999999998"/><circle cx="908" cy="99.56" r="3.7199999999999998"/></g><circle cx="908" cy="104" r="1.8" fill="#f5d9dc"/><g fill="#dc839c" opacity=".94"><circle cx="965" cy="143" r="7"/><circle cx="959.4" cy="145" r="4.41"/><circle cx="970.6" cy="145" r="4.34"/><circle cx="965" cy="137.82" r="4.34"/></g><circle cx="965" cy="143" r="1.8" fill="#f5d9dc"/><g fill="#dc839c" opacity=".94"><circle cx="992" cy="142" r="9"/><circle cx="984.8" cy="144" r="5.67"/><circle cx="999.2" cy="144" r="5.58"/><circle cx="992" cy="135.34" r="5.58"/></g><circle cx="992" cy="142" r="1.8" fill="#f5d9dc"/>
+<path d="M845 430q95-23 155-37v37z" fill="#6d969d" opacity=".65"/>
+<path fill="url(#mist)" d="M0 0h1000v430H0z"/>
+</svg>

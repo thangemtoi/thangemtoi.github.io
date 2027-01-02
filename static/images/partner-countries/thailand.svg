@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" preserveAspectRatio="xMidYMid slice" role="img">
+<title>Thailand — Wat Arun by the river</title><desc>Riverfront Thai temple spires, golden dawn and a small traditional longboat. Original decorative vector artwork, not a photograph.</desc>
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9cedc"/><stop offset=".68" stop-color="#f1d1ad"/><stop offset="1" stop-color="#f5f2e9"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#82a9a8" stop-opacity=".58"/><stop offset="1" stop-color="#82a9a8" stop-opacity=".96"/></linearGradient>
+ <radialGradient id="haze"><stop stop-color="#f4cf80" stop-opacity=".76"/><stop offset="1" stop-color="#f4cf80" stop-opacity="0"/></radialGradient>
+ <linearGradient id="mist" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".82"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b6d3dc"/><stop offset="1" stop-color="#426e87"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1000v430H0z"/>
+<ellipse cx="775" cy="136" rx="270" ry="193" fill="url(#haze)"/>
+<g fill="#fff" opacity=".35"><path d="M440 76q44-30 98-5t113 6q-53 14-121 8t-90-9z"/><path d="M706 43q59-30 108-9t135 4q-80 18-159 13t-84-8z"/><path d="M574 157q45-22 84-4t80 2q-82 19-164 2z"/></g>
+
+<circle cx="752" cy="115" r="72" fill="#ecc589" opacity=".9"/>
+<path d="M0 326Q230 278 380 317T662 311T1000 303V430H0Z" fill="#b3b599" opacity=".71"/>
+<path d="M441 328h559v38H441Z" fill="#ba9c79"/>
+<g transform="translate(609 157) scale(0.67)" fill="#a78e80">
+ <path d="M-70 248h140v19H-70zm10-20h120v17H-60zm13-18h94v15H-47zm8-84 13-8 3-41 11-20 5-20 7-37 7 37 5 20 11 20 3 41 13 8 8 84H-47z"/>
+ <path d="M-34 130h68M-29 117h58M-25 106h50M-21 95h42M-17 83h34M-14 70h28M-11 57h22M-7 43h14" stroke="#e9c9a2" stroke-width="3" fill="none" opacity=".78"/>
+ <path d="M-28 208l10-61m10 61v-65m16 65v-65m9 65l11-61" fill="none" stroke="#ddb78e" stroke-width="3" opacity=".72"/>
+ <path d="M-8 208v-20q8-21 16 0v20z" fill="#9e8b7f"/>
+</g><g transform="translate(882 166) scale(0.64)" fill="#a88a7f">
+ <path d="M-70 248h140v19H-70zm10-20h120v17H-60zm13-18h94v15H-47zm8-84 13-8 3-41 11-20 5-20 7-37 7 37 5 20 11 20 3 41 13 8 8 84H-47z"/>
+ <path d="M-34 130h68M-29 117h58M-25 106h50M-21 95h42M-17 83h34M-14 70h28M-11 57h22M-7 43h14" stroke="#e9c9a2" stroke-width="3" fill="none" opacity=".78"/>
+ <path d="M-28 208l10-61m10 61v-65m16 65v-65m9 65l11-61" fill="none" stroke="#ddb78e" stroke-width="3" opacity=".72"/>
+ <path d="M-8 208v-20q8-21 16 0v20z" fill="#9e8b7f"/>
+</g><g transform="translate(763 66) scale(1.05)" fill="#b58e79">
+ <path d="M-70 248h140v19H-70zm10-20h120v17H-60zm13-18h94v15H-47zm8-84 13-8 3-41 11-20 5-20 7-37 7 37 5 20 11 20 3 41 13 8 8 84H-47z"/>
+ <path d="M-34 130h68M-29 117h58M-25 106h50M-21 95h42M-17 83h34M-14 70h28M-11 57h22M-7 43h14" stroke="#e9c9a2" stroke-width="3" fill="none" opacity=".78"/>
+ <path d="M-28 208l10-61m10 61v-65m16 65v-65m9 65l11-61" fill="none" stroke="#ddb78e" stroke-width="3" opacity=".72"/>
+ <path d="M-8 208v-20q8-21 16 0v20z" fill="#9e8b7f"/>
+</g>
+<path d="M503 332v-38l46-29 46 29v38zM911 333v-36l45-27 45 27v36z" fill="#b5a68a"/>
+<path d="M501 295l48-37 49 37-11 5-38-22-39 22zm410 2 45-34 45 34-10 6-35-22-36 22z" fill="#b96f62"/>
+<path d="M0 359Q216 344 473 361T1000 355V430H0Z" fill="url(#water)"/>
+<path d="M606 385q44 17 108 1l-11 12q-43 11-78-1z" fill="#806875"/><path d="M627 382l57-8 20 12h-78z" fill="#ca9a6c"/><path d="M681 375l25 2" stroke="#735875" stroke-width="2"/><path d="M635 380l-27-13-16 6" fill="none" stroke="#7a6474" stroke-width="3"/>
+<g stroke="#d8e3d7" stroke-width="3" opacity=".66"><path d="M429 388h127m216-2h172m-147 21h94"/></g>
+
+<path fill="url(#mist)" d="M0 0h1000v430H0z"/>
+</svg>

@@ -168,9 +168,10 @@
   {{- range $pa.areas }}<div class="area"><h3>{{ partial "bi.html" (dict "v" .title "e" .title_en) }}</h3><p>{{ partial "bi.html" (dict "v" .text "e" .text_en) }}</p></div>{{ end }}
  </div>
  <h3 style="margin:34px 0 14px"><span class="v">Mạng lưới đối tác theo quốc gia</span><span class="e">Partner network by country</span></h3>
- <div class="pgrid">
+ {{- $countryArt := dict "Japan" "japan" "United States" "usa" "Thailand" "thailand" "Singapore" "singapore" "Malaysia" "malaysia" "UK, Australia, Europe" "uk-au-europe" "Taiwan" "taiwan" "New Zealand" "new-zealand" -}}
+ <div class="pgrid partner-country-grid">
   {{- range $pa.regions }}
-  <div class="pcard{{ if gt (len .partners) 8 }} wide{{ end }}" style="--pc:var(--{{ .color | default "co" }})">
+  <div class="pcard{{ if gt (len .partners) 8 }} wide{{ end }}"{{ with index $countryArt .name_en }} data-country-scene="{{ . }}"{{ end }} style="--pc:var(--{{ .color | default "co" }})">
    <h4>{{ partial "bi.html" (dict "v" .name "e" .name_en) }} <small>{{ len .partners }}</small></h4>
    <div class="pchips">{{ range .partners }}<span class="pchip{{ if eq .tag "mou" }} mou{{ end }}">{{ .name }}{{ if eq .tag "mou" }}<b>MOU</b>{{ end }}</span>{{ end }}</div>
   </div>

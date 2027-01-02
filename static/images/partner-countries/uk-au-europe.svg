@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" preserveAspectRatio="xMidYMid slice" role="img">
+<title>United Kingdom, Australia and Europe — three-region collage</title><desc>A symbolic composite of London’s Elizabeth Tower, Sydney Opera House and a Dutch windmill. Original decorative vector artwork, not a photograph.</desc>
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c4d6e2"/><stop offset=".68" stop-color="#e9d5bc"/><stop offset="1" stop-color="#f5f2e9"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#90aeb5" stop-opacity=".58"/><stop offset="1" stop-color="#90aeb5" stop-opacity=".96"/></linearGradient>
+ <radialGradient id="haze"><stop stop-color="#e5d3ae" stop-opacity=".76"/><stop offset="1" stop-color="#e5d3ae" stop-opacity="0"/></radialGradient>
+ <linearGradient id="mist" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".82"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b6d3dc"/><stop offset="1" stop-color="#426e87"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1000v430H0z"/>
+<ellipse cx="775" cy="136" rx="270" ry="193" fill="url(#haze)"/>
+<g fill="#fff" opacity=".35"><path d="M440 76q44-30 98-5t113 6q-53 14-121 8t-90-9z"/><path d="M706 43q59-30 108-9t135 4q-80 18-159 13t-84-8z"/><path d="M574 157q45-22 84-4t80 2q-82 19-164 2z"/></g>
+
+<circle cx="809" cy="116" r="67" fill="#efd6a6" opacity=".81"/>
+<path d="M0 319q245-37 467 4t533-7v114H0z" fill="#acb5b2"/>
+<!-- UK: Elizabeth Tower and Westminster -->
+<g transform="translate(680 75)">
+ <path d="M-44 259V135h99v124z" fill="#a18d7d"/>
+ <path d="M-45 136l52-45 48 45z" fill="#756c6e"/>
+ <path d="M-8 259V-2h47v261z" fill="#b49a80"/>
+ <path d="M-11-2L16-48 43-2z" fill="#7c7f7b"/><path d="M15-57h3v18h-3z" fill="#777b82"/>
+ <path d="M-12 45h55v8h-55zm0 40h55v6h-55zm0 83h55v8h-55z" fill="#877e75"/>
+ <circle cx="16" cy="72" r="16" fill="#ead7b8" stroke="#827a76" stroke-width="3"/><path d="M16 60v12l9 5" fill="none" stroke="#5e6970" stroke-width="2.5"/>
+ <g stroke="#766d70" stroke-width="3" opacity=".7"><path d="M2 103v57m13-57v57m15-57v57M-31 151v99m11-99v99m68-99v99"/></g>
+</g>
+<!-- Australia: iconic overlapping sail roofs -->
+<g transform="translate(645 192)">
+ <path d="M-24 139h205v12H-38z" fill="#8e9b9c"/>
+ <path d="M-18 132Q-7 48 57 12q27 69 5 120z" fill="#e9e6d8" stroke="#8fa3a6" stroke-width="1.5"/>
+ <path d="M38 132Q71 10 141-6q15 91-18 138z" fill="#f7f1dc" stroke="#8fa3a6" stroke-width="1.5"/>
+ <path d="M101 132Q135 47 185 34q13 59-9 98z" fill="#e4e1d0" stroke="#8fa3a6" stroke-width="1.5"/>
+ <path d="M53 35l-19 95m85-114l-27 113m78-74l-25 74" fill="none" stroke="#a9b4af" stroke-width="2"/>
+</g>
+<!-- Europe: Dutch windmill, canal-side gables -->
+<g transform="translate(911 197)">
+ <path d="M-24 133L-13 23h26l12 110z" fill="#aa927c"/><path d="M-17 25L0-10l18 35z" fill="#7e8d90"/>
+ <path d="M-5 104h10v29H-5z" fill="#7a756e"/>
+ <g transform="translate(0 39)" stroke="#827e7c" stroke-width="3" fill="#c8b8a2"><path d="M-4 0L-73-55l-8 9 70 55zM0-4L55-74l9 8L9 4zM4 0l70 55 8-9L11-9zM0 4l-55 70-9-8L-9-4z"/><circle r="6" fill="#a39888"/></g>
+</g>
+<path d="M0 355q253-8 500 2t500-1v74H0Z" fill="url(#water)"/>
+<g stroke="#dbe9e6" opacity=".65" stroke-width="3"><path d="M436 382h114m66 19h141m44-33h158"/></g>
+
+<path fill="url(#mist)" d="M0 0h1000v430H0z"/>
+</svg>

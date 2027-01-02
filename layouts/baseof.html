@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v={{ $vc }}">
 {{ if .IsHome }}<link rel="stylesheet" href="{{ "css/portrait-motion.css" | relURL }}?v={{ substr (md5 (os.ReadFile "static/css/portrait-motion.css")) 0 8 }}">{{ end }}
 {{ if .IsHome }}<link rel="stylesheet" href="{{ "css/motion-journey.css" | relURL }}?v={{ substr (md5 (os.ReadFile "static/css/motion-journey.css")) 0 8 }}">{{ end }}
+{{ if .IsHome }}<link rel="stylesheet" href="{{ "css/partner-countries.css" | relURL }}?v={{ substr (md5 (os.ReadFile "static/css/partner-countries.css")) 0 8 }}">{{ end }}
 </head>
 <body data-l="vi" data-tvi="{{ $tv }}" data-ten="{{ $te }}">
 {{ partial "header.html" . }}

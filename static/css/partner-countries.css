@@ -1,0 +1,23 @@
+/* Original country panorama illustrations, scoped to the existing homepage grid.
+   No network requests except local SVG assets; no animation or layout change. */
+#doi-tac .partner-country-grid .pcard[data-country-scene]{
+  background-color:var(--card);
+  background-image:linear-gradient(94deg,var(--card) 0%,color-mix(in srgb,var(--card) 94%,transparent) 18%,color-mix(in srgb,var(--card) 67%,transparent) 56%,color-mix(in srgb,var(--card) 21%,transparent) 100%),var(--country-art);
+  background-size:100% 100%,auto 116%;
+  background-position:center,right center;
+  background-repeat:no-repeat;
+}
+#doi-tac .partner-country-grid .pcard[data-country-scene="japan"]{--country-art:url("../images/partner-countries/japan.svg")}
+#doi-tac .partner-country-grid .pcard[data-country-scene="usa"]{--country-art:url("../images/partner-countries/usa.svg")}
+#doi-tac .partner-country-grid .pcard[data-country-scene="thailand"]{--country-art:url("../images/partner-countries/thailand.svg")}
+#doi-tac .partner-country-grid .pcard[data-country-scene="singapore"]{--country-art:url("../images/partner-countries/singapore.svg")}
+#doi-tac .partner-country-grid .pcard[data-country-scene="malaysia"]{--country-art:url("../images/partner-countries/malaysia.svg")}
+#doi-tac .partner-country-grid .pcard[data-country-scene="uk-au-europe"]{--country-art:url("../images/partner-countries/uk-au-europe.svg")}
+#doi-tac .partner-country-grid .pcard[data-country-scene="taiwan"]{--country-art:url("../images/partner-countries/taiwan.svg")}
+#doi-tac .partner-country-grid .pcard[data-country-scene="new-zealand"]{--country-art:url("../images/partner-countries/new-zealand.svg")}
+/* Retain the existing chip colour in light mode; an opaque matching fill in dark
+   mode ensures the text remains clear over the decorative illustration. */
+#doi-tac .partner-country-grid .pcard[data-country-scene] .pchip{background:light-dark(#f3f4ff,#222755)}
+#doi-tac .partner-country-grid .pcard[data-country-scene] h4{position:relative}
+#doi-tac .partner-country-grid .pcard[data-country-scene] h4 small{color:light-dark(#4a4f73,#fff)}
+@media(max-width:699px){#doi-tac .partner-country-grid .pcard[data-country-scene]{background-size:100% 100%,auto 107%;background-position:center,right center}}

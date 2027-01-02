@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" preserveAspectRatio="xMidYMid slice" role="img">
+<title>Taiwan — Taipei 101 and mountains</title><desc>Taipei 101 bamboo-like stacked tower in front of green mountain ridges and urban skyline. Original decorative vector artwork, not a photograph.</desc>
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b8d9d7"/><stop offset=".68" stop-color="#dde5c8"/><stop offset="1" stop-color="#f5f2e9"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#90b6ae" stop-opacity=".58"/><stop offset="1" stop-color="#90b6ae" stop-opacity=".96"/></linearGradient>
+ <radialGradient id="haze"><stop stop-color="#e9e2aa" stop-opacity=".76"/><stop offset="1" stop-color="#e9e2aa" stop-opacity="0"/></radialGradient>
+ <linearGradient id="mist" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".82"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b6d3dc"/><stop offset="1" stop-color="#426e87"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1000v430H0z"/>
+<ellipse cx="775" cy="136" rx="270" ry="193" fill="url(#haze)"/>
+<g fill="#fff" opacity=".35"><path d="M440 76q44-30 98-5t113 6q-53 14-121 8t-90-9z"/><path d="M706 43q59-30 108-9t135 4q-80 18-159 13t-84-8z"/><path d="M574 157q45-22 84-4t80 2q-82 19-164 2z"/></g>
+
+<circle cx="875" cy="115" r="70" fill="#efe2ad" opacity=".7"/>
+<path d="M0 305L211 227 319 265 432 185 510 237 622 161 735 263 814 204 918 249 1000 190V430H0Z" fill="#8ebdb5"/>
+<path d="M0 332L233 292 376 329 485 266 567 311 688 270 831 322 902 285 1000 320V430H0Z" fill="#7fa9a4"/>
+<g fill="#7f9fa5" opacity=".8"><path d="M440 358V259h36v99zm45 0V238h40v120zm43 0V280h24v78zm30 0V248h36v110zm46 0V275h44v83zm254 0V244h42v114zm47 0V255h34v103zm40 0V229h33v129zm39 0V286h22v72z"/></g>
+<path d="M742 357l8-246h37l8 246z" fill="#5c939d"/><path d="M749.5 112h37.0l-4 20h-29.0z" fill="#5eabac" stroke="#bce4df" stroke-width="1.8"/><path d="M768 114v17M759.49 115v15m17.02 -15v15" stroke="#d1ede3" stroke-width="1.5" opacity=".74"/><path d="M748.35 135h39.3l-4 20h-31.299999999999997z" fill="#5eabac" stroke="#bce4df" stroke-width="1.8"/><path d="M768 137v17M758.961 138v15m18.078 -15v15" stroke="#d1ede3" stroke-width="1.5" opacity=".74"/><path d="M747.2 158h41.6l-4 20h-33.6z" fill="#5eabac" stroke="#bce4df" stroke-width="1.8"/><path d="M768 160v17M758.432 161v15m19.136000000000003 -15v15" stroke="#d1ede3" stroke-width="1.5" opacity=".74"/><path d="M746.05 181h43.9l-4 20h-35.9z" fill="#5eabac" stroke="#bce4df" stroke-width="1.8"/><path d="M768 183v17M757.903 184v15m20.194 -15v15" stroke="#d1ede3" stroke-width="1.5" opacity=".74"/><path d="M744.9 204h46.2l-4 20h-38.2z" fill="#5eabac" stroke="#bce4df" stroke-width="1.8"/><path d="M768 206v17M757.374 207v15m21.252000000000002 -15v15" stroke="#d1ede3" stroke-width="1.5" opacity=".74"/><path d="M743.75 227h48.5l-4 20h-40.5z" fill="#5eabac" stroke="#bce4df" stroke-width="1.8"/><path d="M768 229v17M756.845 230v15m22.310000000000002 -15v15" stroke="#d1ede3" stroke-width="1.5" opacity=".74"/><path d="M742.6 250h50.8l-4 20h-42.8z" fill="#5eabac" stroke="#bce4df" stroke-width="1.8"/><path d="M768 252v17M756.316 253v15m23.368 -15v15" stroke="#d1ede3" stroke-width="1.5" opacity=".74"/><path d="M741.45 273h53.099999999999994l-4 20h-45.099999999999994z" fill="#5eabac" stroke="#bce4df" stroke-width="1.8"/><path d="M768 275v17M755.787 276v15m24.426 -15v15" stroke="#d1ede3" stroke-width="1.5" opacity=".74"/>
+<path d="M747 303h41v18h-41zm-8 22h57v30h-57z" fill="#508b98"/>
+<path d="M762 112v-25h12v25zm4-80h4v55h-4z" fill="#4f8998"/>
+<path d="M754 105l14-21 14 21z" fill="#75b7b0"/>
+<path d="M0 367q180-24 443-10 300 17 557 0v73H0Z" fill="#83a9a1"/>
+<g stroke="#bce0d4" stroke-width="3" opacity=".5"><path d="M460 385h146m31 22h190m-88-34h199"/></g>
+
+<path fill="url(#mist)" d="M0 0h1000v430H0z"/>
+</svg>
