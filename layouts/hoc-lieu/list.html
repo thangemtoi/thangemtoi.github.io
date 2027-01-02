@@ -1,5 +1,5 @@
 {{ define "main" }}
-<link rel="stylesheet" href="{{ "css/hoclieu.css" | relURL }}?v=20270102a">
+<link rel="stylesheet" href="{{ "css/hoclieu.css" | relURL }}?v=20270102b">
 {{- $d := hugo.Data.hoc_lieu -}}{{- $pr := hugo.Data.profile -}}
 {{- $lock := `<svg class="hl-lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>` | safeHTML -}}
 {{- $slots := slice (dict "k" "slides" "v" "Slide bài giảng" "e" "Lecture slides") (dict "k" "readings" "v" "Tài liệu đọc và bài tập" "e" "Readings and exercises") (dict "k" "videos" "v" "Video bài giảng" "e" "Lecture videos") -}}
