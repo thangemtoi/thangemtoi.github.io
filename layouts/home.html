@@ -15,7 +15,8 @@
  </div>
 </div>
 
-<section class="hero band" id="top">
+<section class="hero band ms-hero" id="top" data-ms-hero>
+<div class="ms-hero-beams" aria-hidden="true"></div>
 <div class="wrap">
  <div class="hgrid">
   <div>
@@ -33,6 +34,10 @@
     {{ with $pr.zalo }}<a class="qbtn" href="https://zalo.me/{{ . }}">Zalo</a>{{ end }}
     <a class="qbtn" href="mailto:{{ $mail }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
     <a class="qbtn" href="#lien-he"><span class="v">Tất cả liên hệ</span><span class="e">All contacts</span></a>
+   </div>
+   <div class="ms-hero-tools">
+    <a class="ms-scroll-cue" href="#motion-journey"><span class="ms-scroll-dot" aria-hidden="true">↓</span><span class="v">Cuộn để khám phá</span><span class="e">Scroll to discover</span></a>
+    <button class="ms-ambient-toggle" type="button" data-ms-ambient aria-pressed="true" hidden><i aria-hidden="true"></i><span class="v">Chuyển động nền</span><span class="e">Background motion</span></button>
    </div>
   </div>
   <div class="art">
@@ -90,6 +95,8 @@
  {{- end }}
 </div>
 </section>
+
+{{ partial "motion-journey.html" . }}
 
 <section class="band" id="gioi-thieu">
 <div class="wrap">

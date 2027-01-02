@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <radialGradient id="blue"><stop stop-color="#315cfa" stop-opacity=".75"/><stop offset=".48" stop-color="#4f80e9" stop-opacity=".38"/><stop offset="1" stop-color="#315cfa" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cyan"><stop stop-color="#25cbda" stop-opacity=".72"/><stop offset=".54" stop-color="#37bccf" stop-opacity=".27"/><stop offset="1" stop-color="#25cbda" stop-opacity="0"/></radialGradient>
+  <radialGradient id="purple"><stop stop-color="#9674ff" stop-opacity=".66"/><stop offset=".54" stop-color="#6a74ec" stop-opacity=".25"/><stop offset="1" stop-color="#9281ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="rose"><stop stop-color="#e780ba" stop-opacity=".43"/><stop offset="1" stop-color="#e780ba" stop-opacity="0"/></radialGradient>
+  <radialGradient id="star"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".16" stop-color="#b5e9ff" stop-opacity=".8"/><stop offset="1" stop-color="#7dd8ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="orbit" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#3775de" stop-opacity=".14"/><stop offset=".5" stop-color="#659df1" stop-opacity=".76"/><stop offset="1" stop-color="#19a8c1" stop-opacity=".20"/></linearGradient>
+  <linearGradient id="wire" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#3269cf" stop-opacity=".05"/><stop offset=".5" stop-color="#587fcb" stop-opacity=".65"/><stop offset="1" stop-color="#23abc6" stop-opacity=".26"/></linearGradient>
+  <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#5476c8" stroke-opacity=".13" stroke-width="1"/><circle cx="0" cy="0" r="1.8" fill="#5489d3" opacity=".25"/></pattern>
+  <radialGradient id="maskgrad"><stop stop-color="#fff" offset=".06"/><stop stop-color="#fff" stop-opacity="0" offset="1"/></radialGradient>
+  <mask id="gridmask"><ellipse cx="1340" cy="480" rx="600" ry="600" fill="url(#maskgrad)"/><ellipse cx="160" cy="850" rx="410" ry="350" fill="url(#maskgrad)"/></mask>
+ </defs>
+ <!-- Original translucent nebula cloud layers; no stock assets. -->
+ <ellipse cx="1210" cy="300" rx="670" ry="350" transform="rotate(-28 1210 300)" fill="url(#blue)"/>
+ <ellipse cx="1360" cy="660" rx="570" ry="400" transform="rotate(-34 1360 660)" fill="url(#cyan)"/>
+ <ellipse cx="380" cy="110" rx="470" ry="230" transform="rotate(18 380 110)" fill="url(#purple)"/>
+ <ellipse cx="570" cy="820" rx="570" ry="280" transform="rotate(-18 570 820)" fill="url(#rose)"/>
+ <ellipse cx="-50" cy="690" rx="440" ry="380" fill="url(#blue)"/>
+ <rect width="1600" height="960" fill="url(#grid)" mask="url(#gridmask)"/>
+ <!-- Orbital paths and geometric circuit traces sit above the soft clouds. -->
+ <g fill="none" stroke="url(#orbit)" stroke-width="2.3">
+  <ellipse cx="1340" cy="440" rx="565" ry="225" transform="rotate(-30 1340 440)"/>
+  <ellipse cx="1340" cy="440" rx="487" ry="185" transform="rotate(-30 1340 440)" stroke-dasharray="6 14"/>
+  <ellipse cx="1340" cy="440" rx="440" ry="320" transform="rotate(27 1340 440)"/>
+  <ellipse cx="180" cy="810" rx="490" ry="168" transform="rotate(-26 180 810)"/>
+  <ellipse cx="180" cy="810" rx="422" ry="110" transform="rotate(-26 180 810)" stroke-dasharray="4 10"/>
+  <path d="M-120 325Q315 171 630 355T1160 315T1730 100" opacity=".44"/>
+  <path d="M-90 346Q315 192 630 376T1160 336T1730 121" opacity=".22"/>
+ </g>
+ <g fill="none" stroke="url(#wire)" stroke-width="2" stroke-linecap="square">
+  <path d="M925 87h153l68 68h98l54 54h180"/>
+  <path d="M1128 114h100l77 77h115l68 68h112"/>
+  <path d="M1055 753h122l82-82h159l65-65h117"/>
+  <path d="M1130 790h108l86-86h125l71-71h80"/>
+  <path d="M0 472h154l60-60h154l38 38h113"/>
+  <path d="M0 512h175l57-57h119l53 53h79"/>
+ </g>
+ <g fill="#79b8f0" stroke="#f0f8ff" stroke-width="1.6" opacity=".85">
+  <circle cx="1078" cy="87" r="5"/><circle cx="1244" cy="155" r="5"/><circle cx="1305" cy="191" r="4"/><circle cx="1259" cy="671" r="5"/><circle cx="1449" cy="704" r="4"/><circle cx="154" cy="472" r="5"/><circle cx="368" cy="412" r="4"/>
+ </g>
+ <!-- Luminous nodes contrast on navy; cool pinpoints remain faint on white. -->
+ <g fill="#5095cf" opacity=".67">
+  <circle cx="152" cy="136" r="3"/><circle cx="246" cy="261" r="2"/><circle cx="365" cy="92" r="2.5"/><circle cx="520" cy="145" r="2"/><circle cx="642" cy="219" r="3.2"/><circle cx="879" cy="165" r="2"/><circle cx="938" cy="54" r="2.8"/><circle cx="1122" cy="284" r="3"/><circle cx="1255" cy="40" r="2"/><circle cx="1510" cy="160" r="3"/><circle cx="1529" cy="437" r="2.5"/><circle cx="1294" cy="510" r="3"/><circle cx="1082" cy="624" r="2.5"/><circle cx="960" cy="807" r="2"/><circle cx="1272" cy="850" r="3"/><circle cx="1492" cy="872" r="3.1"/><circle cx="709" cy="790" r="3"/><circle cx="613" cy="908" r="2"/><circle cx="285" cy="752" r="3"/><circle cx="95" cy="865" r="2"/><circle cx="135" cy="571" r="3"/><circle cx="438" cy="518" r="2"/><circle cx="683" cy="489" r="2"/>
+ </g>
+ <g fill="url(#star)">
+  <circle cx="153" cy="136" r="15"/><circle cx="642" cy="219" r="18"/><circle cx="1122" cy="284" r="16"/><circle cx="1510" cy="160" r="19"/><circle cx="1294" cy="510" r="18"/><circle cx="1272" cy="850" r="20"/><circle cx="285" cy="752" r="18"/><circle cx="709" cy="790" r="14"/>
+ </g>
+ <g fill="none" stroke="#83b9ee" stroke-width="1.2" opacity=".38"><path d="M642 219l93-51 144-3 59-111M1122 284l128-84 44 310 235-73M1082 624l190 226 220 22M135 571l150 181 145-206"/></g>
+</svg>
