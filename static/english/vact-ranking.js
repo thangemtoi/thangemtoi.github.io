@@ -4,12 +4,34 @@
   const state = new Map();
   const validSubject = s => s==='english'||s==='maths';
   const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const normalize = s => String(s??'').normalize('NFC').trim().replace(/\s+/gu,' ');
-  const validName = input => {
-    if(typeof input!=='string'||input.length>120)return false;
-    const v=normalize(input);
-    return [...v].length>=2&&[...v].length<=40&&/^([\p{L}\p{N}][\p{L}\p{M}\p{N} ._'’-]*[\p{L}\p{M}\p{N}])$/u.test(v)&&/[\p{L}]/u.test(v)&&!/\d{7,}/u.test(v)&&!/(?:www\.|\.com\b|\.net\b|\.org\b)/iu.test(v);
+  const ALIASES=['Sao Xanh','Tên Lửa','Mèo Thông Thái','Cú Đêm','Cá Heo','Gấu Trúc','Thỏ Bạc','Rồng Nhỏ','Hổ Vàng','Ong Mật','Mây Trắng','Phượng Hoàng'];
+  const ALIAS_KEY='vact-game-alias-v1';
+  let activeAlias='';
+  const normalize = input => {
+    if(typeof input!=='string'||input.length>120)return '';
+    const match=input.normalize('NFC').trim().replace(/\s+/gu,' ').match(/^(.+) ([0-9]{6})$/u);
+    if(!match)return '';
+    const prefix=ALIASES.find(a=>a.toLocaleLowerCase('vi')===match[1].toLocaleLowerCase('vi'));
+    return prefix?prefix+' '+match[2]:'';
   };
+  const validName = input => !!normalize(input);
+  function randomBelow(n){
+    const buf=new Uint32Array(1),limit=Math.floor(0x100000000/n)*n;
+    do {crypto.getRandomValues(buf);}while(buf[0]>=limit);
+    return buf[0]%n;
+  }
+  function regenerateAlias(){
+    let next;
+    do {next=ALIASES[randomBelow(ALIASES.length)]+' '+String(randomBelow(1000000)).padStart(6,'0');}while(next===activeAlias);
+    activeAlias=next;
+    try{localStorage.setItem(ALIAS_KEY,next);}catch(e){}
+    return next;
+  }
+  function getAlias(){
+    if(validName(activeAlias))return activeAlias;
+    try{activeAlias=normalize(localStorage.getItem(ALIAS_KEY));}catch(e){}
+    return activeAlias||regenerateAlias();
+  }
   const time = n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
   const getState = subject => {
     if(!state.has(subject))state.set(subject,{entries:null,status:'idle',checkedAt:0,hosts:new Set(),request:null});
@@ -67,7 +89,7 @@
     const st=getState(subject);
     for(const old of st.hosts)if(!old.isConnected)st.hosts.delete(old);
     st.hosts.add(host);
-    host.innerHTML='<section class="vact-panel vact-ranking" aria-labelledby="vact-ranking-title"><div class="vact-ranking-heading"><div><span class="vact-kicker">🏆 TOP 5 · TẤT CẢ THỜI GIAN</span><h2 id="vact-ranking-title">Bảng xếp hạng V-ACT '+(subject==='english'?'English':'Maths')+'</h2></div><button type="button" class="ghost" data-ranking-refresh>Cập nhật</button></div><p class="vact-muted">Thành tích cao nhất theo mỗi tên hiển thị; ưu tiên điểm cao, sau đó thời gian ngắn hơn. Đây là bảng luyện tập mở, không phải kết quả kỳ thi chính thức hay xác minh danh tính.</p><div data-ranking-body></div></section>';
+    host.innerHTML='<section class="vact-panel vact-ranking" aria-labelledby="vact-ranking-title"><div class="vact-ranking-heading"><div><span class="vact-kicker">🏆 TOP 5 · TẤT CẢ THỜI GIAN</span><h2 id="vact-ranking-title">Bảng xếp hạng V-ACT '+(subject==='english'?'English':'Maths')+'</h2></div><button type="button" class="ghost" data-ranking-refresh>Cập nhật</button></div><p class="vact-muted">Thành tích cao nhất theo mỗi biệt danh ngẫu nhiên; ưu tiên điểm cao, sau đó thời gian ngắn hơn. Đây là bảng luyện tập mở, không phải kết quả kỳ thi chính thức hay xác minh danh tính. Không dùng tên thật.</p><div data-ranking-body></div></section>';
     host.querySelector('[data-ranking-refresh]').addEventListener('click',()=>refresh(subject,true));
     updateList(subject);
     if(st.status==='idle'||st.status==='error'||Date.now()-st.checkedAt>30000)refresh(subject);
@@ -82,6 +104,7 @@
     const s=a.ranking={id:null,token:null,status:'starting',rank:null,payload:null,host:null,submitPromise:null,deletionToken:null,deleteConfirm:false,deleteError:false};
     s.ready=(async()=>{
       try{
+        if(!validName(a.name))throw new Error('No game alias');
         s.id=newId();
         const v=await api('/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject,testId:a.data.id,revision:a.data.revision,attemptId:s.id})});
         if(!v||v.ok!==true||typeof v.attemptToken!=='string'||!v.attemptToken)throw new Error('Invalid start response');
@@ -141,5 +164,5 @@
     a.ranking.host=host;results(a,subject);
     if(a.ranking.status==='ready'||a.ranking.status==='starting')submit(a,subject);
   }
-  window.VACT_RANKING=Object.freeze({mountList,mountResult,prepare,validName,normalize});
+  window.VACT_RANKING=Object.freeze({mountList,mountResult,prepare,validName,normalize,getAlias,regenerateAlias});
 })();

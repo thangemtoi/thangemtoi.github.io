@@ -27,3 +27,6 @@
 .vact-rank-remove{font-size:13px;color:var(--mute);margin:8px 0}
 .vact-rank-text-button{padding:0!important;border:0!important;background:none!important;color:var(--brand);font:inherit;text-decoration:underline;cursor:pointer}
 .vact-rank-text-button:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+
+.vact-start #vact-name{font-weight:700;color:var(--brand);background:var(--soft)}
+.vact-start .vact-alias-regenerate{margin:2px 0 8px}
