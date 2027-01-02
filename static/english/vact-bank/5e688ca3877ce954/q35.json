@@ -1,0 +1,349 @@
+{
+  "id": "35",
+  "revision": "5e688ca3877ce954",
+  "title": "Shadow puppetry & satellite agriculture",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "1. During a cultural programme, a group of secondary-school pupils learned how to perform a short play with shadow puppets. Their stage was a translucent sheet, with lights and puppeteers positioned behind it. From the audience's perspective, movements were represented by dark outlines rather than the brightly coloured objects themselves. The students quickly realised that actions which seemed very clear on an ordinary stage could be difficult to recognise when shown only as shadows.\n\n2. For their first rehearsal, they created two human figures that were similar in size but had different expressions painted on their faces. When the lights were switched on, the painted expressions could not be seen. Audience members confused the two characters and were unsure which one was speaking. The performers redesigned one figure with a distinctive hat and adjusted the movements, making it possible to recognise each character from its shape and gestures. They also experimented with the distance between the figures and the screen.\n\n3. The next challenge concerned narration. A long explanation could make the action easier to follow, but constant speech left little room for movement and sound to communicate meaning. The group decided to use short lines of dialogue at key moments and allow several important actions to occur without speech. During a trial performance, one observer misunderstood a silent scene. The students changed the order of three movements rather than simply adding a detailed description.\n\n4. The final play was performed for children and grandparents at a community hall. Although the children had not seen a shadow play before, most could explain what happened in the story. The grandparents offered comments about techniques they remembered from earlier performances. The pupils concluded that an art form can remain recognisable while performers adapt it for new audiences. Their work also taught them to assess communication from the viewpoint of the person receiving a message rather than the viewpoint of its creator.",
+      "title": "Stories behind the screen"
+    },
+    {
+      "id": "p2",
+      "text": "1. A satellite image can reveal patterns in agricultural land that are difficult to appreciate while standing beside a field. It provides an overview of several locations at the same moment and may record information outside the range of human vision. However, the image cannot explain the reason for every pattern by itself. When farmers use satellite data to guide their decisions, they must interpret it alongside observations made on the ground.\n\n2. One common approach is to compare measurements of light reflected by plants at different wavelengths. Healthy vegetation often reflects some types of light differently from damaged or stressed vegetation. Computer processing can produce a coloured image in which unusual areas become easier to recognise. The colours in such a display do not necessarily represent the colours a visitor would see by looking across the field. They may instead represent a calculated value based on several measurements.\n\n3. Suppose a farmer notices that one corner of a rice field has a different colour on a processed satellite image. The pattern might be evidence of a shortage of water, damage caused by insects or plants at a different stage of growth. Alternatively, a recent cloud shadow could have affected a measurement. A sensible response is to visit the area, inspect the crop and compare the new image with earlier observations. Applying more fertiliser immediately would be wasteful if a different factor were responsible.\n\n4. Satellites also vary in the area of ground covered by each image element and in the frequency with which they pass over a given location. Very detailed images may allow individual features to be distinguished, but they are not always available at suitable times. A less detailed series of images, collected frequently, might be better for tracking gradual changes across a larger field.\n\n5. The value of information from space therefore depends on both the question being investigated and the quality of other available evidence. It can direct attention towards places that deserve inspection and help monitor changes over time. It does not replace the judgement of farmers who understand their land. Effective agricultural technology connects distant measurements with local knowledge rather than requiring users to choose between them.",
+      "title": "Viewing farms from orbit"
+    }
+  ],
+  "questions": [
+    {
+      "number": 31,
+      "stem": "The researcher's careful records allowed another team to _____ the experiment.",
+      "options": [
+        "replicate",
+        "reverse",
+        "recover",
+        "recite"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 32,
+      "stem": "At this time next Saturday, the delegates _____ across the mountain pass.",
+      "options": [
+        "will be travelling",
+        "have travelled",
+        "travelled",
+        "had travelled"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 33,
+      "stem": "The questionnaire generated _____ useful information about customers' preferences.",
+      "options": [
+        "a large number of",
+        "many",
+        "a great deal of",
+        "several"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 34,
+      "stem": "Without the portable charger, we _____ the digital presentation at yesterday's workshop.",
+      "options": [
+        "had not delivered",
+        "cannot deliver",
+        "will not deliver",
+        "could not have delivered"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 35,
+      "stem": "The museum lets visitors take pictures, _____ they do not use a flash.",
+      "options": [
+        "whereas",
+        "as though",
+        "as long as",
+        "in spite of"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 36,
+      "stem": "John [A] apologised [B] on [C] being late [D] to his colleague on the way home.",
+      "options": [
+        "apologised",
+        "on",
+        "being late",
+        "to his colleague"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 37,
+      "stem": "The two [A] keys [B] for the storage cupboard [C] on the top floor [D] is missing.",
+      "options": [
+        "keys",
+        "for the storage cupboard",
+        "on the top floor",
+        "is missing"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 38,
+      "stem": "She [A] admitted [B] having considered [C] to leave [D] without permission after the final bell.",
+      "options": [
+        "admitted",
+        "having considered",
+        "to leave",
+        "without permission"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 39,
+      "stem": "The students found the [A] explain [B] of the diagram [C] surprisingly [D] helpful.",
+      "options": [
+        "explain",
+        "of the diagram",
+        "surprisingly",
+        "helpful"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 40,
+      "stem": "Leo [A] borrowed [B] a umbrella [C] from the reception desk [D] at the hotel when the storm started.",
+      "options": [
+        "borrowed",
+        "a umbrella",
+        "from the reception desk",
+        "at the hotel"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 41,
+      "stem": "The timetable changed so frequently that I could not plan my journey.",
+      "options": [
+        "The changes to the timetable were infrequent but I still planned nothing.",
+        "The changes to the timetable were too frequent for me to plan my journey.",
+        "I could plan my journey only when the timetable changed more frequently.",
+        "I planned my journey because the timetable never changed."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 42,
+      "stem": "\"Please turn off the lights before leaving,\" the teacher told us.",
+      "options": [
+        "The teacher told us that the lights would turn off automatically.",
+        "The teacher asked us to leave the lights on.",
+        "The teacher asked why we had turned the lights off.",
+        "The teacher asked us to turn off the lights before leaving."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 43,
+      "stem": "The hotel was nearer to the station than we had imagined.",
+      "options": [
+        "We had never imagined visiting the station.",
+        "We imagined that the station had moved nearer the hotel.",
+        "The hotel was farther from the station than we had imagined.",
+        "We had imagined that the hotel was farther from the station."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 44,
+      "stem": "Not until the equipment failed did the technician discover the loose connection.",
+      "options": [
+        "The technician loosened the connection because the equipment worked well.",
+        "The technician discovered the loose connection only after the equipment failed.",
+        "The technician discovered the loose connection before the equipment failed.",
+        "The technician discovered nothing despite the equipment failure."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 45,
+      "stem": "It is not necessary for visitors to book a guided tour in advance.",
+      "options": [
+        "Visitors do not have to book a guided tour in advance.",
+        "Visitors cannot book tours unless they reserve accommodation.",
+        "Visitors must not book any guided tours in advance.",
+        "Visitors must book a guided tour in advance."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 46,
+      "stem": "What did the audience see during shadow performances?",
+      "options": [
+        "The coloured lights inside children's seats",
+        "Dark outlines on a translucent screen",
+        "Puppeteers standing openly in front of the screen",
+        "The painted expressions of every puppet"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 47,
+      "stem": "Why did the students give one figure a distinctive hat?",
+      "options": [
+        "The original puppet had been too heavy to hold.",
+        "Recognisable silhouettes helped the audience distinguish characters.",
+        "The hat allowed the painted colours to appear through the screen.",
+        "The instructor wanted both figures to look identical."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 48,
+      "stem": "The word \"translucent\" in paragraph 1 is closest in meaning to _____.",
+      "options": [
+        "completely blocking every ray of light",
+        "allowing some light to pass through",
+        "made entirely of polished metal",
+        "containing a recording device"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 49,
+      "stem": "How did the pupils respond when someone misunderstood the silent scene?",
+      "options": [
+        "They asked each observer to read a written summary.",
+        "They turned a lengthy explanation into a song.",
+        "They abandoned the scene entirely.",
+        "They rearranged three actions."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 50,
+      "stem": "What does \"one figure\" in paragraph 2 refer to?",
+      "options": [
+        "One of the classmates operating the stage",
+        "One of the theatre lights",
+        "One of the two human-shaped puppets",
+        "One of the audience members"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 51,
+      "stem": "What does the grandparents' participation suggest?",
+      "options": [
+        "An audience can contribute knowledge about traditional performance techniques.",
+        "Children and older people cannot attend the same cultural event.",
+        "Modern audiences must reject all traditional techniques.",
+        "Every grandparent had performed professionally in the past."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 52,
+      "stem": "Which statement best summarises the author's message?",
+      "options": [
+        "Shadow performances are unable to communicate stories to children.",
+        "A shadow play becomes effective only when every scene is explained verbally.",
+        "The real purpose of theatre is to display brightly painted objects.",
+        "Traditional performance can be adapted by paying attention to how audiences understand it."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 53,
+      "stem": "What is an advantage of a satellite image over observing a field from the ground?",
+      "options": [
+        "It always captures colours exactly as the human eye does.",
+        "It automatically identifies all crop diseases with certainty.",
+        "It can provide an overview of several locations at once.",
+        "It measures every farmer's income directly."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 54,
+      "stem": "The word \"wavelengths\" in paragraph 2 refers most closely to _____.",
+      "options": [
+        "different physical categories of light used in the measurements",
+        "the lengths of crop leaves",
+        "the intervals between seasonal harvests",
+        "the amounts of fertiliser applied to each plant"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 55,
+      "stem": "Why might a processed image show colours not visible to a visitor?",
+      "options": [
+        "The crops are painted before satellite visits.",
+        "Satellite operators invent measurements without observing light.",
+        "Visitors are unable to see any colour in agricultural fields.",
+        "The displayed colours represent calculated measurements."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 56,
+      "stem": "Why could applying extra fertiliser to the unusual area be wasteful?",
+      "options": [
+        "All processed images prove that fields have excessive fertiliser.",
+        "Satellite images guarantee that crops have enough nutrients.",
+        "The pattern could result from a cause that fertiliser does not address.",
+        "The farmer cannot inspect any part of the field."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 57,
+      "stem": "What does \"it\" in paragraph 1 refer to in \"interpret it\"?",
+      "options": [
+        "Satellite data",
+        "A farmer's decision",
+        "The human eye",
+        "A particular farm worker"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 58,
+      "stem": "When might a frequently collected but less detailed image series be preferable?",
+      "options": [
+        "When the satellite has no access to the field at all.",
+        "When the aim is to monitor gradual changes across a large area.",
+        "When no observations over time are needed.",
+        "When only a tiny leaf must be identified with maximum detail."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 59,
+      "stem": "Which response is best when a new display shows an unexpected patch?",
+      "options": [
+        "Compare earlier images and inspect that part of the field in person.",
+        "Assume the new display is certainly wrong and discard all data.",
+        "Treat the patch immediately without observing the crop.",
+        "Change the entire farm's crop type that day."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 60,
+      "stem": "What is the passage's central point?",
+      "options": [
+        "Agricultural images must always use the colours visible to people.",
+        "Information from orbit is useless unless it identifies an exact cause.",
+        "Satellite observations are valuable when interpreted with the purpose and local evidence in mind.",
+        "Detailed images can replace all work and judgement by farmers."
+      ],
+      "passageId": "p2"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "47",
+  "revision": "73ac6c6cbeb14c26",
+  "answers": [
+    {
+      "number": 61,
+      "answer": 0,
+      "explanation": "Giao hai lựa chọn là 6; chỉ A=20, chỉ B=20, cả hai=6, không chọn=18. Do đó số người chỉ đăng ký hoạt động A là 20."
+    },
+    {
+      "number": 62,
+      "answer": 1,
+      "explanation": "Hoàn thành bình phương: y=5(x−(5))²+32 ≥ 32; bằng khi x=5."
+    },
+    {
+      "number": 63,
+      "answer": 1,
+      "explanation": "Điều kiện x≥7. Bình phương, đặt u=x−(7)≥0 được u²−6u−16=0, tức (u−8)(u+2)=0. Chỉ u=8 thỏa, x=15."
+    },
+    {
+      "number": 64,
+      "answer": 1,
+      "explanation": "Định lý cosin: c²=19²+9²−2·19·9cos120°; cos120°=−1/2, c²=613."
+    },
+    {
+      "number": 65,
+      "answer": 3,
+      "explanation": "Hai vectơ vuông góc khi tích vô hướng bằng 0. Từ tọa độ ta có u·v=18·3+(-4)m=0. Giải phương trình bậc nhất, suy ra m=27/2."
+    },
+    {
+      "number": 66,
+      "answer": 3,
+      "explanation": "Cho hai vế bằng nhau: (6−3)x=-9−(-12), x=1. Thế vào y=3x − 9 được y=-6, giao điểm (1; -6)."
+    },
+    {
+      "number": 67,
+      "answer": 1,
+      "explanation": "Hypebol có c²=a²+b²=9025, c=95. Khoảng cách hai tiêu điểm là 2c=190."
+    },
+    {
+      "number": 68,
+      "answer": 0,
+      "explanation": "Mẫu đã sắp xếp có n=7 (lẻ), trung vị là số thứ (7+1)/2=4, bằng 22."
+    },
+    {
+      "number": 69,
+      "answer": 3,
+      "explanation": "Chọn 2 người lớp A: C(21,2)=210; chọn 1 lớp B: 8 cách. Nhân độc lập: 210·8=1680."
+    },
+    {
+      "number": 70,
+      "answer": 3,
+      "explanation": "Có C(28,2)=378 cặp đồng khả năng. Biến cố đối là cả hai hình vuông, có C(8,2)=28 cặp. Xác suất cần =1−28/378=25/27."
+    },
+    {
+      "number": 71,
+      "answer": 2,
+      "explanation": "Tam thức bậc hai hệ số đầu dương, hai nghiệm -24, 6. Âm giữa hai nghiệm: -24<x<6; số nguyên từ -23 đến 5 là 29."
+    },
+    {
+      "number": 72,
+      "answer": 1,
+      "explanation": "Chọn x ở 4 trong 10 thừa số, còn lại 6 lần chọn 3. Hệ số C(10,4)·3^6=153090."
+    },
+    {
+      "number": 73,
+      "answer": 0,
+      "explanation": "Thế x=2, được y≤(24−2)/2, y≤(32−5·2)/6, y≤11−2. Vì y nguyên không âm, lấy phần nguyên nhỏ nhất của ba cận trên, y tối đa=3."
+    },
+    {
+      "number": 74,
+      "answer": 3,
+      "explanation": "Lợi nhuận L=10x+7y. Với mỗi x khả thi, chọn y lớn nhất theo ba ràng buộc vì hệ số của y dương. Duyệt các x nguyên cho L tối đa 60; đạt chẳng hạn (x;y)=(6, 0)."
+    },
+    {
+      "number": 75,
+      "answer": 2,
+      "explanation": "Tọa độ ngang có thể là x=4 hoặc x=−4; hai vị trí có cùng độ cao vì hàm chứa x². Thay vào y=108−3x² được 108−3·4²=60 m."
+    },
+    {
+      "number": 76,
+      "answer": 0,
+      "explanation": "Giải 108−3x²=96 ⇒ x²=4 ⇒ x=±2. Khoảng ngang giữa hai nghiệm là 2−(−2)=4 m."
+    },
+    {
+      "number": 77,
+      "answer": 2,
+      "explanation": "Hiệu tọa độ C−B=(−3;6). Dùng công thức bình phương khoảng cách hai điểm Oxy: BC²=(−3)²+6²=45 m²."
+    },
+    {
+      "number": 78,
+      "answer": 3,
+      "explanation": "AB ngang dài 3, AC đứng dài 6 nên vuông tại A. S=½·AB·AC=9 m²."
+    },
+    {
+      "number": 79,
+      "answer": 2,
+      "explanation": "Có 9 cách chọn người X và 8 cách chọn người Y. Theo quy tắc nhân, 9·8=72 cách."
+    },
+    {
+      "number": 80,
+      "answer": 2,
+      "explanation": "Chọn không xét thứ tự: C(9,2)=36, C(8,2)=28. Kết hợp hai lựa chọn được 1008 nhóm."
+    },
+    {
+      "number": 81,
+      "answer": 1,
+      "explanation": "Không gian mẫu C(17,3). Có 9 cách chọn 1 người X, C(8,2)=28 cách chọn 2 người Y. Theo quy tắc nhân, xác suất=252/680=63/170."
+    },
+    {
+      "number": 82,
+      "answer": 3,
+      "explanation": "Cỡ mẫu n bằng tổng số quan sát, tức tổng các tần số chứ không phải số giá trị phân biệt: 4+2+3+3+4=16."
+    },
+    {
+      "number": 83,
+      "answer": 2,
+      "explanation": "Tổng giá trị có lặp là 11·4+13·2+16·3+19·3+22·4=263; chia n=16, được 263/16."
+    },
+    {
+      "number": 84,
+      "answer": 2,
+      "explanation": "Với x̄=263/16, s²=(Σ fᵢ(xᵢ−x̄)²)/n. Dùng tương đương s²=Σfᵢxᵢ²/16−x̄²=4609/16−(263/16)²=4575/256."
+    },
+    {
+      "number": 85,
+      "answer": 0,
+      "explanation": "Phương trình (x−a)²+(y−b)²=R², tâm I(-5; 5), R²=25. Do đó (x−(-5))² + (y−(5))² = 25."
+    },
+    {
+      "number": 86,
+      "answer": 0,
+      "explanation": "Đường d ngang có tung độ 8. Khoảng cách vuông góc bằng |5−(8)|=3 m."
+    },
+    {
+      "number": 87,
+      "answer": 3,
+      "explanation": "Thế y=8 vào phương trình tròn: (x−(-5))²=25−9=16. Hai nghiệm cách nhau 2√16; bình phương dây cung PQ²=64."
+    },
+    {
+      "number": 88,
+      "answer": 0,
+      "explanation": "Hòa vốn L(x)=0 ⇔ x=7 hoặc x=23; cả hai trong miền quy định, giá trị nhỏ hơn là 7."
+    },
+    {
+      "number": 89,
+      "answer": 1,
+      "explanation": "Parabol quay xuống, đỉnh tại x=(7+23)/2=15, nguyên và trong miền. L(15)=−3·(15−7)·(15−23)=192."
+    },
+    {
+      "number": 90,
+      "answer": 2,
+      "explanation": "L(x)>0 vì hệ số đầu âm nên x nằm nghiêm ngặt giữa hai nghiệm: 7<x<23. Số nguyên 8 đến 22 có 15 giá trị."
+    }
+  ]
+}

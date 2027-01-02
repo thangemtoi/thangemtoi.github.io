@@ -1,0 +1,349 @@
+{
+  "id": "32",
+  "revision": "5e688ca3877ce954",
+  "title": "Family food histories & ocean currents",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "1. For a social studies assignment, Huy decided to investigate the meals his grandparents had eaten when they were at school. He expected to discover that earlier generations had followed healthier diets than teenagers do today. His grandmother remembered eating vegetables from a small garden behind the house and rarely buying packaged snacks. Huy initially interpreted her account as evidence that modern convenience foods had made his family's diet worse.\n\n2. A conversation with his grandfather complicated that conclusion. The family had sometimes lacked fresh food during certain months, and meals that were inexpensive were not necessarily varied. Eggs were usually sold to earn money rather than eaten at home. His grandfather also remembered the relief of being able to store milk safely after the village obtained a reliable supply of electricity. Refrigeration allowed families to purchase some foods less frequently and reduced their dependence on the weather.\n\n3. Huy then compared his interviews with an old household notebook in which his great-aunt had recorded purchases. The book contained prices and quantities but rarely mentioned dishes prepared at home. Some ingredients came from neighbours and therefore did not appear in the accounts. He realised that the notebook could reveal certain economic decisions but could not reconstruct every meal. His family's memories were similarly selective: unusual meals were often easier to remember than ordinary ones.\n\n4. Instead of attempting to rank past and present diets, Huy created a display showing how growing conditions, income, transport and electricity influenced food choices. He also drew attention to the time spent preparing meals, which was not reflected in the price of the ingredients. His classmates contributed examples from their own homes, revealing a variety of experiences even within a single district. Huy's assignment taught him that eating habits are shaped by circumstances and that a nostalgic memory, although valuable, cannot tell the whole story.",
+      "title": "What a family meal can tell us"
+    },
+    {
+      "id": "p2",
+      "text": "1. A message placed in a bottle at sea is sometimes imagined to travel directly from one country to another. In reality, the movement of floating objects depends on a mixture of processes. At the surface, wind may push an object in a particular direction. Ocean currents carry water along larger routes, while waves and tides can change the object's movement near a coast. Its shape matters too: an object standing high above the surface can react to wind differently from one lying mostly underwater.\n\n2. To study these movements without creating litter, researchers sometimes release devices known as drifters. Each device carries instruments that record its position and transmit information periodically. Some drifters contain a submerged component designed to move with water below the immediate surface. These devices provide a different kind of evidence from a light object blown across the top of the ocean. The choice of instrument depends on whether researchers want to investigate water movement itself or the possible path of floating material.\n\n3. This distinction is especially important when interpreting the results of a coastal cleanup. Finding a large number of plastic objects on a beach does not automatically identify the place where they entered the sea. An object may have travelled a long distance, or it may have entered the water only a few kilometres away and then remained trapped along the coast. Labels and manufacturing marks can provide clues, but a product manufactured overseas may have been sold and discarded locally.\n\n4. Researchers can combine tracking information with observations of winds, weather and the shape of the coastline. Their computer models estimate several possible paths instead of treating one line on a map as an object's certain route. Drifter readings may change a model's predictions, but they cannot account for every local movement, particularly when data are scarce.\n\n5. A useful conclusion from such studies is not merely that floating waste can travel far. It is that responsible action may require cooperation among places connected by water. Local waste management remains necessary, even on a beach where some of the material has probably arrived from elsewhere.",
+      "title": "Where floating objects travel"
+    }
+  ],
+  "questions": [
+    {
+      "number": 31,
+      "stem": "The original negatives _____ in protective envelopes since the archive opened.",
+      "options": [
+        "have been kept",
+        "have kept",
+        "had kept",
+        "are keeping"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 32,
+      "stem": "The committee decided to _____ the proposal until all cost estimates were available.",
+      "options": [
+        "put off",
+        "put through",
+        "put out",
+        "put on"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 33,
+      "stem": "The climbers avoided _____ the narrow ridge during the storm.",
+      "options": [
+        "to cross",
+        "cross",
+        "crossing",
+        "crossed"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 34,
+      "stem": "The river was unusually low; _____, boats carrying heavy cargo had to wait offshore.",
+      "options": [
+        "similarly",
+        "consequently",
+        "nevertheless",
+        "otherwise"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 35,
+      "stem": "Were the roof _____, the auditorium could hold the ceremony even in heavy rain.",
+      "options": [
+        "repair",
+        "repairing",
+        "to repairing",
+        "repaired"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 36,
+      "stem": "Their [A] decide [B] to continue [C] was welcomed [D] by the sponsors of the project.",
+      "options": [
+        "decide",
+        "to continue",
+        "was welcomed",
+        "by the sponsors of"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 37,
+      "stem": "An engineer [A] described [B] an useful [C] method [D] for reducing costs in the interview.",
+      "options": [
+        "described",
+        "an useful",
+        "method",
+        "for reducing costs"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 38,
+      "stem": "Every one of the photographs [A] in the folder [B] that was recovered [C] show [D] a different view.",
+      "options": [
+        "in the folder",
+        "that was recovered",
+        "show",
+        "a different view"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 39,
+      "stem": "The lecturer's [A] instructions [B] were [C] so [D] confuse that nobody knew when to begin.",
+      "options": [
+        "instructions",
+        "were",
+        "so",
+        "confuse"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 40,
+      "stem": "The club teaches members to [A] design posters, [B] write reports and [C] evaluating [D] online sources.",
+      "options": [
+        "design posters",
+        "write reports",
+        "evaluating",
+        "online sources"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 41,
+      "stem": "It is possible that the keys were left in the meeting room.",
+      "options": [
+        "The keys were certainly not left in the room.",
+        "The keys may have been left in the meeting room.",
+        "The keys may not enter the meeting room.",
+        "The keys must be in the meeting room."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 42,
+      "stem": "The new route is shorter than the one we used last year.",
+      "options": [
+        "The new route takes longer than the old one.",
+        "Last year's route was longer than the new one.",
+        "Last year's route did not exist.",
+        "The new route is as long as last year's route."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 43,
+      "stem": "Lena is so reliable that everyone asks her to organise the timetable.",
+      "options": [
+        "Lena is such a reliable person that everyone asks her to organise the timetable.",
+        "Everyone organises the timetable without asking Lena.",
+        "Lena is too reliable to organise the timetable.",
+        "Lena is reliable enough to avoid the timetable."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 44,
+      "stem": "I regret not confirming the booking before the prices rose.",
+      "options": [
+        "I regret confirming the booking before the prices rose.",
+        "I wish I had confirmed the booking before the prices rose.",
+        "I wish I would confirm the booking after the prices rise.",
+        "I hope the prices rise before I confirm my booking."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 45,
+      "stem": "The coach made the team repeat the final exercise.",
+      "options": [
+        "The coach was made repeating the final exercise.",
+        "The final exercise made the coach repeat the team.",
+        "The team was made to repeat the final exercise by the coach.",
+        "The team made the coach repeat the final exercise."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 46,
+      "stem": "What assumption did Huy make at the beginning?",
+      "options": [
+        "His grandparents had never purchased food.",
+        "Modern teenagers did not eat vegetables at all.",
+        "People of his grandparents' generation ate more healthily.",
+        "Refrigerators were common before his grandparents were born."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 47,
+      "stem": "The word \"relief\" in paragraph 2 most nearly means _____.",
+      "options": [
+        "a sudden physical injury",
+        "an increase in food prices",
+        "a difficulty with memory",
+        "a feeling of reduced worry"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 48,
+      "stem": "What made the purchase notebook an incomplete record of the family's diet?",
+      "options": [
+        "Food received from neighbours did not necessarily appear in it.",
+        "It recorded every conversation at mealtimes.",
+        "It listed only recipes for packaged snacks.",
+        "It belonged to an unrelated family."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 49,
+      "stem": "Why did selling eggs not necessarily indicate a healthy, varied diet?",
+      "options": [
+        "All vegetable meals provided exactly the same nutrition.",
+        "A receipt always showed the amount of protein eaten.",
+        "Eggs were unavailable to the family at any time.",
+        "The family sold some nutritious food instead of consuming it."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 50,
+      "stem": "What is \"similarly selective\" in paragraph 3 referring to?",
+      "options": [
+        "Schoolmates had selected only expensive meals.",
+        "Memories, like the notebook, captured only parts of everyday eating habits.",
+        "Both grandparents remembered exactly the same details.",
+        "The notebook selected ingredients by national origin."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 51,
+      "stem": "Why did Huy include time spent preparing meals in his display?",
+      "options": [
+        "He wanted his classmates to cook every meal in less than ten minutes.",
+        "The old notebook contained a complete cooking schedule.",
+        "Ingredient prices alone did not reflect all the costs and effort of meals.",
+        "He was calculating the electricity bill of a supermarket."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 52,
+      "stem": "What did Huy learn from the assignment?",
+      "options": [
+        "Food habits should be understood in their economic and social contexts.",
+        "Historical accounts of food are useless because they are subjective.",
+        "Old diets are always superior to modern ones.",
+        "Every change in food technology necessarily improves nutrition."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 53,
+      "stem": "Which feature may make one floating object react to wind differently from another?",
+      "options": [
+        "The number of beaches in the region",
+        "The language printed on its label",
+        "The nationality of the observer",
+        "How much of it stands above the surface"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 54,
+      "stem": "The word \"submerged\" in paragraph 2 is closest in meaning to _____.",
+      "options": [
+        "below the water's surface",
+        "stuck in coastal sand",
+        "made entirely of plastic",
+        "visible only at night"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 55,
+      "stem": "Why are different kinds of drifters used?",
+      "options": [
+        "Their only purpose is to advertise coastal tourism.",
+        "They allow researchers to remove all waste from the sea.",
+        "Each type can record the origin of every plastic object.",
+        "Researchers may seek different evidence about water or surface-object movement."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 56,
+      "stem": "Why is the country named on a label insufficient to establish the source of waste?",
+      "options": [
+        "All manufacturers must print incorrect addresses.",
+        "A product made abroad could have been discarded locally.",
+        "Foreign products cannot travel across the ocean.",
+        "Countries never sell products outside their own borders."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 57,
+      "stem": "What does \"These devices\" in paragraph 2 principally refer to?",
+      "options": [
+        "Heavy cargo ships",
+        "Plastic objects recovered in beach cleanups",
+        "Bottles carrying messages",
+        "Instrumented drifters designed to follow water movement"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 58,
+      "stem": "What do the computer models in paragraph 4 estimate?",
+      "options": [
+        "The sale price of every discarded item",
+        "A range of plausible paths",
+        "The exact manufacturer of each object",
+        "A guaranteed date for the next cleanup"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 59,
+      "stem": "Which statement is most consistent with the author's conclusion?",
+      "options": [
+        "A coastal town should manage its own waste while cooperating with other communities.",
+        "Researchers should ignore local weather when studying floating objects.",
+        "A town can stop managing waste when litter comes from overseas.",
+        "Countries must prohibit all movement by sea to address plastic waste."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 60,
+      "stem": "What is the main purpose of the passage?",
+      "options": [
+        "To prove that all ocean pollution originates from the same country.",
+        "To teach readers how to send a message in a bottle across the ocean.",
+        "To explain why tracing the movement and origin of floating material requires several kinds of evidence.",
+        "To demonstrate that waves never influence objects near coasts."
+      ],
+      "passageId": "p2"
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "id": "36",
+  "revision": "5e688ca3877ce954",
+  "title": "Orchid conservation & fair work schedules",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "1. On a school field trip, Lan and her classmates visited a mountain path known for its orchids. Several students were interested in photographing the flowers, and one asked permission to take a small plant home as a souvenir. Their guide explained that even removing a healthy-looking plant could damage the local population. An orchid's survival might depend on the particular conditions of the place where it had grown, and a plant removed from the forest was not guaranteed to survive elsewhere.\n\n2. The class began recording the position of orchids along an agreed section of path. Students noted where a plant grew, whether its flowers were open and how much direct sunlight reached it. They took photographs from the marked path and avoided sharing exact locations publicly, because unusual flowers could attract collectors. The guide also explained that if no flowers were visible, the students could not necessarily conclude that there were no orchids nearby. Some plants might simply not be flowering at the time of their visit.\n\n3. Back at school, the pupils compared observations with a series of pictures taken by a ranger earlier in the year. The earlier images showed flowers in places that appeared empty during the class visit. Instead of deciding one record must be incorrect, the group considered the effects of differences in season and the limits of observations made from a path. It planned to repeat the activity without disturbing the same plants.\n\n4. The pupils produced a short visitor guide containing photographs of common plants, responsible behaviour and general habitat information. It encouraged visitors to enjoy the flowers without collecting them and asked them to report signs of damage to the guide service. By making the information useful without revealing the locations of rare plants, the class found a balance between educating people and protecting wildlife. The activity also changed their idea of a souvenir: a careful photograph and a meaningful memory could be enough.",
+      "title": "Protecting an orchid without removing it"
+    },
+    {
+      "id": "p2",
+      "text": "1. In a workplace that operates for long hours, somebody must cover every part of the day. Managers often begin with a schedule based on expected demand and the number of employees available. Yet a schedule that seems efficient on paper may be difficult for workers to follow. An employee could be assigned two shifts with too little time to travel home, rest and return. Others may have responsibilities outside work that make certain hours particularly difficult. Sustainable scheduling requires attention to the needs of the organisation and its staff.\n\n2. At one service centre, a manager experimented with allowing employees to submit preferences for future shifts. She promised to consider the requests without guaranteeing that every employee could receive all their preferred hours. Initially, most workers requested the same period. If the manager had accepted requests solely in the order received, people unable to respond quickly might repeatedly have been assigned less desirable shifts.\n\n3. The centre introduced a rotation system. It recorded how often each person had been assigned a popular or unpopular shift and took that history into account when arranging the next schedule. Employees could request a change through a colleague, provided that somebody with the necessary training remained available for every task. The manager retained responsibility for approving changes because two seemingly similar shifts might require different skills.\n\n4. After a few months, the centre reviewed both service performance and employee responses. Previously, unexpected absences had forced the manager to reorganise the schedule at short notice. These incidents became less frequent, although the manager could not attribute the change entirely to the scheduling policy without examining other factors. Workers also said they valued receiving the timetable earlier, which helped them organise their lives even when some preferred hours were unavailable.\n\n5. The experiment demonstrates that a fair schedule does not necessarily mean giving every person exactly what they request. Rather, the reasons for decisions should be understandable, unpopular work should not fall repeatedly on the same individuals, and employees should have workable ways to raise difficulties. Organisations that ignore these effects may discover that apparently efficient arrangements produce hidden costs through disrupted service or poor staff retention.",
+      "title": "Making work schedules fairer"
+    }
+  ],
+  "questions": [
+    {
+      "number": 31,
+      "stem": "The laboratory had to _____ an old freezer after a technician declared it unsafe.",
+      "options": [
+        "go over",
+        "dispose of",
+        "turn into",
+        "deal in"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 32,
+      "stem": "The workshop at _____ I learned the skill was organised by a local association.",
+      "options": [
+        "which",
+        "who",
+        "where",
+        "whose"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 33,
+      "stem": "While the librarian _____ a shelf, she found a letter tucked behind a book.",
+      "options": [
+        "will rearrange",
+        "is rearranging",
+        "has rearranged",
+        "was rearranging"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 34,
+      "stem": "Only after the supplier delivered the missing part _____ the machine.",
+      "options": [
+        "could restart we",
+        "did we could restart",
+        "we could restart",
+        "could we restart"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 35,
+      "stem": "The club has a strict policy to ensure that everyone has equal _____ to equipment.",
+      "options": [
+        "entrance",
+        "admission to",
+        "access",
+        "arrival"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 36,
+      "stem": "The instructions [A] was printed [B] on both sides [C] of the card [D] in large letters.",
+      "options": [
+        "was printed",
+        "on both sides",
+        "of the card",
+        "in large letters"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 37,
+      "stem": "The organisers [A] expected [B] us bringing [C] our own water bottles [D] on Saturday for the community event.",
+      "options": [
+        "expected",
+        "us bringing",
+        "our own water bottles",
+        "on Saturday"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 38,
+      "stem": "This [A] play area [B] behind the library [C] is very [D] safely for young children.",
+      "options": [
+        "play area",
+        "behind the library",
+        "is very",
+        "safely"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 39,
+      "stem": "The first survey produced [A] a report [B] that contained [C] much responses [D] about local transport.",
+      "options": [
+        "a report",
+        "that contained",
+        "much responses",
+        "about local transport"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 40,
+      "stem": "We [A] saw a exhibition [B] of historical photographs [C] last weekend [D] with our neighbours in the local community centre.",
+      "options": [
+        "saw a exhibition",
+        "of historical photographs",
+        "last weekend",
+        "with our neighbours"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 41,
+      "stem": "The exercise was difficult, yet the team finished it in time.",
+      "options": [
+        "The exercise was so difficult that the team never finished.",
+        "The team finished it because the exercise was easy.",
+        "The team finished it before realising it was difficult.",
+        "Though the exercise was difficult, the team finished it in time."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 42,
+      "stem": "The film was so moving that several viewers cried.",
+      "options": [
+        "The film was moving although nobody cried.",
+        "It was such a moving film that several viewers cried.",
+        "Several viewers cried because the film was too short.",
+        "It was a film too moving for any viewers to cry."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 43,
+      "stem": "If Natasha had accepted the offer, she would be working in London now.",
+      "options": [
+        "Natasha did not work in London, so she will definitely accept the offer.",
+        "Natasha did not accept the offer, so she is not working in London now.",
+        "Natasha accepted the offer because she is working in London now.",
+        "Natasha would accept the offer if she worked in London last year."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 44,
+      "stem": "The receptionist offered to show us the conference room.",
+      "options": [
+        "The receptionist refused to show us where the conference room was.",
+        "The receptionist ordered us to show her the conference room.",
+        "The receptionist asked if we had already entered the room.",
+        "The receptionist said she was willing to show us the conference room."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 45,
+      "stem": "This is the first time I have prepared a presentation for an international audience.",
+      "options": [
+        "I prepared an international presentation before this one.",
+        "I will never prepare any presentation for an international audience.",
+        "I have never prepared a presentation for an international audience before this one.",
+        "I have always presented to international audiences."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 46,
+      "stem": "Why did the guide discourage taking orchids home?",
+      "options": [
+        "Their survival might depend on the local growing conditions.",
+        "All of the flowers belonged to visitors' gardens.",
+        "The guide wanted to sell the plants to the class.",
+        "Orchids could not be photographed along the path."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 47,
+      "stem": "Why did students not publish the precise positions of uncommon flowers?",
+      "options": [
+        "Exact locations were irrelevant to the educational activity.",
+        "The satellite equipment was not functioning.",
+        "Publicity could attract people who might collect them.",
+        "They could not determine any position at all."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 48,
+      "stem": "The word \"disturbing\" in paragraph 3 is closest in meaning to _____.",
+      "options": [
+        "taking pictures of",
+        "discovering by chance",
+        "interfering with",
+        "describing in writing"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 49,
+      "stem": "Why did some of the ranger's earlier pictures differ from the class's observations?",
+      "options": [
+        "Flowers may be visible at different times of year.",
+        "Students had destroyed the plants during the field trip.",
+        "Orchids always move to a new path when visitors arrive.",
+        "The ranger had invented all the earlier locations."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 50,
+      "stem": "What does \"the same plants\" in paragraph 3 refer to?",
+      "options": [
+        "The souvenir plants already collected by students.",
+        "The orchids examined in the route observations.",
+        "The plants illustrated in an unrelated textbook.",
+        "The rice crops grown around the pupils' school."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 51,
+      "stem": "What was the visitor guide intended to achieve?",
+      "options": [
+        "Encourage students to sell rare flowers at school.",
+        "Prove that forest plants could survive in all home gardens.",
+        "Provide useful knowledge while encouraging protection of the plants.",
+        "Publish a collector's list of every rare orchid's precise location."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 52,
+      "stem": "Which lesson best summarises the activity?",
+      "options": [
+        "A field trip succeeds only if students return with living specimens.",
+        "Wildlife guides should identify every plant that is not flowering.",
+        "Only experts are capable of learning about wild plants.",
+        "Observation and education can support conservation without removing wildlife."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 53,
+      "stem": "What difficulty can occur when two shifts are arranged too close together?",
+      "options": [
+        "A worker may have insufficient time for travel and rest.",
+        "Employees become unable to submit preference forms.",
+        "Managers must close the centre permanently.",
+        "All workers receive identical hours automatically."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 54,
+      "stem": "The word \"solely\" in paragraph 2 is closest in meaning to _____.",
+      "options": [
+        "unexpectedly",
+        "only",
+        "gradually",
+        "publicly"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 55,
+      "stem": "Why might accepting requests in the order received be unfair?",
+      "options": [
+        "The same workers who respond slowly may repeatedly get less desirable hours.",
+        "No employees would ever receive their preferred shifts.",
+        "Popular shifts produce higher costs every time.",
+        "Workers are prohibited from using technology to submit requests."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 56,
+      "stem": "What was a condition for colleagues to exchange shifts?",
+      "options": [
+        "Both people had to request the least popular time.",
+        "The two workers had to share the same address.",
+        "The change had to increase the total number of staff.",
+        "An appropriately trained person had to remain available for each task."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 57,
+      "stem": "What are \"These incidents\" in paragraph 4?",
+      "options": [
+        "Unexpected staff absences that required sudden rescheduling.",
+        "Changes in the centre's equipment inventory.",
+        "All routine requests for popular shifts.",
+        "Workers' comments about their family responsibilities."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 58,
+      "stem": "Why did a timetable received earlier benefit workers even without preferred hours?",
+      "options": [
+        "It prevented coworkers from ever requesting changes.",
+        "It enabled them to arrange responsibilities outside work.",
+        "It ended the need to cover less popular working hours.",
+        "It guaranteed a higher salary regardless of the assignments."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 59,
+      "stem": "Which practice is most consistent with the passage?",
+      "options": [
+        "Assign the least popular hours permanently to employees who reply late.",
+        "Accept every swap regardless of employee qualifications.",
+        "Consider employees' previous assignments and explain the basis for decisions.",
+        "Measure schedule success only by the number of available shifts."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 60,
+      "stem": "Which statement reflects the main argument?",
+      "options": [
+        "The manager should abandon schedules and let workers arrive whenever they like.",
+        "Effective schedules combine service requirements with staff needs and a fair decision process.",
+        "Unexpected absences always prove that a scheduling policy has failed.",
+        "Fairness means guaranteeing each worker every preferred shift."
+      ],
+      "passageId": "p2"
+    }
+  ]
+}

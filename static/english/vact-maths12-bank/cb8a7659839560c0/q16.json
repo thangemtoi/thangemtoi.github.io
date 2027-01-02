@@ -1,0 +1,404 @@
+{
+  "id": "16",
+  "revision": "cb8a7659839560c0",
+  "title": "Biến thiên tại nhà văn hóa Sông Lam · Hộp mở nắp",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "Tại nhà văn hóa Sông Lam, một chỉ số mô phỏng theo biến x được mô tả bởi f(x)=−2·x³ + 27·x² − 108·x + 84, xét x thuộc [1; 9]. Các số liệu là giả định; chỉ số được tính theo đơn vị quy ước.",
+      "title": "Mô hình biến thiên – Hồ Bạc"
+    },
+    {
+      "id": "p2",
+      "text": "Mô hình giả định tại bể nước Sông Lam: tốc độ tích lũy q(t)=4·t + 7 (đơn vị/phút), thời gian t tính bằng phút và t thuộc [0; 5]. Không có lượng thất thoát. Lúc t=0 lượng tích lũy tính từ mốc bằng 0.",
+      "title": "Tích lũy theo thời gian – bể nước"
+    },
+    {
+      "id": "p3",
+      "text": "Trong hệ Oxyz (mỗi đơn vị ứng với 1 m), ba mốc giả định của một mô hình công trình Sông Lam là A(1; 4; 16), B(4; 2; 17), C(−4; 6; 17). Không yêu cầu suy luận thêm về công trình thực.",
+      "title": "Bản đồ tọa độ – Hồ Bạc"
+    },
+    {
+      "id": "p4",
+      "text": "Tấm bìa hình vuông cạnh 42 cm dùng tạo hộp không nắp: cắt bốn hình vuông cạnh x cm ở góc, gấp thành hộp. Thể tích V(x)=4·x·(x² − 42·x + 441) (cm³), x thuộc [0; 21], xét hai biên suy biến để so sánh.",
+      "title": "Hộp mở nắp"
+    },
+    {
+      "id": "p5",
+      "text": "Dữ liệu giả định về thời gian hoàn thành (phút) ở nhóm Sông Lam được ghép nhóm. Nhóm: [21; 24), [24; 27), [27; 30), [30; 33), [33; 36). Tần số: 10, 10, 10, 4, 8. Dùng giá trị đại diện là trung điểm nhóm khi tính phương sai; chia cho N, không dùng N−1.",
+      "title": "Mẫu ghép nhóm – thời gian hoàn thành"
+    },
+    {
+      "id": "p6",
+      "text": "Trong đợt khảo sát giả định Hồ Bạc về hai dấu hiệu A, B, thu được số đếm sau. A∩B có 66 trường hợp; A∩Bᶜ có 28; Aᶜ∩B có 25; Aᶜ∩Bᶜ có 6. Chọn một quan sát đồng khả năng từ toàn bộ mẫu.",
+      "title": "Bảng chéo hai dấu hiệu"
+    },
+    {
+      "id": "p7",
+      "text": "Vật chuyển động dọc trục có vận tốc v(t)=6·t − 6 (m/s), thời gian t tính bằng giây, t thuộc [0; 8]. Vị trí ban đầu s(0)=0 m. Dấu vận tốc quy định chiều chuyển động.",
+      "title": "Chuyển động thẳng mô phỏng"
+    }
+  ],
+  "questions": [
+    {
+      "number": 61,
+      "stem": "Cho f(x)=−4·x³ − 84·x² − 576·x + 26. Trên khoảng (-8; -6) hàm số có tính đơn điệu nào?",
+      "options": [
+        "nghịch biến",
+        "không đổi",
+        "đồng biến",
+        "không xác định tại mọi điểm"
+      ],
+      "passageId": null,
+      "topic": "Đạo hàm – đơn điệu"
+    },
+    {
+      "number": 62,
+      "stem": "Cho f(x)=(2·x + 13)/(x + 5). Tiệm cận ngang y=b. Tìm b.",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "−5"
+      ],
+      "passageId": null,
+      "topic": "Đồ thị – tiệm cận ngang"
+    },
+    {
+      "number": 63,
+      "stem": "Tìm giá trị nhỏ nhất của f(x)=2·x³ − 3·x² − 36·x + 52 trên [-4; 6].",
+      "options": [
+        "20",
+        "−29",
+        "96",
+        "160"
+      ],
+      "passageId": null,
+      "topic": "Đạo hàm – GTLN/GTNN"
+    },
+    {
+      "number": 64,
+      "stem": "Tại kho sách Sông Lam, chỉ tiêu mô phỏng là F(x)=6·x² − 108·x + 634, với x thuộc [0; 20]. Giá trị x tại đó chỉ tiêu đạt mức nhỏ nhất bằng bao nhiêu?",
+      "options": [
+        "9",
+        "0",
+        "148",
+        "20"
+      ],
+      "passageId": null,
+      "topic": "Tối ưu – đạo hàm"
+    },
+    {
+      "number": 65,
+      "stem": "Biết F là một nguyên hàm của f(x)=5·x² − x + 18 và F(3)=18. Tính F(6).",
+      "options": [
+        "711/2",
+        "747/2",
+        "783/2",
+        "192"
+      ],
+      "passageId": null,
+      "topic": "Nguyên hàm – điều kiện ban đầu"
+    },
+    {
+      "number": 66,
+      "stem": "Cho f(x)=4·eˣ + 17. Tính tích phân xác định của f trên [0; 1].",
+      "options": [
+        "−13 − 4·e",
+        "4·e + 17",
+        "2·e + 13/2",
+        "4·e + 13"
+      ],
+      "passageId": null,
+      "topic": "Tích phân – Newton–Leibniz"
+    },
+    {
+      "number": 67,
+      "stem": "Trong Oxyz, cho A(−3; −5; 16), B(−2; −6; 18). Độ dài AB là bao nhiêu?",
+      "options": [
+        "6",
+        "4",
+        "√(6)",
+        "√(654)"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – khoảng cách hai điểm"
+    },
+    {
+      "number": 68,
+      "stem": "Mặt phẳng đi qua A(6; −5; 16), có vectơ pháp tuyến n=(4; 3; −4). Viết phương trình dạng 4·x + 3·y − 4·z+D=0. Tìm D.",
+      "options": [
+        "−55",
+        "19",
+        "55",
+        "−54"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – phương trình mặt phẳng"
+    },
+    {
+      "number": 69,
+      "stem": "Hai đường thẳng có vectơ chỉ phương u=(3; 2; −2) và v=(1; −5; 4). Tính cos góc giữa hai đường thẳng (góc 0°–90°).",
+      "options": [
+        "5·√(714)/238",
+        "5/238",
+        "1 − 5·√(714)/238",
+        "5·√(714)/476"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – góc đường thẳng"
+    },
+    {
+      "number": 70,
+      "stem": "Cho (S): x² − 8·x + y² + 12·y + z² − 32·z + 304 = 0 và điểm M(5; −6; 16). Điểm M ở vị trí nào?",
+      "options": [
+        "nằm trong mặt cầu",
+        "nằm ngoài mặt cầu",
+        "nằm trên mặt cầu",
+        "trùng tâm"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – vị trí điểm"
+    },
+    {
+      "number": 71,
+      "stem": "Mẫu số liệu ghép nhóm. Nhóm: [19; 23), [23; 27), [27; 31), [31; 35). Tần số: 8, 11, 7, 9. Tính khoảng tứ phân vị theo công thức nội suy trong nhóm.",
+      "options": [
+        "256/11",
+        "776/99",
+        "16",
+        "280/9"
+      ],
+      "passageId": null,
+      "topic": "Thống kê ghép nhóm – tứ phân vị"
+    },
+    {
+      "number": 72,
+      "stem": "Một mẫu thử gồm các trường hợp đồng khả năng. A∩B có 53 trường hợp; A∩Bᶜ có 25; Aᶜ∩B có 22; Aᶜ∩Bᶜ có 7. Tính P(A|Bᶜ).",
+      "options": [
+        "25/107",
+        "25/78",
+        "53/75",
+        "25/32"
+      ],
+      "passageId": null,
+      "topic": "Xác suất có điều kiện"
+    },
+    {
+      "number": 73,
+      "stem": "Tính tốc độ biến thiên tức thời của chỉ số tại x=6.",
+      "options": [
+        "−24",
+        "−36",
+        "1",
+        "0"
+      ],
+      "passageId": "p1",
+      "topic": "Đạo hàm – tốc độ biến thiên"
+    },
+    {
+      "number": 74,
+      "stem": "Giá trị lớn nhất của chỉ số trên miền xét là bao nhiêu?",
+      "options": [
+        "1",
+        "−51",
+        "−24",
+        "−159"
+      ],
+      "passageId": "p1",
+      "topic": "Đạo hàm – cực trị toàn cục"
+    },
+    {
+      "number": 75,
+      "stem": "Tổng lượng tích lũy trong khoảng thời gian [0; 3] là bao nhiêu đơn vị?",
+      "options": [
+        "57",
+        "19",
+        "39",
+        "21"
+      ],
+      "passageId": "p2",
+      "topic": "Tích phân – lượng tích lũy"
+    },
+    {
+      "number": 76,
+      "stem": "Tính mức tăng thêm trong khoảng [4; 5].",
+      "options": [
+        "85",
+        "4",
+        "60",
+        "25"
+      ],
+      "passageId": "p2",
+      "topic": "Tích phân – hiệu giữa hai mốc"
+    },
+    {
+      "number": 77,
+      "stem": "Tung độ trung điểm của đoạn AB bằng bao nhiêu?",
+      "options": [
+        "6",
+        "5/2",
+        "3",
+        "−2"
+      ],
+      "passageId": "p3",
+      "topic": "Oxyz – trung điểm"
+    },
+    {
+      "number": 78,
+      "stem": "Khoảng cách giữa mốc B và C bằng bao nhiêu mét?",
+      "options": [
+        "√(30)",
+        "4·√(5)",
+        "√(14)",
+        "80"
+      ],
+      "passageId": "p3",
+      "topic": "Oxyz – khoảng cách hai điểm"
+    },
+    {
+      "number": 79,
+      "stem": "Tính thể tích khi x=1.",
+      "options": [
+        "1600",
+        "1764",
+        "1601",
+        "1681"
+      ],
+      "passageId": "p4",
+      "topic": "Tối ưu – thể tích"
+    },
+    {
+      "number": 80,
+      "stem": "Giá trị x cho thể tích lớn nhất là bao nhiêu cm?",
+      "options": [
+        "7",
+        "14",
+        "21",
+        "21/2"
+      ],
+      "passageId": "p4",
+      "topic": "Tối ưu – hộp"
+    },
+    {
+      "number": 81,
+      "stem": "Thể tích lớn nhất của hộp là bao nhiêu cm³?",
+      "options": [
+        "12348",
+        "2744",
+        "9261",
+        "5488"
+      ],
+      "passageId": "p4",
+      "topic": "Tối ưu – GTLN thể tích"
+    },
+    {
+      "number": 82,
+      "stem": "Khoảng biến thiên của mẫu ghép nhóm là bao nhiêu?",
+      "options": [
+        "3",
+        "12",
+        "15",
+        "36"
+      ],
+      "passageId": "p5",
+      "topic": "Thống kê – khoảng biến thiên"
+    },
+    {
+      "number": 83,
+      "stem": "Tính tứ phân vị thứ ba Q₃ bằng công thức nội suy ghép nhóm.",
+      "options": [
+        "483/20",
+        "279/40",
+        "249/8",
+        "36"
+      ],
+      "passageId": "p5",
+      "topic": "Thống kê – tứ phân vị ghép nhóm"
+    },
+    {
+      "number": 84,
+      "stem": "Nếu nhân tất cả giá trị đại diện của nhóm với 2, phương sai mới của mẫu bằng bao nhiêu?",
+      "options": [
+        "3512/49",
+        "439/98",
+        "878/49",
+        "1756/49"
+      ],
+      "passageId": "p5",
+      "topic": "Thống kê – biến đổi phương sai"
+    },
+    {
+      "number": 85,
+      "stem": "Tính P(A).",
+      "options": [
+        "28/125",
+        "91/125",
+        "94/125",
+        "66/125"
+      ],
+      "passageId": "p6",
+      "topic": "Xác suất – tỷ lệ biên"
+    },
+    {
+      "number": 86,
+      "stem": "Tính P(B|A).",
+      "options": [
+        "66/91",
+        "33/47",
+        "66/125",
+        "14/47"
+      ],
+      "passageId": "p6",
+      "topic": "Xác suất có điều kiện"
+    },
+    {
+      "number": 87,
+      "stem": "Tính P(B|Aᶜ).",
+      "options": [
+        "25/91",
+        "33/47",
+        "3/17",
+        "25/31"
+      ],
+      "passageId": "p6",
+      "topic": "Xác suất – điều kiện bù"
+    },
+    {
+      "number": 88,
+      "stem": "Thời điểm vật đổi chiều chuyển động là bao nhiêu giây?",
+      "options": [
+        "6",
+        "8",
+        "0",
+        "1"
+      ],
+      "passageId": "p7",
+      "topic": "Đạo hàm – vận tốc đổi dấu"
+    },
+    {
+      "number": 89,
+      "stem": "Độ dịch chuyển của vật trên toàn khoảng thời gian là bao nhiêu mét?",
+      "options": [
+        "42",
+        "145",
+        "147",
+        "144"
+      ],
+      "passageId": "p7",
+      "topic": "Tích phân – độ dịch chuyển"
+    },
+    {
+      "number": 90,
+      "stem": "Tổng quãng đường vật đi được bằng bao nhiêu mét?",
+      "options": [
+        "144",
+        "150",
+        "147",
+        "151"
+      ],
+      "passageId": "p7",
+      "topic": "Tích phân – quãng đường"
+    }
+  ]
+}

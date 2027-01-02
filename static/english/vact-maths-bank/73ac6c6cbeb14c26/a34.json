@@ -1,0 +1,156 @@
+{
+  "id": "34",
+  "revision": "73ac6c6cbeb14c26",
+  "answers": [
+    {
+      "number": 61,
+      "answer": 1,
+      "explanation": "Giao hai lựa chọn là 11; chỉ A=16, chỉ B=12, cả hai=11, không chọn=36. Do đó số người đăng ký ít nhất một hoạt động là 39."
+    },
+    {
+      "number": 62,
+      "answer": 3,
+      "explanation": "Trục đối xứng của y=ax²+bx+c có dạng x=−b/(2a). Thay hệ số: x=−(60)/(2·5)=-6."
+    },
+    {
+      "number": 63,
+      "answer": 1,
+      "explanation": "Điều kiện x≥-3. Bình phương, đặt u=x−(-3)≥0 được u²−3u−28=0, tức (u−7)(u+4)=0. Chỉ u=7 thỏa, x=4."
+    },
+    {
+      "number": 64,
+      "answer": 2,
+      "explanation": "Diện tích theo hai cạnh và góc xen giữa: S=½·AB·AC·sin30°=½·6·9·½=27/2 cm²."
+    },
+    {
+      "number": 65,
+      "answer": 2,
+      "explanation": "Hai vectơ vuông góc khi tích vô hướng bằng 0. Từ tọa độ ta có u·v=5·5+(-4)m=0. Giải phương trình bậc nhất, suy ra m=25/4."
+    },
+    {
+      "number": 66,
+      "answer": 3,
+      "explanation": "Cho hai vế bằng nhau: (5−1)x=-10−(-22), x=3. Thế vào y=1x − 10 được y=-7, giao điểm (3; -7)."
+    },
+    {
+      "number": 67,
+      "answer": 1,
+      "explanation": "Với a=30, b=24, c=√(a²−b²)=√324=18; tiêu cự 2c=36."
+    },
+    {
+      "number": 68,
+      "answer": 3,
+      "explanation": "Cộng 7 giá trị được 156, chia 7: x̄=156/7. Trung bình có thể không phải một giá trị của mẫu."
+    },
+    {
+      "number": 69,
+      "answer": 0,
+      "explanation": "Chọn 2 người lớp A: C(8,2)=28; chọn 1 lớp B: 7 cách. Nhân độc lập: 28·7=196."
+    },
+    {
+      "number": 70,
+      "answer": 3,
+      "explanation": "Có C(13,2)=78 cặp đồng khả năng. Biến cố đối là cả hai hình vuông, có C(6,2)=15 cặp. Xác suất cần =1−15/78=21/26."
+    },
+    {
+      "number": 71,
+      "answer": 0,
+      "explanation": "Tam thức bậc hai hệ số đầu dương, hai nghiệm -11, 6. Âm giữa hai nghiệm: -11<x<6; số nguyên từ -10 đến 5 là 16."
+    },
+    {
+      "number": 72,
+      "answer": 0,
+      "explanation": "Chọn x ở 2 trong 7 thừa số, còn lại 5 lần chọn 2. Hệ số C(7,2)·2^5=672."
+    },
+    {
+      "number": 73,
+      "answer": 0,
+      "explanation": "Các ràng buộc: x+2y≤25; 4x+7y≤38; x+y≤10. Với mỗi x từ 0 tới 9, đếm y=0 tới min(⌊(25−x)/2⌋,⌊(38−4x)/7⌋,10−x). Cộng số y cho từng x được 34 phương án."
+    },
+    {
+      "number": 74,
+      "answer": 3,
+      "explanation": "Lợi nhuận L=10x+5y. Với mỗi x khả thi, chọn y lớn nhất theo ba ràng buộc vì hệ số của y dương. Duyệt các x nguyên cho L tối đa 90; đạt chẳng hạn (x;y)=(9, 0)."
+    },
+    {
+      "number": 75,
+      "answer": 2,
+      "explanation": "Tọa độ ngang có thể là x=3 hoặc x=−3; hai vị trí có cùng độ cao vì hàm chứa x². Thay vào y=72−2x² được 72−2·3²=54 m."
+    },
+    {
+      "number": 76,
+      "answer": 3,
+      "explanation": "Giải 72−2x²=22 ⇒ x²=25 ⇒ x=±5. Khoảng ngang giữa hai nghiệm là 5−(−5)=10 m."
+    },
+    {
+      "number": 77,
+      "answer": 1,
+      "explanation": "Trung điểm M có tọa độ trung bình của B,C: (11; 7/2). Vectơ AM=(5;9/2); AM²=(10/2)²+(9/2)²=181/4."
+    },
+    {
+      "number": 78,
+      "answer": 1,
+      "explanation": "AB ngang dài 10, AC đứng dài 9 nên vuông tại A. S=½·AB·AC=45 m²."
+    },
+    {
+      "number": 79,
+      "answer": 1,
+      "explanation": "Có 9 cách chọn người X và 7 cách chọn người Y. Theo quy tắc nhân, 9·7=63 cách."
+    },
+    {
+      "number": 80,
+      "answer": 0,
+      "explanation": "Từ toàn bộ C(16,4) nhóm, bỏ các nhóm chỉ có X (C(9,4)) và chỉ có Y (C(7,4)); hai trường hợp loại không giao nhau. Kết quả 1659."
+    },
+    {
+      "number": 81,
+      "answer": 0,
+      "explanation": "Không gian mẫu C(16,3)=560; cả ba X hoặc cả ba Y là hai biến cố rời nhau, có 84+35 kết quả. Xác suất = 17/80."
+    },
+    {
+      "number": 82,
+      "answer": 2,
+      "explanation": "Cỡ mẫu n bằng tổng số quan sát, tức tổng các tần số chứ không phải số giá trị phân biệt: 2+4+4+4+5=19."
+    },
+    {
+      "number": 83,
+      "answer": 2,
+      "explanation": "Mẫu sắp tăng có 19 giá trị. Nếu n lẻ lấy vị trí (n+1)/2; nếu n chẵn lấy trung bình hai vị trí giữa. Dựa vào tần số tích lũy, hai vị trí giữa (hoặc vị trí giữa duy nhất) cho trung vị 16."
+    },
+    {
+      "number": 84,
+      "answer": 0,
+      "explanation": "Với x̄=324/19, s²=(Σ fᵢ(xᵢ−x̄)²)/n. Dùng tương đương s²=Σfᵢxᵢ²/19−x̄²=5806/19−(324/19)²=5338/361."
+    },
+    {
+      "number": 85,
+      "answer": 3,
+      "explanation": "Phương trình (x−a)²+(y−b)²=R², tâm I(-5; 0), R²=4. Do đó (x−(-5))² + (y−(0))² = 4."
+    },
+    {
+      "number": 86,
+      "answer": 1,
+      "explanation": "Đường d ngang có tung độ 1. Khoảng cách vuông góc bằng |0−(1)|=1 m."
+    },
+    {
+      "number": 87,
+      "answer": 1,
+      "explanation": "Thế y=1 vào phương trình tròn: (x−(-5))²=4−1=3. Hai nghiệm cách nhau 2√3; bình phương dây cung PQ²=12."
+    },
+    {
+      "number": 88,
+      "answer": 2,
+      "explanation": "Hòa vốn L(x)=0 ⇔ x=3 hoặc x=15; cả hai trong miền quy định, giá trị nhỏ hơn là 3."
+    },
+    {
+      "number": 89,
+      "answer": 2,
+      "explanation": "Parabol quay xuống, đỉnh tại x=(3+15)/2=9, nguyên và trong miền. L(9)=−4·(9−3)·(9−15)=144."
+    },
+    {
+      "number": 90,
+      "answer": 0,
+      "explanation": "Viết L(x)=144−4(x−9)². Điều kiện L≥44 tương đương (x−9)²≤25, hay 4≤x≤14. Cả hai đầu thuộc miền, số nguyên là 11."
+    }
+  ]
+}

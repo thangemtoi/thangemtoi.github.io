@@ -1,0 +1,156 @@
+{
+  "id": "47",
+  "revision": "cb8a7659839560c0",
+  "answers": [
+    {
+      "number": 61,
+      "answer": 3,
+      "explanation": "f′(x)=−12·x² − 12·x + 72= −12(x−(-3))(x−(2)). Đạo hàm đổi dấu + sang − tại x=2, nên đó là hoành độ cực đại."
+    },
+    {
+      "number": 62,
+      "answer": 2,
+      "explanation": "Mẫu bằng 0 tại x=0; tử tại đây bằng 2≠0, nên x=0 là tiệm cận đứng."
+    },
+    {
+      "number": 63,
+      "answer": 1,
+      "explanation": "f′(x)=−6·x² − 30·x − 24=0 tại x=-4,-1. So sánh f(-5)=109, f(-4)=98, f(-1)=125, f(2)=−10. Chọn 125."
+    },
+    {
+      "number": 64,
+      "answer": 0,
+      "explanation": "F′(x)=84 − 12·x=0 khi x=7. Dấu đạo hàm đổi + sang −, x=7 thuộc [0; 18]. F(7)=241; giá trị cần tìm là 241."
+    },
+    {
+      "number": 65,
+      "answer": 2,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. F(5)−F(3)=∫ từ 3 đến 5 f(x)dx=220; cộng F(3)=49 được 269."
+    },
+    {
+      "number": 66,
+      "answer": 2,
+      "explanation": "Một nguyên hàm là F(x)=x·(5·x² + 72·x + 6)/3. Thay hai cận theo F(b)−F(a), kết quả 705."
+    },
+    {
+      "number": 67,
+      "answer": 0,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. AB=B−A=(4; −1; 1). AB·v=4·(4)+(-1)·(4)+1·(-5)=7."
+    },
+    {
+      "number": 68,
+      "answer": 0,
+      "explanation": "Áp dụng d=|ax₀+by₀+cz₀+d|/√(a²+b²+c²): tử số 133, mẫu √21. Kết quả 19·√(21)/3."
+    },
+    {
+      "number": 69,
+      "answer": 0,
+      "explanation": "Điểm trên d là A+tu. Từ z=5+(-1)t=1 suy ra t=4. Hoành độ bằng 47+4·(4)=63."
+    },
+    {
+      "number": 70,
+      "answer": 1,
+      "explanation": "Hoàn thành bình phương: (x−(1))²+(y−(-1))²+(z−(47))²=25; bán kính 5."
+    },
+    {
+      "number": 71,
+      "answer": 3,
+      "explanation": "Khoảng biến thiên là cận trên nhóm cuối trừ cận dưới nhóm đầu: 74−50=24."
+    },
+    {
+      "number": 72,
+      "answer": 0,
+      "explanation": "Điều kiện giới hạn không gian mẫu. Trong B có 106 trường hợp, A∩B có 87. Chia số thuận lợi cho tổng có điều kiện, được 87/106."
+    },
+    {
+      "number": 73,
+      "answer": 0,
+      "explanation": "Tốc độ biến thiên tức thời bằng f′(8). f′(x)=6·x² − 54·x + 84; thay x=8 cho 36."
+    },
+    {
+      "number": 74,
+      "answer": 1,
+      "explanation": "f′(x)=0 tại x=2,7. So sánh tại các điểm tới hạn nằm trong miền và hai đầu mút, được min=159, max=284. Biên độ=125."
+    },
+    {
+      "number": 75,
+      "answer": 1,
+      "explanation": "Tổng lượng = tích phân tốc độ từ 0 đến 3. Nguyên hàm t·(t² + 2); thay cận được 33."
+    },
+    {
+      "number": 76,
+      "answer": 3,
+      "explanation": "Tốc độ trung bình = (1/8)∫ từ 0 đến 8 q(t)dt=66. Đây là trung bình theo thời gian."
+    },
+    {
+      "number": 77,
+      "answer": 2,
+      "explanation": "Tính hiệu từng tọa độ, bình phương rồi cộng, sau đó lấy căn bậc hai. AB có vectơ (3; −3; 3), độ dài √27=3·√(3) m."
+    },
+    {
+      "number": 78,
+      "answer": 0,
+      "explanation": "AB=(3; −3; 3), AC=(−1; 2; 2); nhân từng tọa độ và cộng được -3."
+    },
+    {
+      "number": 79,
+      "answer": 3,
+      "explanation": "Tính giá trị hàm số bằng cách thay đúng biến và thực hiện các phép tính theo thứ tự. R(7)=945 nghìn; trừ chi phí 67 được 878 nghìn đồng."
+    },
+    {
+      "number": 80,
+      "answer": 2,
+      "explanation": "L′(x)=170−10x=0 tại x=17. L′ đổi + sang −, nên x tối ưu bằng 17."
+    },
+    {
+      "number": 81,
+      "answer": 2,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. Thay x=17 vào L(x), Lmax=−5·17²+170·17−67=1378 nghìn đồng."
+    },
+    {
+      "number": 82,
+      "answer": 2,
+      "explanation": "Lấy cận trên nhóm cuối trừ cận dưới nhóm đầu: 67−52=15 (cm)."
+    },
+    {
+      "number": 83,
+      "answer": 3,
+      "explanation": "N=40. Q1: vị trí 10, lớp [55; 58), tần số tích lũy trước 6, tần số lớp 4; nội suy 55+(10−6)·3/4=58; Q3: vị trí 30, lớp [64; 67), tần số tích lũy trước 27, tần số lớp 13; nội suy 64+(30−27)·3/13=841/13. Q₃−Q₁=87/13."
+    },
+    {
+      "number": 84,
+      "answer": 1,
+      "explanation": "Mỗi nhóm dùng trung điểm (107/2; 113/2; 119/2; 125/2; 131/2). Trung bình x̄=2443/40. Phương sai Σnᵢ(mᵢ−x̄)²/N=28791/1600."
+    },
+    {
+      "number": 85,
+      "answer": 3,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. Quy tắc nhân xác suất: P(A∩C)=P(A)P(C|A)=7/10·1/5=7/50."
+    },
+    {
+      "number": 86,
+      "answer": 3,
+      "explanation": "A,B là phân hoạch. P(C)=P(A)P(C|A)+P(B)P(C|B)=7/50+3/25=13/50."
+    },
+    {
+      "number": 87,
+      "answer": 1,
+      "explanation": "P(B∩Cᶜ)=P(B)(1−P(C|B))=9/50; P(Cᶜ)=1−13/50=37/50. Chia được 9/37."
+    },
+    {
+      "number": 88,
+      "answer": 1,
+      "explanation": "Tính hiệu từng tọa độ, bình phương rồi cộng, sau đó lấy căn bậc hai. AB=(2; 3; 1). Độ dài √14=√(14) m."
+    },
+    {
+      "number": 89,
+      "answer": 1,
+      "explanation": "Khoảng cách đến mặt phẳng dùng giá trị tuyệt đối của vế trái tại điểm, chia độ dài pháp tuyến. Tử |-19|, mẫu √34, nên d=19·√(34)/34 m."
+    },
+    {
+      "number": 90,
+      "answer": 0,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. sin α=|n·AB|/(|n||AB|)=|19|/√(34·14)=19·√(119)/238."
+    }
+  ]
+}

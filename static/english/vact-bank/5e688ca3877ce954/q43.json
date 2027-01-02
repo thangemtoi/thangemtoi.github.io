@@ -1,0 +1,349 @@
+{
+  "id": "43",
+  "revision": "5e688ca3877ce954",
+  "title": "Đề 43 · An indoor playroom for rainy days / How to select participants for a survey",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "1. Parents in a large apartment complex had expressed concern that their children had few places to play when the weather was wet. The management committee had a small unused meeting room, and several families proposed converting it into an indoor playroom. The committee agreed to test the idea for three months before deciding whether to make further improvements.\n\n2. The room contained several tables and chairs, but otherwise had little equipment. Volunteers initially suggested purchasing a considerable collection of toys. A parent who worked with young children encouraged them to think instead about the kinds of activities the room could support. Some children enjoyed building things, while others wanted opportunities to draw, play simple games or read stories with friends.\n\n3. The parents decided to use portable boxes of materials that could be stored when the room was not in use. They also created separate areas for activities involving small pieces and those that were suitable for younger children. Because the room would be managed by families rather than professional staff, the committee established clear arrangements for adult supervision. Parents were asked to stay with their own children or agree in advance who would be responsible for accompanying them.\n\n4. During the first month, the volunteers noticed that several popular boxes were frequently left untidy. Rather than add complicated instructions, they placed photographs inside the storage cupboards showing how the materials should be arranged after use. Older children were encouraged to help return the items, and the system gradually became easier for families to follow.\n\n5. At the end of the trial, parents reported that the room gave children valuable opportunities to meet neighbours and spend time playing indoors. Several also said they were pleased to have become acquainted with other families. The committee decided to continue the programme but recognised that the arrangements would have to be reviewed as the children grew and their interests changed. The project had shown that a modest shared space could be valuable when people considered the needs of different users and accepted responsibility for its care.",
+      "title": "An indoor playroom for rainy days"
+    },
+    {
+      "id": "p2",
+      "text": "1. Surveys are widely used to discover people's experiences and opinions. A local council might survey residents about public transport, while a school may ask learners about their experiences of a new teaching method. The usefulness of the information collected depends partly on the quality of the questions, but it also depends on who is invited to respond.\n\n2. Consider a survey intended to discover whether people living in a district would use a new sports facility. Collecting responses from people already attending a sports centre may be a convenient way of finding a large number of participants. However, such a group may be more interested in sport than other residents. The results might therefore give an exaggerated impression of demand for the proposed facility.\n\n3. Selecting a more suitable group does not necessarily require interviewing everyone. A researcher might invite people from different neighbourhoods, age groups and circumstances to participate. If certain experiences are particularly important to the question being investigated, efforts can be made to include people who are likely to have those experiences. The method selected should be explained clearly when results are presented.\n\n4. It is also important to consider who actually responds to an invitation. A questionnaire sent to a wide range of people may still receive most of its answers from those who have a strong interest in the subject. If the survey concerns a service that some residents have difficulty accessing, an online questionnaire may fail to reach people without reliable internet connections. Providing alternative ways to respond or checking which groups are missing can help researchers recognise this limitation.\n\n5. A survey with many participants can provide useful evidence, but increasing the number of responses from the same narrowly selected group will not necessarily make the results more representative. Examining the characteristics of respondents helps researchers understand whose experiences are reflected in their findings.\n\n6. When survey results are communicated, readers should be informed about the population the survey intended to examine, the way participants were invited and any relevant limitations of the responses received. This information helps readers make sensible judgements about the conclusions. By designing surveys carefully and explaining how the sample was obtained, researchers can provide evidence that is more useful than a collection of impressive percentages with little context.",
+      "title": "How to select participants for a survey"
+    }
+  ],
+  "questions": [
+    {
+      "number": 31,
+      "stem": "The committee agreed to ______ permission for the trial after discussing safety with parents.",
+      "options": [
+        "guarantee to",
+        "grant",
+        "grab",
+        "grow"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 32,
+      "stem": "The parents remained responsible ______ supervising their own children.",
+      "options": [
+        "to of",
+        "for",
+        "into",
+        "with"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 33,
+      "stem": "The researchers avoided ______ conclusions about every resident from a limited sample.",
+      "options": [
+        "drawn",
+        "to draw",
+        "drawing",
+        "draw"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 34,
+      "stem": "The committee considered the ______ of the room for activities involving very young children.",
+      "options": [
+        "suitably",
+        "suitable",
+        "suitability",
+        "suit"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 35,
+      "stem": "______ the survey attracted many replies, most respondents already attended a local sports centre.",
+      "options": [
+        "Despite",
+        "In order to",
+        "Because of",
+        "Although"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 36,
+      "stem": "The parent [A] who suggested using portable boxes explained the reasons [B] which they were more practical [C] for families [D] with limited space.",
+      "options": [
+        "who",
+        "which",
+        "for families",
+        "with limited space"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 37,
+      "stem": "The main purpose of these activities [A] were [B] simply to help children meet [C] other residents [D] in the building.",
+      "options": [
+        "were",
+        "simply",
+        "other residents",
+        "in the building"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 38,
+      "stem": "The organisers [A] invited residents [B] to completing a short interview [C] after [D] the meeting.",
+      "options": [
+        "invited",
+        "to completing",
+        "after",
+        "the meeting"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 39,
+      "stem": "The committee [A] printed the instructions [B] clearly and [C] displayed them on the wall [D] prominent.",
+      "options": [
+        "printed",
+        "clearly",
+        "displayed",
+        "prominent"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 40,
+      "stem": "The volunteers planned to [A] sort the materials, [B] label the cupboards and [C] explaining the new arrangement [D] to parents.",
+      "options": [
+        "sort",
+        "label",
+        "explaining",
+        "to parents"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 41,
+      "stem": "The playroom was created partly because children had few suitable places to play when it rained.",
+      "options": [
+        "The families already had more than enough indoor play areas.",
+        "Children were prevented from playing whenever the weather was dry.",
+        "One reason for establishing the indoor room was the shortage of play opportunities in wet weather.",
+        "The room was created because every child disliked playing indoors."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 42,
+      "stem": "The organisers provided selected materials rather than buy a large collection of toys immediately.",
+      "options": [
+        "The volunteers purchased large quantities because they could not select activities.",
+        "The organisers avoided providing materials that children could use.",
+        "The organisers bought every toy suggested by parents immediately.",
+        "Instead of purchasing many toys at once, the organisers made a chosen range of materials available."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 43,
+      "stem": "A survey of people already involved in sport might overestimate demand among the district's residents.",
+      "options": [
+        "A survey can never include respondents who play sport.",
+        "People who play sport represent every resident's preferences exactly.",
+        "Surveying sports participants necessarily underestimates all demand.",
+        "Estimating demand from people already attending sports activities could give a higher impression than would apply to residents generally."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 44,
+      "stem": "A large number of responses does not guarantee that the sample represents the population.",
+      "options": [
+        "Even when numerous replies are received, the respondents may not reflect the wider population.",
+        "A survey can represent the population only if it receives no responses.",
+        "Every large survey necessarily represents its intended population.",
+        "Obtaining a larger number of responses makes a survey less representative in all cases."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 45,
+      "stem": "Had the researchers provided paper questionnaires as well as an online form, residents lacking internet access might have been better represented.",
+      "options": [
+        "All residents were fully represented because only an online form was provided.",
+        "Providing paper forms prevented people without internet access from responding.",
+        "If paper responses had been made possible alongside the online method, people without internet access could have been included to a greater extent.",
+        "The residents' lack of internet access necessarily made paper questionnaires useless."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 46,
+      "stem": "What is the main focus of the first passage?",
+      "options": [
+        "Why children were no longer able to play with their neighbours",
+        "How families competed to purchase the largest collection of toys",
+        "How families developed and managed a shared indoor space for children",
+        "How a committee decided to sell an unused sports hall"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 47,
+      "stem": "Why did a parent advise volunteers to think about activities before buying equipment?",
+      "options": [
+        "All children had already agreed to take part in one particular game.",
+        "Different children needed opportunities to do different things.",
+        "She believed that the room should be filled with expensive toys.",
+        "She intended to prevent children from building or reading."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 48,
+      "stem": "“Them” in “encouraged them to think” in paragraph 2 refers to ______.",
+      "options": [
+        "the young children",
+        "the committee's professional staff",
+        "the neighbours who lived outside the complex",
+        "the volunteers"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 49,
+      "stem": "“Acquainted” in paragraph 5 is closest in meaning to ______.",
+      "options": [
+        "familiar",
+        "disappointed",
+        "impatient",
+        "responsible"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 50,
+      "stem": "How did the families address the issue of adult supervision?",
+      "options": [
+        "They agreed that parents should remain with children or establish responsibility in advance.",
+        "Professional staff were hired to accompany every child.",
+        "Adults were prohibited from entering the room during activities.",
+        "They expected all young children to supervise one another."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 51,
+      "stem": "Why did volunteers put photographs inside cupboards?",
+      "options": [
+        "They gave users an accessible example of how materials should be returned.",
+        "The committee required every child to produce a photograph.",
+        "Families had requested that the cupboards be removed.",
+        "The volunteers wanted to make it difficult to see what belonged in the cupboards."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 52,
+      "stem": "What lesson did the committee gain about shared facilities?",
+      "options": [
+        "Shared spaces should be maintained only by people who never use them.",
+        "The room should remain unchanged regardless of children's developing interests.",
+        "Providing expensive equipment is the only way to create a useful space.",
+        "A small space can be valuable if users' needs are considered and care is shared."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 53,
+      "stem": "Which statement best captures the second passage?",
+      "options": [
+        "All survey results must be treated as accurate representations of an entire population.",
+        "The number of responses alone establishes the quality of every survey.",
+        "A survey's usefulness depends on how participants are selected and how their responses are interpreted.",
+        "Researchers should interview only the most enthusiastic people."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 54,
+      "stem": "“Such a group” in paragraph 2 refers to ______.",
+      "options": [
+        "people already attending a sports centre",
+        "all residents living in the district",
+        "people who cannot access the internet",
+        "the researchers who designed the survey"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 55,
+      "stem": "What limitation may arise when a service survey uses only an online form?",
+      "options": [
+        "People interested in the service will always refuse to respond.",
+        "Some people without reliable internet may not be reached.",
+        "Online forms cannot be used to ask about public services.",
+        "All respondents will have exactly the same experiences."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 56,
+      "stem": "“Exaggerated” in paragraph 2 is closest in meaning to ______.",
+      "options": [
+        "overstated",
+        "understood",
+        "deserved",
+        "recorded"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 57,
+      "stem": "Why might inviting a broad range of people still fail to produce broad representation?",
+      "options": [
+        "Sending invitations necessarily makes everyone respond.",
+        "People who choose to reply may have stronger interests than those who do not.",
+        "A broad invitation prevents people from choosing not to answer.",
+        "Researchers cannot identify any difference between responders and non-responders."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 58,
+      "stem": "What should a researcher examine to understand whose experiences are represented?",
+      "options": [
+        "The most attractive colour used in the questionnaire.",
+        "The characteristics of the people who responded.",
+        "The number of unrelated surveys previously conducted.",
+        "Only the total time taken to design the questionnaire."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 59,
+      "stem": "Which action is NOT recommended in the passage?",
+      "options": [
+        "Explaining how participants were invited",
+        "Checking whether relevant groups are missing",
+        "Considering alternative ways people can respond",
+        "Increasing responses from one narrowly selected group and assuming wider representation automatically"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 60,
+      "stem": "Why should information about survey design accompany the results?",
+      "options": [
+        "It helps readers assess the extent to which conclusions are justified.",
+        "It replaces the need to communicate any actual findings.",
+        "It makes the original purpose of the survey irrelevant.",
+        "It guarantees that no person can question the results."
+      ],
+      "passageId": "p2"
+    }
+  ]
+}

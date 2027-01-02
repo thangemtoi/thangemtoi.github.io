@@ -1,0 +1,404 @@
+{
+  "id": "33",
+  "revision": "cb8a7659839560c0",
+  "title": "Biến thiên tại kho sách Bình An · Doanh thu và chi phí giả định",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "Tại kho sách Bình An, một chỉ số mô phỏng theo biến x được mô tả bởi f(x)=2·x³ − 36·x² + 162·x + 152, xét x thuộc [2; 12]. Các số liệu là giả định; chỉ số được tính theo đơn vị quy ước.",
+      "title": "Mô hình biến thiên – Bãi Sậy"
+    },
+    {
+      "id": "p2",
+      "text": "Mô hình giả định tại dây chuyền đóng gói Bình An: tốc độ tích lũy q(t)=3·t² + 6 (đơn vị/phút), thời gian t tính bằng phút và t thuộc [0; 8]. Không có lượng thất thoát. Lúc t=0 lượng tích lũy tính từ mốc bằng 0.",
+      "title": "Tích lũy theo thời gian – dây chuyền đóng gói"
+    },
+    {
+      "id": "p3",
+      "text": "Trong hệ Oxyz (mỗi đơn vị ứng với 1 m), ba mốc giả định của một mô hình công trình Bình An là A(5; 4; 33), B(10; 3; 35), C(3; 8; 34). Không yêu cầu suy luận thêm về công trình thực.",
+      "title": "Bản đồ tọa độ – Bãi Sậy"
+    },
+    {
+      "id": "p4",
+      "text": "Cơ sở Bình An khảo sát lượng hàng x (đơn vị theo lô, mô hình liên tục). Doanh thu là R(x)=2·x·(30 − x) nghìn đồng, chi phí cố định 53 nghìn đồng. Lợi nhuận L(x)=−2·x² + 60·x − 53, x thuộc [0; 30]. Số liệu chỉ là giả định.",
+      "title": "Doanh thu và chi phí giả định"
+    },
+    {
+      "id": "p5",
+      "text": "Dữ liệu giả định về điểm quan sát (điểm quy đổi) ở nhóm Bình An được ghép nhóm. Nhóm: [38; 42), [42; 46), [46; 50), [50; 54), [54; 58). Tần số: 12, 6, 13, 15, 7. Dùng giá trị đại diện là trung điểm nhóm khi tính phương sai; chia cho N, không dùng N−1.",
+      "title": "Mẫu ghép nhóm – điểm quan sát"
+    },
+    {
+      "id": "p6",
+      "text": "Tình huống giả định hai tuyến giao hàng ở Bình An. Mỗi đối tượng thuộc đúng một trong hai nhóm A, B; biến cố C là đạt tiêu chí được nêu trong mô hình. P(A)=1/2, P(B)=1/2, P(C|A)=3/10, P(C|B)=2/5. Chọn ngẫu nhiên một đối tượng.",
+      "title": "Sơ đồ cây – hai tuyến giao hàng"
+    },
+    {
+      "id": "p7",
+      "text": "Vật chuyển động dọc trục có vận tốc v(t)=5·t − 30 (m/s), thời gian t tính bằng giây, t thuộc [0; 7]. Vị trí ban đầu s(0)=0 m. Dấu vận tốc quy định chiều chuyển động.",
+      "title": "Chuyển động thẳng mô phỏng"
+    }
+  ],
+  "questions": [
+    {
+      "number": 61,
+      "stem": "Cho f(x)=−2·x³ − 15·x² − 24·x + 43. Trên khoảng (-4; -1) hàm số có tính đơn điệu nào?",
+      "options": [
+        "không đổi",
+        "nghịch biến",
+        "đồng biến",
+        "không xác định tại mọi điểm"
+      ],
+      "passageId": null,
+      "topic": "Đạo hàm – đơn điệu"
+    },
+    {
+      "number": 62,
+      "stem": "Cho f(x)=(4·x² + 8·x + 7)/(x + 1). Tiệm cận xiên y=ax+b. Hệ số tự do b bằng bao nhiêu?",
+      "options": [
+        "3",
+        "4",
+        "−1",
+        "5"
+      ],
+      "passageId": null,
+      "topic": "Đồ thị – tiệm cận xiên"
+    },
+    {
+      "number": 63,
+      "stem": "Tìm giá trị lớn nhất của f(x)=2·x³ − 12·x² + 86 trên [-3; 6].",
+      "options": [
+        "22",
+        "86",
+        "0",
+        "−76"
+      ],
+      "passageId": null,
+      "topic": "Đạo hàm – GTLN/GTNN"
+    },
+    {
+      "number": 64,
+      "stem": "Tại trung tâm học liệu Bình An, chỉ tiêu mô phỏng là F(x)=−5·x² + 40·x + 119, với x thuộc [0; 12]. Giá trị lớn nhất bằng bao nhiêu?",
+      "options": [
+        "0",
+        "4",
+        "199",
+        "12"
+      ],
+      "passageId": null,
+      "topic": "Tối ưu – đạo hàm"
+    },
+    {
+      "number": 65,
+      "stem": "Biết F là một nguyên hàm của f(x)=5·x² − 4·x + 35 và F(1)=35. Tính F(2).",
+      "options": [
+        "332/3",
+        "47",
+        "227/3",
+        "122/3"
+      ],
+      "passageId": null,
+      "topic": "Nguyên hàm – điều kiện ban đầu"
+    },
+    {
+      "number": 66,
+      "stem": "Cho f(x)=7·x² + 34·x + 2. Tính tích phân xác định của f trên [0; 1].",
+      "options": [
+        "64/3",
+        "−64/3",
+        "85/3",
+        "43"
+      ],
+      "passageId": null,
+      "topic": "Tích phân – Newton–Leibniz"
+    },
+    {
+      "number": 67,
+      "stem": "Trong Oxyz, cho A(5; −4; 33), B(10; −9; 36), v=(1; 1; −4). Tính tích vô hướng AB·v.",
+      "options": [
+        "−131",
+        "−12",
+        "12",
+        "−143"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – tích vô hướng"
+    },
+    {
+      "number": 68,
+      "stem": "Trong Oxyz, cho A(3; 3; 33), mặt phẳng (P): 5·x + 3·y − 5·z + 36 = 0. Khoảng cách từ A tới (P) bằng bao nhiêu?",
+      "options": [
+        "√(59)",
+        "105/59",
+        "105·√(59)/59",
+        "105"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – khoảng cách đến mặt phẳng"
+    },
+    {
+      "number": 69,
+      "stem": "Đường thẳng d qua A(33; −2; 2), có vectơ chỉ phương u=(1; 5; −2). Mặt phẳng (P): z=4. Hoành độ giao điểm d∩(P) bằng bao nhiêu?",
+      "options": [
+        "33",
+        "−1",
+        "32",
+        "−7"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – giao đường và mặt phẳng"
+    },
+    {
+      "number": 70,
+      "stem": "Cho (S): x² + 2·x + y² − 8·y + z² − 66·z + 1097 = 0 và điểm M(4; 4; 33). Điểm M ở vị trí nào?",
+      "options": [
+        "nằm trong mặt cầu",
+        "nằm ngoài mặt cầu",
+        "trùng tâm",
+        "nằm trên mặt cầu"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – vị trí điểm"
+    },
+    {
+      "number": 71,
+      "stem": "Mẫu số liệu ghép nhóm. Nhóm: [36; 38), [38; 40), [40; 42), [42; 44). Tần số: 5, 5, 11, 9. Tính khoảng biến thiên của mẫu ghép nhóm.",
+      "options": [
+        "8",
+        "44",
+        "2",
+        "6"
+      ],
+      "passageId": null,
+      "topic": "Thống kê ghép nhóm – khoảng biến thiên"
+    },
+    {
+      "number": 72,
+      "stem": "Một mẫu thử gồm các trường hợp đồng khả năng. A∩B có 72 trường hợp; A∩Bᶜ có 20; Aᶜ∩B có 25; Aᶜ∩Bᶜ có 11. Tính P(A|B).",
+      "options": [
+        "9/16",
+        "25/97",
+        "18/23",
+        "72/97"
+      ],
+      "passageId": null,
+      "topic": "Xác suất có điều kiện"
+    },
+    {
+      "number": 73,
+      "stem": "Tính tốc độ biến thiên tức thời của chỉ số tại x=11.",
+      "options": [
+        "240",
+        "97",
+        "66",
+        "96"
+      ],
+      "passageId": "p1",
+      "topic": "Đạo hàm – tốc độ biến thiên"
+    },
+    {
+      "number": 74,
+      "stem": "Biên độ biến thiên (GTLN trừ GTNN) của chỉ số trên miền xét là bao nhiêu?",
+      "options": [
+        "368",
+        "216",
+        "348",
+        "152"
+      ],
+      "passageId": "p1",
+      "topic": "Đạo hàm – cực trị toàn cục"
+    },
+    {
+      "number": 75,
+      "stem": "Tổng lượng tích lũy trong khoảng thời gian [0; 5] là bao nhiêu đơn vị?",
+      "options": [
+        "155",
+        "30",
+        "81",
+        "405"
+      ],
+      "passageId": "p2",
+      "topic": "Tích phân – lượng tích lũy"
+    },
+    {
+      "number": 76,
+      "stem": "Tính mức tăng thêm trong khoảng [4; 8].",
+      "options": [
+        "472",
+        "560",
+        "88",
+        "144"
+      ],
+      "passageId": "p2",
+      "topic": "Tích phân – hiệu giữa hai mốc"
+    },
+    {
+      "number": 77,
+      "stem": "Khoảng cách giữa mốc A và B bằng bao nhiêu mét?",
+      "options": [
+        "8",
+        "√(30)",
+        "30",
+        "√(21)"
+      ],
+      "passageId": "p3",
+      "topic": "Oxyz – khoảng cách"
+    },
+    {
+      "number": 78,
+      "stem": "Khoảng cách giữa mốc B và C bằng bao nhiêu mét?",
+      "options": [
+        "5·√(3)",
+        "75",
+        "√(21)",
+        "√(30)"
+      ],
+      "passageId": "p3",
+      "topic": "Oxyz – khoảng cách hai điểm"
+    },
+    {
+      "number": 79,
+      "stem": "Lợi nhuận khi x=25 là bao nhiêu nghìn đồng?",
+      "options": [
+        "197",
+        "250",
+        "1447",
+        "1250"
+      ],
+      "passageId": "p4",
+      "topic": "Tối ưu – hàm lợi nhuận"
+    },
+    {
+      "number": 80,
+      "stem": "Giá trị x để lợi nhuận lớn nhất là bao nhiêu?",
+      "options": [
+        "30",
+        "0",
+        "15",
+        "16"
+      ],
+      "passageId": "p4",
+      "topic": "Tối ưu – lợi nhuận"
+    },
+    {
+      "number": 81,
+      "stem": "Lợi nhuận lớn nhất (nghìn đồng) bằng bao nhiêu?",
+      "options": [
+        "412",
+        "450",
+        "53",
+        "397"
+      ],
+      "passageId": "p4",
+      "topic": "Tối ưu – GTLN lợi nhuận"
+    },
+    {
+      "number": 82,
+      "stem": "Khoảng biến thiên của mẫu ghép nhóm là bao nhiêu?",
+      "options": [
+        "20",
+        "4",
+        "58",
+        "16"
+      ],
+      "passageId": "p5",
+      "topic": "Thống kê – khoảng biến thiên"
+    },
+    {
+      "number": 83,
+      "stem": "Tính khoảng tứ phân vị bằng công thức nội suy ghép nhóm.",
+      "options": [
+        "157/3",
+        "257/6",
+        "20",
+        "19/2"
+      ],
+      "passageId": "p5",
+      "topic": "Thống kê – khoảng tứ phân vị"
+    },
+    {
+      "number": 84,
+      "stem": "Nếu nhân tất cả giá trị đại diện của nhóm với 2, phương sai mới của mẫu bằng bao nhiêu?",
+      "options": [
+        "20560/2809",
+        "328960/2809",
+        "164480/2809",
+        "82240/2809"
+      ],
+      "passageId": "p5",
+      "topic": "Thống kê – biến đổi phương sai"
+    },
+    {
+      "number": 85,
+      "stem": "Tính P(A∩C).",
+      "options": [
+        "3/10",
+        "4/5",
+        "1/2",
+        "3/20"
+      ],
+      "passageId": "p6",
+      "topic": "Xác suất – quy tắc nhân"
+    },
+    {
+      "number": 86,
+      "stem": "Tính P(C).",
+      "options": [
+        "7/20",
+        "7/10",
+        "3/20",
+        "1/5"
+      ],
+      "passageId": "p6",
+      "topic": "Xác suất toàn phần"
+    },
+    {
+      "number": 87,
+      "stem": "Biết đối tượng không đạt C. Tính xác suất thuộc B, tức P(B|Cᶜ).",
+      "options": [
+        "3/10",
+        "1/2",
+        "3/5",
+        "6/13"
+      ],
+      "passageId": "p6",
+      "topic": "Xác suất – Bayes biến cố đối"
+    },
+    {
+      "number": 88,
+      "stem": "Thời điểm vật đổi chiều chuyển động là bao nhiêu giây?",
+      "options": [
+        "7",
+        "0",
+        "6",
+        "5"
+      ],
+      "passageId": "p7",
+      "topic": "Đạo hàm – vận tốc đổi dấu"
+    },
+    {
+      "number": 89,
+      "stem": "Độ dịch chuyển của vật trên toàn khoảng thời gian là bao nhiêu mét?",
+      "options": [
+        "5",
+        "175/2",
+        "5/2",
+        "−175/2"
+      ],
+      "passageId": "p7",
+      "topic": "Tích phân – độ dịch chuyển"
+    },
+    {
+      "number": 90,
+      "stem": "Tổng quãng đường vật đi được bằng bao nhiêu mét?",
+      "options": [
+        "5/2",
+        "185/2",
+        "175/2",
+        "−175/2"
+      ],
+      "passageId": "p7",
+      "topic": "Tích phân – quãng đường"
+    }
+  ]
+}

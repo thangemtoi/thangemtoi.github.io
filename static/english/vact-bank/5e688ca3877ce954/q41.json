@@ -1,0 +1,349 @@
+{
+  "id": "41",
+  "revision": "5e688ca3877ce954",
+  "title": "Đề 41 · A family contact plan / Labels that help people find shared materials",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "1. When a family moved to a new district, the parents discovered that their children travelled to and from school by different routes. The older child sometimes attended a club after lessons, while the younger one usually returned with a neighbour. The parents wanted to establish an arrangement that would allow everyone to contact the right person if a routine changed unexpectedly.\n\n2. They initially assumed that their mobile phones would provide a reliable solution. During a discussion, however, the children pointed out situations in which a phone might be unavailable. One child occasionally forgot to charge his device, while the other was not allowed to use a phone during school hours. The family agreed that their arrangement should not depend on every person being connected to the internet at all times.\n\n3. The parents contacted the neighbour and a trusted relative to discuss whether they could help in particular circumstances. They then prepared a small card listing relevant contact numbers and the name of an agreed meeting place. Rather than include unnecessary personal details, they focused on the information that would be useful if someone needed assistance. Each child practised explaining the arrangement to a teacher or other trusted adult.\n\n4. Several weeks later, the older child's after-school activity was cancelled at short notice. He discovered that the usual bus had already departed. Although his phone battery was nearly empty, he was able to contact his relative using the school's telephone. He waited in the agreed area until the relative arrived. The experience made the children more willing to discuss their plans when they expected changes to their normal routines.\n\n5. The family decided to review the contact arrangement whenever someone's telephone number or timetable changed. They also made it clear that the children should seek appropriate help rather than attempt an unfamiliar journey alone. The goal was not to make a precise plan for every possible problem, but to ensure that everyone understood a few reliable actions they could take when ordinary arrangements were disrupted.",
+      "title": "A family contact plan"
+    },
+    {
+      "id": "p2",
+      "text": "1. Shared storage areas are common in offices, classrooms, workshops and community facilities. They may contain equipment, documents or supplies that many people need to use. A storage area can become difficult to manage when items are placed in different locations or when users are unsure whether a particular object belongs to a shared collection. Clear labels can help, provided that they convey information in a form that users understand.\n\n2. One difficulty arises when the people organising a collection assume that everyone uses the same terminology. A volunteer familiar with a craft activity may recognise several kinds of material by their technical names, while a beginner may know them only by their appearance or purpose. A label that simply states a technical name might therefore be useful to some users but confusing to others. Including a familiar description or picture can make an unfamiliar item easier to identify.\n\n3. The amount of information included in a label also matters. A very detailed description may be useful when people need to compare similar products, but it can slow down someone who wants to find an ordinary item quickly. Labels should generally highlight the information required for the immediate decision, with more detailed guidance available separately when necessary.\n\n4. Colour can help users recognise categories quickly, particularly when the labels are visible from a distance. However, relying on colour alone can cause difficulties for people who cannot easily distinguish certain colours. Using a word or simple symbol alongside the colour can preserve the advantages of a visual system while making it easier for a wider range of people to use.\n\n5. A storage system can become less effective as new materials are added. An item without an appropriate location may be put wherever space is available, leading other users to return it to the same unsuitable place. Reviewing the categories occasionally and providing an easy way to suggest changes can help prevent this problem.\n\n6. An effective labelled collection encourages users to return items to suitable places as well as find them in the first place. It supports shared responsibility by making the intended arrangement easy to understand. This can reduce the effort that members of a group must devote to locating equipment, correcting mistakes and reminding one another where things belong.",
+      "title": "Labels that help people find shared materials"
+    }
+  ],
+  "questions": [
+    {
+      "number": 31,
+      "stem": "The parents agreed to ______ a record of important telephone numbers.",
+      "options": [
+        "keep",
+        "put",
+        "hold",
+        "stay"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 32,
+      "stem": "The teacher offered assistance ______ the child who had missed his bus.",
+      "options": [
+        "from",
+        "to",
+        "at",
+        "with"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 33,
+      "stem": "The organisers considered ______ pictures to help visitors recognise unfamiliar supplies.",
+      "options": [
+        "adding",
+        "to add",
+        "add",
+        "added"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 34,
+      "stem": "The family ______ its contact details before the school term began.",
+      "options": [
+        "has updated",
+        "is updating",
+        "had updated",
+        "will update"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 35,
+      "stem": "The office needs to ______ a clear distinction between personal property and shared equipment.",
+      "options": [
+        "paint",
+        "bring",
+        "carry",
+        "draw"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 36,
+      "stem": "There [A] is [B] several types of material in the cupboard [C] that are available for visitors [D] to use.",
+      "options": [
+        "is",
+        "several types of material",
+        "that are",
+        "to use"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 37,
+      "stem": "The student [A] who had missed the bus contacted a teacher [B] who office was near [C] the school entrance [D] on the ground floor.",
+      "options": [
+        "who had",
+        "who",
+        "the school entrance",
+        "on the ground floor"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 38,
+      "stem": "The volunteers agreed [A] to check the supplies, [B] label the shelves and [C] recording missing items [D] carefully.",
+      "options": [
+        "to check the supplies",
+        "label",
+        "recording",
+        "carefully"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 39,
+      "stem": "The children [A] could contact a trusted adult [B] despite their ordinary arrangements [C] had changed [D] unexpectedly.",
+      "options": [
+        "could contact",
+        "despite",
+        "had",
+        "unexpectedly"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 40,
+      "stem": "The manager [A] displayed the new labels [B] prominently and [C] asked visitors to return items [D] correct.",
+      "options": [
+        "displayed",
+        "prominently",
+        "asked",
+        "correct"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 41,
+      "stem": "The family wanted an arrangement that did not rely completely on internet access.",
+      "options": [
+        "The family's plan required everyone to remain online at all times.",
+        "The family decided to abandon all ways of communicating.",
+        "The family wished to establish a plan that could work even when online access was unavailable.",
+        "The family wanted to stop the children using school telephones."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 42,
+      "stem": "The child was advised to wait in an agreed area until his relative arrived.",
+      "options": [
+        "The child was told to remain at the designated place before his relative came.",
+        "The relative was advised to leave before the child reached the agreed place.",
+        "The child was required to travel alone before his relative arrived.",
+        "The child was told to ignore the agreed location."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 43,
+      "stem": "A technical label might be difficult to understand for someone unfamiliar with the material.",
+      "options": [
+        "An expert cannot understand any label written in technical language.",
+        "People without experience of the material may struggle to understand its specialist name.",
+        "Technical labels are always clear to beginners.",
+        "The material is impossible to identify even with a picture."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 44,
+      "stem": "Labels should contain only the details needed for an immediate choice.",
+      "options": [
+        "Users should never read information before deciding.",
+        "Labels should include every possible detail regardless of relevance.",
+        "It is advisable to include just the information necessary for the decision at hand on a label.",
+        "Labels become more useful when they contain no information at all."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 45,
+      "stem": "Without a simple system for updating categories, new items could be repeatedly stored in the wrong place.",
+      "options": [
+        "Updating categories guarantees that the original categories can never change.",
+        "If there were no easy way to revise the categories, unsuitable locations might continue to be used for new objects.",
+        "Repeatedly storing items incorrectly would make all categories easier to understand.",
+        "A new item must be placed in the wrong location whenever categories are updated."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 46,
+      "stem": "What is the first passage mainly about?",
+      "options": [
+        "How a family established and tested a practical arrangement for unexpected changes",
+        "How children learnt to purchase mobile phones independently",
+        "Why all students should travel to school together",
+        "How the parents chose a new neighbourhood to live in"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 47,
+      "stem": "Why did the family decide not to rely entirely on mobile phones?",
+      "options": [
+        "The parents wanted to prevent the children making any calls.",
+        "The school provided every child with a new phone.",
+        "The children identified situations when their phones might not be usable.",
+        "The neighbour had refused to communicate with the family."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 48,
+      "stem": "The phrase “they could help” in paragraph 3 refers to the possible assistance of ______.",
+      "options": [
+        "the teachers who prepared the card",
+        "all the children at school",
+        "the neighbour and a trusted relative",
+        "the bus drivers"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 49,
+      "stem": "“Disrupted” in the final paragraph is closest in meaning to ______.",
+      "options": [
+        "rehearsed",
+        "documented",
+        "protected",
+        "interrupted"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 50,
+      "stem": "How did the older child contact his relative after the activity was cancelled?",
+      "options": [
+        "He used the school's telephone.",
+        "He borrowed a phone from an unfamiliar bus driver.",
+        "He sent a letter through the school club.",
+        "He travelled to the relative's home without contacting anyone."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 51,
+      "stem": "Why did the parents avoid including unnecessary personal information on the card?",
+      "options": [
+        "They wanted the card to contain useful contact details without exposing unrelated information.",
+        "They believed a card containing contact information could not be used.",
+        "They intended the children to hide all information from adults.",
+        "They did not know any reliable telephone numbers."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 52,
+      "stem": "What principle did the family recognise?",
+      "options": [
+        "Every disruption requires a completely new arrangement made by children alone.",
+        "A few understood and reliable actions can be more useful than attempting to predict every possible problem.",
+        "A plan should never be reviewed after it has been created.",
+        "Families can eliminate all unexpected events by using the internet."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 53,
+      "stem": "Which title best summarises the second passage?",
+      "options": [
+        "Designing Useful Labels for Materials Shared by Many People",
+        "The Advantages of Giving Every Object a Long Description",
+        "Why Shared Storage Areas Should Contain Only Technical Equipment",
+        "How to Stop Users Sharing Equipment"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 54,
+      "stem": "Which particular difficulty is discussed in paragraph 2?",
+      "options": [
+        "The people organising a collection never know its contents.",
+        "A technical name may not be meaningful to someone unfamiliar with the item.",
+        "Shared facilities cannot use any labels.",
+        "All pictures of materials are misleading."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 55,
+      "stem": "Why might it be useful to make additional guidance available separately?",
+      "options": [
+        "Users should be prevented from obtaining detailed information.",
+        "Short descriptions always provide every detail needed for every decision.",
+        "All materials should be identified solely by long technical texts.",
+        "Very detailed labels can slow users who want to find an item quickly."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 56,
+      "stem": "“Convey” in paragraph 1 is closest in meaning to ______.",
+      "options": [
+        "misplace",
+        "estimate",
+        "conceal",
+        "communicate"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 57,
+      "stem": "What alternative to using colour alone does the author suggest?",
+      "options": [
+        "Writing the same lengthy description for every item",
+        "Removing labels from coloured materials",
+        "Adding a word or a simple symbol",
+        "Allowing only experts to decide the colour categories"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 58,
+      "stem": "Why might an unsuitable location for a new item become a repeated problem?",
+      "options": [
+        "New items cannot be placed in any storage area.",
+        "The storage system automatically removes newly donated materials.",
+        "Users necessarily create a new category for each individual object.",
+        "Other users may follow the arrangement they observe when returning the item."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 59,
+      "stem": "Which is NOT recommended for an effective label system?",
+      "options": [
+        "Reviewing categories when necessary",
+        "Highlighting information required for immediate decisions",
+        "Offering simple descriptions of unfamiliar materials",
+        "Providing only technical names even when beginners do not recognise them"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 60,
+      "stem": "What broader outcome does an effective labelled collection support?",
+      "options": [
+        "A system requiring every user to seek specialist help",
+        "Shared responsibility for finding and returning materials with less effort",
+        "Complete removal of all storage categories",
+        "An arrangement where individuals avoid returning items"
+      ],
+      "passageId": "p2"
+    }
+  ]
+}

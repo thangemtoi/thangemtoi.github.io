@@ -1,0 +1,349 @@
+{
+  "id": "48",
+  "revision": "5e688ca3877ce954",
+  "title": "Đề 48 · A film discussion group / Learning from more than one way of solving a problem",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "1. A university's language club occasionally organised movie evenings for students who wanted to hear English used in a variety of situations. Attendance was usually high, but the organisers noticed that many people left as soon as a film ended. They wondered whether creating a short discussion afterwards might help members practise expressing and explaining their opinions.\n\n2. The first discussion began with a question asking whether participants had enjoyed the film. Several students answered yes or no but offered little explanation. The group leader realised that the question did not provide enough direction for learners who were unsure how to continue. She decided to introduce more focused questions at the next meeting, asking about a particular character's decision, a scene that conveyed an emotion or the possible meaning of an important event.\n\n3. To ensure that everyone had opportunities to speak, the organisers asked students to discuss questions with a partner before sharing ideas with a larger group. Some learners found it helpful to prepare a short response and practise expressing it. Other members listened to their partners' interpretations and became interested in perspectives they had not considered while watching the film.\n\n4. The organisers also provided a small collection of expressions that students could use when comparing interpretations or asking someone to clarify a point. Rather than require members to repeat a complete prepared answer, they encouraged them to select expressions that fitted their own opinions. The group leader occasionally asked participants to refer to a detail from the film that supported their interpretation.\n\n5. Over time, the discussions became more varied and students were willing to stay for longer after each screening. Members sometimes disagreed about the meaning of a scene, but these disagreements created opportunities to explain different viewpoints rather than simply decide which person was correct. The organisers realised that turning a movie evening into a language-learning activity did not require changing the enjoyment of watching a film. It involved providing suitable support for people to discuss their experiences in a thoughtful and accessible way.",
+      "title": "A film discussion group"
+    },
+    {
+      "id": "p2",
+      "text": "1. When students learn to solve problems, teachers often demonstrate a reliable sequence of steps that learners can follow. This can be especially helpful when they are encountering unfamiliar material and need a clear starting point. However, some problems can be addressed using more than one method, and considering alternative approaches can develop understanding of the relationships involved.\n\n2. Imagine students calculating the cost of buying several identical items at a discounted price. One learner might work out the discount for a single item and then calculate the total. Another might first calculate the price of all items before applying the common discount. Both approaches can produce the correct answer under appropriate conditions. Comparing their reasoning can help students recognise why the order of certain calculations does not affect the result in this situation.\n\n3. Alternative methods may differ in their usefulness according to circumstances. One approach might be quicker when numbers are simple, while another makes it easier to check a complex calculation. A visual representation may reveal a pattern that a written procedure obscures. The aim of comparing approaches is not necessarily to identify one method as permanently superior, but to understand which features make a method helpful for a particular task.\n\n4. Teachers can support comparisons by encouraging students to explain the reasoning behind their choices. Rather than simply display several answers on a board, they might ask learners to identify where methods are similar and when they differ. This can help students recognise that two apparently different procedures sometimes rely on the same principle.\n\n5. It is also important to consider whether a method remains appropriate when the original situation changes. A shortcut that works only because items have identical prices may not work correctly when those prices differ. Inviting students to explore such changes can help them understand the conditions that make a particular method valid rather than assuming it will work in every situation.\n\n6. Learning several approaches can be demanding if students are asked to memorise them without understanding their relationships. By introducing alternatives at suitable stages and focusing discussion on underlying reasoning, teachers can make comparisons more productive. The long-term aim is to develop learners who can select and adapt methods to solve unfamiliar problems, rather than depend exclusively on repeating a procedure demonstrated earlier.",
+      "title": "Learning from more than one way of solving a problem"
+    }
+  ],
+  "questions": [
+    {
+      "number": 31,
+      "stem": "The leader encouraged the students to ______ their interpretations by mentioning details from the film.",
+      "options": [
+        "forget about",
+        "reject to",
+        "join up",
+        "justify"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 32,
+      "stem": "The two methods differ ______ the order in which the calculations are performed.",
+      "options": [
+        "at",
+        "on",
+        "in",
+        "from of"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 33,
+      "stem": "The students avoided ______ a complete prepared answer without considering their own opinion.",
+      "options": [
+        "repeating",
+        "repeat",
+        "repeated",
+        "to repeat"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 34,
+      "stem": "The tutor encouraged the class to ______ between the result of a calculation and the reasoning used to obtain it.",
+      "options": [
+        "dismiss",
+        "disturb",
+        "distinguish",
+        "distribute"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 35,
+      "stem": "______ both methods produced the same result, they required a different sequence of steps.",
+      "options": [
+        "Despite",
+        "Although",
+        "Because of",
+        "In order that not"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 36,
+      "stem": "The advice provided to the learners [A] were [B] particularly helpful when they [C] prepared their responses [D] with a partner.",
+      "options": [
+        "were",
+        "particularly",
+        "prepared",
+        "with a partner"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 37,
+      "stem": "The students [A] discussed their ideas [B] without dismiss another person's point of view [C] during [D] the meeting.",
+      "options": [
+        "discussed",
+        "without dismiss",
+        "during",
+        "the meeting"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 38,
+      "stem": "The member [A] described a scene [B] which meaning the others found difficult [C] to interpret [D] at first.",
+      "options": [
+        "described",
+        "which",
+        "to interpret",
+        "at first"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 39,
+      "stem": "The students were asked to [A] compare the two methods, [B] identify their similarities and [C] explaining the differences [D] in a short report.",
+      "options": [
+        "compare",
+        "identify",
+        "explaining",
+        "in a short report"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 40,
+      "stem": "The student [A] checked the different prices [B] carefully and [C] calculated the total [D] accurate.",
+      "options": [
+        "checked",
+        "carefully",
+        "calculated",
+        "accurate"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 41,
+      "stem": "Many students used to leave immediately after watching the film.",
+      "options": [
+        "It was once common for students to depart as soon as the screening finished.",
+        "Nobody attended the screenings in the past.",
+        "Most students left before the film began.",
+        "The students always remained for a discussion after every film."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 42,
+      "stem": "The organisers let students discuss their ideas with a partner before addressing a larger group.",
+      "options": [
+        "Students had a chance to share opinions in pairs before speaking to more people.",
+        "Learners could talk to a partner only after leaving the club.",
+        "Students were required to address the large group without preparation.",
+        "The group prohibited all discussion between individual partners."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 43,
+      "stem": "A method that works under certain conditions may not be appropriate when those conditions change.",
+      "options": [
+        "Any procedure works correctly regardless of changes to the circumstances.",
+        "A method can be useful only when it has never been applied previously.",
+        "A procedure suitable in one situation might be unsuitable if the circumstances become different.",
+        "All procedures become more accurate whenever conditions change."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 44,
+      "stem": "Comparing methods can help students understand that they are based on a shared principle.",
+      "options": [
+        "Different methods necessarily rely on unrelated principles.",
+        "Comparing approaches prevents learners from identifying any shared reasoning.",
+        "Students should memorise one approach without examining its reasoning.",
+        "Students may recognise a common underlying idea by examining different approaches together."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 45,
+      "stem": "Had the teacher changed the problem's conditions, the students might have discovered that the shortcut was unsuitable.",
+      "options": [
+        "The teacher changed the conditions so students could never examine their method.",
+        "The students discovered the shortcut was unsuitable only because the teacher kept all conditions identical.",
+        "Changing conditions guaranteed the shortcut would work in every possible task.",
+        "If the circumstances of the task had been altered, the learners could have realised that the shortcut no longer worked appropriately."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 46,
+      "stem": "What is the first passage mainly about?",
+      "options": [
+        "How students were required to memorise entire movie scripts",
+        "How a cinema replaced films with written language exercises",
+        "Why university students should stop watching films together",
+        "How a club developed supported film discussions for language practice"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 47,
+      "stem": "Why did the group leader change her first discussion question?",
+      "options": [
+        "Students refused to answer any question about films.",
+        "Simple yes-or-no responses offered little direction for explaining ideas.",
+        "The organisers believed film enjoyment should never be discussed.",
+        "Every participant already had an extended response prepared."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 48,
+      "stem": "“Their partners' interpretations” in paragraph 3 refers to the interpretations of ______.",
+      "options": [
+        "members of an audience who had already gone home",
+        "the university teachers who provided a film review",
+        "the other students with whom participants discussed the questions",
+        "people who produced the film"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 49,
+      "stem": "“Clarify” in paragraph 4 is closest in meaning to ______.",
+      "options": [
+        "forget deliberately",
+        "make clearer",
+        "replace completely",
+        "criticise sharply"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 50,
+      "stem": "How did the organisers help learners speak before sharing with a large group?",
+      "options": [
+        "They arranged for all members to answer simultaneously.",
+        "They prohibited students from exchanging ideas with partners.",
+        "They required each student to read a prepared speech immediately.",
+        "They asked students to discuss in pairs first."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 51,
+      "stem": "Why did the leader ask students to refer to a detail from the film?",
+      "options": [
+        "Students were expected to repeat unrelated details without expressing an opinion.",
+        "It could provide evidence supporting the particular interpretation being discussed.",
+        "Only students who disagreed with others were allowed to give examples.",
+        "The leader wanted everyone to produce precisely the same interpretation."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 52,
+      "stem": "What did the organisers recognise about learning through movie evenings?",
+      "options": [
+        "Enjoyment could be maintained while suitable support encouraged thoughtful language practice.",
+        "All film scenes have a single correct interpretation which students must accept.",
+        "Films can support learning only when all enjoyment is removed.",
+        "The discussion should concentrate solely on the vocabulary list without opinions."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 53,
+      "stem": "Which title best summarises the second passage?",
+      "options": [
+        "The Advantages of Memorising Several Unrelated Procedures",
+        "Why One Method Should Be Used for Every Problem",
+        "Developing Reasoning by Comparing Problem-Solving Methods",
+        "How to Avoid Evaluating Alternative Solutions"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 54,
+      "stem": "“Their reasoning” in paragraph 2 refers to the reasoning used by ______.",
+      "options": [
+        "the people selling the items",
+        "the two learners who calculate the discounted cost in different orders",
+        "students who refused to calculate the price",
+        "the writers of a textbook unrelated to the problem"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 55,
+      "stem": "Why might a visual approach be helpful in some situations?",
+      "options": [
+        "It can make a pattern noticeable where a written procedure may conceal it.",
+        "It always provides exactly the same written steps.",
+        "It removes the need for any mathematical understanding.",
+        "It guarantees a quicker solution to every possible problem."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 56,
+      "stem": "“Obscures” in paragraph 3 is closest in meaning to ______.",
+      "options": [
+        "confirms completely",
+        "makes difficult to see",
+        "increases the cost of",
+        "describes in detail"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 57,
+      "stem": "Why is changing the circumstances of a problem useful?",
+      "options": [
+        "Every shortcut necessarily becomes valid when circumstances change.",
+        "The students will never encounter a similar principle again.",
+        "It can reveal whether a method depends on particular conditions.",
+        "A method's suitability cannot be examined unless conditions remain identical."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 58,
+      "stem": "How can teachers make comparison of methods productive?",
+      "options": [
+        "Ask students to explain how the procedures are related and where they differ.",
+        "Display final answers without asking learners about reasoning.",
+        "Require students to learn all procedures by memory regardless of connections.",
+        "Prevent students from discussing the principles involved."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 59,
+      "stem": "Which is NOT recommended for teaching alternative methods?",
+      "options": [
+        "Discussing underlying reasoning",
+        "Selecting suitable stages to introduce alternative methods",
+        "Considering when a method is valid",
+        "Demanding memorisation of several approaches without examining their relationships"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 60,
+      "stem": "What long-term skill does the author want learners to develop?",
+      "options": [
+        "Selecting and adapting suitable methods when facing unfamiliar problems",
+        "Recognising only the method shown first in a lesson",
+        "Avoiding alternative reasoning whenever the initial procedure fails",
+        "Repeating a demonstrated procedure regardless of the situation"
+      ],
+      "passageId": "p2"
+    }
+  ]
+}

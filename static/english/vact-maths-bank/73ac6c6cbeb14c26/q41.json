@@ -1,0 +1,404 @@
+{
+  "id": "41",
+  "revision": "73ac6c6cbeb14c26",
+  "title": "Đề 41: Nhóm thiết kế – tư duy Toán 10",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "Tại Nhóm thiết kế, x là số tấm mẫu, y là số hộp trưng bày, đều là số nguyên không âm. Mỗi tấm mẫu dùng 1 giờ và 5 đơn vị nguyên liệu; mỗi hộp trưng bày dùng 2 giờ và 4 đơn vị nguyên liệu. Quỹ thời gian 19 giờ, nguyên liệu 32 đơn vị, số sản phẩm không quá 15. Lợi nhuận mỗi loại lần lượt 15 và 8 nghìn đồng.",
+      "title": "Nhóm thiết kế: lập kế hoạch"
+    },
+    {
+      "id": "p2",
+      "text": "Trong mô hình nhịp cầu trang trí, trục Ox là mặt đất, gốc O ở trung điểm hai chân. Đường cong mép trên có phương trình y=98−2x² (m), với x∈[−7;7]. Các đơn vị trên mô hình được quy ước bằng mét.",
+      "title": "Mô hình nhịp cầu trang trí"
+    },
+    {
+      "id": "p3",
+      "text": "Trên sơ đồ phòng mẫu trong hệ Oxy, ba mốc A(-3; -8), B(2; -8), C(-3; 2). Mỗi đơn vị tọa độ tương ứng 1 m trên mô hình.",
+      "title": "sơ đồ phòng mẫu: tọa độ điểm"
+    },
+    {
+      "id": "p4",
+      "text": "Đội thiết kế gồm 6 thành viên nhóm X và 9 thành viên nhóm Y, tất cả phân biệt. Ban tổ chức chọn ngẫu nhiên hoặc phân công theo yêu cầu từng câu; mọi lựa chọn cùng loại được xem là đồng khả năng.",
+      "title": "đội thiết kế: phân công"
+    },
+    {
+      "id": "p5",
+      "text": "Nhóm ghi lại độ dài bản vẽ (đơn vị quy ước). Các giá trị rời rạc và số lần xuất hiện: 15 xuất hiện 3 lần; 17 xuất hiện 2 lần; 20 xuất hiện 5 lần; 23 xuất hiện 3 lần; 26 xuất hiện 3 lần. Đây là bảng tần số của mẫu không ghép nhóm.",
+      "title": "Khảo sát độ dài bản vẽ"
+    },
+    {
+      "id": "p6",
+      "text": "Trong hệ Oxy của sân đón khách, vòng giới hạn là đường tròn tâm I(-4; -2), bán kính R=3; đường đi thẳng ngang d có phương trình y=-1. Tọa độ và bán kính tính theo mét.",
+      "title": "sân đón khách: thiết kế vùng tròn"
+    },
+    {
+      "id": "p7",
+      "text": "Khi sản xuất x bộ mẫu vật liệu, x là số nguyên với 0≤x≤27, mô hình lợi nhuận (nghìn đồng) L(x)=−1(x−8)(x−22). Mô hình giả định chỉ đúng trong miền sản xuất trên.",
+      "title": "bộ mẫu vật liệu: mô hình lợi nhuận"
+    }
+  ],
+  "questions": [
+    {
+      "number": 61,
+      "stem": "Tại đội thiết kế, khảo sát 73 người: 22 đăng ký hoạt động A, 33 đăng ký B, 11 đăng ký cả hai. Số người đăng ký đúng một hoạt động là bao nhiêu?",
+      "options": [
+        "11",
+        "29",
+        "44",
+        "33"
+      ],
+      "passageId": null,
+      "topic": "Tập hợp"
+    },
+    {
+      "number": 62,
+      "stem": "Tìm giá trị nhỏ nhất của y=5x² − 50x + 134 trên ℝ.",
+      "options": [
+        "14",
+        "5",
+        "9",
+        "134"
+      ],
+      "passageId": null,
+      "topic": "Hàm bậc hai"
+    },
+    {
+      "number": 63,
+      "stem": "Giải phương trình √(7x + 37) = x − (1). Nghiệm của phương trình là:",
+      "options": [
+        "11",
+        "1",
+        "-3",
+        "12"
+      ],
+      "passageId": null,
+      "topic": "Phương trình chứa căn"
+    },
+    {
+      "number": 64,
+      "stem": "Tam giác có hai cạnh 13 cm và 5 cm tạo góc 120°. Bình phương cạnh đối diện bằng bao nhiêu (cm²)?",
+      "options": [
+        "259",
+        "194",
+        "130",
+        "129"
+      ],
+      "passageId": null,
+      "topic": "Định lý cosin"
+    },
+    {
+      "number": 65,
+      "stem": "Cho u=(12; -4) và v=(8; m). Điều kiện u·v=0 xác định m bằng:",
+      "options": [
+        "100",
+        "-24",
+        "8/3",
+        "24"
+      ],
+      "passageId": null,
+      "topic": "Tích vô hướng vectơ"
+    },
+    {
+      "number": 66,
+      "stem": "Giao điểm của y=1x + 0 và y=4x + 12 là:",
+      "options": [
+        "(-3; -4)",
+        "(4; -4)",
+        "(-4; -4)",
+        "(-4; -3)"
+      ],
+      "passageId": null,
+      "topic": "Đường thẳng Oxy"
+    },
+    {
+      "number": 67,
+      "stem": "Hypebol x²/1521 − y²/2704 = 1 có khoảng cách giữa hai tiêu điểm bằng:",
+      "options": [
+        "104",
+        "130",
+        "65",
+        "78"
+      ],
+      "passageId": null,
+      "topic": "Hypebol"
+    },
+    {
+      "number": 68,
+      "stem": "Các số đo (đơn vị quy ước): 13, 17, 22, 24, 29, 30, 31. Trung vị của mẫu là:",
+      "options": [
+        "22",
+        "166/7",
+        "29",
+        "24"
+      ],
+      "passageId": null,
+      "topic": "Thống kê mẫu không ghép nhóm"
+    },
+    {
+      "number": 69,
+      "stem": "Từ 15 học sinh lớp A và 7 học sinh lớp B, chọn một nhóm 3 người có đúng 2 học sinh từ lớp A. Có bao nhiêu nhóm?",
+      "options": [
+        "1540",
+        "735",
+        "1470",
+        "315"
+      ],
+      "passageId": null,
+      "topic": "Quy tắc nhân và tổ hợp"
+    },
+    {
+      "number": 70,
+      "stem": "Hộp có 14 thẻ hình tròn và 6 thẻ hình vuông khác nhau. Rút đồng thời 2 thẻ ngẫu nhiên. Xác suất có ít nhất một thẻ hình tròn là:",
+      "options": [
+        "3/38",
+        "7/10",
+        "91/190",
+        "35/38"
+      ],
+      "passageId": null,
+      "topic": "Xác suất cổ điển"
+    },
+    {
+      "number": 71,
+      "stem": "Có bao nhiêu nghiệm nguyên của bất phương trình (x−(-18))(x−4) < 0?",
+      "options": [
+        "-14",
+        "22",
+        "21",
+        "23"
+      ],
+      "passageId": null,
+      "topic": "Dấu tam thức bậc hai"
+    },
+    {
+      "number": 72,
+      "stem": "Hệ số của x^1 trong khai triển (x+3)^4 bằng:",
+      "options": [
+        "12",
+        "108",
+        "4",
+        "109"
+      ],
+      "passageId": null,
+      "topic": "Nhị thức Newton"
+    },
+    {
+      "number": 73,
+      "stem": "Nếu cố định x=2, số sản phẩm loại B tối đa là bao nhiêu?",
+      "options": [
+        "8",
+        "5",
+        "13",
+        "6"
+      ],
+      "passageId": "p1",
+      "topic": "Bất phương trình bậc nhất hai ẩn"
+    },
+    {
+      "number": 74,
+      "stem": "Lợi nhuận lớn nhất (nghìn đồng) là bao nhiêu?",
+      "options": [
+        "120",
+        "225",
+        "75",
+        "90"
+      ],
+      "passageId": "p1",
+      "topic": "Tối ưu tuyến tính rời rạc"
+    },
+    {
+      "number": 75,
+      "stem": "Tại vị trí cách trung điểm 6 m theo phương ngang, mép trên cao bao nhiêu mét?",
+      "options": [
+        "26",
+        "170",
+        "86",
+        "98"
+      ],
+      "passageId": "p2",
+      "topic": "Ứng dụng hàm bậc hai"
+    },
+    {
+      "number": 76,
+      "stem": "Ở độ cao 48 m, khoảng cách ngang giữa hai điểm trên mép cong là bao nhiêu m?",
+      "options": [
+        "10",
+        "14",
+        "2",
+        "5"
+      ],
+      "passageId": "p2",
+      "topic": "Ứng dụng hàm bậc hai"
+    },
+    {
+      "number": 77,
+      "stem": "Bình phương độ dài BC là bao nhiêu?",
+      "options": [
+        "225",
+        "125",
+        "100",
+        "25"
+      ],
+      "passageId": "p3",
+      "topic": "Khoảng cách hai điểm"
+    },
+    {
+      "number": 78,
+      "stem": "Diện tích tam giác ABC là bao nhiêu m²?",
+      "options": [
+        "15",
+        "50",
+        "25",
+        "225/2"
+      ],
+      "passageId": "p3",
+      "topic": "Diện tích tam giác tọa độ"
+    },
+    {
+      "number": 79,
+      "stem": "Chọn một đại diện nhóm X và một đại diện nhóm Y. Có bao nhiêu cách?",
+      "options": [
+        "105",
+        "36",
+        "54",
+        "15"
+      ],
+      "passageId": "p4",
+      "topic": "Quy tắc nhân"
+    },
+    {
+      "number": 80,
+      "stem": "Chọn nhóm 4 người có đúng 2 đại diện từ mỗi nhóm. Có bao nhiêu nhóm?",
+      "options": [
+        "1080",
+        "54",
+        "540",
+        "1365"
+      ],
+      "passageId": "p4",
+      "topic": "Tổ hợp có điều kiện"
+    },
+    {
+      "number": 81,
+      "stem": "Chọn ngẫu nhiên 3 người. Xác suất có đúng một người thuộc nhóm X là:",
+      "options": [
+        "4/91",
+        "27/91",
+        "2/5",
+        "216/455"
+      ],
+      "passageId": "p4",
+      "topic": "Xác suất cổ điển"
+    },
+    {
+      "number": 82,
+      "stem": "Cỡ mẫu n bằng bao nhiêu?",
+      "options": [
+        "16",
+        "5",
+        "101",
+        "17"
+      ],
+      "passageId": "p5",
+      "topic": "Tần số"
+    },
+    {
+      "number": 83,
+      "stem": "Trung bình cộng của mẫu là:",
+      "options": [
+        "20.0",
+        "326/5",
+        "101/5",
+        "163/8"
+      ],
+      "passageId": "p5",
+      "topic": "Số trung bình có trọng số"
+    },
+    {
+      "number": 84,
+      "stem": "Phương sai của mẫu theo công thức chia n (không phải n−1) bằng:",
+      "options": [
+        "301/20",
+        "903/64",
+        "163/8",
+        "1717/4"
+      ],
+      "passageId": "p5",
+      "topic": "Phương sai mẫu không ghép nhóm"
+    },
+    {
+      "number": 85,
+      "stem": "Phương trình của vòng giới hạn là:",
+      "options": [
+        "(x+(-4))² + (y+(-2))² = 9",
+        "(x−(-4))² + (y−(-2))² = 9",
+        "(x−(-3))² + (y−(-2))² = 9",
+        "(x−(-4))² + (y−(-2))² = 3"
+      ],
+      "passageId": "p6",
+      "topic": "Phương trình đường tròn"
+    },
+    {
+      "number": 86,
+      "stem": "Khoảng cách từ tâm I tới đường thẳng d bằng bao nhiêu mét?",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "passageId": "p6",
+      "topic": "Khoảng cách điểm đến đường thẳng"
+    },
+    {
+      "number": 87,
+      "stem": "Nếu P,Q là hai giao điểm của d với đường tròn thì PQ² bằng bao nhiêu m²?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "36"
+      ],
+      "passageId": "p6",
+      "topic": "Đường tròn và đường thẳng"
+    },
+    {
+      "number": 88,
+      "stem": "Mức sản xuất hòa vốn dương nhỏ hơn là bao nhiêu?",
+      "options": [
+        "8",
+        "22",
+        "0",
+        "15"
+      ],
+      "passageId": "p7",
+      "topic": "Nghiệm tam thức bậc hai"
+    },
+    {
+      "number": 89,
+      "stem": "Lợi nhuận lớn nhất theo mô hình là bao nhiêu nghìn đồng?",
+      "options": [
+        "49",
+        "48",
+        "14",
+        "50"
+      ],
+      "passageId": "p7",
+      "topic": "Tối ưu hàm bậc hai"
+    },
+    {
+      "number": 90,
+      "stem": "Có bao nhiêu giá trị nguyên x cho lợi nhuận dương?",
+      "options": [
+        "13",
+        "15",
+        "14",
+        "22"
+      ],
+      "passageId": "p7",
+      "topic": "Bất phương trình bậc hai"
+    }
+  ]
+}

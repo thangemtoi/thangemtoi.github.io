@@ -1,0 +1,349 @@
+{
+  "id": "46",
+  "revision": "5e688ca3877ce954",
+  "title": "Đề 46 · A bicycle shelter at school / Helping people understand waiting times",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "1. A secondary school had encouraged pupils living nearby to cycle to lessons, but several older students complained that leaving their bicycles at school was inconvenient. During wet weather, the seats became soaked, while on busy days it was difficult to find a place to park without blocking another bicycle. The school had an open area near its sports hall that could potentially be used for a shelter.\n\n2. The student council decided to investigate how the area was currently being used. Its members observed the times when bicycles arrived and noted which parts of the parking area became crowded. They also asked pupils who cycled regularly which problems they considered the most important. The responses revealed that providing enough space alone would not necessarily resolve all the difficulties.\n\n3. One repeated concern was the lack of a clear arrangement for bicycles of different sizes. A group of students suggested placing all racks equally close together, but this could make it difficult to remove a bicycle with a wide handlebar or attached basket. Another concern was that a poorly designed shelter might block access to the sports hall. The council therefore invited the school's facilities manager to review several possible layouts.\n\n4. A temporary arrangement was tested using marked spaces on the ground. Pupils were encouraged to leave bicycles within the markings and avoid blocking a path used by other students. The council recorded how easily bicycles could be retrieved at the end of the school day and adjusted some of the markings to reflect what it observed.\n\n5. Once a suitable layout had been identified, the facilities manager arranged for a basic shelter to be installed. It did not cover every bicycle during the busiest periods, but the council had identified space for future expansion if more students began cycling. The project taught participants that even a relatively simple facility required careful attention to patterns of use. By testing a layout before investing in permanent equipment, the school was able to address practical difficulties while making effective use of its available space.",
+      "title": "A bicycle shelter at school"
+    },
+    {
+      "id": "p2",
+      "text": "1. People often wait at shop counters, medical centres or transport stops. The time spent waiting can be inconvenient, but people's experience also depends on how clearly they understand what is happening and what choices are available.\n\n2. One difficulty arises when customers do not know how long they are likely to wait. Somebody who expects to receive a service within a few minutes may become frustrated if the delay lasts considerably longer. Providing an estimate can help people make decisions about their time, especially if they have other commitments. However, an estimate should be treated as an indication rather than a guarantee when the duration of each service varies.\n\n3. The arrangement of a queue can influence perceptions of fairness. If several people arrive at a counter and there is no clear indication of the order in which they will be served, disagreements may arise. A simple numbering system or a clearly marked waiting area can reduce uncertainty. In some services, priority may need to be given to people with urgent needs. Explaining these arrangements can help others understand why the order of service sometimes differs from arrival order.\n\n4. Waiting customers may benefit from opportunities to complete steps before reaching the counter. For example, a visitor applying for a particular service might be able to fill in the required form or check which documents are needed while waiting. This can make the process more efficient, provided that the instructions are easy to obtain and understand.\n\n5. People who cannot wait comfortably in a conventional queue may have different requirements. Someone using a mobility aid might appreciate seating or a method of retaining a place in the queue without standing throughout the waiting period. Designing waiting arrangements with these differences in mind can help more people access services.\n\n6. Reducing waiting time remains an important objective for service providers, but it is not the only way to improve the experience. Clear information, reasonable expectations and appropriate facilities can reduce avoidable inconvenience. Reviewing the actual experiences of users can help organisations decide which changes are likely to make their arrangements more effective rather than assuming that every difficulty can be solved merely by increasing the speed of service.",
+      "title": "Helping people understand waiting times"
+    }
+  ],
+  "questions": [
+    {
+      "number": 31,
+      "stem": "The pupils needed to ______ their bicycles without blocking the passage.",
+      "options": [
+        "park",
+        "pursue",
+        "predict",
+        "print"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 32,
+      "stem": "Clear signs can help prevent disagreements ______ the order of service.",
+      "options": [
+        "upon to",
+        "into",
+        "about",
+        "from of"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 33,
+      "stem": "The council recommended ______ the layout before installing permanent equipment.",
+      "options": [
+        "tested",
+        "testing",
+        "to test",
+        "test"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 34,
+      "stem": "The manager ______ the layout several times since the trial began.",
+      "options": [
+        "had reviewed",
+        "will review",
+        "has reviewed",
+        "is review"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 35,
+      "stem": "The customer needed an estimate so she could ______ sufficient time for her appointment.",
+      "options": [
+        "accuse",
+        "allocate",
+        "announce",
+        "alternate to"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 36,
+      "stem": "The visitor [A] checked his documents [B] before approach the counter [C] during [D] the waiting period.",
+      "options": [
+        "checked",
+        "before approach",
+        "during",
+        "the waiting period"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 37,
+      "stem": "The pupil [A] parked a bicycle [B] which handlebar was unusually wide [C] near the wall [D] after lessons.",
+      "options": [
+        "parked",
+        "which",
+        "near the wall",
+        "after lessons"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 38,
+      "stem": "The number of bicycles in the shelter [A] were [B] considerably greater than the council [C] had predicted [D] during the trial.",
+      "options": [
+        "were",
+        "considerably",
+        "had predicted",
+        "during the trial"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 39,
+      "stem": "The staff [A] explained the queue system [B] clearly and [C] showed customers how to use it [D] proper.",
+      "options": [
+        "explained",
+        "clearly",
+        "showed",
+        "proper"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 40,
+      "stem": "The students were asked to [A] record arrival times, [B] measure the spaces and [C] suggesting changes [D] where necessary.",
+      "options": [
+        "record",
+        "measure",
+        "suggesting",
+        "where necessary"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 41,
+      "stem": "The pupils wanted to protect their bicycles from wet weather.",
+      "options": [
+        "They decided to stop cycling whenever rain was predicted.",
+        "They wished to keep their bicycles from getting wet when it rained.",
+        "They wished to purchase new bicycles only on wet days.",
+        "They wanted all bicycles to be left in the rain."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 42,
+      "stem": "Testing the arrangement helped the council identify practical problems before making a permanent change.",
+      "options": [
+        "A temporary trial allowed the council to discover difficulties before investing in a lasting layout.",
+        "The council installed permanent equipment because it had avoided testing the arrangement.",
+        "The trial prevented the council from identifying any problems.",
+        "Practical problems arose only after the school refused to make changes."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 43,
+      "stem": "An estimate of waiting time may help customers organise their other commitments.",
+      "options": [
+        "Providing approximate waiting times prevents customers from making plans.",
+        "An estimate guarantees that every customer will be served immediately.",
+        "Customers should ignore every other commitment if they receive an estimate.",
+        "Knowing approximately how long the wait might be can assist customers in planning other activities."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 44,
+      "stem": "Priority may be given to urgent cases even when they arrive later.",
+      "options": [
+        "All people who arrive late are necessarily urgent cases.",
+        "Cases requiring immediate attention might be served before others despite arriving afterwards.",
+        "Every later arrival must wait regardless of the seriousness of the situation.",
+        "Urgent visitors can never be given a different position in a queue."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 45,
+      "stem": "Had the waiting instructions been clearer, customers might have completed their forms before reaching the counter.",
+      "options": [
+        "If the guidance had been easier to understand, customers could have filled in their forms while waiting.",
+        "Clearer instructions guarantee that every customer will arrive with a completed form.",
+        "Customers filled in their forms because the waiting instructions were unclear.",
+        "Providing clearer instructions made it impossible for visitors to complete a form."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 46,
+      "stem": "What is the first passage mainly about?",
+      "options": [
+        "Why pupils wanted every bicycle to have the same handlebar",
+        "How pupils investigated and tested a layout for a practical bicycle shelter",
+        "Why the school prohibited cycling to lessons",
+        "How a school built an expensive sports hall"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 47,
+      "stem": "Why was space alone not enough to solve the reported difficulties?",
+      "options": [
+        "The sports hall was no longer in use.",
+        "The school had already constructed a perfect shelter.",
+        "All bicycles had precisely the same design.",
+        "Bicycles differed in size and parking arrangements might affect access."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 48,
+      "stem": "“Its members” in paragraph 2 refers to ______.",
+      "options": [
+        "members of the student council",
+        "the facilities manager's family",
+        "members of the management committee of a sports club",
+        "students already using the sports hall exclusively"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 49,
+      "stem": "“Retrieved” in paragraph 4 is closest in meaning to ______.",
+      "options": [
+        "put away forever",
+        "sold cheaply",
+        "damaged deliberately",
+        "taken back"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 50,
+      "stem": "How was the first layout tested?",
+      "options": [
+        "A permanent shelter was built before pupils could observe anything.",
+        "The manager required every pupil to purchase a new bicycle.",
+        "The school removed all bicycles from the parking area.",
+        "The council used marked spaces on the ground for a temporary arrangement."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 51,
+      "stem": "Why did the council reserve room for possible expansion?",
+      "options": [
+        "Every bicycle would necessarily become larger each year.",
+        "No pupil was interested in using the shelter.",
+        "The school planned to replace the sports hall immediately.",
+        "The number of students cycling might increase later."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 52,
+      "stem": "What principle did the project demonstrate?",
+      "options": [
+        "Testing patterns of use before installing permanent facilities can improve decisions.",
+        "Students should never contribute to planning school facilities.",
+        "Providing the largest possible area is the only consideration.",
+        "A permanent facility should always be installed before observing users."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 53,
+      "stem": "Which title best summarises the second passage?",
+      "options": [
+        "Improving the Experience of Waiting Through Practical Arrangements",
+        "Why Waiting Times Should Never Be Estimated",
+        "How to Remove Every Queue From Every Service",
+        "The Advantages of Ignoring Customers' Different Needs"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 54,
+      "stem": "“These arrangements” in paragraph 3 refers to ______.",
+      "options": [
+        "seating arrangements for children",
+        "the location of public transport vehicles",
+        "rules about service order including priority for urgent needs",
+        "the system for presenting forms to customers"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 55,
+      "stem": "Why can an estimate of waiting time be helpful?",
+      "options": [
+        "It removes every need to wait for service.",
+        "It guarantees that the exact waiting time never changes.",
+        "It enables people to make decisions about their time and other commitments.",
+        "It means every customer should have an identical appointment."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 56,
+      "stem": "“Conventional” in paragraph 5 is closest in meaning to ______.",
+      "options": [
+        "ordinary or usual",
+        "extremely expensive",
+        "legally forbidden",
+        "unexpectedly short"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 57,
+      "stem": "Why might a priority arrangement be more accepted if it is explained?",
+      "options": [
+        "Every person will receive exactly the same service time.",
+        "People can understand why urgent cases do not follow normal arrival order.",
+        "Customers will no longer have any reason to enter a queue.",
+        "Explaining priority means removing all urgent cases from the service."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 58,
+      "stem": "What activity could customers complete while waiting?",
+      "options": [
+        "Deciding who should receive medical priority in every situation.",
+        "Removing the numbering system before other people arrive.",
+        "Finding out which documents are needed or filling in a form.",
+        "Changing the provider's service rules without asking anyone."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 59,
+      "stem": "Which is NOT suggested as a way to improve the waiting experience?",
+      "options": [
+        "Giving clear information about expected waiting time",
+        "Allowing suitable tasks to be completed before reaching a counter",
+        "Concentrating only on speed regardless of communication or access needs",
+        "Providing seats for people who cannot stand comfortably"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 60,
+      "stem": "What approach should service providers take to improve waiting arrangements?",
+      "options": [
+        "Avoid explaining any priority arrangements to customers.",
+        "Assume a single queue design can suit every person equally.",
+        "Guarantee every estimated waiting period even when conditions vary.",
+        "Examine people's actual experiences and balance speed with information and accessibility."
+      ],
+      "passageId": "p2"
+    }
+  ]
+}

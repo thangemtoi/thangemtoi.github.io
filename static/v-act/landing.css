@@ -36,3 +36,11 @@ html{--hdr:100px}
 
 @media(max-width:700px){.vact-site-nav.main{margin-inline:0;overflow:visible;padding-inline:0!important}}
 @media(max-width:620px){.vact-site-nav.main .vact-site-home{display:none}}
+
+/* Distinct grade-specific navigation, no modification of full-length exam cards. */
+.vact-site-nav #tab-maths11{--topic-bg:light-dark(#fce6f1,#492744);--topic-ink:light-dark(#863453,#ffc7df);--topic-border:light-dark(#e7b9cf,#ad7092);background:var(--topic-bg);color:var(--topic-ink);border-color:var(--topic-border);border-radius:10px}
+.vact-site-nav #tab-maths12{--topic-bg:light-dark(#e2efff,#243c61);--topic-ink:light-dark(#264c92,#d2e6ff);--topic-border:light-dark(#aac8ee,#759dda);background:var(--topic-bg);color:var(--topic-ink);border-color:var(--topic-border);border-radius:10px}
+.vact-site-nav #tab-maths11:hover,.vact-site-nav #tab-maths12:hover{border-color:var(--topic-ink)}
+.vact-site-nav #tab-maths11[aria-current=page],.vact-site-nav #tab-maths12[aria-current=page]{background:var(--topic-bg);color:var(--topic-ink);border:2px solid var(--topic-ink);box-shadow:inset 0 -3px 0 var(--topic-ink)}
+@media(min-width:621px){.vact-site-nav.main{flex-wrap:wrap;white-space:normal}.vact-site-nav.main a:not(.vact-site-home){font-size:clamp(12px,1.15vw,14px);padding:10px 13px}}
+@media(max-width:620px){.vact-site-nav #tab-full{grid-column:1/-1}.vact-site-nav a{min-height:42px}}

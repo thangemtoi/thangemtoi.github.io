@@ -1,0 +1,156 @@
+{
+  "id": "09",
+  "revision": "222244ac6cd1a250",
+  "answers": [
+    {
+      "number": 61,
+      "answer": 3,
+      "explanation": "cos(2x)=2cos²x−1=2·(6/14)²−1=-31/49. Dùng giá trị lượng giác hoặc chu kì trong đơn vị góc đã nêu."
+    },
+    {
+      "number": 62,
+      "answer": 2,
+      "explanation": "Đặt t=9x. Khoảng t gồm 54 chu kì dài 2π; mỗi chu kì có đúng 2 nghiệm của cos t=1/2. Số nghiệm 108."
+    },
+    {
+      "number": 63,
+      "answer": 1,
+      "explanation": "q²=u₄/u₂=25; do q>0 nên q=5. Phân biệt số hạng đầu, số hạng thứ n và số khoảng chuyển tiếp n−1."
+    },
+    {
+      "number": 64,
+      "answer": 2,
+      "explanation": "Lôgarit thương là hiệu: (14)−8=6. Cơ số dương, khác 1; biểu thức trong lôgarit dương nên phép biến đổi hợp lệ."
+    },
+    {
+      "number": 65,
+      "answer": 0,
+      "explanation": "Vì 0<1/3<1, đổi chiều: 0<6x−10≤(1/3)^(−5)=243, nên 5/3<x≤253/6. Cần xét miền xác định và sự đồng biến/nghịch biến theo cơ số trước khi đổi chiều."
+    },
+    {
+      "number": 66,
+      "answer": 3,
+      "explanation": "Đây là tổng cấp số nhân với q=1/4; khi n→∞, q^(n+1)→0, nên tổng tiến tới 5/(1−1/4)=20/3."
+    },
+    {
+      "number": 67,
+      "answer": 0,
+      "explanation": "Giới hạn trái 405; giá trị và giới hạn phải m·9+5. Cho bằng nhau: m=400/9."
+    },
+    {
+      "number": 68,
+      "answer": 0,
+      "explanation": "f′(x)=−3/(x+3)². Thay x=1 được -3/16. Đạo hàm phải được tính theo biến rồi mới thay hoành độ đã cho."
+    },
+    {
+      "number": 69,
+      "answer": 2,
+      "explanation": "y₀=8, k=15. Tiếp tuyến y=y₀+k(x−1), tại x=0 có tung độ y₀−kh=-7. Dùng đạo hàm tại tiếp điểm để xác định hệ số góc, không dùng tung độ của điểm."
+    },
+    {
+      "number": 70,
+      "answer": 3,
+      "explanation": "SA⊥AB, tam giác SAB vuông tại A; SB=√(SA²+AB²)=2√13. Dựa vào quan hệ vuông góc của hình và áp dụng định lí phù hợp."
+    },
+    {
+      "number": 71,
+      "answer": 2,
+      "explanation": "P(A∪B)=P(A)+P(B)−P(A∩B)=2/5+1/2−1/5=7/10. Cần phân biệt các trường hợp giao, hợp và biến cố đối; tích xác suất dùng khi độc lập."
+    },
+    {
+      "number": 72,
+      "answer": 0,
+      "explanation": "Giá trị đại diện là trung điểm 14, 28, 42. Trung bình có trọng số = (7·14+22·28+9·42)/38=546/19."
+    },
+    {
+      "number": 73,
+      "answer": 3,
+      "explanation": "Cấp số nhân: uₘ=u₁q^(m−1)=5·3^3=135. Đánh số ngày bắt đầu từ 1, nên số lần thay đổi đến ngày thứ n là n−1."
+    },
+    {
+      "number": 74,
+      "answer": 2,
+      "explanation": "S_A=5(3^4−1)/(3−1)=200; S_B=6·4=24. Hiệu = 176. Đánh số ngày bắt đầu từ 1, nên số lần thay đổi đến ngày thứ n là n−1."
+    },
+    {
+      "number": 75,
+      "answer": 3,
+      "explanation": "Vì cos nhận các giá trị trong [−1;1], giá trị thấp nhất là 7−3=4. Dựa vào miền giá trị sin/cos và chu kì; pha ban đầu được giữ nguyên theo mô hình."
+    },
+    {
+      "number": 76,
+      "answer": 1,
+      "explanation": "H(t)=7 khi cos(2πt/8)=0. Mỗi chu kì có hai lần đạt mức trung tâm; khoảng nửa mở chứa 2 chu kì, nên có 4 lần."
+    },
+    {
+      "number": 77,
+      "answer": 0,
+      "explanation": "Thay t=2 vào công thức: 3·3^2=27. Thời điểm t=0 là giá trị ban đầu; mỗi chu kì nhân với hệ số cố định."
+    },
+    {
+      "number": 78,
+      "answer": 0,
+      "explanation": "F(t)>729 ⇔ 3^t>3^5. Cơ số >1 nên t>5; số nguyên nhỏ nhất là 6. Thời điểm t=0 là giá trị ban đầu; mỗi chu kì nhân với hệ số cố định."
+    },
+    {
+      "number": 79,
+      "answer": 0,
+      "explanation": "v(t)=3·4t²+2·3t+6, thay t=6: v=474 m/giây. Đạo hàm bậc nhất biểu diễn vận tốc, đạo hàm bậc hai biểu diễn gia tốc."
+    },
+    {
+      "number": 80,
+      "answer": 1,
+      "explanation": "s″(t)=6·4t+2·3, tại t=5: 126 m/giây². Đạo hàm bậc nhất biểu diễn vận tốc, đạo hàm bậc hai biểu diễn gia tốc."
+    },
+    {
+      "number": 81,
+      "answer": 1,
+      "explanation": "v(8)=822. Vận tốc trung bình=[s(8)−s(6)]/2=(2288−1008)/2=640. Hiệu cần tìm=182."
+    },
+    {
+      "number": 82,
+      "answer": 1,
+      "explanation": "ABCD là hình chữ nhật; AC²=AB²+BC²=98; AC=7√2 cm. Sử dụng quan hệ vuông góc của các cạnh, phép chiếu vuông góc lên mặt phẳng và tam giác vuông."
+    },
+    {
+      "number": 83,
+      "answer": 2,
+      "explanation": "Hình chiếu AC′ lên đáy là AC. Tam giác ACC′ vuông tại C, nên AC′²=AC²+CC′²=134, AC′=√134 cm."
+    },
+    {
+      "number": 84,
+      "answer": 1,
+      "explanation": "Góc α=∠C′AC; sinα=CC′/AC′. Bình phương cho sin²α=36/(49+49+36)=18/67. Sử dụng quan hệ vuông góc của các cạnh, phép chiếu vuông góc lên mặt phẳng và tam giác vuông."
+    },
+    {
+      "number": 85,
+      "answer": 3,
+      "explanation": "Trung điểm các nhóm là 6, 10, 14, 18; lấy tổng tích trung điểm·tần số chia 44: x̄=135/11."
+    },
+    {
+      "number": 86,
+      "answer": 1,
+      "explanation": "Vị trí N·1/4=11 thuộc nhóm [8; 12) có tần số 19, tần số tích lũy trước nhóm 5. Nội suy 8+(11−5)/19·4=176/19."
+    },
+    {
+      "number": 87,
+      "answer": 3,
+      "explanation": "Nhóm mốt [8; 12) có tần số lớn nhất 19. M₀=8+4·(19−5)/(2·19−5−10)=240/23."
+    },
+    {
+      "number": 88,
+      "answer": 3,
+      "explanation": "Độc lập đồng thời: P(A∩B∩C)=4/5·4/5·4/5=64/125. Phân chia trường hợp rời nhau; nhân xác suất của các biến cố độc lập."
+    },
+    {
+      "number": 89,
+      "answer": 2,
+      "explanation": "B độc lập với A,C. Tính P(B)·P(A∪C)=4/5·(4/5+4/5−16/25)=96/125. Phân chia trường hợp rời nhau; nhân xác suất của các biến cố độc lập."
+    },
+    {
+      "number": 90,
+      "answer": 2,
+      "explanation": "Ba trường hợp rời nhau A duy nhất, B duy nhất, C duy nhất: p(1−q)(1−w)+(1−p)q(1−w)+(1−p)(1−q)w=12/125."
+    }
+  ]
+}

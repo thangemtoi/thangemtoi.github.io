@@ -1,0 +1,349 @@
+{
+  "id": "34",
+  "revision": "5e688ca3877ce954",
+  "title": "Pottery experiments & winter bus networks",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "1. A group of young people joined a weekend course at a pottery workshop. They practised shaping small bowls from clay and decorated them with coloured liquids known as glazes. The instructor warned them that a piece could look satisfactory before firing but change significantly when exposed to high temperatures. Although the trainees could see the finished examples on the shelves, they had little idea how many trials had been necessary to achieve those particular colours and surfaces.\n\n2. The instructor gave every pupil a notebook and asked them to sketch the shape of a piece and describe its glaze before putting it into the kiln. Students also recorded which shelf held their piece because different positions might experience slightly different conditions. When the kiln had cooled, they placed the pieces beside the drawings. Some colours were unexpectedly pale and two bowls had slightly distorted shapes. Several pupils were disappointed because they had hoped to produce identical objects.\n\n3. One student suggested adjusting both the glaze and the firing conditions for the next attempt. The instructor recommended changing only one feature at a time. Otherwise, a successful result would reveal little about which adjustment had made the difference. The group therefore prepared two nearly identical sample tiles and changed the amount of glaze on only one of them. They fired the tiles at the same time and compared the surfaces afterwards.\n\n4. At the end of the course, the students made a small exhibition of both their successful products and their experimental samples. Visitors could compare the notebooks with the objects and see how a design developed gradually. The instructor explained that a craftsperson needs reliable methods as well as imagination. Being able to repeat a desirable result can be just as important as discovering it once. The pupils had expected a weekend of decorative work; they discovered instead that making useful records was part of developing a creative skill.",
+      "title": "Keeping a record beside the kiln"
+    },
+    {
+      "id": "p2",
+      "text": "1. A bus timetable usually tells passengers when vehicles are expected to arrive, but transport companies must also prepare for changes in operating conditions. In a region where temperatures occasionally drop below freezing, buses may require additional preparation before leaving their depots. Roads can become slippery, and vehicles may travel more slowly than usual. A timetable that leaves no spare time between journeys can become increasingly difficult to follow when even one bus is delayed.\n\n2. A transport department investigating these problems begins by collecting evidence rather than immediately adding extra vehicles. Staff compare the length of journeys in ordinary conditions with their length during cold periods. They also examine services that include changes of bus, since a small delay may have serious consequences for a passenger who misses the final connection of the evening. On some routes, passenger numbers are high throughout the day; on others, demand is concentrated into short periods around the beginning and end of work.\n\n3. One possible response is to extend the scheduled journey times during the coldest months. Passengers would then be given a longer but more realistic estimate of their travelling time. Another approach is to place spare vehicles at selected locations. These vehicles can replace a late bus on a busy route or provide an additional service where many passengers have been waiting. However, vehicles and drivers that remain unused for most of the day still create costs, so the department needs evidence about where reserves are most valuable.\n\n4. Information also has an important role. A location-tracking service may show that a bus has not reached its scheduled position, but passengers need more than an indication that something has gone wrong. They benefit from knowing whether to wait, walk to another stop or take a different service. Such advice is particularly valuable on days when waiting outdoors is uncomfortable.\n\n5. Planning for winter transport therefore involves a balance between reliability, cost and the ability to provide useful alternatives. A bus network may never remove weather-related delays completely, but it can reduce their effects through preparation and honest communication with passengers. Success should be measured by the quality of the complete journey rather than by the arrival time of each vehicle alone.",
+      "title": "How cold weather changes a bus network"
+    }
+  ],
+  "questions": [
+    {
+      "number": 31,
+      "stem": "The costume designer, _____ proposals attracted considerable attention, will return next year.",
+      "options": [
+        "which",
+        "whose",
+        "where",
+        "whom"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 32,
+      "stem": "The technician promised _____ the broken sensor before midday.",
+      "options": [
+        "replace",
+        "replaced",
+        "to replace",
+        "replacing"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 33,
+      "stem": "The visitor's _____ about the artwork was based on an excellent observation.",
+      "options": [
+        "interpretingly",
+        "interpretation",
+        "interpretive",
+        "interpret"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 34,
+      "stem": "The interview lasted only ten minutes; _____, it revealed an unexpected problem.",
+      "options": [
+        "nevertheless",
+        "for instance",
+        "therefore",
+        "similarly"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 35,
+      "stem": "According to the courier's rules, anyone collecting a package _____ an identity card before receiving it.",
+      "options": [
+        "needn't show",
+        "could refuse to show",
+        "must show",
+        "might show"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 36,
+      "stem": "These recycled boards are [A] more stronger [B] than the old ones [C] when used indoors [D] in dry conditions.",
+      "options": [
+        "more stronger",
+        "than the old ones",
+        "when used indoors",
+        "in dry conditions"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 37,
+      "stem": "The student [A] applied [B] on [C] a design company [D] online for her first placement.",
+      "options": [
+        "applied",
+        "on",
+        "a design company",
+        "online"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 38,
+      "stem": "The audience [A] at the festival [B] near the main entrance [C] were asked waiting [D] quietly while the performers prepared backstage.",
+      "options": [
+        "at the festival",
+        "near the main entrance",
+        "were asked waiting",
+        "quietly"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 39,
+      "stem": "The length [A] of the metal rod [B] used [C] in the demonstration [D] were measured before each experiment.",
+      "options": [
+        "of the metal rod",
+        "used",
+        "in the demonstration",
+        "were measured"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 40,
+      "stem": "Our student adviser [A] encouraged to us [B] to speak [C] with visiting lecturers [D] after the opening session about study opportunities.",
+      "options": [
+        "encouraged to us",
+        "to speak",
+        "with visiting lecturers",
+        "after the opening session"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 41,
+      "stem": "The school's new projector was installed three weeks ago.",
+      "options": [
+        "It has been three weeks since the school's new projector was installed.",
+        "The new projector will be installed in three weeks.",
+        "The projector has been installed three times this week.",
+        "The school began looking for a projector three weeks ago."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 42,
+      "stem": "The exhibition was postponed because there was a power cut.",
+      "options": [
+        "The power cut occurred after the exhibition had been cancelled.",
+        "The exhibition was not postponed despite the power cut.",
+        "The exhibition caused a power cut.",
+        "The power cut caused the postponement of the exhibition."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 43,
+      "stem": "The manager did not allow the trainee to operate the heavy machine alone.",
+      "options": [
+        "The trainee was not permitted to operate the heavy machine alone by the manager.",
+        "The trainee chose not to permit the manager to operate the machine.",
+        "The trainee could operate the machine alone without the manager's permission.",
+        "The manager was not allowed to work alone by the trainee."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 44,
+      "stem": "The director said, \"We are going to announce the results tomorrow.\"",
+      "options": [
+        "The director said that they had announced the results the day before.",
+        "The director said that we announced the results every day.",
+        "The director said that the results would never be announced.",
+        "The director said that they were going to announce the results the following day."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 45,
+      "stem": "The station was crowded, but we found two empty seats.",
+      "options": [
+        "Although the station was crowded, we found two empty seats.",
+        "The station was crowded because we found seats.",
+        "Because the station was empty, we found many seats.",
+        "The station was so crowded that we found no seats."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 46,
+      "stem": "Why couldn't pupils know the final appearance of a piece before firing?",
+      "options": [
+        "Every kiln contained exactly the same finished bowls.",
+        "The instructor prohibited them from using coloured glazes.",
+        "High temperatures could change its colour or shape.",
+        "The drawings were made only after the objects had cooled."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 47,
+      "stem": "Why did students note the shelf used for each piece?",
+      "options": [
+        "Conditions could vary somewhat inside the kiln.",
+        "A different instructor was assigned to each shelf.",
+        "Shelf numbers indicated how expensive each bowl was.",
+        "The pieces had to be returned to a market in a specific order."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 48,
+      "stem": "The word \"distorted\" in paragraph 2 most nearly means _____.",
+      "options": [
+        "decorated with a thin layer",
+        "recorded in a notebook",
+        "changed from the intended shape",
+        "sold at a lower price"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 49,
+      "stem": "Why did the instructor advise changing only one feature per trial?",
+      "options": [
+        "Otherwise the reason for a different result would be harder to determine.",
+        "Students were unable to draw more than one sketch.",
+        "The kiln could hold only one sample at a time.",
+        "Creative work did not require any form of experimentation."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 50,
+      "stem": "What does \"them\" in paragraph 1 refer to in \"decorated them\"?",
+      "options": [
+        "The finished shelves",
+        "The coloured liquids",
+        "The young instructors",
+        "Small clay bowls"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 51,
+      "stem": "Why did the exhibition include the experimental samples?",
+      "options": [
+        "They allowed visitors to take the kiln home.",
+        "They showed that the notebooks were unnecessary.",
+        "They showed how the designs had developed over time.",
+        "They proved every student's first attempt was perfect."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 52,
+      "stem": "What is the main lesson of the passage?",
+      "options": [
+        "The quality of handmade objects depends solely on their original shape.",
+        "Creativity in pottery benefits from careful recording and controlled experiments.",
+        "The purpose of an exhibition is to hide imperfect work.",
+        "Craftspeople need neither experiments nor practice once they select a glaze."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 53,
+      "stem": "What can happen to buses in freezing weather?",
+      "options": [
+        "They always need fewer drivers.",
+        "Their fares automatically become cheaper.",
+        "They may take longer to complete journeys.",
+        "They are required to stop accepting passenger transfers."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 54,
+      "stem": "The word \"concentrated\" in paragraph 2 most nearly means _____.",
+      "options": [
+        "eliminated from the schedule",
+        "made more expensive",
+        "spread evenly over many months",
+        "focused into a limited period"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 55,
+      "stem": "Why can a small delay have a large impact on certain passengers?",
+      "options": [
+        "They may be automatically fined for changing buses.",
+        "It may cause them to miss an important connection, including the last service.",
+        "Any delay forces the department to cancel all transport routes.",
+        "Their tickets lose validity whenever a bus takes a different road."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 56,
+      "stem": "What is one disadvantage of keeping spare buses available?",
+      "options": [
+        "They cause passenger numbers to decline throughout the year.",
+        "Unused vehicles and drivers still cost money.",
+        "They always increase fares by a fixed percentage.",
+        "They prevent departments from collecting journey records."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 57,
+      "stem": "What does \"These vehicles\" in paragraph 3 refer to?",
+      "options": [
+        "Every bus normally travelling during the afternoon",
+        "Spare buses positioned at selected locations",
+        "Vehicles waiting to enter a repair shop",
+        "Passenger cars travelling on snowy roads"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 58,
+      "stem": "What would make tracking information particularly useful to passengers?",
+      "options": [
+        "A detailed history of every old route in the city.",
+        "Advice on realistic travel alternatives when delays occur.",
+        "A guarantee that cold weather will not influence services.",
+        "An exact description of how bus engines are manufactured."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 59,
+      "stem": "Which measure best reflects the author's recommended view of success?",
+      "options": [
+        "Whether every bus arrived at every stop exactly on time.",
+        "The total number of words in winter notices.",
+        "The number of unused vehicles photographed each day.",
+        "Whether passengers could complete their planned journeys despite problems."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 60,
+      "stem": "Which title best fits the passage?",
+      "options": [
+        "Why tracking software makes all timetables unnecessary",
+        "Eliminating the need for public transport in winter",
+        "Designing school buses for summer tourism",
+        "Preparing a bus network for winter delays"
+      ],
+      "passageId": "p2"
+    }
+  ]
+}

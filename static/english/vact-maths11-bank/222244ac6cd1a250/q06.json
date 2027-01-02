@@ -1,0 +1,428 @@
+{
+  "id": "06",
+  "revision": "222244ac6cd1a250",
+  "title": "Làm thiệp · Cấp số và hàm lượng giác (Đề 06)",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "Trong một hoạt động giả định về hai nhóm làm thiệp gây quỹ, nhóm A làm được 9 thiệp vào ngày đầu, từ ngày thứ hai sản lượng mỗi ngày gấp 3 lần ngày trước. Nhóm B hoàn thành đều 5 thiệp mỗi ngày. Các ngày tính từ ngày 1.",
+      "title": "Làm thiệp"
+    },
+    {
+      "id": "p2",
+      "text": "Trong mô hình lý tưởng, nhiệt độ giả định dao động tuần hoàn được biểu diễn bởi H(t)=21+8cos(2πt/24), với t là thời gian (giây), H(t) tính bằng °C, t≥0.",
+      "title": "Nhiệt độ trong mô hình"
+    },
+    {
+      "id": "p3",
+      "text": "Một mô hình suy giảm giả định cho lượng chất màu tính theo đơn vị quy ước: F(t)=15360·(1/4)^t, t tính theo số chu kì nguyên không âm.",
+      "title": "Nước làm mát"
+    },
+    {
+      "id": "p4",
+      "text": "Mô hình chuyển động trên đường thẳng: tọa độ xe đẩy s(t)=2t²+4t+9, t≥0 tính bằng giây, s tính bằng cm. Vận tốc tức thời v=s′.",
+      "title": "Xe đẩy trong thí nghiệm"
+    },
+    {
+      "id": "p5",
+      "text": "Mô hình hình hộp chữ nhật ABCD.A′B′C′D′ có AB=7 cm, BC=9 cm, AA′=5 cm. Các mặt đáy nằm ngang, các cạnh bên thẳng đứng.",
+      "title": "Thùng đóng gói"
+    },
+    {
+      "id": "p6",
+      "text": "Dữ liệu mô phỏng về thời gian dùng phòng (phút) được ghép thành bốn nhóm có cùng độ rộng. Bảng ghi số quan sát ở từng khoảng; sử dụng công thức nội suy của mẫu số liệu ghép nhóm.",
+      "title": "Thời gian sử dụng phòng đọc",
+      "table": {
+        "headers": [
+          "Khoảng giá trị",
+          "Tần số"
+        ],
+        "rows": [
+          [
+            "[22; 28)",
+            "8"
+          ],
+          [
+            "[28; 34)",
+            "20"
+          ],
+          [
+            "[34; 40)",
+            "16"
+          ],
+          [
+            "[40; 46)",
+            "7"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "p7",
+      "text": "Một bài toán giả định về ba lần bóng vào rổ. Ba biến cố A, B, C tương ứng với kết quả mong muốn ở lần/đối tượng thứ nhất, thứ hai, thứ ba. Chúng độc lập với nhau (độc lập đồng thời). Xác suất P(A)=3/5, P(B)=1/2, P(C)=2/5.",
+      "title": "Ba lần bắn bóng rổ mô phỏng"
+    }
+  ],
+  "questions": [
+    {
+      "number": 61,
+      "stem": "Chu kì dương nhỏ nhất của y=13sin(2x) là bao nhiêu?",
+      "options": [
+        "4π",
+        "π/2",
+        "2π/13",
+        "π"
+      ],
+      "passageId": null,
+      "topic": "Hàm số và phương trình lượng giác"
+    },
+    {
+      "number": 62,
+      "stem": "Có bao nhiêu nghiệm của tan(5x)=−1 trên (0; 2π)?",
+      "options": [
+        "2",
+        "9",
+        "20",
+        "10"
+      ],
+      "passageId": null,
+      "topic": "Hàm số và phương trình lượng giác"
+    },
+    {
+      "number": 63,
+      "stem": "Cấp số cộng có u₁=19, công sai 10. Tính tổng 7 số hạng đầu.",
+      "options": [
+        "553/2",
+        "133",
+        "623",
+        "343"
+      ],
+      "passageId": null,
+      "topic": "Dãy số, cấp số cộng và cấp số nhân"
+    },
+    {
+      "number": 64,
+      "stem": "Tính log_4(√65536).",
+      "options": [
+        "4",
+        "8",
+        "5",
+        "2"
+      ],
+      "passageId": null,
+      "topic": "Lũy thừa, hàm số mũ và lôgarit"
+    },
+    {
+      "number": 65,
+      "stem": "Giải 2^(5x−4) ≥ 16.",
+      "options": [
+        "[8/5; +∞)",
+        "(−∞; 8/5]",
+        "(8/5; +∞)",
+        "[0; +∞)"
+      ],
+      "passageId": null,
+      "topic": "Lũy thừa, hàm số mũ và lôgarit"
+    },
+    {
+      "number": 66,
+      "stem": "Tính lim khi n→∞ của (9·10^n+3^n)/(3·10^n+1).",
+      "options": [
+        "3/10",
+        "3",
+        "5/2",
+        "0"
+      ],
+      "passageId": null,
+      "topic": "Giới hạn và tính liên tục"
+    },
+    {
+      "number": 67,
+      "stem": "Cho f(x)=(x²−4)/(x−2)+7 khi x≠2; f(2)=m. Giá trị m để f liên tục?",
+      "options": [
+        "9",
+        "7",
+        "11",
+        "4"
+      ],
+      "passageId": null,
+      "topic": "Giới hạn và tính liên tục"
+    },
+    {
+      "number": 68,
+      "stem": "Cho f(x)=(4x+6)³. Tính f′(3).",
+      "options": [
+        "5832",
+        "3888",
+        "216",
+        "972"
+      ],
+      "passageId": null,
+      "topic": "Đạo hàm"
+    },
+    {
+      "number": 69,
+      "stem": "Cho f(x)=3x³+2x². Tính f″(2).",
+      "options": [
+        "40",
+        "36",
+        "44",
+        "4"
+      ],
+      "passageId": null,
+      "topic": "Đạo hàm"
+    },
+    {
+      "number": 70,
+      "stem": "Hình chóp S.ABCD có SA vuông góc đáy, SA=9, AB=10. Gọi α là góc giữa SB và mặt đáy. Tính tan α.",
+      "options": [
+        "9/10",
+        "10/19",
+        "9/19",
+        "10/9"
+      ],
+      "passageId": null,
+      "topic": "Hình học không gian"
+    },
+    {
+      "number": 71,
+      "stem": "Hai biến cố A,B độc lập, xác suất lần lượt 3/5 và 1/5. Xác suất đúng một biến cố xảy ra?",
+      "options": [
+        "8/25",
+        "14/25",
+        "3/25",
+        "17/25"
+      ],
+      "passageId": null,
+      "topic": "Quy tắc tính xác suất"
+    },
+    {
+      "number": 72,
+      "stem": "Mẫu ghép nhóm có các khoảng [23; 27), [27; 31), [31; 35), tần số tương ứng 10, 20, 12. Tính số trung bình gần đúng của mẫu.",
+      "options": [
+        "27",
+        "571/21",
+        "613/21",
+        "634/21"
+      ],
+      "passageId": null,
+      "topic": "Số đặc trưng của mẫu số liệu ghép nhóm"
+    },
+    {
+      "number": 73,
+      "stem": "Nhóm A hoàn thành bao nhiêu thiệp vào ngày 4?",
+      "options": [
+        "729",
+        "81",
+        "243",
+        "108"
+      ],
+      "passageId": "p1",
+      "topic": "Dãy số, cấp số cộng và cấp số nhân"
+    },
+    {
+      "number": 74,
+      "stem": "Sau 4 ngày, tổng sản lượng nhóm A trừ tổng nhóm B bằng bao nhiêu thiệp?",
+      "options": [
+        "223",
+        "355",
+        "340",
+        "360"
+      ],
+      "passageId": "p1",
+      "topic": "Dãy số, cấp số cộng và cấp số nhân"
+    },
+    {
+      "number": 75,
+      "stem": "Giá trị thấp nhất của H(t) bằng bao nhiêu?",
+      "options": [
+        "21",
+        "13",
+        "29",
+        "16"
+      ],
+      "passageId": "p2",
+      "topic": "Hàm số và phương trình lượng giác"
+    },
+    {
+      "number": 76,
+      "stem": "Trong khoảng thời gian [0; 96) giây, có bao nhiêu thời điểm H(t)=21?",
+      "options": [
+        "7",
+        "4",
+        "9",
+        "8"
+      ],
+      "passageId": "p2",
+      "topic": "Hàm số và phương trình lượng giác"
+    },
+    {
+      "number": 77,
+      "stem": "Tính F(2).",
+      "options": [
+        "3840",
+        "960",
+        "245760",
+        "1920"
+      ],
+      "passageId": "p3",
+      "topic": "Lũy thừa, hàm số mũ và lôgarit"
+    },
+    {
+      "number": 78,
+      "stem": "Giá trị t nguyên nhỏ nhất để F(t) nhỏ hơn 15 là bao nhiêu?",
+      "options": [
+        "4",
+        "7",
+        "5",
+        "6"
+      ],
+      "passageId": "p3",
+      "topic": "Lũy thừa, hàm số mũ và lôgarit"
+    },
+    {
+      "number": 79,
+      "stem": "Tính vận tốc tức thời tại t=5.",
+      "options": [
+        "20",
+        "79",
+        "24",
+        "14"
+      ],
+      "passageId": "p4",
+      "topic": "Đạo hàm"
+    },
+    {
+      "number": 80,
+      "stem": "Tại thời điểm nào vận tốc tức thời đạt 16 cm/giây?",
+      "options": [
+        "3",
+        "4",
+        "16",
+        "6"
+      ],
+      "passageId": "p4",
+      "topic": "Đạo hàm"
+    },
+    {
+      "number": 81,
+      "stem": "Tiếp tuyến đồ thị s theo t tại t=5 cắt trục tung (t=0) ở giá trị nào?",
+      "options": [
+        "-41",
+        "79",
+        "41",
+        "9"
+      ],
+      "passageId": "p4",
+      "topic": "Đạo hàm"
+    },
+    {
+      "number": 82,
+      "stem": "Tính độ dài AC.",
+      "options": [
+        "√106",
+        "16",
+        "√130",
+        "√74"
+      ],
+      "passageId": "p5",
+      "topic": "Hình học không gian"
+    },
+    {
+      "number": 83,
+      "stem": "Tính độ dài AC′.",
+      "options": [
+        "√106",
+        "√130",
+        "√155",
+        "21"
+      ],
+      "passageId": "p5",
+      "topic": "Hình học không gian"
+    },
+    {
+      "number": 84,
+      "stem": "Gọi α là góc giữa AC′ và mặt đáy (ABCD). Tính sin²α.",
+      "options": [
+        "5/31",
+        "49/155",
+        "26/31",
+        "5/26"
+      ],
+      "passageId": "p5",
+      "topic": "Hình học không gian"
+    },
+    {
+      "number": 85,
+      "stem": "Tính số trung bình gần đúng của mẫu số liệu ghép nhóm.",
+      "options": [
+        "571/17",
+        "34",
+        "622/17",
+        "520/17"
+      ],
+      "passageId": "p6",
+      "topic": "Số đặc trưng của mẫu số liệu ghép nhóm"
+    },
+    {
+      "number": 86,
+      "stem": "Tính tứ phân vị thứ nhất Q₁ của mẫu ghép nhóm bằng nội suy.",
+      "options": [
+        "28",
+        "1177/40",
+        "31",
+        "1273/40"
+      ],
+      "passageId": "p6",
+      "topic": "Số đặc trưng của mẫu số liệu ghép nhóm"
+    },
+    {
+      "number": 87,
+      "stem": "Tính hiệu Q₃−Q₁ khi cả hai tứ phân vị được tính bằng nội suy.",
+      "options": [
+        "1211/32",
+        "12",
+        "1177/40",
+        "1347/160"
+      ],
+      "passageId": "p6",
+      "topic": "Số đặc trưng của mẫu số liệu ghép nhóm"
+    },
+    {
+      "number": 88,
+      "stem": "Xác suất không biến cố nào trong A, B, C xảy ra?",
+      "options": [
+        "22/25",
+        "3/25",
+        "1/2",
+        "1/5"
+      ],
+      "passageId": "p7",
+      "topic": "Quy tắc tính xác suất"
+    },
+    {
+      "number": 89,
+      "stem": "Xác suất B xảy ra và ít nhất một trong A, C xảy ra?",
+      "options": [
+        "3/25",
+        "19/50",
+        "22/25",
+        "1/2"
+      ],
+      "passageId": "p7",
+      "topic": "Quy tắc tính xác suất"
+    },
+    {
+      "number": 90,
+      "stem": "Xác suất ít nhất hai trong ba biến cố xảy ra?",
+      "options": [
+        "37/50",
+        "22/25",
+        "3/25",
+        "1/2"
+      ],
+      "passageId": "p7",
+      "topic": "Quy tắc tính xác suất"
+    }
+  ]
+}

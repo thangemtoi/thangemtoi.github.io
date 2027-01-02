@@ -2,7 +2,8 @@
 (() => {
   'use strict';
   const state = new Map();
-  const validSubject = s => s==='english'||s==='maths';
+  const SUBJECT_LABELS=Object.freeze({english:'English',maths:'Maths · Toán lớp 10',maths11:'Maths · Toán lớp 11',maths12:'Maths · Toán lớp 12'});
+  const validSubject=s=>typeof s==='string'&&Object.hasOwn(SUBJECT_LABELS,s);
   const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ALIASES=['Sao Xanh','Tên Lửa','Mèo Thông Thái','Cú Đêm','Cá Heo','Gấu Trúc','Thỏ Bạc','Rồng Nhỏ','Hổ Vàng','Ong Mật','Mây Trắng','Phượng Hoàng'];
   const ALIAS_KEY='vact-game-alias-v1';
@@ -89,7 +90,7 @@
     const st=getState(subject);
     for(const old of st.hosts)if(!old.isConnected)st.hosts.delete(old);
     st.hosts.add(host);
-    host.innerHTML='<section class="vact-panel vact-ranking" aria-labelledby="vact-ranking-title"><div class="vact-ranking-heading"><div><span class="vact-kicker">🏆 TOP 5 · TẤT CẢ THỜI GIAN</span><h2 id="vact-ranking-title">Bảng xếp hạng V-ACT '+(subject==='english'?'English':'Maths')+'</h2></div><button type="button" class="ghost" data-ranking-refresh>Cập nhật</button></div><p class="vact-muted">Thành tích cao nhất theo mỗi biệt danh ngẫu nhiên; ưu tiên điểm cao, sau đó thời gian ngắn hơn. Đây là bảng luyện tập mở, không phải kết quả kỳ thi chính thức hay xác minh danh tính. Không dùng tên thật.</p><div data-ranking-body></div></section>';
+    host.innerHTML='<section class="vact-panel vact-ranking" aria-labelledby="vact-ranking-title"><div class="vact-ranking-heading"><div><span class="vact-kicker">🏆 TOP 5 · TẤT CẢ THỜI GIAN</span><h2 id="vact-ranking-title">Bảng xếp hạng V-ACT '+SUBJECT_LABELS[subject]+'</h2></div><button type="button" class="ghost" data-ranking-refresh>Cập nhật</button></div><p class="vact-muted">Thành tích cao nhất theo mỗi biệt danh ngẫu nhiên; ưu tiên điểm cao, sau đó thời gian ngắn hơn. Đây là bảng luyện tập mở, không phải kết quả kỳ thi chính thức hay xác minh danh tính. Không dùng tên thật.</p><div data-ranking-body></div></section>';
     host.querySelector('[data-ranking-refresh]').addEventListener('click',()=>refresh(subject,true));
     updateList(subject);
     if(st.status==='idle'||st.status==='error'||Date.now()-st.checkedAt>30000)refresh(subject);

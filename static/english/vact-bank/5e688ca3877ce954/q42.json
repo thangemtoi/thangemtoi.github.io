@@ -1,0 +1,349 @@
+{
+  "id": "42",
+  "revision": "5e688ca3877ce954",
+  "title": "Đề 42 · A debating club changes its rules / Recognising whether learning can be applied",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "1. A school debating club had traditionally asked teams to prepare arguments for one side of a question and present them in a formal competition. Some students enjoyed defending their positions, but others felt reluctant to participate because they were uncomfortable speaking in front of a large audience. The new club leader wanted more pupils to develop the ability to express an opinion and respond to alternative ideas.\n\n2. She suggested introducing practice debates in which small groups examined questions before taking part in formal events. Rather than assign each group a single position immediately, she invited students to identify reasons supporting several possible answers. The groups collected examples and considered which claims could be supported by evidence. They were encouraged to distinguish between information they had checked and assumptions made during discussion.\n\n3. The leader also introduced an activity in which each student was asked to explain the main argument of someone who disagreed with them. At first, several participants found it difficult to describe an opposing view without criticising it. After some practice, they became better at identifying what someone else actually meant. This made their responses more relevant because they could now address the argument rather than a mistaken interpretation of it.\n\n4. When the students began preparing for the next formal debate, the leader reminded them that they would be expected to speak clearly and acknowledge strong points raised by other teams. Although convincing presentation remained important, the club introduced additional recognition for careful reasoning and effective responses. Students could gain confidence by taking responsibility for one section of a group's presentation rather than delivering every argument themselves.\n\n5. At the end of the term, the number of participants had increased. Several pupils who had initially been reluctant to speak volunteered to join a formal debate. The club had not stopped preparing for competitions, but it had created more ways for students to practise the underlying abilities. Members learnt that persuasive communication involved understanding different perspectives as well as expressing their own ideas.",
+      "title": "A debating club changes its rules"
+    },
+    {
+      "id": "p2",
+      "text": "1. Students who succeed in a lesson may appear to have mastered its skills. Nevertheless, achievement in one familiar situation does not automatically establish that a learner can use those skills elsewhere. Applying learning in a new context often requires recognising similarities and differences between situations and adapting a previously learnt approach.\n\n2. For example, a student may know how to calculate the area of a rectangular garden when the dimensions are provided clearly in a textbook exercise. If the student is asked to estimate how much material is needed to cover part of an actual courtyard, the problem may be less straightforward. Measurements might have to be collected, unnecessary information might be present and the area might not have a simple shape. The underlying mathematical knowledge remains relevant, but using it requires additional decisions.\n\n3. Teachers can help students prepare for such situations by introducing varied examples and inviting learners to explain the reasons for their choices. If every exercise has the same arrangement and can be completed through a single sequence of steps, students may become skilful at recognising the format without understanding why the procedure works. A change in the arrangement may then cause difficulty even though the required knowledge has not changed.\n\n4. Assessments intended to examine the application of learning should take account of the students' previous opportunities to practise. A task set in an unfamiliar context might be difficult because learners lack knowledge of the situation itself rather than because they have not understood the principle being assessed. Providing sufficient background information can help reduce this obstacle without removing the need to apply knowledge independently.\n\n5. The responses students give can also reveal valuable information about their understanding. A learner who chooses a suitable method but makes a minor calculation error may demonstrate more understanding than someone who obtains a correct answer by following an inappropriate procedure accidentally. Considering the method as well as the outcome can help teachers identify what further support is necessary.\n\n6. Developing the ability to apply learning beyond an initial example is an important educational goal. It requires knowledge, practice in different contexts and opportunities to reflect on decisions. By designing tasks that encourage students to recognise underlying relationships, teachers can help them use what they learn more effectively in future situations.",
+      "title": "Recognising whether learning can be applied"
+    }
+  ],
+  "questions": [
+    {
+      "number": 31,
+      "stem": "The club asked participants to ______ their opinions with reliable evidence.",
+      "options": [
+        "suppose",
+        "supply to",
+        "support",
+        "succeed"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 32,
+      "stem": "The students were advised to avoid ______ claims that had not been checked.",
+      "options": [
+        "making",
+        "to make",
+        "make",
+        "made"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 33,
+      "stem": "The teacher wanted to encourage the ______ of students who were nervous about speaking.",
+      "options": [
+        "participation",
+        "participate",
+        "participatingly",
+        "participant"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 34,
+      "stem": "The students ______ their examples before the club leader requested further evidence.",
+      "options": [
+        "will collect",
+        "are collecting",
+        "have collected",
+        "had collected"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 35,
+      "stem": "______ the calculation is correct, the method may not demonstrate the required understanding.",
+      "options": [
+        "Therefore",
+        "Even if",
+        "Despite",
+        "Because of"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 36,
+      "stem": "The captain of the team [A] have [B] prepared several useful examples [C] for the competition [D] since Monday.",
+      "options": [
+        "have",
+        "prepared",
+        "for the competition",
+        "since Monday"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 37,
+      "stem": "The student [A] examined the problem [B] carefully and [C] calculated the solution [D] accurate.",
+      "options": [
+        "examined",
+        "carefully",
+        "calculated",
+        "accurate"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 38,
+      "stem": "The adviser [A] reminded learners to present the evidence [B] before reach a conclusion [C] about the issue [D] in question.",
+      "options": [
+        "reminded",
+        "before reach",
+        "about the issue",
+        "in question"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 39,
+      "stem": "The speaker [A] then introduced a claim [B] which significance was not immediately clear [C] to the audience [D] during the discussion.",
+      "options": [
+        "then",
+        "which",
+        "to the audience",
+        "during the discussion"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 40,
+      "stem": "The participants aimed [A] to identify a point, [B] explain its significance and [C] preparing a response [D] before speaking.",
+      "options": [
+        "to identify a point",
+        "explain",
+        "preparing",
+        "before speaking"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 41,
+      "stem": "The students were not obliged to speak to a large audience during early practice sessions.",
+      "options": [
+        "There was no requirement for students to address a large audience in their initial practice.",
+        "The students were forbidden from practising with other people.",
+        "The club had cancelled all early practice sessions.",
+        "Every student had to speak to a large audience from the first session."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 42,
+      "stem": "The club leader asked students to understand an alternative argument before criticising it.",
+      "options": [
+        "The leader advised students not to examine opinions different from theirs.",
+        "Students were told to criticise an argument before trying to understand it.",
+        "Understanding other arguments was considered inappropriate for students.",
+        "Students were encouraged to establish what the opposing view meant prior to challenging it."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 43,
+      "stem": "A student may answer familiar exercises correctly without being able to apply the same principle elsewhere.",
+      "options": [
+        "Solving a familiar exercise guarantees successful application in every context.",
+        "A student who understands a principle can never answer a familiar exercise.",
+        "Achieving correct results on familiar tasks does not necessarily demonstrate an ability to use the principle in other situations.",
+        "Using a principle elsewhere makes familiar tasks impossible."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 44,
+      "stem": "Providing relevant background information can make an assessment more accessible without solving the task for students.",
+      "options": [
+        "Providing context means giving every answer to students.",
+        "Supplying necessary contextual information may reduce unrelated difficulties while still requiring learners to work out the answer.",
+        "An accessible assessment must avoid requiring independent reasoning.",
+        "The more background information students receive, the less they can understand any task."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 45,
+      "stem": "If the teacher had used more varied examples, learners might have recognised the principle in a new situation more readily.",
+      "options": [
+        "Using more varied examples certainly made it impossible for students to recognise the principle.",
+        "Had the examples been more diverse, the learners could have identified the same underlying idea more easily in an unfamiliar context.",
+        "The teacher used diverse examples because students could not recognise any concept.",
+        "The students recognised the underlying principle only because every example was identical."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 46,
+      "stem": "What is the first passage mainly about?",
+      "options": [
+        "How a school replaced debating with individual writing",
+        "Why students should defend every position without listening",
+        "How competing schools selected their debate judges",
+        "How a debating club helped a wider range of learners develop thoughtful speaking and reasoning"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 47,
+      "stem": "Why did the club leader introduce small-group practice debates?",
+      "options": [
+        "All pupils had lost interest in defending opinions.",
+        "The leader wanted to select only the strongest speakers.",
+        "Some students were uneasy about speaking in front of a large audience.",
+        "The club had been forbidden from taking part in any formal competition."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 48,
+      "stem": "What does “it” refer to in “without criticising it” in paragraph 3?",
+      "options": [
+        "the student's presentation slides",
+        "the previous practice session",
+        "the opposing view",
+        "the formal competition"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 49,
+      "stem": "“Underlying” in the final paragraph is closest in meaning to ______.",
+      "options": [
+        "temporary",
+        "unrelated",
+        "fundamental",
+        "accidental"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 50,
+      "stem": "What did the students do before being assigned a specific position during practice?",
+      "options": [
+        "They identified reasons that could support different possible answers.",
+        "They memorised a single argument without collecting examples.",
+        "They refused to discuss claims until they had won a debate.",
+        "They selected a position based solely on speed."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 51,
+      "stem": "Why did the leader ask participants to explain an opposing argument?",
+      "options": [
+        "Understanding what others mean can make a response more relevant and accurate.",
+        "Students needed to criticise every opposing idea before understanding it.",
+        "The club wanted all students to agree permanently on every question.",
+        "Formal debates never involve more than one view."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 52,
+      "stem": "What definition of persuasive communication does the club's experience suggest?",
+      "options": [
+        "A skill requiring the rejection of all information from opponents",
+        "A method of speaking more loudly than everyone else",
+        "An activity in which all team members must deliver every argument",
+        "An ability to express one's view while understanding and addressing other perspectives"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 53,
+      "stem": "Which statement best captures the central argument of the second passage?",
+      "options": [
+        "Successful performance in one familiar exercise guarantees mastery in every situation.",
+        "Knowledge can be applied only when every contextual detail is identical.",
+        "Students should always be tested using exactly the same question format.",
+        "Understanding is demonstrated partly by the ability to use knowledge appropriately in new contexts."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 54,
+      "stem": "“The underlying mathematical knowledge” in paragraph 2 refers to ______.",
+      "options": [
+        "knowledge of how to calculate area",
+        "the ability to purchase materials at a discount",
+        "the student's previous school timetable",
+        "information about where the courtyard is located"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 55,
+      "stem": "What additional challenge might the courtyard task present?",
+      "options": [
+        "All measurements will always be provided as clearly as in a textbook.",
+        "The learner may need to obtain measurements and make decisions about the actual shape.",
+        "The courtyard task can only be completed by a professional builder.",
+        "No mathematical knowledge is relevant to the courtyard."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 56,
+      "stem": "“Obstacle” in paragraph 4 is closest in meaning to ______.",
+      "options": [
+        "resource",
+        "conclusion",
+        "reward",
+        "barrier"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 57,
+      "stem": "Why can exercises with identical formats limit development of understanding?",
+      "options": [
+        "The learners cannot develop any skills through repetitive practice.",
+        "Learners may recognise a routine procedure without understanding the reason it applies.",
+        "Every familiar format necessarily contains incorrect information.",
+        "Students will always avoid applying procedures learned in class."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 58,
+      "stem": "How can teachers reduce the chance that unfamiliar context unfairly affects an assessment?",
+      "options": [
+        "Give learners sufficient information about the background situation.",
+        "Provide the complete solution before asking for a response.",
+        "Require learners to discover all contextual information independently.",
+        "Avoid giving any opportunity to apply knowledge."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 59,
+      "stem": "Which consideration is NOT recommended when assessing application of learning?",
+      "options": [
+        "The approach a student selected when solving the task",
+        "Judging only the final answer regardless of how it was obtained",
+        "Students' previous practice opportunities",
+        "Whether relevant contextual background is available"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 60,
+      "stem": "What can teachers do to develop learning transfer?",
+      "options": [
+        "Assume correct answers immediately establish transfer to every future task.",
+        "Ensure learners apply one fixed sequence without considering the context.",
+        "Provide practice across contexts and help students identify underlying relationships.",
+        "Prevent learners from examining why they choose a method."
+      ],
+      "passageId": "p2"
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "id": "38",
+  "revision": "cb8a7659839560c0",
+  "title": "Biến thiên tại xưởng gỗ Bình An · Cân bằng hai thành phần thời gian",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "Tại xưởng gỗ Bình An, một chỉ số mô phỏng theo biến x được mô tả bởi f(x)=−2·x³ + 21·x² − 60·x + 172, xét x thuộc [1; 7]. Các số liệu là giả định; chỉ số được tính theo đơn vị quy ước.",
+      "title": "Mô hình biến thiên – Vườn Cam"
+    },
+    {
+      "id": "p2",
+      "text": "Mô hình giả định tại dây chuyền đóng gói Bình An: tốc độ tích lũy q(t)=2·t + 9 (đơn vị/phút), thời gian t tính bằng phút và t thuộc [0; 6]. Không có lượng thất thoát. Lúc t=0 lượng tích lũy tính từ mốc bằng 0.",
+      "title": "Tích lũy theo thời gian – dây chuyền đóng gói"
+    },
+    {
+      "id": "p3",
+      "text": "Trong hệ Oxyz (mỗi đơn vị ứng với 1 m), ba mốc giả định của một mô hình công trình Bình An là A(3; 3; 38), B(6; −2; 41), C(−2; 4; 41). Không yêu cầu suy luận thêm về công trình thực.",
+      "title": "Bản đồ tọa độ – Vườn Cam"
+    },
+    {
+      "id": "p4",
+      "text": "Mô hình điều độ giả định Bình An có tổng thời gian T(x)=x + 25/x phút. Thành phần thứ nhất tăng theo x, thành phần thứ hai giảm theo x; x là chỉ số dương, miền xét [1; 13].",
+      "title": "Cân bằng hai thành phần thời gian"
+    },
+    {
+      "id": "p5",
+      "text": "Dữ liệu giả định về điểm quan sát (điểm quy đổi) ở nhóm Bình An được ghép nhóm. Nhóm: [43; 46), [46; 49), [49; 52), [52; 55), [55; 58). Tần số: 15, 5, 13, 15, 14. Dùng giá trị đại diện là trung điểm nhóm khi tính phương sai; chia cho N, không dùng N−1.",
+      "title": "Mẫu ghép nhóm – điểm quan sát"
+    },
+    {
+      "id": "p6",
+      "text": "Trong đợt khảo sát giả định Vườn Cam về hai dấu hiệu A, B, thu được số đếm sau. A∩B có 66 trường hợp; A∩Bᶜ có 29; Aᶜ∩B có 23; Aᶜ∩Bᶜ có 22. Chọn một quan sát đồng khả năng từ toàn bộ mẫu.",
+      "title": "Bảng chéo hai dấu hiệu"
+    },
+    {
+      "id": "p7",
+      "text": "Mô hình hình phẳng được giới hạn bởi đồ thị f(x)=2·x·(14 − x), trục Ox và hai đường x=0, x=14, miền [0; 14]. Đơn vị tọa độ cm. Trên đoạn này f(x)≥0. Khi quay quanh Ox, mô hình tạo khối tròn xoay.",
+      "title": "Mặt cắt vòm trang trí"
+    }
+  ],
+  "questions": [
+    {
+      "number": 61,
+      "stem": "Cho f(x)=2·x³ + 42·x² + 288·x + 48. Giá trị cực tiểu của hàm số bằng bao nhiêu?",
+      "options": [
+        "48",
+        "−592",
+        "−600",
+        "−6"
+      ],
+      "passageId": null,
+      "topic": "Đạo hàm – giá trị cực tiểu"
+    },
+    {
+      "number": 62,
+      "stem": "Cho f(x)=(4·x − 14)/(x − 3). Tiệm cận ngang y=b. Tìm b.",
+      "options": [
+        "2",
+        "3",
+        "−2",
+        "4"
+      ],
+      "passageId": null,
+      "topic": "Đồ thị – tiệm cận ngang"
+    },
+    {
+      "number": 63,
+      "stem": "Tìm giá trị nhỏ nhất của f(x)=2·x³ − 12·x² + 18·x + 96 trên [-2; 4].",
+      "options": [
+        "1",
+        "96",
+        "104",
+        "−4"
+      ],
+      "passageId": null,
+      "topic": "Đạo hàm – GTLN/GTNN"
+    },
+    {
+      "number": 64,
+      "stem": "Tại phòng thiết kế Bình An, chỉ tiêu mô phỏng là F(x)=2·x² − 36·x + 376, với x thuộc [0; 28]. Giá trị nhỏ nhất bằng bao nhiêu?",
+      "options": [
+        "28",
+        "0",
+        "9",
+        "214"
+      ],
+      "passageId": null,
+      "topic": "Tối ưu – đạo hàm"
+    },
+    {
+      "number": 65,
+      "stem": "Biết F là một nguyên hàm của f(x)=4·x³ − 2·x + 40 và F(2)=40. Tính F(4).",
+      "options": [
+        "288",
+        "308",
+        "388",
+        "348"
+      ],
+      "passageId": null,
+      "topic": "Nguyên hàm – điều kiện ban đầu"
+    },
+    {
+      "number": 66,
+      "stem": "Cho f(x)=7·x + 39/x. Tính tích phân xác định của f trên [2; 4].",
+      "options": [
+        "ln(549755813888) + 49",
+        "151/4",
+        "ln(549755813888) + 42",
+        "−42 − ln(549755813888)"
+      ],
+      "passageId": null,
+      "topic": "Tích phân – Newton–Leibniz"
+    },
+    {
+      "number": 67,
+      "stem": "Trong Oxyz, cho A(5; −4; 38), B(11; −5; 42). Độ dài AB là bao nhiêu?",
+      "options": [
+        "√(53)",
+        "53",
+        "√(3395)",
+        "11"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – khoảng cách hai điểm"
+    },
+    {
+      "number": 68,
+      "stem": "Mặt phẳng đi qua A(3; −3; 38), có vectơ pháp tuyến n=(3; 3; −3). Viết phương trình dạng 3·x + 3·y − 3·z+D=0. Tìm D.",
+      "options": [
+        "114",
+        "41",
+        "−113",
+        "−114"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – phương trình mặt phẳng"
+    },
+    {
+      "number": 69,
+      "stem": "Hai đường thẳng có vectơ chỉ phương u=(3; 5; −5) và v=(1; −4; 4). Tính cos góc giữa hai đường thẳng (góc 0°–90°).",
+      "options": [
+        "37/1947",
+        "37·√(1947)/3894",
+        "1 − 37·√(1947)/1947",
+        "37·√(1947)/1947"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – góc đường thẳng"
+    },
+    {
+      "number": 70,
+      "stem": "Cho mặt cầu (S): x² + 6·x + y² + 6·y + z² − 76·z + 1437 = 0. Tung độ tâm của nó là bao nhiêu?",
+      "options": [
+        "3",
+        "38",
+        "−3",
+        "5"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – tâm mặt cầu"
+    },
+    {
+      "number": 71,
+      "stem": "Mẫu số liệu ghép nhóm. Nhóm: [41; 45), [45; 49), [49; 53), [53; 57). Tần số: 4, 9, 5, 8. Tính khoảng tứ phân vị theo công thức nội suy trong nhóm.",
+      "options": [
+        "275/36",
+        "415/9",
+        "215/4",
+        "16"
+      ],
+      "passageId": null,
+      "topic": "Thống kê ghép nhóm – tứ phân vị"
+    },
+    {
+      "number": 72,
+      "stem": "Một mẫu thử gồm các trường hợp đồng khả năng. A∩B có 55 trường hợp; A∩Bᶜ có 13; Aᶜ∩B có 23; Aᶜ∩Bᶜ có 18. Tính P(A|Bᶜ).",
+      "options": [
+        "13/68",
+        "55/78",
+        "13/109",
+        "13/31"
+      ],
+      "passageId": null,
+      "topic": "Xác suất có điều kiện"
+    },
+    {
+      "number": 73,
+      "stem": "Tính tốc độ biến thiên tức thời của chỉ số tại x=5.",
+      "options": [
+        "0",
+        "−30",
+        "1",
+        "147"
+      ],
+      "passageId": "p1",
+      "topic": "Đạo hàm – tốc độ biến thiên"
+    },
+    {
+      "number": 74,
+      "stem": "Giá trị lớn nhất của chỉ số trên miền xét là bao nhiêu?",
+      "options": [
+        "95",
+        "131",
+        "120",
+        "147"
+      ],
+      "passageId": "p1",
+      "topic": "Đạo hàm – cực trị toàn cục"
+    },
+    {
+      "number": 75,
+      "stem": "Tổng lượng tích lũy trong khoảng thời gian [0; 2] là bao nhiêu đơn vị?",
+      "options": [
+        "22",
+        "26",
+        "13",
+        "18"
+      ],
+      "passageId": "p2",
+      "topic": "Tích phân – lượng tích lũy"
+    },
+    {
+      "number": 76,
+      "stem": "Tính mức tăng thêm trong khoảng [3; 6].",
+      "options": [
+        "36",
+        "6",
+        "90",
+        "54"
+      ],
+      "passageId": "p2",
+      "topic": "Tích phân – hiệu giữa hai mốc"
+    },
+    {
+      "number": 77,
+      "stem": "Tung độ trung điểm của đoạn AB bằng bao nhiêu?",
+      "options": [
+        "−5",
+        "1/2",
+        "1",
+        "9/2"
+      ],
+      "passageId": "p3",
+      "topic": "Oxyz – trung điểm"
+    },
+    {
+      "number": 78,
+      "stem": "Khoảng cách giữa mốc B và C bằng bao nhiêu mét?",
+      "options": [
+        "100",
+        "10",
+        "√(35)",
+        "√(43)"
+      ],
+      "passageId": "p3",
+      "topic": "Oxyz – khoảng cách hai điểm"
+    },
+    {
+      "number": 79,
+      "stem": "Tính tổng thời gian tại x=6.",
+      "options": [
+        "25/6",
+        "31",
+        "61/6",
+        "150"
+      ],
+      "passageId": "p4",
+      "topic": "Tối ưu – hàm thời gian"
+    },
+    {
+      "number": 80,
+      "stem": "Chỉ số x cho tổng thời gian nhỏ nhất là bao nhiêu?",
+      "options": [
+        "5",
+        "13",
+        "25",
+        "10"
+      ],
+      "passageId": "p4",
+      "topic": "Tối ưu – GTNN"
+    },
+    {
+      "number": 81,
+      "stem": "Tổng thời gian nhỏ nhất bằng bao nhiêu phút?",
+      "options": [
+        "13",
+        "5",
+        "10",
+        "25"
+      ],
+      "passageId": "p4",
+      "topic": "Tối ưu – GTNN thời gian"
+    },
+    {
+      "number": 82,
+      "stem": "Khoảng biến thiên của mẫu ghép nhóm là bao nhiêu?",
+      "options": [
+        "58",
+        "12",
+        "15",
+        "3"
+      ],
+      "passageId": "p5",
+      "topic": "Thống kê – khoảng biến thiên"
+    },
+    {
+      "number": 83,
+      "stem": "Tính tứ phân vị thứ ba Q₃ bằng công thức nội suy ghép nhóm.",
+      "options": [
+        "547/10",
+        "58",
+        "463/10",
+        "42/5"
+      ],
+      "passageId": "p5",
+      "topic": "Thống kê – tứ phân vị ghép nhóm"
+    },
+    {
+      "number": 84,
+      "stem": "Tính độ lệch chuẩn của mẫu ghép nhóm, giữ dạng chính xác.",
+      "options": [
+        "6·√(1977986)/1891",
+        "3155/62",
+        "6·√(523)/31",
+        "18828/961"
+      ],
+      "passageId": "p5",
+      "topic": "Thống kê – độ lệch chuẩn"
+    },
+    {
+      "number": 85,
+      "stem": "Tính P(A).",
+      "options": [
+        "29/140",
+        "19/28",
+        "33/70",
+        "89/140"
+      ],
+      "passageId": "p6",
+      "topic": "Xác suất – tỷ lệ biên"
+    },
+    {
+      "number": 86,
+      "stem": "Tính P(B|A).",
+      "options": [
+        "33/70",
+        "66/95",
+        "29/95",
+        "66/89"
+      ],
+      "passageId": "p6",
+      "topic": "Xác suất có điều kiện"
+    },
+    {
+      "number": 87,
+      "stem": "Tính P(A|Bᶜ).",
+      "options": [
+        "22/51",
+        "29/51",
+        "23/89",
+        "66/95"
+      ],
+      "passageId": "p6",
+      "topic": "Xác suất – điều kiện bù"
+    },
+    {
+      "number": 88,
+      "stem": "Chiều cao mặt cắt tại x=5 bằng bao nhiêu cm?",
+      "options": [
+        "10",
+        "4",
+        "90",
+        "140"
+      ],
+      "passageId": "p7",
+      "topic": "Ứng dụng tích phân – chiều cao"
+    },
+    {
+      "number": 89,
+      "stem": "Diện tích hình phẳng bằng bao nhiêu cm²?",
+      "options": [
+        "196",
+        "2744/3",
+        "5488/3",
+        "1372"
+      ],
+      "passageId": "p7",
+      "topic": "Ứng dụng tích phân – diện tích"
+    },
+    {
+      "number": 90,
+      "stem": "Thể tích khối tròn xoay quanh Ox bằng bao nhiêu cm³?",
+      "options": [
+        "2744·π/3",
+        "1075648·π/15",
+        "537824·π/15",
+        "1075648/15"
+      ],
+      "passageId": "p7",
+      "topic": "Ứng dụng tích phân – thể tích"
+    }
+  ]
+}

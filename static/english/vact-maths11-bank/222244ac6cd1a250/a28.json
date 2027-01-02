@@ -1,0 +1,156 @@
+{
+  "id": "28",
+  "revision": "222244ac6cd1a250",
+  "answers": [
+    {
+      "number": 61,
+      "answer": 2,
+      "explanation": "Tan có chu kì π, hệ số 7 làm chu kì còn π/7. Dịch pha không ảnh hưởng."
+    },
+    {
+      "number": 62,
+      "answer": 0,
+      "explanation": "Các nghiệm là x=kπ/7, k nguyên; 0≤k≤28. Có 29 nghiệm, kể cả hai đầu mút."
+    },
+    {
+      "number": 63,
+      "answer": 3,
+      "explanation": "Sₙ=u₁(qⁿ−1)/(q−1)=7(4^4−1)/(4−1)=595. Phân biệt số hạng đầu, số hạng thứ n và số khoảng chuyển tiếp n−1."
+    },
+    {
+      "number": 64,
+      "answer": 2,
+      "explanation": "Tách lôgarit tích thành tổng: 5+6=11. Cơ số dương, khác 1; biểu thức trong lôgarit dương nên phép biến đổi hợp lệ."
+    },
+    {
+      "number": 65,
+      "answer": 1,
+      "explanation": "Điều kiện 2x−1>0 ⇒ x>1/2. Cơ số 3>1 nên 2x−1<9 ⇒ x<5. Giao hai điều kiện."
+    },
+    {
+      "number": 66,
+      "answer": 1,
+      "explanation": "Nhân liên hợp: (√x−11)/(x−121)=1/(√x+11). Giới hạn =1/(2·11)=1/22. Áp dụng quy tắc giới hạn trong miền xác định; khi xuất hiện dạng vô định cần biến đổi trước."
+    },
+    {
+      "number": 67,
+      "answer": 2,
+      "explanation": "Giới hạn đa thức tại 9 là 2·9²+2=164. Liên tục khi giá trị f(9)=m bằng giới hạn này."
+    },
+    {
+      "number": 68,
+      "answer": 0,
+      "explanation": "Đạo hàm ln u là u′/u, nên f′(x)=3/(3x+5); thay x=4 được 3/17. Đạo hàm phải được tính theo biến rồi mới thay hoành độ đã cho."
+    },
+    {
+      "number": 69,
+      "answer": 1,
+      "explanation": "Hệ số góc = y′(3) = 2·3·3+4=22. Dùng đạo hàm tại tiếp điểm để xác định hệ số góc, không dùng tung độ của điểm."
+    },
+    {
+      "number": 70,
+      "answer": 0,
+      "explanation": "Đường chéo đáy dài 4√2, vuông góc với cạnh bên. Pythagore cho đường chéo không gian √(2·4²+7²)=9 cm."
+    },
+    {
+      "number": 71,
+      "answer": 1,
+      "explanation": "Vì độc lập, P(A∩B)=P(A)·P(B)=1/10·4/5=2/25. Cần phân biệt các trường hợp giao, hợp và biến cố đối; tích xác suất dùng khi độc lập."
+    },
+    {
+      "number": 72,
+      "answer": 0,
+      "explanation": "Cỡ mẫu 51, vị trí n/2=51/2 thuộc nhóm thứ hai. Trung vị = 17+(51/2−13)/23·10=516/23."
+    },
+    {
+      "number": 73,
+      "answer": 2,
+      "explanation": "uₙ=u₁+(n−1)d=14+(12−1)·2=36. Đánh số ngày bắt đầu từ 1, nên số lần thay đổi đến ngày thứ n là n−1."
+    },
+    {
+      "number": 74,
+      "answer": 2,
+      "explanation": "Hai tổng cấp số cộng: S_A=300, S_B=426. Cộng được 726. Đánh số ngày bắt đầu từ 1, nên số lần thay đổi đến ngày thứ n là n−1."
+    },
+    {
+      "number": 75,
+      "answer": 3,
+      "explanation": "Sin đạt cực đại 1. H_max=18+2=20. Dựa vào miền giá trị sin/cos và chu kì; pha ban đầu được giữ nguyên theo mô hình."
+    },
+    {
+      "number": 76,
+      "answer": 1,
+      "explanation": "Sin đạt 1 ở t=T/4+kT, k=0,1,… . Lần thứ 4: 32/4+(4−1)·32=104. Dựa vào miền giá trị sin/cos và chu kì; pha ban đầu được giữ nguyên theo mô hình."
+    },
+    {
+      "number": 77,
+      "answer": 0,
+      "explanation": "Thay t=3, F(3)=9477/3^3=351. Thời điểm t=0 là giá trị ban đầu; mỗi chu kì nhân với hệ số cố định."
+    },
+    {
+      "number": 78,
+      "answer": 2,
+      "explanation": "F(t)<13 ⇔ (1/3)^t<(1/3)^6. Vì cơ số nhỏ hơn 1 nên t>6, chọn 7. Thời điểm t=0 là giá trị ban đầu; mỗi chu kì nhân với hệ số cố định."
+    },
+    {
+      "number": 79,
+      "answer": 3,
+      "explanation": "s′(t)=2·3t+5, tại t=5: 35. Đạo hàm bậc nhất biểu diễn vận tốc, đạo hàm bậc hai biểu diễn gia tốc."
+    },
+    {
+      "number": 80,
+      "answer": 1,
+      "explanation": "Giải v(t)=2·3t+5=17. t=(17−5)/(2·3)=2, thỏa t≥0. Đạo hàm bậc nhất biểu diễn vận tốc, đạo hàm bậc hai biểu diễn gia tốc."
+    },
+    {
+      "number": 81,
+      "answer": 2,
+      "explanation": "Hệ số góc v(5)=35. Điểm tiếp xúc (5; 108). Phương trình s−108=35(t−5); khi t=0, s=108−35·5=-67."
+    },
+    {
+      "number": 82,
+      "answer": 3,
+      "explanation": "SA⊥AB nên SB²=SA²+AB²=202, SB=√202 cm. Sử dụng quan hệ vuông góc của các cạnh, phép chiếu vuông góc lên mặt phẳng và tam giác vuông."
+    },
+    {
+      "number": 83,
+      "answer": 0,
+      "explanation": "Hình chiếu của SC trên đáy là AC. Tam giác SAC vuông tại A, sin²α=SA²/SC²=121/(81+16+121)=121/218."
+    },
+    {
+      "number": 84,
+      "answer": 3,
+      "explanation": "BC⊥AB do đáy chữ nhật, BC⊥SA vì SA⊥đáy; BC vuông góc với hai đường cắt nhau AB và SA thuộc (SAB). Hình chiếu của C lên (SAB) là B, d=BC=4."
+    },
+    {
+      "number": 85,
+      "answer": 3,
+      "explanation": "Trung điểm các nhóm là 34, 44, 54, 64; lấy tổng tích trung điểm·tần số chia 50: x̄=233/5."
+    },
+    {
+      "number": 86,
+      "answer": 1,
+      "explanation": "Vị trí N·1/2=25 thuộc nhóm [39; 49) có tần số 23, tần số tích lũy trước nhóm 10. Nội suy 39+(25−10)/23·10=1047/23."
+    },
+    {
+      "number": 87,
+      "answer": 3,
+      "explanation": "N=50; nội suy tại N/4 và 3N/4 cho Q₁=922/23, Q₃=584/11. Hiệu=584/11−922/23=3290/253. Đây là hiệu của hai tứ phân vị đã học."
+    },
+    {
+      "number": 88,
+      "answer": 1,
+      "explanation": "Các biến cố đối độc lập; xác suất bằng (1−2/5)(1−3/5)(1−3/5)=12/125. Phân chia trường hợp rời nhau; nhân xác suất của các biến cố độc lập."
+    },
+    {
+      "number": 89,
+      "answer": 0,
+      "explanation": "Biến cố đối là cả ba không xảy ra, xác suất 12/125; kết quả 1−giá trị đó=113/125."
+    },
+    {
+      "number": 90,
+      "answer": 0,
+      "explanation": "Cộng ba trường hợp đúng hai và trường hợp cả ba: pq(1−w)+p(1−q)w+(1−p)qw+pqw=69/125."
+    }
+  ]
+}

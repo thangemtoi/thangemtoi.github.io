@@ -1,0 +1,156 @@
+{
+  "id": "50",
+  "revision": "cb8a7659839560c0",
+  "answers": [
+    {
+      "number": 61,
+      "answer": 1,
+      "explanation": "f′(x)=−12·x² − 192·x − 756= −12(x−(-9))(x−(-7)). Đạo hàm đổi dấu + sang − tại x=-7, nên đó là hoành độ cực đại."
+    },
+    {
+      "number": 62,
+      "answer": 2,
+      "explanation": "Mẫu bằng 0 tại x=7; tử tại đây bằng -3≠0, nên x=7 là tiệm cận đứng."
+    },
+    {
+      "number": 63,
+      "answer": 1,
+      "explanation": "f′(x)=6 − 6·x²=0 tại x=-1,1. So sánh f(-3)=156, f(-1)=116, f(1)=124, f(2)=116. Chọn 116."
+    },
+    {
+      "number": 64,
+      "answer": 0,
+      "explanation": "F′(x)=8·x − 80=0 khi x=10. Dấu đạo hàm đổi − sang +, x=10 thuộc [0; 22]. F(10)=250; vị trí cần tìm là 10."
+    },
+    {
+      "number": 65,
+      "answer": 0,
+      "explanation": "F(5)−F(3)=∫ từ 3 đến 5 f(x)dx=848/3; cộng F(3)=52 được 1004/3."
+    },
+    {
+      "number": 66,
+      "answer": 2,
+      "explanation": "Một nguyên hàm là F(x)=51·x + 7·eˣ. Thay hai cận theo F(b)−F(a), kết quả 7·e + 44."
+    },
+    {
+      "number": 67,
+      "answer": 1,
+      "explanation": "Tính hiệu từng tọa độ, bình phương rồi cộng, sau đó lấy căn bậc hai. AB có tọa độ (3; −3; 4); độ dài √(3²+(-3)²+4²)=√(34)."
+    },
+    {
+      "number": 68,
+      "answer": 0,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. Thay tọa độ A vào vế trái, D=−(4·6+2·(-3)+(-2)·50)=82."
+    },
+    {
+      "number": 69,
+      "answer": 3,
+      "explanation": "Góc giữa hai đường thẳng lấy góc không tù nên dùng trị tuyệt đối tích vô hướng. cos α=|u·v|/(|u||v|)=|-17|/√(42·14)=17·√(3)/42."
+    },
+    {
+      "number": 70,
+      "answer": 3,
+      "explanation": "Hoàn thành bình phương: (x−(2))²+(y−(-3))²+(z−(50))²=49; bán kính 7."
+    },
+    {
+      "number": 71,
+      "answer": 1,
+      "explanation": "N=29. Nội suy ở vị trí N/4 và 3N/4 cho Q₁=587/10, Q₃=767/12. Khoảng tứ phân vị Q₃−Q₁=313/60."
+    },
+    {
+      "number": 72,
+      "answer": 3,
+      "explanation": "Điều kiện giới hạn không gian mẫu. Trong Bᶜ có 41 trường hợp, A∩Bᶜ có 22. Chia số thuận lợi cho tổng có điều kiện, được 22/41."
+    },
+    {
+      "number": 73,
+      "answer": 2,
+      "explanation": "Tốc độ biến thiên tức thời bằng f′(3). f′(x)=12·x·(4 − x); thay x=3 cho 36."
+    },
+    {
+      "number": 74,
+      "answer": 2,
+      "explanation": "f′(x)=0 tại x=0,4. So sánh tại các điểm tới hạn nằm trong miền và hai đầu mút, được min=220, max=348. GTLN=348."
+    },
+    {
+      "number": 75,
+      "answer": 0,
+      "explanation": "Tổng lượng = tích phân tốc độ từ 0 đến 2. Nguyên hàm t·(3·t + 20)/2; thay cận được 26."
+    },
+    {
+      "number": 76,
+      "answer": 2,
+      "explanation": "Tốc độ trung bình = (1/4)∫ từ 0 đến 4 q(t)dt=16. Đây là trung bình theo thời gian."
+    },
+    {
+      "number": 77,
+      "answer": 2,
+      "explanation": "Tọa độ trung điểm là trung bình từng tọa độ. Tung độ (3+(0))/2=3/2."
+    },
+    {
+      "number": 78,
+      "answer": 1,
+      "explanation": "AB=(4; −3; 2), AC=(−2; 3; 1); nhân từng tọa độ và cộng được -15."
+    },
+    {
+      "number": 79,
+      "answer": 0,
+      "explanation": "Tính giá trị hàm số bằng cách thay đúng biến và thực hiện các phép tính theo thứ tự. Cạnh đáy 102−2·24=54, chiều cao 24. V=24·(54)²=69984 cm³."
+    },
+    {
+      "number": 80,
+      "answer": 0,
+      "explanation": "V′(x)=(102−2x)(102−6x). Trên (0;51), thừa số đầu dương, phần sau đổi + sang − tại x=17; V hai biên bằng 0."
+    },
+    {
+      "number": 81,
+      "answer": 3,
+      "explanation": "Thay x=17 vào V(x)=x(102−2x)², được 78608 cm³; đây là GTLN theo dấu đạo hàm."
+    },
+    {
+      "number": 82,
+      "answer": 1,
+      "explanation": "Lấy cận trên nhóm cuối trừ cận dưới nhóm đầu: 65−55=10 (đơn vị)."
+    },
+    {
+      "number": 83,
+      "answer": 3,
+      "explanation": "N=43. Q3: vị trí 129/4, lớp [61; 63), tần số tích lũy trước 26, tần số lớp 11; nội suy 61+(129/4−26)·2/11=1367/22. Đó là tứ phân vị thứ ba của mẫu ghép nhóm."
+    },
+    {
+      "number": 84,
+      "answer": 3,
+      "explanation": "Mỗi nhóm dùng trung điểm (56; 58; 60; 62; 64). Trung bình x̄=2582/43. Phương sai Σnᵢ(mᵢ−x̄)²/N=11176/1849."
+    },
+    {
+      "number": 85,
+      "answer": 0,
+      "explanation": "Mẫu có 173 quan sát; A gồm 88+26 quan sát. Xác suất = 114/173."
+    },
+    {
+      "number": 86,
+      "answer": 3,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. Trong A có 114 quan sát, trong đó 88 thuộc B. P(B|A)=44/57."
+    },
+    {
+      "number": 87,
+      "answer": 2,
+      "explanation": "Trong Aᶜ có 59 quan sát, B có 39. Xác suất có điều kiện là 39/59."
+    },
+    {
+      "number": 88,
+      "answer": 2,
+      "explanation": "Tính hiệu từng tọa độ, bình phương rồi cộng, sau đó lấy căn bậc hai. AB=(3; 2; 4). Độ dài √29=√(29) m."
+    },
+    {
+      "number": 89,
+      "answer": 1,
+      "explanation": "Khoảng cách đến mặt phẳng dùng giá trị tuyệt đối của vế trái tại điểm, chia độ dài pháp tuyến. Tử |-9|, mẫu √3, nên d=3·√(3) m."
+    },
+    {
+      "number": 90,
+      "answer": 3,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. sin α=|n·AB|/(|n||AB|)=|9|/√(3·29)=3·√(87)/29."
+    }
+  ]
+}

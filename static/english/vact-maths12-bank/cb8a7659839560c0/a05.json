@@ -1,0 +1,156 @@
+{
+  "id": "05",
+  "revision": "cb8a7659839560c0",
+  "answers": [
+    {
+      "number": 61,
+      "answer": 3,
+      "explanation": "f′(x)=6·x² − 12·x − 18. Nghiệm x=3 là điểm đạo hàm đổi dấu − sang +. Thay vào hàm, f(3)=−39."
+    },
+    {
+      "number": 62,
+      "answer": 3,
+      "explanation": "Chia đa thức được f(x)=4·x + 8+-2/(x − 4). Phần dư tiến về 0 nên tiệm cận là y=4·x + 8, b=8."
+    },
+    {
+      "number": 63,
+      "answer": 3,
+      "explanation": "f′(x)=6·x·(−x − 2)=0 tại x=-2,0. So sánh f(-4)=62, f(-2)=22, f(0)=30, f(1)=22. Chọn 62."
+    },
+    {
+      "number": 64,
+      "answer": 1,
+      "explanation": "F′(x)=54 − 6·x=0 khi x=9. Dấu đạo hàm đổi + sang −, x=9 thuộc [0; 25]. F(9)=115; vị trí cần tìm là 9."
+    },
+    {
+      "number": 65,
+      "answer": 1,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. F(5)−F(3)=∫ từ 3 đến 5 f(x)dx=278; cộng F(3)=7 được 285."
+    },
+    {
+      "number": 66,
+      "answer": 3,
+      "explanation": "Một nguyên hàm là F(x)=sin(x) − 6·cos(x). Thay hai cận theo F(b)−F(a), kết quả 7."
+    },
+    {
+      "number": 67,
+      "answer": 1,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. AB=B−A=(1; −6; 4). AB·v=1·(4)+(-6)·(2)+4·(-4)=-24."
+    },
+    {
+      "number": 68,
+      "answer": 1,
+      "explanation": "Áp dụng d=|ax₀+by₀+cz₀+d|/√(a²+b²+c²): tử số 9, mẫu √43. Kết quả 9·√(43)/43."
+    },
+    {
+      "number": 69,
+      "answer": 0,
+      "explanation": "Điểm trên d là A+tu. Từ z=0+(-4)t=4 suy ra t=-1. Hoành độ bằng 5+2·(-1)=3."
+    },
+    {
+      "number": 70,
+      "answer": 0,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. Hoàn thành bình phương cho tâm I(6; 0; 5); tung độ là 0."
+    },
+    {
+      "number": 71,
+      "answer": 0,
+      "explanation": "Khoảng biến thiên là cận trên nhóm cuối trừ cận dưới nhóm đầu: 28−8=20."
+    },
+    {
+      "number": 72,
+      "answer": 0,
+      "explanation": "Điều kiện giới hạn không gian mẫu. Trong B có 53 trường hợp, A∩B có 39. Chia số thuận lợi cho tổng có điều kiện, được 39/53."
+    },
+    {
+      "number": 73,
+      "answer": 2,
+      "explanation": "Tốc độ biến thiên tức thời bằng f′(0). f′(x)=12·x² − 108·x + 216; thay x=0 cho 216."
+    },
+    {
+      "number": 74,
+      "answer": 3,
+      "explanation": "f′(x)=0 tại x=3,6. So sánh tại các điểm tới hạn nằm trong miền và hai đầu mút, được min=40, max=526. Biên độ=486."
+    },
+    {
+      "number": 75,
+      "answer": 2,
+      "explanation": "Tổng lượng = tích phân tốc độ từ 0 đến 1. Nguyên hàm t·(t² + 24)/3; thay cận được 25/3."
+    },
+    {
+      "number": 76,
+      "answer": 2,
+      "explanation": "Mức tăng thêm = ∫ từ 4 đến 8 q(t)dt. Thay cận vào t·(t² + 24)/3 được 544/3."
+    },
+    {
+      "number": 77,
+      "answer": 1,
+      "explanation": "Tính hiệu từng tọa độ, bình phương rồi cộng, sau đó lấy căn bậc hai. AB có vectơ (1; −2; 1), độ dài √6=√(6) m."
+    },
+    {
+      "number": 78,
+      "answer": 0,
+      "explanation": "Tính hiệu từng tọa độ, rồi áp dụng công thức khoảng cách Euclid. BC=C−B=(−3; 6; 4). Độ dài √61=√(61)."
+    },
+    {
+      "number": 79,
+      "answer": 2,
+      "explanation": "Tính giá trị hàm số bằng cách thay đúng biến và thực hiện các phép tính theo thứ tự. Thay x=23 vào A(x)=x(52−2x), được 138 m²."
+    },
+    {
+      "number": 80,
+      "answer": 0,
+      "explanation": "A′(x)=52−4x; A′=0 tại x=13, đổi dấu + sang −. Hai biên diện tích 0, nên đây là cực đại."
+    },
+    {
+      "number": 81,
+      "answer": 3,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. Tại x=13, chiều dài là 52−2·13=26. Amax=338 m²."
+    },
+    {
+      "number": 82,
+      "answer": 0,
+      "explanation": "Lấy cận trên nhóm cuối trừ cận dưới nhóm đầu: 25−10=15 (đơn vị)."
+    },
+    {
+      "number": 83,
+      "answer": 0,
+      "explanation": "N=54. Q1: vị trí 27/2, lớp [13; 16), tần số tích lũy trước 9, tần số lớp 14; nội suy 13+(27/2−9)·3/14=391/28; Q3: vị trí 81/2, lớp [19; 22), tần số tích lũy trước 29, tần số lớp 13; nội suy 19+(81/2−29)·3/13=563/26. Q₃−Q₁=2799/364."
+    },
+    {
+      "number": 84,
+      "answer": 1,
+      "explanation": "Trung điểm nhóm (23/2; 29/2; 35/2; 41/2; 47/2), x̄=160/9. Phương sai = 5969/324; độ lệch chuẩn là căn bậc hai √(5969)/18."
+    },
+    {
+      "number": 85,
+      "answer": 1,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. Quy tắc nhân xác suất: P(A∩C)=P(A)P(C|A)=7/10·7/10=49/100."
+    },
+    {
+      "number": 86,
+      "answer": 2,
+      "explanation": "A,B là phân hoạch. P(C)=P(A)P(C|A)+P(B)P(C|B)=49/100+3/20=16/25."
+    },
+    {
+      "number": 87,
+      "answer": 3,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. Công thức Bayes: P(A|C)=P(A∩C)/P(C)=49/100/16/25=49/64."
+    },
+    {
+      "number": 88,
+      "answer": 1,
+      "explanation": "Tính giá trị hàm số bằng cách thay đúng biến và thực hiện các phép tính theo thứ tự. Thay x=2 vào a·x·(L−x) được 4·2·(4−2)=16 cm."
+    },
+    {
+      "number": 89,
+      "answer": 2,
+      "explanation": "Diện tích dưới đồ thị không âm bằng tích phân xác định của hàm trên khoảng cho trước. Do f≥0, S=∫ từ 0 đến 4 f(x)dx=128/3 cm²."
+    },
+    {
+      "number": 90,
+      "answer": 2,
+      "explanation": "V=π∫ từ 0 đến 4 [f(x)]²dx; tính tích phân đa thức bậc bốn cho V=8192·π/15 cm³."
+    }
+  ]
+}

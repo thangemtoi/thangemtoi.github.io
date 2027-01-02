@@ -1,0 +1,349 @@
+{
+  "id": "49",
+  "revision": "5e688ca3877ce954",
+  "title": "Đề 49 · Sorting books for a donation project / Handling personal information in everyday projects",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "1. A school collected book donations for a nearby community centre. Families contributed several boxes of unwanted books. The volunteers were delighted but realised that the number of donations did not necessarily reflect the usefulness of the collection.\n\n2. Before selecting the books to send, the council contacted the community centre to find out which readers it served. The centre was preparing activities for children and teenagers of different ages, and wanted both fiction and simple information books. It had limited storage space and already possessed a substantial number of textbooks intended for older learners.\n\n3. The volunteers examined the donations and developed criteria for sorting them. They checked whether pages were missing and whether illustrations or text remained easy to read. They also considered the difficulty of the material in relation to the intended readers. A book that was in excellent condition could still be unsuitable if it was designed for a very different age group.\n\n4. The students then arranged the selected books into clearly labelled boxes, grouping them according to the approximate ages of the readers and the kinds of material included. They prepared a short contents list for each box so that the centre's staff could decide which books to use for particular activities without having to examine the entire collection immediately.\n\n5. Some donated books could not be used for the original purpose. Rather than discard them, the volunteers contacted another organisation that supported adult reading activities and offered suitable material from the remaining collection. The student council explained these arrangements to the families who had contributed.\n\n6. The project taught students that organising donations required more than collecting as many items as possible. Understanding the recipient's needs, checking the quality of the materials and considering how the resources would be used were equally important. The centre subsequently reported that the carefully organised collection had made it easier to prepare its reading sessions. The council planned future donation requests around specific needs rather than simply asking for every unwanted book.",
+      "title": "Sorting books for a donation project"
+    },
+    {
+      "id": "p2",
+      "text": "1. People organising school activities, clubs or small community projects often collect information about participants. A registration form may ask for contact details, a list of the activities people wish to join or information needed to make suitable arrangements. Collecting such information can help organisers carry out their work, but they should consider what information is necessary and how it will be managed.\n\n2. A simple principle is to connect each request for information with a specific purpose. An organiser who needs to inform participants about a change of time may require a reliable way to contact them. However, collecting additional information about their unrelated personal interests might not be necessary for that purpose. Asking for information without a clear reason can create work for organisers and cause concern among participants.\n\n3. Organisers should also distinguish between information that needs to be shared with the whole group and details that are relevant only to particular people. A list displaying the times and locations of activities may be useful to everyone. A document containing private contact numbers or individual circumstances may be more appropriate for the people responsible for making the arrangements rather than all participants.\n\n4. People whose information is collected should be given clear explanations about its intended use. For example, someone registering for a workshop should know whether their contact details will be used only to communicate about that event or retained for messages about future programmes. If a new use is proposed later, the organiser may need to reconsider the arrangements rather than assume that the original purpose automatically covers it.\n\n5. A further question concerns what happens after an activity finishes. Some information may be needed for a limited time to complete administrative work or respond to participants' questions. Other details may no longer serve a useful purpose. Reviewing what remains necessary can help organisations avoid keeping information indefinitely simply because it has already been collected.\n\n6. Thoughtful information management does not need to prevent community activities from taking place. Clear purposes, appropriate access and sensible review can support efficient organisation while respecting the people involved. The goal is to collect and use information in a way that meets the project's actual needs and avoids creating unnecessary risks or misunderstandings.",
+      "title": "Handling personal information in everyday projects"
+    }
+  ],
+  "questions": [
+    {
+      "number": 31,
+      "stem": "The council wanted the donated books to be ______ for the centre's young readers.",
+      "options": [
+        "approximate",
+        "appropriate",
+        "apparent",
+        "appreciative"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 32,
+      "stem": "Each team was responsible ______ checking the condition of the books.",
+      "options": [
+        "into",
+        "at",
+        "for",
+        "with"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 33,
+      "stem": "The organisers avoided ______ contact information that was not necessary for the event.",
+      "options": [
+        "collect",
+        "collecting",
+        "to collect",
+        "collected"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 34,
+      "stem": "The volunteers ______ the contents lists before the books were delivered.",
+      "options": [
+        "had completed",
+        "will complete",
+        "are completing",
+        "have completed"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 35,
+      "stem": "The association reviewed the ______ of keeping each type of participant information.",
+      "options": [
+        "necessity",
+        "necessary",
+        "necessarily",
+        "necessitate"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 36,
+      "stem": "The centre [A] labelled the materials [B] clearly and [C] stored them [D] secure.",
+      "options": [
+        "labelled",
+        "clearly",
+        "stored",
+        "secure"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 37,
+      "stem": "The volunteers [A] examined books [B] which pages were missing [C] before making [D] their final selection.",
+      "options": [
+        "examined",
+        "which",
+        "before making",
+        "their final selection"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 38,
+      "stem": "The organiser [A] attempted to contact the participants [B] to explaining how their details would be used [C] for [D] the programme.",
+      "options": [
+        "attempted to contact",
+        "to explaining how",
+        "for",
+        "the programme"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 39,
+      "stem": "The organisers agreed to [A] review the applications, [B] confirm the contact details and [C] removing unneeded information [D] after the course.",
+      "options": [
+        "review",
+        "confirm",
+        "removing",
+        "after the course"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 40,
+      "stem": "The selection of donated books [A] were [B] particularly useful to the staff who [C] planned activities [D] for younger readers.",
+      "options": [
+        "were",
+        "particularly",
+        "planned",
+        "for younger readers"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 41,
+      "stem": "The volunteers wanted to know what kinds of books the community centre actually needed.",
+      "options": [
+        "They contacted the centre because it had no readers of any age.",
+        "The centre was required to accept every book regardless of suitability.",
+        "The purpose of contacting the centre was to identify its genuine requirements for books.",
+        "The volunteers wished to prevent the centre from receiving any books."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 42,
+      "stem": "Books unsuitable for the intended children were offered to an organisation supporting adult readers.",
+      "options": [
+        "The adult organisation offered the children's books to the original donors.",
+        "Material not appropriate for the children was offered instead to a group providing adult reading support.",
+        "The students discarded every book that was unsuitable for children.",
+        "All adult books were delivered to the children's centre regardless of difficulty."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 43,
+      "stem": "Organisers should collect only details that serve a clear purpose.",
+      "options": [
+        "Organisers should collect every possible detail whether or not it is needed.",
+        "Collecting information automatically makes its purpose clear.",
+        "No organiser should collect any details even if essential.",
+        "It is advisable for organisers to request information only when its intended use is well defined."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 44,
+      "stem": "The original registration purpose does not necessarily justify sending messages about unrelated future programmes.",
+      "options": [
+        "Messages about future activities are impossible once a registration form exists.",
+        "Registration should never be used to communicate changes to the original event.",
+        "Using registration details to communicate about different future activities may require reconsidering the intended use.",
+        "Registration guarantees permission for all possible future communications."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 45,
+      "stem": "Had the organisers reviewed their records after the event, they might have identified information that was no longer needed.",
+      "options": [
+        "If the records had been examined afterwards, the organisers could have discovered details that served no further purpose.",
+        "Reviewing the records caused all information to become necessary permanently.",
+        "Details were no longer needed because the organisers refused to examine them.",
+        "The organisers had reviewed records, so unnecessary information was impossible to identify."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 46,
+      "stem": "What is the first passage mainly about?",
+      "options": [
+        "How students organised book donations according to recipients' actual needs",
+        "How teachers purchased every book required for a library",
+        "Why students refused to support a community centre",
+        "Why a donation project should collect only expensive books"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 47,
+      "stem": "Why did the council contact the community centre before selecting books?",
+      "options": [
+        "All donated books were already perfectly suited to the centre.",
+        "The centre had refused to communicate with the school.",
+        "It wanted to understand the readers and the centre's existing resources.",
+        "The students intended to close the reading activities."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 48,
+      "stem": "“Them” in “criteria for sorting them” in paragraph 3 refers to ______.",
+      "options": [
+        "the children's reading sessions",
+        "the volunteers",
+        "the donated books",
+        "the centre's staff members"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 49,
+      "stem": "“Criteria” in paragraph 3 is closest in meaning to ______.",
+      "options": [
+        "reports describing future donations",
+        "items already selected for adult readers",
+        "standards used to make judgements",
+        "locations where pages are stored"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 50,
+      "stem": "Why did the volunteers prepare a contents list for each box?",
+      "options": [
+        "It was used to calculate the market price of each reader.",
+        "It helped staff locate suitable books without inspecting the whole collection first.",
+        "It prevented the centre from choosing books for different activities.",
+        "It guaranteed that all readers would enjoy every title."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 51,
+      "stem": "Why were some excellent-condition books unsuitable?",
+      "options": [
+        "The community centre required every book to have missing pages.",
+        "Only old and damaged books were considered useful.",
+        "Good condition necessarily made them difficult to read.",
+        "Their content could be intended for a different age group."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 52,
+      "stem": "What lesson did the project teach the student council?",
+      "options": [
+        "A recipient should adapt all its activities to whatever is donated without question.",
+        "Collecting the greatest number of items necessarily guarantees a useful contribution.",
+        "Donated resources need not be checked once they have arrived.",
+        "Donation value depends on recipient requirements, material quality and practical organisation."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 53,
+      "stem": "Which statement best summarises the second passage?",
+      "options": [
+        "Collect and manage participants' information according to specific needs while respecting appropriate access and use.",
+        "Community projects can operate only if all participant information is made public.",
+        "Personal information must always be retained indefinitely after every activity.",
+        "Collect as much information as possible regardless of its purpose."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 54,
+      "stem": "“Such information” in paragraph 1 refers to ______.",
+      "options": [
+        "the names of every organisation operating in a district",
+        "the completed administrative work of an organisation",
+        "all future announcements sent to workshop participants",
+        "participant details requested to organise activities"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 55,
+      "stem": "Why should each request for information be linked with a clear purpose?",
+      "options": [
+        "A clear purpose guarantees every participant must share all personal interests.",
+        "Information requested for any reason is automatically useful.",
+        "Organisers should never contact participants about changes to an event.",
+        "Unnecessary information may create extra work and cause concern."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 56,
+      "stem": "“Indefinitely” in paragraph 5 is closest in meaning to ______.",
+      "options": [
+        "without a specified ending time",
+        "in a public space",
+        "immediately",
+        "for a single day"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 57,
+      "stem": "Why might contact details be inappropriate for sharing with the entire group?",
+      "options": [
+        "Every participant requires access to all other people's private circumstances.",
+        "Only certain organisers may need that private information to carry out arrangements.",
+        "Contact information is necessarily incorrect once shared.",
+        "Organisers can make arrangements only if no one has any contact details."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 58,
+      "stem": "What should someone registering for a workshop know about contact details?",
+      "options": [
+        "Whether the organisers intend to avoid communicating about the workshop.",
+        "Whether they will be used just for the event or for later programmes.",
+        "Whether every other participant will be required to publish their phone number.",
+        "Whether all contact information will be sent to unrelated organisations."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 59,
+      "stem": "Which practice is NOT recommended in the passage?",
+      "options": [
+        "Restricting private details to relevant organisers",
+        "Explaining intended uses to participants",
+        "Reviewing information after an activity ends",
+        "Assuming that information collected for one event may automatically be used for all future purposes"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 60,
+      "stem": "What overall approach is recommended?",
+      "options": [
+        "Align collection and use with actual needs while avoiding unnecessary risks.",
+        "Collect information first and decide why it is needed only after publishing it.",
+        "Keep every piece of information permanently regardless of use.",
+        "Stop every community activity requiring any participant details."
+      ],
+      "passageId": "p2"
+    }
+  ]
+}

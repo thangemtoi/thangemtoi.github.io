@@ -1,0 +1,349 @@
+{
+  "id": "31",
+  "revision": "5e688ca3877ce954",
+  "title": "Moth surveys & place-name heritage",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "1. When the biology teacher at a Vietnamese high school proposed a night-time insect survey, the pupils expected to find few creatures besides mosquitoes. Their village stood beside rice fields, but most students had observed those fields only during the day. With permission from the landowner, the group placed a white sheet near a hedge, used a low-powered lamp and photographed insects that landed on it. Nobody needed to capture the insects, and the teacher explained that bright outdoor lights could disturb them.\n\n2. The first evening produced an impressive collection of photographs. However, the students discovered that pictures were not always enough to identify a species. Two moths with remarkably similar wing patterns could belong to different families. Rather than invent names, the group marked uncertain photographs with question marks and asked a university volunteer to help. The volunteer could identify only some of the images. That outcome was useful because it showed the students which details their photographs had failed to record.\n\n3. On the second evening, the group used the same location and time but recorded the temperature and wind as well. Fewer insects appeared than on the previous visit. One pupil blamed the nearby road, which had become busier around sunset. The teacher pointed out that the air was also cooler and the wind stronger. A short survey could describe what had happened but could not establish which factor had caused the difference.\n\n4. When presenting their work, the pupils displayed their unanswered questions alongside the photographs. Visitors were particularly interested in the tiny insects that nobody had noticed before. The class proposed repeating the survey across several seasons and collecting observations at a second location. For these young researchers, the most important result was not a long list of names; it was learning to recognise the limits of the evidence they had collected.",
+      "title": "A night of counting moths"
+    },
+    {
+      "id": "p2",
+      "text": "1. A place name can remain in everyday speech long after the feature it once described has disappeared. Residents might refer to a dry road as the Old Canal or call a densely populated area the Bamboo Grove. Such names are more than convenient labels: viewed carefully, they may preserve clues about environmental change, settlement and the movement of people. They are not, however, complete historical records, and treating each name as literal evidence can produce a misleading account of the past.\n\n2. Consider a project in which a youth group collected names used by residents of three neighbouring settlements. The group began by comparing contemporary maps with older maps held in a district office. Several names mentioned by elderly residents were absent from official documents. Instead of assuming the maps were incorrect, the students asked other residents how they used the names and which locations they meant. They discovered that a name could refer to a very small area and that its boundaries were often understood differently by different families.\n\n3. The biggest surprise concerned a bend in a road named after a market. Some residents remembered a market on that street; others believed the name referred to vehicles travelling towards a market in another district. The group could not settle the matter through interviews alone. Photographs and a dated newspaper announcement eventually showed that a temporary market had occupied the area during the repair of a bridge. This finding explained both memories without dismissing either group of speakers.\n\n4. A local librarian suggested that the resulting collection should distinguish between verified facts, reasonable interpretations and unresolved stories. Accordingly, every entry named its source and indicated the degree of certainty. Original spellings were retained even when they differed from the modern road signs. The collection was made available for museum activities, and residents were invited to contribute additional evidence.\n\n5. The project demonstrates that preserving heritage need not involve choosing one definitive version of every story. Instead, researchers can document how accounts differ, investigate their causes and allow future evidence to refine the record. Place names can offer starting points for historical inquiry, provided that their meanings are examined in context.",
+      "title": "Reading a landscape through place names"
+    }
+  ],
+  "questions": [
+    {
+      "number": 31,
+      "stem": "By the time the canoe reached the landing stage, the guide _____ the missing life jacket.",
+      "options": [
+        "will locate",
+        "has located",
+        "locates",
+        "had located"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 32,
+      "stem": "The supervisor asked the trainees to _____ an effort to reduce printing waste.",
+      "options": [
+        "take",
+        "do",
+        "give",
+        "make"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 33,
+      "stem": "The photographer introduced a technique _____ requires very little equipment.",
+      "options": [
+        "that",
+        "where",
+        "whom",
+        "whose"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 34,
+      "stem": "The workshop's instructions were written _____ so that everyone could follow them.",
+      "options": [
+        "clarity",
+        "clearing",
+        "clearly",
+        "clear"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 35,
+      "stem": "If the organisers _____ a backup venue last month, the ceremony would not have been delayed yesterday.",
+      "options": [
+        "had booked",
+        "would book",
+        "have booked",
+        "booked"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 36,
+      "stem": "The largest stamp in the collector's album [A] were [B] displayed [C] in a case [D] near the entrance.",
+      "options": [
+        "were",
+        "displayed",
+        "in a case",
+        "near the entrance"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 37,
+      "stem": "The assistants [A] discussed [B] about [C] the safety briefing [D] attentively before the doors opened.",
+      "options": [
+        "discussed",
+        "about",
+        "the safety briefing",
+        "attentively"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 38,
+      "stem": "Mina [A] suggested [B] that we [C] to practise [D] again after the rehearsal.",
+      "options": [
+        "suggested",
+        "that we",
+        "to practise",
+        "again"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 39,
+      "stem": "The volunteers [A] borrowed [B] several tables [C] and [D] many equipment for the outdoor exhibition.",
+      "options": [
+        "borrowed",
+        "several tables",
+        "and",
+        "many equipment"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 40,
+      "stem": "For our class, the evening train was [A] more cheaper [B] than the morning train [C] on the same route [D] that day.",
+      "options": [
+        "more cheaper",
+        "than the morning train",
+        "on the same route",
+        "that day"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 41,
+      "stem": "Despite having little experience, Rosa successfully led the discussion.",
+      "options": [
+        "Although Rosa had little experience, she led the discussion successfully.",
+        "Rosa led the discussion because she had little experience.",
+        "Rosa could not lead the discussion without experience.",
+        "Rosa had little experience as a result of leading the discussion."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 42,
+      "stem": "The caretaker did not lock the store until the delivery had arrived.",
+      "options": [
+        "The caretaker locked the store only after the delivery had arrived.",
+        "The caretaker had locked the store before the delivery.",
+        "The delivery arrived after the caretaker had locked the store.",
+        "The caretaker forgot to lock the store after the delivery."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 43,
+      "stem": "You needn't print a copy if you bring the electronic ticket.",
+      "options": [
+        "You can enter only without a printed copy or an electronic ticket.",
+        "You must print the ticket even if you bring the electronic version.",
+        "Printing a copy is unnecessary provided that you bring the electronic ticket.",
+        "You are not allowed to print any electronic ticket."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 44,
+      "stem": "I last heard from my former coach six months ago.",
+      "options": [
+        "I heard from my former coach six months after leaving.",
+        "I have been hearing from my former coach for six months.",
+        "I have not heard from my former coach for six months.",
+        "I did not meet my coach until six months had passed."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 45,
+      "stem": "No other picture in the gallery attracted as many visitors as this one.",
+      "options": [
+        "Every picture in the gallery attracted exactly the same number of visitors.",
+        "Several other pictures attracted more visitors than this one.",
+        "This picture attracted more visitors than any other picture in the gallery.",
+        "This picture was the only one that failed to attract visitors."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 46,
+      "stem": "Why did the students use a low-powered lamp?",
+      "options": [
+        "They wanted to make the road safer for drivers.",
+        "Brighter outdoor lighting might disturb the insects.",
+        "Their teacher wanted them to catch mosquitoes.",
+        "The lamp had to heat the rice field."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 47,
+      "stem": "The word \"remarkably\" in paragraph 2 is closest in meaning to _____.",
+      "options": [
+        "secretly",
+        "temporarily",
+        "occasionally",
+        "noticeably"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 48,
+      "stem": "What does \"That outcome\" in paragraph 2 refer to?",
+      "options": [
+        "Every picture proved to belong to one moth species.",
+        "The lamp attracted too many mosquitoes.",
+        "The photographs were deleted by the students.",
+        "Only part of the collection could be identified by the volunteer."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 49,
+      "stem": "Why did the teacher mention the wind and temperature?",
+      "options": [
+        "To argue that temperature had no possible effect.",
+        "To warn against assigning the lower insect count to traffic alone.",
+        "To demonstrate that the traffic made the wind stronger.",
+        "To prove that the lamp was working poorly."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 50,
+      "stem": "What additional information was recorded during the second evening?",
+      "options": [
+        "A complete list of insect families",
+        "The owners of the nearby houses",
+        "The names of all road users",
+        "Weather conditions"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 51,
+      "stem": "Why did the class display questions as well as photographs?",
+      "options": [
+        "To share the uncertainties that remained after the investigation.",
+        "To avoid having to show their evidence.",
+        "To persuade visitors to stop observing insects.",
+        "To test visitors on the scientific names of mosquitoes."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 52,
+      "stem": "Which title best summarises the passage?",
+      "options": [
+        "Students learn to eliminate unwanted insects from rice fields.",
+        "An insect survey teaches students to evaluate evidence carefully.",
+        "A university confirms the exact effect of traffic on moths.",
+        "A village replaces its lamps after an insect experiment."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 53,
+      "stem": "What was the youth group's initial method of collecting place-name information?",
+      "options": [
+        "Building a new road through the settlements",
+        "Comparing current and historical maps",
+        "Rewriting local signs in a uniform style",
+        "Measuring the depth of canals"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 54,
+      "stem": "The word \"literal\" in paragraph 1 is closest in meaning to _____.",
+      "options": [
+        "connected with official handwriting",
+        "deliberately invented by a writer",
+        "based on the direct meaning of the words",
+        "translated into another language"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 55,
+      "stem": "Why were some names missing from official maps?",
+      "options": [
+        "Residents refused to tell officials their addresses.",
+        "The students accidentally erased the names.",
+        "All maps had been printed before any settlements existed.",
+        "They could describe areas too small or informally defined to appear there."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 56,
+      "stem": "How did the announcement and photographs help the researchers?",
+      "options": [
+        "They confirmed that the bridge had never needed repairs.",
+        "They showed how the different memories of the market could both be understandable.",
+        "They established that elderly residents had invented a story.",
+        "They proved the market had always occupied the bend."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 57,
+      "stem": "What does \"either group of speakers\" in paragraph 3 refer to?",
+      "options": [
+        "Visitors to a museum and the librarian's colleagues",
+        "People remembering a nearby market and people associating the name with another market",
+        "Residents of the first and third settlements only",
+        "Students reading maps and students taking photographs"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 58,
+      "stem": "Why did the collection keep the original spellings?",
+      "options": [
+        "To remove every reminder of local usage.",
+        "To preserve the way historical and local sources recorded the names.",
+        "To make the collection impossible for pupils to read.",
+        "To suggest that all modern road signs were illegal."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 59,
+      "stem": "Which practice most closely follows the librarian's advice?",
+      "options": [
+        "Recording that a story is uncertain until reliable evidence supports it.",
+        "Removing every account that differs from a modern map.",
+        "Describing a plausible guess as an established fact.",
+        "Giving all entries identical confidence ratings."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 60,
+      "stem": "What is the author's central argument?",
+      "options": [
+        "Modern maps provide enough information to explain every local name without interviews.",
+        "Only historians with university qualifications can preserve place names.",
+        "Place names can illuminate local history when different sources and levels of certainty are considered.",
+        "A historical collection is reliable only if its entries tell one consistent story."
+      ],
+      "passageId": "p2"
+    }
+  ]
+}

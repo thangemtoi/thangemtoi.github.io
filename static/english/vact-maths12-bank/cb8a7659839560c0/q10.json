@@ -1,0 +1,404 @@
+{
+  "id": "10",
+  "revision": "cb8a7659839560c0",
+  "title": "Biến thiên tại vườn ươm Đồi Mây · Hộp mở nắp",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "Tại vườn ươm Đồi Mây, một chỉ số mô phỏng theo biến x được mô tả bởi f(x)=−4·x³ + 84·x² − 480·x + 60, xét x thuộc [1; 12]. Các số liệu là giả định; chỉ số được tính theo đơn vị quy ước.",
+      "title": "Mô hình biến thiên – Biển Xanh"
+    },
+    {
+      "id": "p2",
+      "text": "Mô hình giả định tại điểm đo chất lỏng Đồi Mây: tốc độ tích lũy q(t)=4·t + 6 (đơn vị/phút), thời gian t tính bằng phút và t thuộc [0; 6]. Không có lượng thất thoát. Lúc t=0 lượng tích lũy tính từ mốc bằng 0.",
+      "title": "Tích lũy theo thời gian – điểm đo chất lỏng"
+    },
+    {
+      "id": "p3",
+      "text": "Trong hệ Oxyz (mỗi đơn vị ứng với 1 m), ba mốc giả định của một mô hình công trình Đồi Mây là A(3; 3; 10), B(6; 1; 14), C(1; 7; 14). Không yêu cầu suy luận thêm về công trình thực.",
+      "title": "Bản đồ tọa độ – Biển Xanh"
+    },
+    {
+      "id": "p4",
+      "text": "Tấm bìa hình vuông cạnh 30 cm dùng tạo hộp không nắp: cắt bốn hình vuông cạnh x cm ở góc, gấp thành hộp. Thể tích V(x)=4·x·(x² − 30·x + 225) (cm³), x thuộc [0; 15], xét hai biên suy biến để so sánh.",
+      "title": "Hộp mở nắp"
+    },
+    {
+      "id": "p5",
+      "text": "Dữ liệu giả định về chỉ số đo (đơn vị) ở nhóm Đồi Mây được ghép nhóm. Nhóm: [15; 17), [17; 19), [19; 21), [21; 23), [23; 25). Tần số: 15, 12, 7, 14, 13. Dùng giá trị đại diện là trung điểm nhóm khi tính phương sai; chia cho N, không dùng N−1.",
+      "title": "Mẫu ghép nhóm – chỉ số đo"
+    },
+    {
+      "id": "p6",
+      "text": "Trong đợt khảo sát giả định Biển Xanh về hai dấu hiệu A, B, thu được số đếm sau. A∩B có 46 trường hợp; A∩Bᶜ có 25; Aᶜ∩B có 29; Aᶜ∩Bᶜ có 10. Chọn một quan sát đồng khả năng từ toàn bộ mẫu.",
+      "title": "Bảng chéo hai dấu hiệu"
+    },
+    {
+      "id": "p7",
+      "text": "Hệ Oxyz theo mét: mốc đầu A(0; 3; 10), mốc cuối B(3; 4; 13). Một mặt phẳng kiểm tra có phương trình (P): x + 4·y + 3·z − 58 = 0. Xét đoạn thẳng AB trong mô hình, không phải công trình thật.",
+      "title": "Tuyến kiểm tra trong mô hình Oxyz"
+    }
+  ],
+  "questions": [
+    {
+      "number": 61,
+      "stem": "Cho f(x)=4·x³ + 6·x² − 24·x + 20. Hoành độ điểm cực đại của hàm số là bao nhiêu?",
+      "options": [
+        "1",
+        "−2",
+        "−1",
+        "0"
+      ],
+      "passageId": null,
+      "topic": "Đạo hàm – cực đại"
+    },
+    {
+      "number": 62,
+      "stem": "Cho f(x)=(4·x − 11)/(x − 2). Tiệm cận đứng có dạng x=a. Tìm a.",
+      "options": [
+        "−2",
+        "2",
+        "−3",
+        "4"
+      ],
+      "passageId": null,
+      "topic": "Đồ thị – tiệm cận đứng"
+    },
+    {
+      "number": 63,
+      "stem": "Tìm giá trị nhỏ nhất của f(x)=−2·x³ + 12·x² + 30·x + 40 trên [-2; 7].",
+      "options": [
+        "240",
+        "24",
+        "44",
+        "152"
+      ],
+      "passageId": null,
+      "topic": "Đạo hàm – GTLN/GTNN"
+    },
+    {
+      "number": 64,
+      "stem": "Tại vườn ươm Đồi Mây, chỉ tiêu mô phỏng là F(x)=4·x² − 112·x + 914, với x thuộc [0; 35]. Giá trị x tại đó chỉ tiêu đạt mức nhỏ nhất bằng bao nhiêu?",
+      "options": [
+        "130",
+        "14",
+        "35",
+        "0"
+      ],
+      "passageId": null,
+      "topic": "Tối ưu – đạo hàm"
+    },
+    {
+      "number": 65,
+      "stem": "Biết F là một nguyên hàm của f(x)=2·x² + 3·x + 12 và F(1)=12. Tính F(3).",
+      "options": [
+        "196/3",
+        "232/3",
+        "160/3",
+        "39"
+      ],
+      "passageId": null,
+      "topic": "Nguyên hàm – điều kiện ban đầu"
+    },
+    {
+      "number": 66,
+      "stem": "Cho f(x)=2·eˣ + 11. Tính tích phân xác định của f trên [0; 1].",
+      "options": [
+        "−9 − 2·e",
+        "e + 9/2",
+        "2·e + 9",
+        "2·e + 11"
+      ],
+      "passageId": null,
+      "topic": "Tích phân – Newton–Leibniz"
+    },
+    {
+      "number": 67,
+      "stem": "Trong Oxyz, cho A(2; 4; 10), B(8; 0; 11). Độ dài AB là bao nhiêu?",
+      "options": [
+        "√(53)",
+        "53",
+        "11",
+        "√(305)"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – khoảng cách hai điểm"
+    },
+    {
+      "number": 68,
+      "stem": "Mặt phẳng đi qua A(4; −2; 10), có vectơ pháp tuyến n=(3; 4; −2). Viết phương trình dạng 3·x + 4·y − 2·z+D=0. Tìm D.",
+      "options": [
+        "−16",
+        "−15",
+        "16",
+        "13"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – phương trình mặt phẳng"
+    },
+    {
+      "number": 69,
+      "stem": "Hai đường thẳng có vectơ chỉ phương u=(2; 5; −1) và v=(5; −4; 1). Tính cos góc giữa hai đường thẳng (góc 0°–90°).",
+      "options": [
+        "11·√(35)/420",
+        "1 − 11·√(35)/210",
+        "11·√(35)/210",
+        "11/1260"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – góc đường thẳng"
+    },
+    {
+      "number": 70,
+      "stem": "Cho mặt cầu (S): x² − 2·x + y² − 12·y + z² − 20·z + 73 = 0. Bán kính của mặt cầu bằng bao nhiêu?",
+      "options": [
+        "8",
+        "9",
+        "64",
+        "16"
+      ],
+      "passageId": null,
+      "topic": "Oxyz – mặt cầu"
+    },
+    {
+      "number": 71,
+      "stem": "Mẫu số liệu ghép nhóm. Nhóm: [13; 17), [17; 21), [21; 25), [25; 29). Tần số: 5, 9, 10, 5. Tính khoảng tứ phân vị theo công thức nội suy trong nhóm.",
+      "options": [
+        "61/10",
+        "18",
+        "16",
+        "241/10"
+      ],
+      "passageId": null,
+      "topic": "Thống kê ghép nhóm – tứ phân vị"
+    },
+    {
+      "number": 72,
+      "stem": "Một mẫu thử gồm các trường hợp đồng khả năng. A∩B có 31 trường hợp; A∩Bᶜ có 24; Aᶜ∩B có 20; Aᶜ∩Bᶜ có 17. Tính P(A|Bᶜ).",
+      "options": [
+        "31/51",
+        "6/23",
+        "24/55",
+        "24/41"
+      ],
+      "passageId": null,
+      "topic": "Xác suất có điều kiện"
+    },
+    {
+      "number": 73,
+      "stem": "Tính tốc độ biến thiên tức thời của chỉ số tại x=9.",
+      "options": [
+        "61",
+        "−372",
+        "60",
+        "−108"
+      ],
+      "passageId": "p1",
+      "topic": "Đạo hàm – tốc độ biến thiên"
+    },
+    {
+      "number": 74,
+      "stem": "Giá trị lớn nhất của chỉ số trên miền xét là bao nhiêu?",
+      "options": [
+        "−516",
+        "−170",
+        "−772",
+        "−340"
+      ],
+      "passageId": "p1",
+      "topic": "Đạo hàm – cực trị toàn cục"
+    },
+    {
+      "number": 75,
+      "stem": "Tổng lượng tích lũy trong khoảng thời gian [0; 5] là bao nhiêu đơn vị?",
+      "options": [
+        "26",
+        "130",
+        "80",
+        "30"
+      ],
+      "passageId": "p2",
+      "topic": "Tích phân – lượng tích lũy"
+    },
+    {
+      "number": 76,
+      "stem": "Tính tốc độ tích lũy trung bình trên toàn thời gian theo mô hình.",
+      "options": [
+        "30",
+        "19",
+        "108",
+        "18"
+      ],
+      "passageId": "p2",
+      "topic": "Tích phân – tốc độ trung bình"
+    },
+    {
+      "number": 77,
+      "stem": "Tung độ trung điểm của đoạn AB bằng bao nhiêu?",
+      "options": [
+        "4",
+        "−2",
+        "2",
+        "9/2"
+      ],
+      "passageId": "p3",
+      "topic": "Oxyz – trung điểm"
+    },
+    {
+      "number": 78,
+      "stem": "Tính tích vô hướng AB·AC.",
+      "options": [
+        "−2",
+        "36",
+        "2",
+        "29"
+      ],
+      "passageId": "p3",
+      "topic": "Oxyz – tích vô hướng"
+    },
+    {
+      "number": 79,
+      "stem": "Tính thể tích khi x=12.",
+      "options": [
+        "432",
+        "3888",
+        "10800",
+        "36"
+      ],
+      "passageId": "p4",
+      "topic": "Tối ưu – thể tích"
+    },
+    {
+      "number": 80,
+      "stem": "Giá trị x cho thể tích lớn nhất là bao nhiêu cm?",
+      "options": [
+        "15/2",
+        "10",
+        "5",
+        "15"
+      ],
+      "passageId": "p4",
+      "topic": "Tối ưu – hộp"
+    },
+    {
+      "number": 81,
+      "stem": "Thể tích lớn nhất của hộp là bao nhiêu cm³?",
+      "options": [
+        "1000",
+        "3375",
+        "4500",
+        "2000"
+      ],
+      "passageId": "p4",
+      "topic": "Tối ưu – GTLN thể tích"
+    },
+    {
+      "number": 82,
+      "stem": "Khoảng biến thiên của mẫu ghép nhóm là bao nhiêu?",
+      "options": [
+        "2",
+        "25",
+        "8",
+        "10"
+      ],
+      "passageId": "p5",
+      "topic": "Thống kê – khoảng biến thiên"
+    },
+    {
+      "number": 83,
+      "stem": "Tính tứ phân vị thứ ba Q₃ bằng công thức nội suy ghép nhóm.",
+      "options": [
+        "409/24",
+        "947/168",
+        "25",
+        "635/28"
+      ],
+      "passageId": "p5",
+      "topic": "Thống kê – tứ phân vị ghép nhóm"
+    },
+    {
+      "number": 84,
+      "stem": "Tính phương sai của mẫu ghép nhóm (không làm tròn).",
+      "options": [
+        "33656/3721",
+        "2·√(8414)/61",
+        "8414/915",
+        "1216/61"
+      ],
+      "passageId": "p5",
+      "topic": "Thống kê – phương sai"
+    },
+    {
+      "number": 85,
+      "stem": "Tính P(A).",
+      "options": [
+        "15/22",
+        "71/110",
+        "5/22",
+        "23/55"
+      ],
+      "passageId": "p6",
+      "topic": "Xác suất – tỷ lệ biên"
+    },
+    {
+      "number": 86,
+      "stem": "Tính P(B|A).",
+      "options": [
+        "23/55",
+        "46/71",
+        "46/75",
+        "25/71"
+      ],
+      "passageId": "p6",
+      "topic": "Xác suất có điều kiện"
+    },
+    {
+      "number": 87,
+      "stem": "Tính P(B|Aᶜ).",
+      "options": [
+        "46/71",
+        "2/7",
+        "29/75",
+        "29/39"
+      ],
+      "passageId": "p6",
+      "topic": "Xác suất – điều kiện bù"
+    },
+    {
+      "number": 88,
+      "stem": "Độ dài đoạn AB bằng bao nhiêu mét?",
+      "options": [
+        "19",
+        "√(19)",
+        "7",
+        "√(109)"
+      ],
+      "passageId": "p7",
+      "topic": "Oxyz – độ dài"
+    },
+    {
+      "number": 89,
+      "stem": "Khoảng cách từ A đến mặt phẳng (P) là bao nhiêu mét?",
+      "options": [
+        "8·√(26)/13",
+        "16",
+        "√(26)",
+        "8/13"
+      ],
+      "passageId": "p7",
+      "topic": "Oxyz – khoảng cách mặt phẳng"
+    },
+    {
+      "number": 90,
+      "stem": "Tính sin góc giữa đường thẳng AB và mặt phẳng (P).",
+      "options": [
+        "8/247",
+        "1 − 8·√(494)/247",
+        "4·√(494)/247",
+        "8·√(494)/247"
+      ],
+      "passageId": "p7",
+      "topic": "Oxyz – góc đường/mặt"
+    }
+  ]
+}

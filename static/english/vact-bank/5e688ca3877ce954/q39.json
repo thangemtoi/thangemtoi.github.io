@@ -1,0 +1,349 @@
+{
+  "id": "39",
+  "revision": "5e688ca3877ce954",
+  "title": "Inclusive communication & instrument acoustics",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "1. A pupil named An volunteered at a children's activity day in his neighbourhood. He was responsible for a simple guessing game in which players took turns describing an object without saying its name. When a child who used sign language arrived, An was unsure how to involve her. He began by speaking more loudly and slowly, but a volunteer who knew the child explained that shouting was not a helpful substitute for an accessible means of communication.\n\n2. The child was entitled to take part and was happy to show An a few signs. He was surprised to discover how much concentration it required to follow unfamiliar movements, especially when people were standing in crowded spaces. Instead of expecting the child to teach everyone a complete language, the team asked her what arrangements would make the game easier. She suggested writing the rules on a board, facing each other clearly and allowing players to use drawings, gestures or short written descriptions.\n\n3. The volunteers changed the way the players sat so that everyone could see one another. At first, some children tried to guess all the answers immediately from the pictures. The group agreed to show only part of a drawing at a time, giving every player a chance to make a guess. These changes did not remove the challenge of the game. In fact, the children began using their imagination in different ways and several asked to play another round.\n\n4. An later reflected that he had originally treated the communication difficulty as the child's problem. By asking about preferences and changing the environment, he discovered that the organisers' own rules could present unnecessary barriers. He understood that learning a few useful signs could be a valuable starting point for future encounters but would not make him a fluent signer. His experience encouraged the volunteer team to consult participants when preparing activities rather than making assumptions about their needs.",
+      "title": "The conversation during a silent game"
+    },
+    {
+      "id": "p2",
+      "text": "1. A visitor watching two musicians play instruments of a similar size might expect them to produce similar sounds. The dimensions of an instrument matter, but so do the physical processes by which sound is generated and transmitted through the surrounding air. A plucked string, a vibrating column of air and a struck wooden surface can all produce sound. Even when two instruments play notes with the same pitch, listeners may find their sounds easy to distinguish.\n\n2. One reason is the range of vibrations produced at the same time. The main vibration determines the note we usually recognise, while other vibrations contribute to its character. A musician might therefore hear the same note played on a flute and on a guitar without confusing the two instruments. Differences in how a sound begins, develops and fades also affect our impression. A gently struck object may produce a quieter sound than the same object struck more firmly, but the precise character of the sound also depends on where and how it is struck.\n\n3. A group of pupils explored these ideas by making simple instruments. One set consisted of containers that could produce a note when tapped. Another consisted of stretched elastic bands. To investigate pitch, they deliberately changed one property within each set, such as the amount of material in a container or the length of a vibrating band. They used a digital tool to compare notes but recorded the actual sound as well, because a single measurement of pitch did not capture every audible difference.\n\n4. Their teacher explained that results from one type of instrument should not be applied automatically to another. Adding material to a container might affect its sound differently from adjusting the tightness of a band. The class needed to describe the particular arrangement before making comparisons.\n\n5. Experiments like these can encourage an interest in both physics and music. They show how measurements explain some properties of sound while careful listening reveals others. The choices made by instrument makers and performers influence what an audience hears, even when musical notes are labelled identically. Understanding the mechanisms behind a sound can therefore add to the pleasure of listening rather than remove the value of artistic judgement.",
+      "title": "Why instruments of equal size sound different"
+    }
+  ],
+  "questions": [
+    {
+      "number": 31,
+      "stem": "Unless a cancellation notice _____ before Friday, the original reservation will remain valid.",
+      "options": [
+        "is received",
+        "received",
+        "has been receive",
+        "would be received"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 32,
+      "stem": "The new arrangement is far more _____ than the previous timetable.",
+      "options": [
+        "convenient",
+        "convenience",
+        "conveniently",
+        "convene"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 33,
+      "stem": "Careful preparation can _____ a significant difference to the quality of a presentation.",
+      "options": [
+        "create up",
+        "take",
+        "carry",
+        "make"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 34,
+      "stem": "While the builders were replacing the windows, the owner _____ the walls.",
+      "options": [
+        "was painting",
+        "has been painting",
+        "will paint",
+        "paints"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 35,
+      "stem": "Rarely _____ such an impressive performance by a first-year student.",
+      "options": [
+        "we witnessed",
+        "have we witnessed",
+        "we have witnessed",
+        "did we have witness"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 36,
+      "stem": "The committee [A] seriously [B] considered [C] to postpone [D] the outdoor concert for the afternoon.",
+      "options": [
+        "seriously",
+        "considered",
+        "to postpone",
+        "the outdoor concert"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 37,
+      "stem": "The workshop's [A] three new signs [B] is [C] clearly visible [D] to visitors in the reception area.",
+      "options": [
+        "three new signs",
+        "is",
+        "clearly visible",
+        "to visitors"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 38,
+      "stem": "Nora [A] success [B] completed [C] the advanced course [D] in December.",
+      "options": [
+        "success",
+        "completed",
+        "the advanced course",
+        "in December"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 39,
+      "stem": "The [A] company [B] that had restored [C] the building [D] who had been damaged by fire was praised by the local newspaper.",
+      "options": [
+        "company",
+        "that had restored",
+        "the building",
+        "who had been damaged by fire"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 40,
+      "stem": "The volunteers [A] received [B] a few advice [C] from the organisers [D] about seating arrangements for the conference.",
+      "options": [
+        "received",
+        "a few advice",
+        "from the organisers",
+        "about seating arrangements"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 41,
+      "stem": "Despite the late hour, the delegates continued their discussion.",
+      "options": [
+        "The delegates stopped discussing because it was early.",
+        "Although it was late, the delegates continued their discussion.",
+        "The delegates continued only until the hour became late.",
+        "The delegates did not discuss anything late in the day."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 42,
+      "stem": "The editor has asked us not to change the title.",
+      "options": [
+        "The editor has not made any request about the title.",
+        "The editor has demanded that we create a different title.",
+        "The editor asked whether the title had already been changed.",
+        "The editor has requested that we leave the title unchanged."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 43,
+      "stem": "The organisers needn't have hired three additional buses.",
+      "options": [
+        "The organisers must hire three more buses immediately.",
+        "Hiring three extra buses was unnecessary, although the organisers did so.",
+        "The organisers did not hire any additional buses.",
+        "It was necessary to hire exactly three buses."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 44,
+      "stem": "The town hall is farther from my home than the library.",
+      "options": [
+        "The library is as far from my home as the town hall.",
+        "The town hall is beside my home but the library is very far away.",
+        "The library is closer to my home than the town hall.",
+        "My home is halfway between the two buildings."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 45,
+      "stem": "I cannot take part in the workshop because I am attending a conference that day.",
+      "options": [
+        "If I were not attending a conference that day, I could take part in the workshop.",
+        "I can attend both events without changing my schedule.",
+        "If I attended the workshop, the conference would definitely be cancelled.",
+        "I cannot attend the conference because I am leading the workshop."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 46,
+      "stem": "How did An initially try to communicate with the child?",
+      "options": [
+        "By asking her to leave the activity",
+        "By using a language he had learned professionally",
+        "By immediately writing all instructions on a board",
+        "By speaking more loudly and slowly"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 47,
+      "stem": "Why did the team ask the child what arrangements would help?",
+      "options": [
+        "They intended to make her responsible for teaching a complete language.",
+        "They wanted to understand her preferences instead of making assumptions.",
+        "They believed every participant required the same adjustment.",
+        "They needed her to take over the volunteer's entire role."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 48,
+      "stem": "The word \"assumptions\" in paragraph 4 most nearly means _____.",
+      "options": [
+        "movements performed in a guessing game",
+        "decisions made jointly by all participants",
+        "beliefs accepted without sufficiently checking them",
+        "written instructions available to everyone"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 49,
+      "stem": "How did the team modify the drawings to preserve the challenge?",
+      "options": [
+        "It prohibited drawings and gestures entirely.",
+        "It revealed only part of a drawing at a time.",
+        "It removed the rules about taking turns.",
+        "It showed every complete answer before asking for a guess."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 50,
+      "stem": "What does \"These changes\" in paragraph 3 refer to?",
+      "options": [
+        "An's original attempt to speak more loudly.",
+        "A new set of medical instructions at the event.",
+        "The child's decision to leave the game.",
+        "The adjusted seating and game arrangements that improved visual participation."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 51,
+      "stem": "How had An's understanding changed by the end?",
+      "options": [
+        "He decided accessibility eliminates all challenge from a game.",
+        "He concluded that children who use sign language should play separate games.",
+        "He recognised that organisers' rules can create barriers, not merely an individual's communication difference.",
+        "He believed learning a few signs had made him completely fluent."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 52,
+      "stem": "Which statement best summarises the experience?",
+      "options": [
+        "Inclusive activities can be designed by listening to participants and adapting the environment.",
+        "Every volunteer should learn a complete new language before organising any event.",
+        "Speaking more loudly is the universal solution to communication differences.",
+        "Every child must use the same method of communication to participate fairly."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 53,
+      "stem": "What may listeners notice about different instruments playing the same pitch?",
+      "options": [
+        "Their sounds can still be distinguishable.",
+        "They cannot detect any sound when a string vibrates.",
+        "They will always hear a completely identical sound.",
+        "They always assume the instruments are made of metal."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 54,
+      "stem": "The word \"firmly\" in paragraph 2 is closest in meaning to _____.",
+      "options": [
+        "in complete silence",
+        "with a higher temperature",
+        "with more force",
+        "for a longer time"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 55,
+      "stem": "Why can a flute and guitar playing the same note sound distinct?",
+      "options": [
+        "Flutes make no vibration while guitars do.",
+        "Their notes always have different names.",
+        "Additional vibrations and the development of each sound can differ.",
+        "Instruments of different types cannot create the same main vibration."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 56,
+      "stem": "What property did pupils vary in one of the instrument sets?",
+      "options": [
+        "The length of a vibrating elastic band.",
+        "The price of a digital recording tool.",
+        "The colour of every container and band.",
+        "The number of visitors in the concert hall."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 57,
+      "stem": "What does \"these ideas\" in paragraph 3 refer to?",
+      "options": [
+        "A plan to arrange a music concert with expensive tickets.",
+        "The use of only the human voice in an orchestra.",
+        "A theory about the exact origin of all musical instruments.",
+        "The relationship between physical vibrations and different qualities of sound."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 58,
+      "stem": "Why did the pupils record actual sounds as well as pitch measurements?",
+      "options": [
+        "The recordings would prove that every instrument had equal pitch.",
+        "Digital tools were incapable of comparing a single note.",
+        "The teacher wanted to remove all numerical information from the experiment.",
+        "Pitch alone could not represent all perceptible differences."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 59,
+      "stem": "Which approach follows the teacher's guidance?",
+      "options": [
+        "Assume that physical dimensions are the only factor affecting music.",
+        "Describe the particular instrument and changed property before interpreting its sound.",
+        "Compare two sounds without identifying how they were produced.",
+        "Apply results from tapped containers directly to every string instrument without testing."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 60,
+      "stem": "What general conclusion does the author draw?",
+      "options": [
+        "Measurements alone determine the artistic value of every performance.",
+        "Instruments that have equal dimensions always produce identical sounds.",
+        "Understanding sound involves both measurable physical mechanisms and careful listening.",
+        "Music should be studied without considering any physical properties."
+      ],
+      "passageId": "p2"
+    }
+  ]
+}

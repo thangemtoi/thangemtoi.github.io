@@ -1,1 +1,206 @@
-{"version":"maths-1","revision":"73ac6c6cbeb14c26","tests":[{"id":"01","title":"Chuỗi cửa hàng xanh"},{"id":"02","title":"Xưởng sản xuất thông minh"},{"id":"03","title":"Kinh doanh nông sản sạch"},{"id":"04","title":"Sàn thương mại điện tử"},{"id":"05","title":"Dự án năng lượng mặt trời"},{"id":"06","title":"Logistics tiết kiệm nhiên liệu"},{"id":"07","title":"Khuôn viên đại học xanh"},{"id":"08","title":"Khởi nghiệp sản phẩm bền vững"},{"id":"09","title":"Quản trị sự kiện cộng đồng"},{"id":"10","title":"Trung tâm tái chế vật liệu"},{"id":"11","title":"Từ sân thể thao đến dữ liệu"},{"id":"12","title":"Đọc sách và tối ưu nguồn lực"},{"id":"13","title":"Khoa học và kỹ năng thực tế"},{"id":"14","title":"Kế hoạch học tập và địa phương"},{"id":"15","title":"Thể thao, hạ tầng, tiêu dùng"},{"id":"16","title":"Mô hình cộng đồng và thống kê"},{"id":"17","title":"Môi trường và lập kế hoạch"},{"id":"18","title":"Nghệ thuật và lựa chọn tối ưu"},{"id":"19","title":"Đo lường, kỹ năng, xác suất"},{"id":"20","title":"Từ bồn hoa đến bản đồ"},{"id":"21","title":"Kinh doanh xanh và vận tải"},{"id":"22","title":"Đổi mới học đường và không gian sống"},{"id":"23","title":"Khởi nghiệp và lựa chọn tiêu dùng"},{"id":"24","title":"Thể thao, bản đồ và dữ liệu"},{"id":"25","title":"Thiết kế sân vườn và trải nghiệm"},{"id":"26","title":"Phòng thí nghiệm và quản lí sản xuất"},{"id":"27","title":"Du lịch, môi trường và đo đạc"},{"id":"28","title":"Kết nối cộng đồng và tài chính"},{"id":"29","title":"Khoa học, nghệ thuật và công nghệ"},{"id":"30","title":"Đô thị thông minh và cuộc sống"}]}
+{
+  "version": "maths-1",
+  "revision": "73ac6c6cbeb14c26",
+  "tests": [
+    {
+      "id": "01",
+      "title": "Chuỗi cửa hàng xanh"
+    },
+    {
+      "id": "02",
+      "title": "Xưởng sản xuất thông minh"
+    },
+    {
+      "id": "03",
+      "title": "Kinh doanh nông sản sạch"
+    },
+    {
+      "id": "04",
+      "title": "Sàn thương mại điện tử"
+    },
+    {
+      "id": "05",
+      "title": "Dự án năng lượng mặt trời"
+    },
+    {
+      "id": "06",
+      "title": "Logistics tiết kiệm nhiên liệu"
+    },
+    {
+      "id": "07",
+      "title": "Khuôn viên đại học xanh"
+    },
+    {
+      "id": "08",
+      "title": "Khởi nghiệp sản phẩm bền vững"
+    },
+    {
+      "id": "09",
+      "title": "Quản trị sự kiện cộng đồng"
+    },
+    {
+      "id": "10",
+      "title": "Trung tâm tái chế vật liệu"
+    },
+    {
+      "id": "11",
+      "title": "Từ sân thể thao đến dữ liệu"
+    },
+    {
+      "id": "12",
+      "title": "Đọc sách và tối ưu nguồn lực"
+    },
+    {
+      "id": "13",
+      "title": "Khoa học và kỹ năng thực tế"
+    },
+    {
+      "id": "14",
+      "title": "Kế hoạch học tập và địa phương"
+    },
+    {
+      "id": "15",
+      "title": "Thể thao, hạ tầng, tiêu dùng"
+    },
+    {
+      "id": "16",
+      "title": "Mô hình cộng đồng và thống kê"
+    },
+    {
+      "id": "17",
+      "title": "Môi trường và lập kế hoạch"
+    },
+    {
+      "id": "18",
+      "title": "Nghệ thuật và lựa chọn tối ưu"
+    },
+    {
+      "id": "19",
+      "title": "Đo lường, kỹ năng, xác suất"
+    },
+    {
+      "id": "20",
+      "title": "Từ bồn hoa đến bản đồ"
+    },
+    {
+      "id": "21",
+      "title": "Kinh doanh xanh và vận tải"
+    },
+    {
+      "id": "22",
+      "title": "Đổi mới học đường và không gian sống"
+    },
+    {
+      "id": "23",
+      "title": "Khởi nghiệp và lựa chọn tiêu dùng"
+    },
+    {
+      "id": "24",
+      "title": "Thể thao, bản đồ và dữ liệu"
+    },
+    {
+      "id": "25",
+      "title": "Thiết kế sân vườn và trải nghiệm"
+    },
+    {
+      "id": "26",
+      "title": "Phòng thí nghiệm và quản lí sản xuất"
+    },
+    {
+      "id": "27",
+      "title": "Du lịch, môi trường và đo đạc"
+    },
+    {
+      "id": "28",
+      "title": "Kết nối cộng đồng và tài chính"
+    },
+    {
+      "id": "29",
+      "title": "Khoa học, nghệ thuật và công nghệ"
+    },
+    {
+      "id": "30",
+      "title": "Đô thị thông minh và cuộc sống"
+    },
+    {
+      "id": "31",
+      "title": "Đề 31: Gian hàng gốm – tư duy Toán 10"
+    },
+    {
+      "id": "32",
+      "title": "Đề 32: Xưởng tái chế – tư duy Toán 10"
+    },
+    {
+      "id": "33",
+      "title": "Đề 33: Ngày hội sách – tư duy Toán 10"
+    },
+    {
+      "id": "34",
+      "title": "Đề 34: CLB STEM – tư duy Toán 10"
+    },
+    {
+      "id": "35",
+      "title": "Đề 35: Quầy lưu niệm – tư duy Toán 10"
+    },
+    {
+      "id": "36",
+      "title": "Đề 36: Lớp mỹ thuật – tư duy Toán 10"
+    },
+    {
+      "id": "37",
+      "title": "Đề 37: Tuần lễ xanh – tư duy Toán 10"
+    },
+    {
+      "id": "38",
+      "title": "Đề 38: Hội thao trường – tư duy Toán 10"
+    },
+    {
+      "id": "39",
+      "title": "Đề 39: Câu lạc bộ nhạc – tư duy Toán 10"
+    },
+    {
+      "id": "40",
+      "title": "Đề 40: Lớp kỹ năng số – tư duy Toán 10"
+    },
+    {
+      "id": "41",
+      "title": "Đề 41: Nhóm thiết kế – tư duy Toán 10"
+    },
+    {
+      "id": "42",
+      "title": "Đề 42: Chợ cộng đồng – tư duy Toán 10"
+    },
+    {
+      "id": "43",
+      "title": "Đề 43: Xưởng mộc – tư duy Toán 10"
+    },
+    {
+      "id": "44",
+      "title": "Đề 44: Nhà văn hóa – tư duy Toán 10"
+    },
+    {
+      "id": "45",
+      "title": "Đề 45: Ngày hội hướng nghiệp – tư duy Toán 10"
+    },
+    {
+      "id": "46",
+      "title": "Đề 46: Lớp nhiếp ảnh – tư duy Toán 10"
+    },
+    {
+      "id": "47",
+      "title": "Đề 47: Góc kể chuyện – tư duy Toán 10"
+    },
+    {
+      "id": "48",
+      "title": "Đề 48: Ngày gia đình – tư duy Toán 10"
+    },
+    {
+      "id": "49",
+      "title": "Đề 49: Phiên chợ khoa học – tư duy Toán 10"
+    },
+    {
+      "id": "50",
+      "title": "Đề 50: Dự án du lịch nhỏ – tư duy Toán 10"
+    }
+  ]
+}

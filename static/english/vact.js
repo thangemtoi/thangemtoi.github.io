@@ -15,7 +15,7 @@
     {lo:46,hi:52,label:'Đọc hiểu 1',en:'Read Passage 1 carefully. Choose the option that best answers the question.'},
     {lo:53,hi:60,label:'Đọc hiểu 2',en:'Read Passage 2 carefully. Choose the option that best answers the question.'}
   ];
-  const ids = Array.from({length:30},(_,i)=>String(i+1).padStart(2,'0'));
+  const ids = Array.from({length:50},(_,i)=>String(i+1).padStart(2,'0'));
   const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const str = v => typeof v === 'string' && !!v.trim();
   const groupFor = n => groups.find(g=>g.lo<=n&&n<=g.hi);
@@ -45,7 +45,7 @@
   }
   function validIndex(v){
     return v && v.version==='1' && /^[a-f0-9]{16}$/.test(v.revision) &&
-      Array.isArray(v.tests) && v.tests.length===30 &&
+      Array.isArray(v.tests) && v.tests.length===50 &&
       v.tests.every((x,i)=>x && x.id===ids[i] && str(x.title));
   }
   function validQuestions(v,id){
@@ -82,10 +82,10 @@
   function renderList(){
     let status='';
     if(!bank) status=bankError ?
-      '<div class="vact-panel" role="status"><h2>Ngân hàng đề đang cập nhật</h2><p>Bộ 30 đề chưa tải được. Vui lòng thử lại.</p><button id="vact-reload" class="pri" type="button">Thử lại</button></div>' :
+      '<div class="vact-panel" role="status"><h2>Ngân hàng đề đang cập nhật</h2><p>Bộ 50 đề chưa tải được. Vui lòng thử lại.</p><button id="vact-reload" class="pri" type="button">Thử lại</button></div>' :
       '<div class="vact-panel" role="status">Đang tải danh sách đề…</div>';
     else status='<div class="vact-grid">'+bank.tests.map(t=>'<button type="button" class="vact-card" data-vact-test="'+t.id+'"><span class="vact-card-art"><img src="'+esc(new URL('test-'+t.id+'.svg',thumbnails).href)+'" alt="" width="360" height="170" loading="lazy" decoding="async"><span class="vact-number">Đề '+t.id+'</span></span><span class="vact-card-copy"><strong>'+esc(t.title)+'</strong><small>30 câu · 38 phút</small><span class="vact-card-link">Làm đề <span aria-hidden="true">→</span></span></span></button>').join('')+'</div>';
-    show(header('')+'<section class="vact-hero"><div><div class="vact-kicker">ĐÁNH GIÁ NĂNG LỰC · TIẾNG ANH</div><h1 tabindex="-1" data-vact-focus>V-ACT English</h1><p>30 đề luyện tập mô phỏng phần Tiếng Anh của kỳ thi Đánh giá năng lực ĐHQG-HCM. Chọn đề, nhận biệt danh trò chơi và bắt đầu.</p><p class="vact-disclaimer">Bài tự soạn theo dạng thức đề mẫu, không phải đề chính thức. Mốc 38 phút là thời gian luyện gợi ý cho riêng phần Tiếng Anh (không phải giới hạn riêng trong kỳ thi thật).</p></div><div class="vact-facts"><div><b>30</b><span>đề luyện tập</span></div><div><b>30</b><span>câu mỗi đề</span></div><div><b>38′</b><span>thời gian gợi ý</span></div></div></section><section class="vact-info"><div><strong>5 dạng câu hỏi</strong><p>Hoàn thành câu (5), tìm lỗi sai (5), diễn đạt tương đương (5), đọc hiểu (2 bài: 7 + 8 câu).</p></div><div><strong>Luyện miễn phí · không đăng nhập</strong><p>Điểm số, đáp án và giải thích chỉ xuất hiện khi nộp bài hoặc hết giờ. Bảng Top 5 chung ghi thành tích theo biệt danh ngẫu nhiên sau khi nộp bài.</p></div></section><div data-vact-ranking-list></div><h2>Chọn đề luyện tập</h2>'+status);
+    show(header('')+'<section class="vact-hero"><div><div class="vact-kicker">ĐÁNH GIÁ NĂNG LỰC · TIẾNG ANH</div><h1 tabindex="-1" data-vact-focus>V-ACT English</h1><p>50 đề luyện tập mô phỏng phần Tiếng Anh của kỳ thi Đánh giá năng lực ĐHQG-HCM. Chọn đề, nhận biệt danh trò chơi và bắt đầu.</p><p class="vact-disclaimer">Bài tự soạn theo dạng thức đề mẫu, không phải đề chính thức. Mốc 38 phút là thời gian luyện gợi ý cho riêng phần Tiếng Anh (không phải giới hạn riêng trong kỳ thi thật).</p></div><div class="vact-facts"><div><b>50</b><span>đề luyện tập</span></div><div><b>30</b><span>câu mỗi đề</span></div><div><b>38′</b><span>thời gian gợi ý</span></div></div></section><section class="vact-info"><div><strong>5 dạng câu hỏi</strong><p>Hoàn thành câu (5), tìm lỗi sai (5), diễn đạt tương đương (5), đọc hiểu (2 bài: 7 + 8 câu).</p></div><div><strong>Luyện miễn phí · không đăng nhập</strong><p>Điểm số, đáp án và giải thích chỉ xuất hiện khi nộp bài hoặc hết giờ. Bảng Top 5 chung ghi thành tích theo biệt danh ngẫu nhiên sau khi nộp bài.</p></div></section><div data-vact-ranking-list></div><h2>Chọn đề luyện tập</h2>'+status);
     window.VACT_RANKING?.mountList(root.querySelector('[data-vact-ranking-list]'),'english');
     if(bank){root.querySelectorAll('[data-vact-test]').forEach(b=>b.addEventListener('click',()=>{selected=bank.tests.find(t=>t.id===b.dataset.vactTest);screen='start';startError='';draw();focusTop();}));}
     else bind('#vact-reload','click',()=>{loadBank();draw();});

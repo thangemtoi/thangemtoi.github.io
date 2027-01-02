@@ -1,0 +1,349 @@
+{
+  "id": "33",
+  "revision": "5e688ca3877ce954",
+  "title": "Paper decomposition & interpreted communication",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "1. During an environmental science lesson, a class investigated whether paper used in school could disappear naturally when placed in soil. Students initially assumed that every product containing paper would break down at approximately the same rate. The teacher challenged that assumption by supplying four examples: an ordinary newspaper, an unused paper towel, a shiny advertising leaflet and a thick cardboard package. All four looked suitable for a simple experiment.\n\n2. The students prepared equal-sized pieces and buried them in separate containers of the same garden soil. Each container received a similar amount of water, and every piece was weighed before the experiment. Because the materials became wet, their original and final weights could not be compared directly. The class therefore photographed each piece at regular intervals and recorded visible changes, such as the appearance of holes or the loss of its original shape. They avoided touching the fragile pieces unnecessarily.\n\n3. After several weeks, the newspaper and towel had changed considerably, while parts of the leaflet remained smooth and easy to recognise. The cardboard was different again: its surface had softened, but a thick central layer was still visible. Some students wanted to conclude that the leaflet must contain a certain plastic coating. However, nobody had obtained information about its precise composition. The teacher explained that the observed difference justified further investigation but not a definite statement about the chemical reason.\n\n4. For the school's environmental fair, the class presented a practical message. Items that appear similar may require different methods of disposal, and the label on a product matters more than its appearance. They also described the limitations of their small investigation. Conditions in the garden containers could differ from those at a large industrial composting site. Moreover, the experiment revealed only visible changes, not the complete disappearance of the original materials. The demonstration encouraged other pupils to ask what actually happens after an object is thrown away.",
+      "title": "A lesson from paper in the soil"
+    },
+    {
+      "id": "p2",
+      "text": "1. When people who speak different languages meet in a health centre, an interpreter may be asked to help them communicate. This work involves more than replacing words in one language with words in another. Consider a patient who describes a feeling using an expression familiar within their family but unfamiliar to the health professional. Translating every individual word might preserve the form of the expression while losing its intended meaning. A careful interpreter needs to distinguish between what can be translated confidently and what requires clarification.\n\n2. Before an interpreted appointment, the health professional and patient may have different ideas about how the conversation should proceed. A professional might speak quickly because the schedule is crowded, while a patient may respond with a lengthy story that seems unrelated to the immediate question. An interpreter can ask speakers to pause at suitable points so that information is accurately conveyed. Summarising without permission, on the other hand, risks deciding which information is important on someone else's behalf.\n\n3. Another challenge arises when a word is ambiguous. Suppose a patient says that they feel weak. The intended meaning might involve physical tiredness, a particular sensation or an emotional state. An interpreter should not privately choose the explanation that seems most likely. They can communicate the uncertainty and help the professional ask a more precise question. Importantly, decisions about the patient's condition remain the responsibility of qualified healthcare staff rather than the interpreter.\n\n4. A service evaluating interpreted appointments might therefore examine more than the number of conversations completed each hour. It could also consider whether speakers had opportunities to clarify misunderstandings, whether the interpreter preserved important qualifications and whether both participants understood the essential instructions. Faster service is not necessarily better if misunderstandings increase.\n\n5. These ideas apply beyond healthcare. In legal, educational and business settings, interpreters may also encounter expressions whose meaning depends on context. They need language proficiency, impartiality and the confidence to request clarification when uncertainty matters. A successful exchange does not require every word to have a simple one-to-one equivalent; it requires the people involved to understand what has been communicated without an intermediary silently changing what they mean.",
+      "title": "Choosing words in an interpreted appointment"
+    }
+  ],
+  "questions": [
+    {
+      "number": 31,
+      "stem": "The athletes followed the new training schedule _____.",
+      "options": [
+        "regularity",
+        "regular",
+        "regularly",
+        "regulate"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 32,
+      "stem": "Since the supplier introduced recyclable crates, our team _____ far fewer damaged items.",
+      "options": [
+        "receives",
+        "had received",
+        "would receive",
+        "has received"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 33,
+      "stem": "The new safety signs are intended to _____ awareness of possible hazards.",
+      "options": [
+        "arise",
+        "raise",
+        "rise",
+        "lift"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 34,
+      "stem": "Keep the invoice _____ you need to request a replacement later.",
+      "options": [
+        "even though",
+        "as if",
+        "in case",
+        "whereas"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 35,
+      "stem": "_____ in several different formats, the document can be opened on most devices.",
+      "options": [
+        "To available",
+        "Having available",
+        "Availability",
+        "Available"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 36,
+      "stem": "The first announcement about the exhibitions [A] were [B] broadcast [C] at noon [D] on local radio.",
+      "options": [
+        "were",
+        "broadcast",
+        "at noon",
+        "on local radio"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 37,
+      "stem": "Last month, the residents [A] requested [B] for [C] an extra entrance [D] at the back of the building.",
+      "options": [
+        "requested",
+        "for",
+        "an extra entrance",
+        "at the back of the building"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 38,
+      "stem": "The picture from our projector [A] in the lecture room [B] at full power [C] is much clearest [D] and sharper than the picture from the old one.",
+      "options": [
+        "in the lecture room",
+        "at full power",
+        "is much clearest",
+        "and sharper"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 39,
+      "stem": "The owner [A] painted [B] the walls [C] a colour she found [D] attractively after the renovation.",
+      "options": [
+        "painted",
+        "the walls",
+        "a colour she found",
+        "attractively"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 40,
+      "stem": "The [A] informations [B] about local businesses [C] is carefully indexed [D] in the files housed in the archive.",
+      "options": [
+        "informations",
+        "about local businesses",
+        "is carefully indexed",
+        "in the files"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 41,
+      "stem": "Because the lift was out of order, Tam walked up six floors.",
+      "options": [
+        "The broken lift was the reason Tam walked up six floors.",
+        "Tam broke the lift by walking up six floors.",
+        "Tam used the lift because it was working.",
+        "Tam walked down six floors before the lift stopped working."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 42,
+      "stem": "I would rather pay a little more than purchase an item of doubtful quality.",
+      "options": [
+        "I regret paying for any high-quality item.",
+        "I prefer paying a little more to purchasing an item of doubtful quality.",
+        "I prefer a doubtful item because it costs more.",
+        "I will only purchase an item if its quality is doubtful."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 43,
+      "stem": "Had I read the entire notice, I would have attended the afternoon session.",
+      "options": [
+        "I missed the notice after successfully attending the session.",
+        "I read the entire notice and attended the afternoon session.",
+        "I did not read the entire notice, so I missed the afternoon session.",
+        "I would read the notice if I had attended the afternoon session."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 44,
+      "stem": "\"Why don't we begin the meeting now?\" asked our team leader.",
+      "options": [
+        "Our team leader forbade us to begin the meeting.",
+        "Our leader complained that the meeting had begun too early.",
+        "Our team leader suggested beginning the meeting immediately.",
+        "Our team leader asked why the meeting had already ended."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 45,
+      "stem": "The bicycle was too damaged for the mechanic to repair safely.",
+      "options": [
+        "The bicycle was not damaged enough to need any repair.",
+        "The bicycle was repaired safely because it was severely damaged.",
+        "The mechanic damaged the bicycle while repairing it.",
+        "The bicycle was so badly damaged that the mechanic could not repair it safely."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 46,
+      "stem": "What did the pupils originally believe about paper products?",
+      "options": [
+        "Different kinds would break down at roughly the same rate.",
+        "All paper products would increase in size underground.",
+        "Only newspaper contained paper.",
+        "Advertising leaflets were designed specifically for composting."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 47,
+      "stem": "Why did the students turn to photographs rather than compare weights directly?",
+      "options": [
+        "They had forgotten to weigh the original pieces.",
+        "The buried materials absorbed water, making direct weight comparison unreliable.",
+        "Photographs identified the chemical ingredients more precisely than a laboratory test.",
+        "Their teacher asked them to throw away the scales before starting."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 48,
+      "stem": "The word \"fragile\" in paragraph 2 is closest in meaning to _____.",
+      "options": [
+        "easily damaged",
+        "chemically identical",
+        "extremely expensive",
+        "completely dry"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 49,
+      "stem": "Why did the teacher reject a definite explanation for the leaflet's behaviour?",
+      "options": [
+        "The students had not observed any difference in the materials.",
+        "Every sample decomposed in exactly the same way.",
+        "Its precise composition was unknown.",
+        "The class had tested no advertising leaflets."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 50,
+      "stem": "What does \"the observed difference\" in paragraph 3 refer to?",
+      "options": [
+        "The cardboard weighed more before the trial began.",
+        "The pictures were taken at irregular intervals in different schools.",
+        "The containers contained entirely different varieties of soil.",
+        "The materials displayed different visible changes over the same period."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 51,
+      "stem": "Which recommendation would the class probably support?",
+      "options": [
+        "Bury all packaging in a garden because it will certainly vanish.",
+        "Classify waste solely by colour.",
+        "Ignore differences between industrial and home composting.",
+        "Check disposal information rather than assume that all paper-like objects belong in the same waste category."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 52,
+      "stem": "Which statement best captures the central lesson?",
+      "options": [
+        "The class proved that all garden soil contains plastic.",
+        "Only shiny paper can be used in school science experiments.",
+        "Visible breakdown can provide useful evidence, but experiment limits and material differences matter.",
+        "Cardboard is always the quickest material to decompose."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 53,
+      "stem": "What risk is mentioned in translating every individual word of a family expression?",
+      "options": [
+        "The appointment will necessarily become shorter.",
+        "Its intended meaning may be lost.",
+        "The professional will automatically understand it better.",
+        "The patient's family will have to attend all appointments."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 54,
+      "stem": "The word \"impartiality\" in paragraph 5 is closest in meaning to _____.",
+      "options": [
+        "confidence in every guess",
+        "fairness without taking sides",
+        "ability to travel quickly",
+        "responsibility for medical diagnosis"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 55,
+      "stem": "What can an interpreter request if a speaker talks for too long?",
+      "options": [
+        "A pause at an appropriate point",
+        "A reduction in the patient's appointment fee",
+        "A new diagnosis from the computer",
+        "Permission to omit all details"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 56,
+      "stem": "Why should an interpreter not privately select one meaning of \"weak\"?",
+      "options": [
+        "The word never has any meaning in another language.",
+        "The word may describe different sensations, and the choice could alter the patient's message.",
+        "Every interpretation must be exactly one word.",
+        "The interpreter should always decide the patient's condition independently."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 57,
+      "stem": "What does \"They\" in paragraph 3 refer to in \"They can communicate the uncertainty\"?",
+      "options": [
+        "Patients' relatives",
+        "Interpreters",
+        "Computer technicians",
+        "Qualified doctors alone"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 58,
+      "stem": "Why does the author mention the number of appointments completed each hour?",
+      "options": [
+        "To recommend that all visits last exactly the same number of minutes.",
+        "To prove that slow conversations never contain misunderstandings.",
+        "To calculate a patient's medical expenses.",
+        "To show that speed alone is insufficient for evaluating the service."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 59,
+      "stem": "Which action best demonstrates the principles in the passage?",
+      "options": [
+        "Telling both speakers when a phrase is uncertain and helping them clarify it.",
+        "Ignoring a qualification that sounds inconvenient to translate.",
+        "Changing a long patient's answer into the interpreter's preferred diagnosis.",
+        "Always choosing the first dictionary meaning without regard to context."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 60,
+      "stem": "What is the central argument of the text?",
+      "options": [
+        "Accurate interpreting depends on context, appropriate clarification and respect for the speakers' roles.",
+        "Interpreters should replace healthcare professionals whenever a patient speaks another language.",
+        "Interpreter performance should be assessed purely by conversation speed.",
+        "Healthcare interpretation is successful only when each word has one exact equivalent."
+      ],
+      "passageId": "p2"
+    }
+  ]
+}

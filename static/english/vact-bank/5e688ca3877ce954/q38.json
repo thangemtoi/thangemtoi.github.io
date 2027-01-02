@@ -1,0 +1,349 @@
+{
+  "id": "38",
+  "revision": "5e688ca3877ce954",
+  "title": "Textile dye experiments & weather warnings",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "1. Inspired by a visit to a textile display, pupils at a secondary school decided to experiment with dyes made from kitchen waste. With the help of their art teacher, they collected dry onion skins and some other plant materials. They wanted to colour small pieces of cotton without buying new commercial dyes. The teacher emphasised that a material described as natural was not automatically harmless. Students used suitable protective equipment, followed instructions and avoided tasting any of the experimental liquids.\n\n2. The group first applied the same liquid to two pieces of cloth. One piece had been washed before the experiment and the other had not. The resulting colours were noticeably different. A pupil suggested that the difference could result from a substance remaining on the unwashed cloth, but the class had not examined the cloth's earlier treatment. It recorded this suggestion as a possible explanation, rather than treating it as an established fact.\n\n3. A second group investigated what happened after the coloured cloth was washed. Its members initially compared two pieces which they had dyed on different days using different amounts of plant material. Their teacher explained that the comparison would be difficult to interpret. They repeated the experiment using neighbouring pieces from one dyed sheet. One piece was washed while the other remained untreated. Photographs taken under the same lighting conditions showed that some of the colour had faded after washing.\n\n4. The pupils prepared samples for their school's art exhibition and explained how each had been made. They did not claim that their dyes would replace every commercial product, because the samples had not been tested for every purpose. Instead, they described an interesting use of waste and the challenge of creating colours that remained stable. Other pupils tried comparing samples with the teachers' colour charts. The display turned a simple craft activity into an opportunity to discuss how evidence, creative ideas and environmental decisions can be connected.",
+      "title": "Colour from an onion skin"
+    },
+    {
+      "id": "p2",
+      "text": "1. A forecast describes atmospheric conditions expected in the future, but knowing that rain or strong wind is likely does not automatically tell people what to do. A weather warning has a practical purpose: it communicates the possible effects of conditions and encourages suitable preparation. For example, a very similar amount of rainfall can have different effects on two communities, depending on local drainage, the shape of the land and how people use the affected area.\n\n2. Imagine that a weather service expects heavy rain near an area where many students travel by bicycle to evening lessons. An announcement listing technical measures of rainfall might be accurate, yet some of its intended recipients may struggle to interpret the information. If a warning explains that certain roads could become difficult to pass, families have a reason to check alternative arrangements. Such information should not promise that every particular road will flood, because the exact location of problems may remain uncertain.\n\n3. Choosing when to issue a warning is also complicated. If people receive it too late, they may have little opportunity to prepare. Issuing it earlier can provide more time, but forecasts made farther in advance may offer less certainty about the eventual conditions. Weather services can explain this uncertainty and update their messages when newer information becomes available. Consistent language helps recipients understand why a warning has changed.\n\n4. A useful warning system must reach people through channels they can access. Some people receive alerts on smartphones, while others depend on radio programmes or local announcements. Messages should identify the affected area, the relevant period and the organisation providing the information. Local authorities and trained responders can combine weather advice with their knowledge of vulnerable locations. They can also give information about specific actions appropriate for their communities.\n\n5. After an event, officials can examine where problems occurred and whether the warning was understood. They should avoid judging the warning solely by how many people received a message. People might receive it but fail to recognise its importance, or they might understand it yet have no realistic alternative to travelling. Effective warning systems therefore join scientific prediction, local knowledge and clear communication. Their aim is to support appropriate action while acknowledging that uncertainty cannot always be eliminated.",
+      "title": "From a forecast to an effective weather warning"
+    }
+  ],
+  "questions": [
+    {
+      "number": 31,
+      "stem": "We interviewed the artist _____ paintings were selected for the annual exhibition.",
+      "options": [
+        "which",
+        "whose",
+        "who",
+        "whom"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 32,
+      "stem": "Our manager asked us to _____ the complaints carefully before introducing the new policy.",
+      "options": [
+        "look up to",
+        "look out",
+        "look into",
+        "look after"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 33,
+      "stem": "Before the storm damaged the instruments, the researchers _____ several useful measurements.",
+      "options": [
+        "will record",
+        "are recording",
+        "have recorded",
+        "had recorded"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 34,
+      "stem": "The applicants met all the academic requirements; _____, they still needed to complete an interview.",
+      "options": [
+        "for example",
+        "however",
+        "similarly",
+        "therefore"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 35,
+      "stem": "_____ the only key to the archive, the assistant called the security office.",
+      "options": [
+        "Having been misplaced",
+        "Having misplaced",
+        "To have misplace",
+        "Misplacing by"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 36,
+      "stem": "The [A] much largest [B] boxes [C] on the top shelf [D] in the corner can hold twice as much as the ones purchased last year.",
+      "options": [
+        "much largest",
+        "boxes",
+        "on the top shelf",
+        "in the corner"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 37,
+      "stem": "The organising committee [A] hired [B] an European consultant [C] with extensive experience [D] in landscape design for the project.",
+      "options": [
+        "hired",
+        "an European consultant",
+        "with extensive experience",
+        "in landscape design"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 38,
+      "stem": "A list [A] of volunteers [B] for the festival [C] are attached [D] to the final report.",
+      "options": [
+        "of volunteers",
+        "for the festival",
+        "are attached",
+        "to the final report"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 39,
+      "stem": "He [A] promised [B] his roommate [C] that he would lock the door and [D] to switched off the oven before leaving for work.",
+      "options": [
+        "promised",
+        "his roommate",
+        "that he would lock the door and",
+        "to switched off the oven"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 40,
+      "stem": "The film [A] about the explorers [B] was [C] beautifully filmed and [D] deeply impressively.",
+      "options": [
+        "about the explorers",
+        "was",
+        "beautifully filmed and",
+        "deeply impressively"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 41,
+      "stem": "We completed the delivery although the instructions were unclear.",
+      "options": [
+        "We failed to complete the delivery because of clear instructions.",
+        "Despite the unclear instructions, we completed the delivery.",
+        "The instructions became unclear after we completed the delivery.",
+        "We completed the delivery because the instructions were clear."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 42,
+      "stem": "My brother hasn't spoken to the former captain since the season ended.",
+      "options": [
+        "My brother spoke to the former captain after the season ended.",
+        "My brother has been captain since the season ended.",
+        "My brother is speaking to the former captain throughout the season.",
+        "My brother last spoke to the former captain when the season ended."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 43,
+      "stem": "The contractor ought to have examined the roof before accepting the assignment.",
+      "options": [
+        "It would have been advisable for the contractor to examine the roof before accepting the assignment.",
+        "The assignment was accepted after the roof had certainly been examined.",
+        "The contractor must have examined the roof and definitely found no defects.",
+        "The contractor should avoid examining any roof before accepting work."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 44,
+      "stem": "\"I will return the book on Friday,\" said Nhi.",
+      "options": [
+        "Nhi announced that Friday had been cancelled.",
+        "Nhi asked someone to return the book immediately.",
+        "Nhi said that she would return the book on Friday.",
+        "Nhi said she had returned the book before Friday."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 45,
+      "stem": "The new shelf is not wide enough to hold all the dictionaries.",
+      "options": [
+        "The new shelf is too narrow to hold all the dictionaries.",
+        "The shelf is as wide as all the dictionaries together.",
+        "The new shelf can hold every dictionary easily.",
+        "The dictionaries are too narrow for the shelf."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 46,
+      "stem": "What was the students' objective in the dye activity?",
+      "options": [
+        "To identify whether the textile museum sold more shirts.",
+        "To produce a medicine from plant extracts.",
+        "To develop a new edible product from onions.",
+        "To colour cotton with materials from kitchen waste."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 47,
+      "stem": "What was different between the first two pieces of cloth?",
+      "options": [
+        "One had been made of a different kind of metal.",
+        "One had been collected from the exhibition after washing.",
+        "One was dyed using a different volume of liquid.",
+        "One had been washed before dyeing."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 48,
+      "stem": "The word \"faded\" in paragraph 3 means that some of the colour _____.",
+      "options": [
+        "became more expensive",
+        "became less intense",
+        "changed into a heavier fabric",
+        "could be heard as a sound"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 49,
+      "stem": "Why were the second group's first samples difficult to compare?",
+      "options": [
+        "The pupils had already discovered the exact reason for fading.",
+        "More than one condition differed between the samples.",
+        "The teacher prevented the group from using photographs.",
+        "Every piece had been treated at the same time with the same dye."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 50,
+      "stem": "What does \"this suggestion\" in paragraph 2 refer to?",
+      "options": [
+        "That something remaining on unwashed cloth might affect the resulting colour.",
+        "A proposal to stop the exhibition altogether.",
+        "A conclusion that all natural materials were harmless.",
+        "An instruction that every student should purchase commercial dye."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 51,
+      "stem": "Why did the students avoid claiming their dyes could replace every commercial product?",
+      "options": [
+        "Their small trials did not test all practical applications.",
+        "They had been forbidden to display the samples at school.",
+        "All commercial dyes were made from exactly the same plants.",
+        "They had proved that onion skins could never provide any colour."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 52,
+      "stem": "What best describes the overall activity?",
+      "options": [
+        "The pupils learned that experiments should never be repeated.",
+        "The class proved that natural dyes never lose colour.",
+        "A craft experiment became a study of evidence, materials and responsible environmental choices.",
+        "The main aim was to eliminate all commercial cloth from local shops."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 53,
+      "stem": "What is a practical aim of a weather warning?",
+      "options": [
+        "To explain possible effects and encourage preparation.",
+        "To predict the exact condition of each street with certainty.",
+        "To publish a permanent list of roads that must stay closed.",
+        "To replace every form of local communication."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 54,
+      "stem": "Why could the same amount of rain affect two towns differently?",
+      "options": [
+        "Rain always changes into snow in the larger town.",
+        "Every weather service uses incompatible systems of measurement.",
+        "They may have different terrain, drainage and ways of using land.",
+        "Residents automatically receive different weather information according to age."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 55,
+      "stem": "The word \"recipients\" in paragraph 2 is closest in meaning to _____.",
+      "options": [
+        "officials repairing bicycles",
+        "machines producing rainfall",
+        "people receiving the warning",
+        "scientists collecting samples of soil"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 56,
+      "stem": "What trade-off is involved in issuing warnings earlier?",
+      "options": [
+        "More preparation time may come with less certainty in the forecast.",
+        "Earlier forecasts eliminate the need for any later information.",
+        "Early messages make all journeys impossible.",
+        "Late warnings always contain less accurate measurements."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 57,
+      "stem": "What does \"it\" refer to in paragraph 3 in \"If people receive it too late\"?",
+      "options": [
+        "The weather service's office",
+        "The weather warning",
+        "The bicycle",
+        "The eventual rainwater"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 58,
+      "stem": "Why might receipt of an alert not guarantee an effective response?",
+      "options": [
+        "Receiving information automatically provides resources to respond.",
+        "A warning is ineffective unless printed on paper.",
+        "People can always avoid travelling once they receive a message.",
+        "Some people may misunderstand the message or lack realistic alternatives."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 59,
+      "stem": "Which message would be most consistent with the passage's approach?",
+      "options": [
+        "A named weather service identifies the affected area and time, possible effects and practical precautions.",
+        "An old warning is circulated unchanged after newer evidence becomes available.",
+        "A technical table shows a single measurement without identifying its location.",
+        "An unnamed message says heavy rain will certainly flood every street everywhere."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 60,
+      "stem": "What is the main argument?",
+      "options": [
+        "Weather uncertainty means it is impossible to issue any useful warning.",
+        "The success of warnings depends only on how many phones receive them.",
+        "Weather warnings work best when prediction is linked to local effects and understandable action guidance.",
+        "Scientific forecasts should be communicated through social media alone."
+      ],
+      "passageId": "p2"
+    }
+  ]
+}

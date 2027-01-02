@@ -1,0 +1,156 @@
+{
+  "id": "09",
+  "revision": "cb8a7659839560c0",
+  "answers": [
+    {
+      "number": 61,
+      "answer": 3,
+      "explanation": "f′(x)=−12·x² − 192·x − 756; trong (-9; -7), hai thừa số (x−(-9)) và (x−(-7)) trái dấu, nên f′ dương. Hàm đồng biến."
+    },
+    {
+      "number": 62,
+      "answer": 3,
+      "explanation": "Chia đa thức được f(x)=1 − 3·x+3/(x − 6). Phần dư tiến về 0 nên tiệm cận là y=1 − 3·x, b=1."
+    },
+    {
+      "number": 63,
+      "answer": 0,
+      "explanation": "f′(x)=6·x² − 54=0 tại x=-3,3. So sánh f(-4)=126, f(-3)=146, f(3)=−70, f(5)=18. Chọn 146."
+    },
+    {
+      "number": 64,
+      "answer": 1,
+      "explanation": "F′(x)=156 − 12·x=0 khi x=13. Dấu đạo hàm đổi + sang −, x=13 thuộc [0; 31]. F(13)=127; vị trí cần tìm là 13."
+    },
+    {
+      "number": 65,
+      "answer": 1,
+      "explanation": "F(4)−F(3)=∫ từ 3 đến 4 f(x)dx=299/6; cộng F(3)=11 được 365/6."
+    },
+    {
+      "number": 66,
+      "answer": 1,
+      "explanation": "Một nguyên hàm là F(x)=5·sin(x) − 10·cos(x). Thay hai cận theo F(b)−F(a), kết quả 15."
+    },
+    {
+      "number": 67,
+      "answer": 2,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. AB=B−A=(1; −2; 4). AB·v=1·(-2)+(-2)·(6)+4·(-5)=-34."
+    },
+    {
+      "number": 68,
+      "answer": 3,
+      "explanation": "Áp dụng d=|ax₀+by₀+cz₀+d|/√(a²+b²+c²): tử số 39, mẫu √33. Kết quả 13·√(33)/11."
+    },
+    {
+      "number": 69,
+      "answer": 1,
+      "explanation": "Điểm trên d là A+tu. Từ z=0+(-3)t=-6 suy ra t=2. Hoành độ bằng 9+2·(2)=13."
+    },
+    {
+      "number": 70,
+      "answer": 0,
+      "explanation": "Tâm I(1; 6; 9), bán kính 8; IM²=100 > R²=64. Vậy M nằm ngoài mặt cầu."
+    },
+    {
+      "number": 71,
+      "answer": 3,
+      "explanation": "Khoảng biến thiên là cận trên nhóm cuối trừ cận dưới nhóm đầu: 20−12=8."
+    },
+    {
+      "number": 72,
+      "answer": 1,
+      "explanation": "Điều kiện giới hạn không gian mẫu. Trong B có 60 trường hợp, A∩B có 32. Chia số thuận lợi cho tổng có điều kiện, được 8/15."
+    },
+    {
+      "number": 73,
+      "answer": 0,
+      "explanation": "Tốc độ biến thiên tức thời bằng f′(10). f′(x)=6·x² − 84·x + 240; thay x=10 cho 0."
+    },
+    {
+      "number": 74,
+      "answer": 0,
+      "explanation": "f′(x)=0 tại x=4,10. So sánh tại các điểm tới hạn nằm trong miền và hai đầu mút, được min=256, max=472. Biên độ=216."
+    },
+    {
+      "number": 75,
+      "answer": 1,
+      "explanation": "Tổng lượng = tích phân tốc độ từ 0 đến 1. Nguyên hàm t·(t² + 3); thay cận được 4."
+    },
+    {
+      "number": 76,
+      "answer": 1,
+      "explanation": "Mức tăng thêm = ∫ từ 4 đến 5 q(t)dt. Thay cận vào t·(t² + 3) được 64."
+    },
+    {
+      "number": 77,
+      "answer": 3,
+      "explanation": "Tính hiệu từng tọa độ, bình phương rồi cộng, sau đó lấy căn bậc hai. AB có vectơ (5; −5; 2), độ dài √54=3·√(6) m."
+    },
+    {
+      "number": 78,
+      "answer": 0,
+      "explanation": "Tính hiệu từng tọa độ, rồi áp dụng công thức khoảng cách Euclid. BC=C−B=(−10; 8; 2). Độ dài √168=2·√(42)."
+    },
+    {
+      "number": 79,
+      "answer": 2,
+      "explanation": "Tính giá trị hàm số bằng cách thay đúng biến và thực hiện các phép tính theo thứ tự. Thay x=15 vào A(x)=x(68−2x), được 570 m²."
+    },
+    {
+      "number": 80,
+      "answer": 2,
+      "explanation": "A′(x)=68−4x; A′=0 tại x=17, đổi dấu + sang −. Hai biên diện tích 0, nên đây là cực đại."
+    },
+    {
+      "number": 81,
+      "answer": 2,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. Tại x=17, chiều dài là 68−2·17=34. Amax=578 m²."
+    },
+    {
+      "number": 82,
+      "answer": 2,
+      "explanation": "Lấy cận trên nhóm cuối trừ cận dưới nhóm đầu: 29−14=15 (kg)."
+    },
+    {
+      "number": 83,
+      "answer": 2,
+      "explanation": "N=48. Q1: vị trí 12, lớp [14; 17), tần số tích lũy trước 0, tần số lớp 13; nội suy 14+(12−0)·3/13=218/13; Q3: vị trí 36, lớp [20; 23), tần số tích lũy trước 28, tần số lớp 8; nội suy 20+(36−28)·3/8=23. Q₃−Q₁=81/13."
+    },
+    {
+      "number": 84,
+      "answer": 1,
+      "explanation": "Phương sai ban đầu Σnᵢ(mᵢ−x̄)²/N=3743/256. Nhân mọi giá trị với 2 làm độ lệch so với trung bình gấp 2, phương sai gấp 4: 3743/64."
+    },
+    {
+      "number": 85,
+      "answer": 0,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. Quy tắc nhân xác suất: P(A∩C)=P(A)P(C|A)=1/2·1/2=1/4."
+    },
+    {
+      "number": 86,
+      "answer": 0,
+      "explanation": "A,B là phân hoạch. P(C)=P(A)P(C|A)+P(B)P(C|B)=1/4+1/10=7/20."
+    },
+    {
+      "number": 87,
+      "answer": 2,
+      "explanation": "Áp dụng công thức thích hợp cho đại lượng được hỏi. Công thức Bayes: P(A|C)=P(A∩C)/P(C)=1/4/7/20=5/7."
+    },
+    {
+      "number": 88,
+      "answer": 3,
+      "explanation": "Tìm nghiệm của vận tốc và kiểm tra dấu thay đổi ở hai phía của nghiệm. v(t)=0 khi 3(t−2)=0, t=2; vận tốc đổi từ âm sang dương."
+    },
+    {
+      "number": 89,
+      "answer": 3,
+      "explanation": "Độ dịch chuyển =∫₀^7 (3·t − 6)dt=63/2 m; có thể âm nếu đi chủ yếu theo chiều âm."
+    },
+    {
+      "number": 90,
+      "answer": 0,
+      "explanation": "Tách tại t=2 nơi v đổi dấu. Quãng đường =−∫₀^2v(t)dt+∫ từ 2 đến 7v(t)dt=87/2 m."
+    }
+  ]
+}

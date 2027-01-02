@@ -1,0 +1,349 @@
+{
+  "id": "47",
+  "revision": "5e688ca3877ce954",
+  "title": "Đề 47 · The family's storytelling evening / Reading maps of population change",
+  "passages": [
+    {
+      "id": "p1",
+      "text": "1. Three generations met for a meal every few weeks, but the younger children usually spent much of the evening playing electronic games. Their aunt suggested introducing a short storytelling activity at the next gathering. Rather than ask relatives to prepare formal accounts of their lives, she invited each person to bring a small object or memory linked with a particular experience.\n\n2. The first storyteller was an uncle who described travelling to a different region for his first job. The children expected a dramatic account of an unfamiliar place, but the uncle was most interested in explaining how he had learnt to prepare simple meals in his rented room. The younger listeners found this surprising because they had assumed that adults acquire practical skills easily and rarely experience uncertainty.\n\n3. Another family member brought an old handwritten recipe. Instead of simply explaining how to prepare the food, she described how a neighbour had helped her learn the technique. Several participants remembered making similar dishes but disagreed about which ingredients had been used. Rather than attempt to identify a single correct version, they discussed how recipes could change according to the materials available in different places.\n\n4. The children became interested in asking follow-up questions. A girl who rarely spoke during family conversations wanted to know why her grandfather had chosen a particular school when he was young. Her grandfather explained that the decision had been affected by the distance he would have to travel and his family's circumstances. The children began to appreciate how everyday decisions reflected conditions they had not experienced themselves.\n\n5. After several evenings, the family decided to continue the activity occasionally while keeping it voluntary. The aunt recorded some stories only when their tellers wished them to be saved. Participants discovered that the gatherings provided an opportunity to share knowledge and learn about one another without replacing the games and other activities that people enjoyed. The storytelling had helped younger relatives ask more thoughtful questions and allowed older relatives to explain experiences that rarely arose in ordinary conversations.",
+      "title": "The family's storytelling evening"
+    },
+    {
+      "id": "p2",
+      "text": "1. Population maps help explain changes in places. They may indicate where the number of residents has increased or decreased, allowing planners to consider possible needs for housing, transport and public services. However, interpreting these maps requires attention to the type of information presented and the way different areas are represented.\n\n2. A map may use different colours to indicate the total number of people living in each district. If the districts have very different sizes, this information may not indicate how densely populated they are. A large area containing many people might nevertheless have fewer residents per square kilometre than a small area containing fewer people overall. A map showing population density rather than total population could therefore provide a different impression.\n\n3. A map of population change must also indicate the period during which change has occurred. Growth over one year is not directly comparable with growth over a decade unless the difference in timescale is taken into account. An area may appear to have experienced rapid growth when the map actually represents changes over a much longer period than a similar map for another location.\n\n4. The starting population can influence how a change should be understood. An increase of five hundred residents would represent substantial growth in a village of a thousand people, but a relatively small change in a city with a population of one million. Presenting both actual numbers and percentage changes may help users recognise these different perspectives.\n\n5. It is important to distinguish between the changes a map displays and their causes. An increase in population near a railway station might encourage people to assume that improved transport attracted new residents. However, the development of new housing or other changes could also have contributed. The population map itself does not establish which explanation is correct. Additional information about the area's circumstances would be needed.\n\n6. When maps are produced and interpreted carefully, they can provide useful insights into population patterns. Users should examine the measurement employed, the period covered and the context of the changes before drawing conclusions. A map that looks impressive can still be misunderstood if readers are unaware of what its colours or figures represent. Clear explanations accompanying geographical information can therefore improve the quality of decisions based on it.",
+      "title": "Reading maps of population change"
+    }
+  ],
+  "questions": [
+    {
+      "number": 31,
+      "stem": "The aunt encouraged her relatives to ______ experiences that the younger children had not heard about before.",
+      "options": [
+        "shrink",
+        "separate",
+        "share",
+        "shut"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 32,
+      "stem": "The recipe had been passed ______ one generation to another.",
+      "options": [
+        "about",
+        "at",
+        "from",
+        "with"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 33,
+      "stem": "The girl enjoyed ______ her grandfather about his childhood decisions.",
+      "options": [
+        "ask",
+        "asked",
+        "to ask",
+        "asking"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 34,
+      "stem": "The researchers questioned the ______ of comparing figures from periods of different lengths.",
+      "options": [
+        "valid",
+        "validity",
+        "validly",
+        "validate"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 35,
+      "stem": "______ a map indicates that population increased near a station, it cannot by itself establish the reason.",
+      "options": [
+        "In order to",
+        "Despite",
+        "Although",
+        "Because of"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 36,
+      "stem": "The researchers planned to [A] compare the maps, [B] analyse the numbers and [C] explaining their findings [D] to the council.",
+      "options": [
+        "compare",
+        "analyse",
+        "explaining",
+        "to the council"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 37,
+      "stem": "The researcher [A] examined the map [B] before draw conclusions about the population [C] of [D] the region.",
+      "options": [
+        "examined",
+        "before draw",
+        "of",
+        "the region"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 38,
+      "stem": "The child [A] asked about the decision [B] which reasons were difficult [C] to understand [D] at first.",
+      "options": [
+        "asked",
+        "which",
+        "to understand",
+        "at first"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 39,
+      "stem": "One of the stories [A] describe [B] particularly the experience of a relative who [C] had moved to another town [D] for work.",
+      "options": [
+        "describe",
+        "particularly",
+        "had moved",
+        "for work"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 40,
+      "stem": "The aunt [A] collected the memories [B] carefully and [C] stored the recordings [D] private.",
+      "options": [
+        "collected",
+        "carefully",
+        "stored",
+        "private"
+      ],
+      "passageId": null
+    },
+    {
+      "number": 41,
+      "stem": "Participation in the storytelling activity was voluntary.",
+      "options": [
+        "Family members were free to choose whether to share a story.",
+        "Every relative had to tell a story at each gathering.",
+        "The activity prevented relatives from telling stories.",
+        "Only relatives who paid a fee were allowed to speak."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 42,
+      "stem": "The children learnt that everyday decisions could be influenced by circumstances they had never experienced.",
+      "options": [
+        "They came to understand that unfamiliar conditions could affect ordinary choices made by others.",
+        "The children concluded that conditions never affect people's decisions.",
+        "They believed every adult had experienced exactly the same circumstances.",
+        "The children had experienced all the conditions that influenced their relatives."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 43,
+      "stem": "A district with more residents does not necessarily have a higher population density.",
+      "options": [
+        "A larger total population does not always mean more people live in each unit of area.",
+        "The total population necessarily equals the number of residents per square kilometre.",
+        "The district with the greatest total population must have the highest density.",
+        "A higher density can occur only when there are no residents."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 44,
+      "stem": "The population figures need additional context before a cause of change can be established.",
+      "options": [
+        "Population figures alone always establish the exact causes of growth.",
+        "More contextual information is required to determine what produced the population change.",
+        "The change in population has no relationship with other circumstances.",
+        "Additional information prevents researchers from identifying the cause."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 45,
+      "stem": "Had the researchers considered the starting population, they might have interpreted the increase differently.",
+      "options": [
+        "The researchers understood the change correctly because they ignored the initial population.",
+        "Considering the initial population made it impossible to understand any increase.",
+        "The increase necessarily remained identical under every possible interpretation.",
+        "If the initial population had been taken into account, the growth could have been understood in another way."
+      ],
+      "passageId": null
+    },
+    {
+      "number": 46,
+      "stem": "What is the first passage mainly about?",
+      "options": [
+        "How children were trained to produce formal historical reports",
+        "Why older people should never discuss everyday experiences",
+        "How a storytelling activity helped relatives exchange experiences across generations",
+        "Why a family stopped gathering for meals together"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 47,
+      "stem": "What surprised the younger relatives about their uncle's story?",
+      "options": [
+        "He discussed learning an ordinary practical skill rather than telling a dramatic travel story.",
+        "He had forgotten every experience from his first job.",
+        "He had never moved away from home for work.",
+        "His main interest was purchasing expensive equipment."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 48,
+      "stem": "“The technique” in paragraph 3 refers to ______.",
+      "options": [
+        "the method for recording digital stories",
+        "the technique for designing a school building",
+        "the way of preparing the food described by the recipe",
+        "the way the uncle travelled to his job"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 49,
+      "stem": "“Reflect” in paragraph 4 is closest in meaning to ______.",
+      "options": [
+        "replace completely",
+        "prevent the existence of",
+        "forget about",
+        "show the influence of"
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 50,
+      "stem": "What issue emerged when family members discussed the handwritten recipe?",
+      "options": [
+        "The original recipe was impossible to read.",
+        "They decided that only one version could be correct.",
+        "Nobody was able to remember preparing such meals.",
+        "They remembered different versions of the ingredients."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 51,
+      "stem": "Why did the storytelling encourage the children to ask questions?",
+      "options": [
+        "The children had already experienced every situation described.",
+        "The activities discouraged younger people from talking to older relatives.",
+        "The experiences helped them recognise unfamiliar circumstances behind ordinary decisions.",
+        "The aunt required every child to collect identical answers."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 52,
+      "stem": "What did the family decide about the continuation of the activity?",
+      "options": [
+        "It would fully replace games and all other activities.",
+        "It would continue occasionally without making participation compulsory.",
+        "No stories could ever be saved even with permission.",
+        "Everyone would be required to tell a story at every meal."
+      ],
+      "passageId": "p1"
+    },
+    {
+      "number": 53,
+      "stem": "Which title best describes the second passage?",
+      "options": [
+        "Interpreting Population Maps With Attention to Measurement and Context",
+        "The Advantages of Comparing Maps Without Their Timescales",
+        "Why Every Population Map Shows the Causes of Growth",
+        "How to Calculate the Price of Urban Housing"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 54,
+      "stem": "“This information” in paragraph 2 refers to ______.",
+      "options": [
+        "the total numbers of residents indicated for different districts",
+        "the reasons people decide to settle near stations",
+        "the amount of growth during a ten-year period",
+        "the physical colours used to paint homes"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 55,
+      "stem": "Why might an area with many residents still have relatively low population density?",
+      "options": [
+        "Its geographical area could be large in relation to the number of residents.",
+        "Population density necessarily equals total population.",
+        "Number of residents always increases the geographical size of a district.",
+        "All areas have exactly the same size."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 56,
+      "stem": "“Substantial” in paragraph 4 is closest in meaning to ______.",
+      "options": [
+        "unplanned",
+        "considerable",
+        "invisible",
+        "temporary"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 57,
+      "stem": "Why is a percentage change useful alongside actual population numbers?",
+      "options": [
+        "Actual numbers become irrelevant whenever percentages are available.",
+        "All areas always have the same initial population.",
+        "Percentages necessarily establish the cause of a change.",
+        "The same numerical change can have different importance depending on the starting population."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 58,
+      "stem": "Why cannot a population map establish that a railway station caused growth?",
+      "options": [
+        "Railway stations always prevent new residents from moving nearby.",
+        "Other factors, such as housing development, could also explain the change.",
+        "New housing never affects population growth.",
+        "Maps cannot show any changes in population."
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 59,
+      "stem": "Which factor is NOT recommended when interpreting population maps?",
+      "options": [
+        "The timescale of change",
+        "The type of measure represented",
+        "The context in which a change occurred",
+        "Assuming the cause of a change solely from its geographical location"
+      ],
+      "passageId": "p2"
+    },
+    {
+      "number": 60,
+      "stem": "What role do clear explanations play when maps are presented?",
+      "options": [
+        "They remove every need to consider the type of measurement.",
+        "They help users interpret figures and colours appropriately for decisions.",
+        "They make geographical information impossible to use.",
+        "They allow readers to compare all timescales automatically."
+      ],
+      "passageId": "p2"
+    }
+  ]
+}

@@ -6,3 +6,19 @@
 .vact-maths .vact-option span{font-variant-numeric:tabular-nums}
 .vact-maths .vact-breakdown{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:650px){.vact-maths .vact-breakdown{grid-template-columns:1fr}}
+
+/* Upper grades inherit the tested Maths practice layout; only theme variables differ. */
+.vact-lab.vact-maths.grade11 .vact-hero{background:linear-gradient(135deg,light-dark(#fce9f4,#3c2139),light-dark(#f1e7ff,#33254b));border-color:light-dark(#dab4cf,#9a6a91)}
+.vact-lab.vact-maths.grade11 .vact-kicker{color:light-dark(#8a3764,#f4b8dc)}
+.vact-lab.vact-maths.grade12 .vact-hero{background:linear-gradient(135deg,light-dark(#e5efff,#203853),light-dark(#e4f7fa,#21434b));border-color:light-dark(#b3cce9,#7294bd)}
+.vact-lab.vact-maths.grade12 .vact-kicker{color:light-dark(#2f5296,#c2d9ff)}
+
+/* Accessible source tables: preserved in the actual Maths question and answer review. */
+.vact-maths .vact-context-heading{font-size:15px;margin:0 0 8px;color:var(--ink)}
+.vact-maths .vact-context-text{white-space:pre-wrap;line-height:1.6;margin:0 0 10px}
+.vact-maths .vact-table-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.vact-maths .vact-table-scroll:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.vact-maths .vact-context-table{border-collapse:collapse;width:100%;min-width:220px;font-size:14px;text-align:center;white-space:normal}
+.vact-maths .vact-context-table caption{padding:8px;font-weight:700;background:var(--soft)}
+.vact-maths .vact-context-table th,.vact-maths .vact-context-table td{padding:8px 12px;border:1px solid var(--line);vertical-align:middle}
+.vact-maths .vact-context-table th{background:var(--soft);color:var(--ink)}
