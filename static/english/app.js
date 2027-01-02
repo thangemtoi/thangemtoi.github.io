@@ -371,7 +371,7 @@ function dailySet(){
   return out;
 }
 function gradingGuide(){
-  return `<section class="grading-guide" aria-label="Hướng dẫn chấm thi"><h2>Hướng dẫn chấm thi</h2><div class="grading-options"><article class="grading-option grading-ai"><div class="grading-top"><strong>AI Mentor</strong><span class="grading-price">Miễn phí</span></div><p>Nghe, Đọc có điểm và giải thích ngay sau khi nộp. AI Mentor chấm Nói, Viết theo tiêu chí chấm, miễn phí trong hạn mức tài khoản.</p></article><article class="grading-option grading-teacher"><div class="grading-top"><strong>Thầy Thắng chấm</strong><span class="grading-price">10.000đ/bài</span></div><p>Chấm riêng từng bài Nói hoặc Viết, có điểm và nhận xét của thầy.</p><p><b>Khung giờ trả bài:</b> 10:00 sáng và 22:00 tối hằng ngày (giờ Việt Nam).</p><ol class="teacher-steps compact"><li>Hoàn thành bài và chọn Thầy Thắng chấm.</li><li>Lưu bài thành công, quét QR 10.000đ theo mã bài.</li><li>Gửi minh chứng trong 15 phút từ lúc lưu bài, chờ đối soát và nhận kết quả.</li></ol><span class="grading-status">Sắp mở · Chưa nhận thanh toán</span></article></div></section>`;
+  return `<section class="grading-guide" aria-label="Hướng dẫn chấm thi"><h2>Hướng dẫn chấm thi</h2><div class="grading-options"><article class="grading-option grading-ai"><div class="grading-top"><strong>AI Mentor</strong><span class="grading-price">Miễn phí</span></div><p>Nghe, Đọc có điểm và giải thích ngay sau khi nộp. AI Mentor chấm Nói, Viết theo tiêu chí chấm, miễn phí trong hạn mức tài khoản.</p></article><article class="grading-option grading-teacher"><div class="grading-top"><strong>Thầy Thắng chấm</strong><span class="grading-price">10.000đ/bài</span></div><p>Chấm riêng từng bài Nói hoặc Viết, có điểm và nhận xét của thầy.</p><p><b>Khung giờ trả bài:</b> 10:00 sáng và 22:00 tối hằng ngày (giờ Việt Nam).</p><span class="grading-status">Đối soát trực tiếp với thầy</span></article></div></section>`;
 }
 function viewHome(el){
   const l = level(S.xp);
@@ -606,7 +606,7 @@ function paneW(p, e){
   const tasks = PRACTICE[e.id].writing;
   p.innerHTML = `${e.id === 'ielts' ? wmockCards() : ''}${e.id === 'vstep' ? vmockCards() : ''}${e.id === 'toefl' ? fmockCards() : ''}<h2>Luyện Viết · ${e.name}</h2>
     <p class="muted">Bấm giờ theo đề thật, đếm từ tự động, sau đó AI chấm theo tiêu chí ở thẻ "Chấm điểm & rubric" và chỉ ra lỗi cụ thể. ${cap.sample ? '' : '<b>Chấm AI chưa sẵn sàng ở đây</b>: trong bản xem trước, chấm AI chạy khi mở trang trên claude.ai; trên thangho.org cần máy chủ chấm (xem "Kỹ thuật & nguồn").'}</p>
-    <div class="grid4 exam-mock-grid">${tasks.map((t, k) => `<div class="card"><h3>${esc(t.title)}</h3><p class="small muted">${t.minutes} phút${t.minWords ? ' · tối thiểu ' + t.minWords + ' từ' : ''}</p><button class="pri" data-k="${k}">Mở đề</button></div>`).join('')}</div><div id="run" style="margin-top:22px"></div>`;
+    <div class="grid4 exam-mock-grid">${tasks.map((t, k) => `<div class="card"><h3>${esc(t.title)}</h3><p class="small muted">${t.minutes} phút${t.minWords ? ' · tối thiểu ' + t.minWords + ' từ' : ''}</p><button class="pri" data-k="${k}">Mở đề</button></div>`).join('')}</div><div id="run" style="margin-top:22px"></div>${teacherWritingOption()}`;
   p.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const t = tasks[+b.dataset.k]; t.build ? runBuild(e, t) : runWrite(e, t); $('#run').scrollIntoView({behavior:'smooth'}); });
   vmockBind(p); fmockBind(p);
   p.querySelectorAll('button[data-wmock]').forEach(b => b.onclick = () => { runWMock(window.IELTS_WRITE[+b.dataset.wmock]); $('#run').scrollIntoView({behavior:'smooth'}); });
@@ -734,9 +734,32 @@ function renderAI(r, e){
 }
 
 /* ----- Nói ----- */
-function teacherSpeakingOption(){
-  return `<button type="button" class="ghost teacher-speaking-choice" data-teacher-speaking aria-expanded="false">Tùy chọn thầy Thắng chấm – 10.000đ/bài</button><div class="teacher-speaking-panel grading-option grading-teacher" data-teacher-speaking-panel hidden><div class="grading-top"><strong>Thầy Thắng chấm</strong><span class="grading-price">10.000đ/bài Nói</span></div><div class="teacher-payment-grid"><div><p>Điểm và nhận xét riêng theo từng tiêu chí. <b>Khung giờ trả bài: 10:00 sáng và 22:00 tối hằng ngày (giờ Việt Nam).</b></p><ol class="teacher-steps"><li>Bấm Lưu file để lưu bản ghi âm và lấy mã bài.</li><li>Sau khi lưu thành công, quét QR 10.000đ và ghi mã bài khi chuyển khoản.</li><li>Gửi minh chứng trong 15 phút, thầy đối soát và chấm bài.</li></ol><p class="small">Khi mở dịch vụ, bản lưu tạm chưa có minh chứng sẽ hết hạn sau 15 phút. Hãy giữ bản ghi âm trên máy. Nếu đã chuyển tiền mà hết giờ, không chuyển lần hai; liên hệ thầy kèm mã bài và minh chứng.</p><button type="button" disabled>Lưu file (sắp mở)</button></div><div class="teacher-qr-lock" data-teacher-payment-slot><strong>QR thanh toán</strong><span class="teacher-qr-icon" aria-hidden="true">🔒</span><span>Chỉ hiện sau khi bài đã lưu thành công.</span><span>Thời hạn dự kiến: 15 phút sau khi lưu.</span><small>Chưa nhận thanh toán</small></div></div></div>`;
+function manualTeacherQR(skill){
+  return `<div class="grading-top"><strong>Thầy Thắng chấm bài</strong><span class="grading-price">10.000đ/bài ${skill}</span></div><div class="teacher-payment-grid"><div><p>Điểm và nhận xét riêng theo từng tiêu chí.</p><p><b>Khung giờ trả bài:</b> 10:00 sáng và 22:00 tối hằng ngày.</p></div><div class="teacher-qr-lock manual-qr" data-manual-checkout><img src="teacher-payment-qr.jpg?v=20270102" alt="Mã QR chuyển khoản cho Thầy Thắng" loading="lazy" width="220"><button type="button" class="pri" data-manual-paid>Đã thanh toán</button><button type="button" class="ghost" data-manual-proof>Upload file minh chứng</button><input type="file" data-manual-proof-input accept="image/*,application/pdf" hidden><small data-manual-status aria-live="polite"></small></div></div>`;
 }
+function teacherSpeakingOption(){
+  return `<button type="button" class="ghost teacher-speaking-choice" data-teacher-speaking aria-expanded="false">Tùy chọn thầy Thắng chấm – 10.000đ/bài</button><div class="teacher-speaking-panel grading-option grading-teacher" data-teacher-speaking-panel hidden>${manualTeacherQR('Nói')}</div>`;
+}
+function teacherWritingOption(){
+  return `<details class="teacher-speaking-panel grading-option grading-teacher manual-writing"><summary class="teacher-speaking-choice">Tùy chọn thầy Thắng chấm – 10.000đ/bài Viết</summary>${manualTeacherQR('Viết')}</details>`;
+}
+document.addEventListener('click', ev => {
+  const button=ev.target.closest('[data-manual-paid],[data-manual-proof]');
+  if(!button)return;
+  const card=button.closest('[data-manual-checkout]');
+  if(!card)return;
+  if(button.hasAttribute('data-manual-paid')){
+    card.querySelector('[data-manual-status]').textContent='Chờ thầy đối soát trực tiếp.';
+  }else{
+    card.querySelector('[data-manual-proof-input]').click();
+  }
+});
+document.addEventListener('change', ev => {
+  if(!ev.target.matches('[data-manual-proof-input]'))return;
+  const file=ev.target.files[0], card=ev.target.closest('[data-manual-checkout]');
+  if(!card||!file)return;
+  card.querySelector('[data-manual-status]').textContent='Đã chọn: '+file.name+' · Chưa gửi hệ thống.';
+});
 function paneS(p, e){
   const tasks = PRACTICE[e.id].speaking;
   p.innerHTML = `${e.id === 'ielts' ? smockCards() : ''}${e.id === 'vstep' ? vmockCards() : ''}${e.id === 'toefl' ? fmockCards() : ''}<h2>Luyện Nói · ${e.name}</h2>

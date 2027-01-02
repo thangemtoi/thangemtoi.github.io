@@ -248,3 +248,13 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(
 .vstep-result-next{margin:17px 0 12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#dba13a 12%,var(--card));font-size:13px;line-height:1.45}.vstep-result-next>b{color:var(--warn)}.vstep-result-next p{margin:7px 0 0}.vstep-result-note{display:block;line-height:1.45;color:var(--mute);font-size:11px}
 .exam-mock-grid .vstep-result-link{display:block;width:100%;min-height:32px;font-size:12px;margin-top:7px;padding:4px 6px;text-align:center}
 @media(max-width:420px){.vstep-result-card{padding:14px}.vstep-result-heading,.vstep-result-top{gap:8px}.vstep-result-skill{grid-template-columns:42px minmax(0,1fr) 36px;gap:6px}}
+
+/* Manual teacher payment — compact, accessible, no automatic confirmation. */
+.manual-qr img{display:block;width:100%;height:auto;max-width:220px;object-fit:contain;background:white;border-radius:6px}
+.manual-qr button{width:100%;font-size:13px;min-height:42px}
+.manual-qr small:empty{display:none}
+.manual-qr small{font-weight:600;overflow-wrap:anywhere}
+.manual-writing{margin-top:16px}
+.manual-writing summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.manual-writing[open] summary{margin-bottom:14px}
+@media(max-width:600px){.manual-qr{max-width:290px;margin:0 auto;width:100%}}
