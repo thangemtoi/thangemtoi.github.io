@@ -28,3 +28,11 @@ html{--hdr:100px}
 @media(forced-colors:active){.vact-site-nav a[aria-current=page]{border:3px solid Highlight}}
 
 @media(max-width:700px){.vact-site-nav{margin-inline:0;overflow:visible;padding-inline:0!important}}
+
+.vact-site-nav #tab-full{--topic-bg:light-dark(#fff0d4,#473720);--topic-ink:light-dark(#784813,#ffe2ad);--topic-border:light-dark(#e8cb92,#9c7941);background:var(--topic-bg);color:var(--topic-ink);border-color:var(--topic-border);border-radius:10px}
+.vact-site-nav #tab-full:hover{border-color:var(--topic-ink)}
+.vact-site-nav #tab-full[aria-current=page]{background:var(--topic-bg);color:var(--topic-ink);border:2px solid var(--topic-ink);box-shadow:inset 0 -3px 0 var(--topic-ink)}
+@media(max-width:620px){html{--hdr:185px}.vact-site-nav #tab-full{grid-column:1/-1;justify-content:center}}
+
+@media(max-width:700px){.vact-site-nav.main{margin-inline:0;overflow:visible;padding-inline:0!important}}
+@media(max-width:620px){.vact-site-nav.main .vact-site-home{display:none}}
