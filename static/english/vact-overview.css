@@ -1,0 +1,31 @@
+/* Only the two V-ACT landing-page overview sections; no gallery, exam or ranking changes. */
+.vact-lab{--overview-hero-art:url("vact-overview-art/english-hero.svg");--overview-hero-a:light-dark(#f1edff,#201d42);--overview-hero-b:light-dark(#e5f5ff,#12314a);--overview-hero-line:light-dark(#c8d7f3,#40517d)}
+.vact-lab.vact-maths{--overview-hero-art:url("vact-overview-art/maths-hero.svg");--overview-hero-a:light-dark(#eaf3ff,#172b4c);--overview-hero-b:light-dark(#e0f6ef,#173a3c);--overview-hero-line:light-dark(#bddfdc,#375b6a)}
+.vact-lab .vact-hero,.vact-lab .vact-facts>div,.vact-lab .vact-info>div{position:relative;isolation:isolate;overflow:hidden}
+.vact-lab .vact-hero{background:linear-gradient(115deg,var(--overview-hero-a),var(--overview-hero-b));border-color:var(--overview-hero-line)}
+.vact-lab .vact-hero::before{content:"";position:absolute;z-index:-1;inset:0 0 0 20%;pointer-events:none;background:var(--overview-hero-art) right center/auto 116% no-repeat;opacity:.18;mask-image:linear-gradient(90deg,transparent,#000 38%);transform-origin:right center}
+.vact-lab .vact-hero>div{min-width:0}
+.vact-lab .vact-hero .vact-disclaimer{color:light-dark(#465472,#d1daf4)}
+.vact-lab .vact-hero .vact-kicker{color:light-dark(#334db3,#b4c8ff)}
+/* Each fact/info tile owns a distinct pastel, accent and original semantic watermark. */
+.vact-lab .vact-facts>div:nth-child(1){--box-a:light-dark(#f4edff,#2d254c);--box-b:light-dark(#eae4ff,#342858);--box-accent:light-dark(#5934a8,#d1b9ff);--box-line:light-dark(#c7b5ef,#65528c);--box-art:url("vact-overview-art/english-tests.svg")}
+.vact-lab .vact-facts>div:nth-child(2){--box-a:light-dark(#e8f5ff,#19344e);--box-b:light-dark(#dcefff,#203d61);--box-accent:light-dark(#104f86,#a5d9ff);--box-line:light-dark(#b5d9f4,#44658d);--box-art:url("vact-overview-art/english-questions.svg")}
+.vact-lab .vact-facts>div:nth-child(3){--box-a:light-dark(#fff3db,#413322);--box-b:light-dark(#ffebcd,#4d3d27);--box-accent:light-dark(#754407,#ffd28e);--box-line:light-dark(#eccd91,#896b40);--box-art:url("vact-overview-art/english-time.svg")}
+.vact-lab .vact-info>div:nth-child(1){--box-a:light-dark(#fff0f4,#3b2341);--box-b:light-dark(#ffe5ef,#483049);--box-accent:light-dark(#8d2950,#ffbed5);--box-line:light-dark(#edb8cd,#835772);--box-art:url("vact-overview-art/english-structure.svg")}
+.vact-lab .vact-info>div:nth-child(2){--box-a:light-dark(#e9faef,#193a37);--box-b:light-dark(#dcf4e8,#204a3e);--box-accent:light-dark(#0d5b3f,#9debc5);--box-line:light-dark(#addfc8,#487965);--box-art:url("vact-overview-art/english-access.svg")}
+.vact-lab.vact-maths .vact-facts>div:nth-child(1){--box-a:light-dark(#e9f3ff,#1b3152);--box-b:light-dark(#dbebff,#213d62);--box-accent:light-dark(#134f86,#aad4ff);--box-line:light-dark(#b2d1f0,#4d6995);--box-art:url("vact-overview-art/maths-tests.svg")}
+.vact-lab.vact-maths .vact-facts>div:nth-child(2){--box-a:light-dark(#e4f9f6,#193c40);--box-b:light-dark(#d6f3ee,#214b49);--box-accent:light-dark(#0e5751,#99e5df);--box-line:light-dark(#9edcd2,#467e79);--box-art:url("vact-overview-art/maths-questions.svg")}
+.vact-lab.vact-maths .vact-facts>div:nth-child(3){--box-a:light-dark(#fff3db,#413322);--box-b:light-dark(#ffebcd,#4d3d27);--box-accent:light-dark(#754407,#ffd28e);--box-line:light-dark(#eccd91,#896b40);--box-art:url("vact-overview-art/maths-time.svg")}
+.vact-lab.vact-maths .vact-info>div:nth-child(1){--box-a:light-dark(#f2ebff,#2d294e);--box-b:light-dark(#eae2ff,#37305b);--box-accent:light-dark(#54339a,#d6c3ff);--box-line:light-dark(#c5b2ec,#6c5b92);--box-art:url("vact-overview-art/maths-structure.svg")}
+.vact-lab.vact-maths .vact-info>div:nth-child(2){--box-a:light-dark(#e9faef,#193a37);--box-b:light-dark(#dcf4e8,#204a3e);--box-accent:light-dark(#0d5b3f,#9debc5);--box-line:light-dark(#addfc8,#487965);--box-art:url("vact-overview-art/maths-access.svg")}
+.vact-lab .vact-facts>div,.vact-lab .vact-info>div{background:linear-gradient(135deg,var(--box-a),var(--box-b));border-color:var(--box-line);box-shadow:0 3px 10px #15256a0b}
+.vact-lab .vact-facts>div{border-top:3px solid var(--box-accent)}
+.vact-lab .vact-info>div{border-inline-start:4px solid var(--box-accent)}
+.vact-lab .vact-facts>div::before,.vact-lab .vact-info>div::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:var(--box-art) right -9px bottom -9px/auto 96% no-repeat;opacity:.15;mask-image:linear-gradient(90deg,transparent 0%,#000 52%);transition:transform .25s ease,opacity .25s ease}
+.vact-lab .vact-info>div::before{background-size:auto 112%;opacity:.16;mask-image:linear-gradient(90deg,transparent 28%,#000 70%)}
+.vact-lab .vact-facts b,.vact-lab .vact-info strong{color:var(--box-accent)}
+.vact-lab .vact-info p,.vact-lab .vact-facts span{color:var(--ink)}
+@keyframes vact-overview-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-12px,4px) scale(1.035)}}
+@media(hover:hover) and (pointer:fine){.vact-lab .vact-hero::before{animation:vact-overview-drift 15s ease-in-out infinite alternate}.vact-lab .vact-facts>div:hover::before,.vact-lab .vact-info>div:hover::before{transform:translate(-4px,-3px) scale(1.04);opacity:.20}}
+@media(max-width:650px){.vact-lab .vact-hero::before{inset:0 0 0 28%;background-size:auto 85%;opacity:.11;animation:none}.vact-lab .vact-facts>div::before,.vact-lab .vact-info>div::before{opacity:.10}}
+@media(prefers-reduced-motion:reduce){.vact-lab .vact-hero::before,.vact-lab .vact-facts>div::before,.vact-lab .vact-info>div::before{animation:none!important;transition:none!important;transform:none!important}}
