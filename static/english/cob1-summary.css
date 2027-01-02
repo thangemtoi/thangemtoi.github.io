@@ -1,0 +1,26 @@
+/* Six original COB1 thumbnail cards and private video player. Scoped to course tab. */
+.cob1-summary{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;margin:20px 0}
+.cob1-summary header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cob1-summary header>span{padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-size:11px;color:var(--mute);font-weight:600;max-width:155px;text-align:center}
+.cob1-summary-kicker{font-size:11px;letter-spacing:.07em;font-weight:800;color:var(--mute);margin-bottom:5px}
+.cob1-summary h2{font-size:clamp(22px,3vw,29px);margin:0 0 7px}
+.cob1-summary header p{font-size:14px;color:var(--mute)}
+.cob1-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.cob1-video-card{min-height:auto;display:flex;flex-direction:column;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:left;overflow:hidden}
+.cob1-video-card:hover{border-color:#0f6b5c;background:var(--soft)}
+.cob1-video-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.cob1-video-card-text{display:grid;gap:5px;padding:10px 12px;flex:1;min-width:0}
+.cob1-video-card-text small{font-size:11px;color:var(--mute);font-weight:700}
+.cob1-video-card-text strong{font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.cob1-video-card-text>span{font-size:12px;color:var(--mute);font-weight:400}
+.cob1-video-card-text b{color:var(--brand);font-size:13px;margin-top:3px}
+.cob1-video-status{font-size:13px;color:var(--mute);margin:12px 0 0;line-height:1.4}
+.cob1-video-player{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:12px;margin-top:15px}
+.cob1-video-player[hidden]{display:none}
+.cob1-video-player-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cob1-video-player-head h3{font-size:17px;margin:.2em 0 .65em}.cob1-video-player-head small{font-size:11px;color:var(--mute);font-weight:700}
+.cob1-video-player-head button{font-size:12px;min-height:36px;padding:0 10px}
+.cob1-video-player video{width:100%;aspect-ratio:16/9;display:block;background:#000;border-radius:9px;max-height:72vh;object-fit:contain}
+.cob1-video-player>p{margin:8px 0 0}
+@media(max-width:760px){.cob1-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cob1-summary{padding:12px}.cob1-summary header{display:block}.cob1-summary header>span{display:inline-block;max-width:none}.cob1-video-card-text{padding:9px}.cob1-video-card-text strong{font-size:14px}}
+@media(max-width:360px){.cob1-summary-grid{grid-template-columns:1fr}}

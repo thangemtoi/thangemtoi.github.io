@@ -13,6 +13,8 @@ const norm = s => String(s || '').toLowerCase().replace(/[“”"'.,!?;:()]/g, '
 const words = t => (String(t).trim().match(/[A-Za-zÀ-ỹ0-9'’-]+/g) || []).length;
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); };
 const EXAM_IDS = ['ielts', 'toeic', 'toefl', 'vstep'];
+// Only this exact route is public; the existing account/class gate protects every other route.
+const isVactRoute = () => location.hash === '#vact';
 const SKILLS = {listening:'Nghe', reading:'Đọc', writing:'Viết', speaking:'Nói'};
 
 /* ===== Trạng thái người học ===== */
@@ -51,6 +53,7 @@ function expertScore(s = S){ const r = s.attempts.filter(a => a.pct != null); re
 const CFG = window.EL_CONFIG || null;
 const PROD = !!(CFG && CFG.supabaseUrl && !(window.claude && window.claude.use));
 const be = {sb:null, session:null, me:null, pending:0, sentFirst:false};
+let loginMessage = '';
 be.api = async (path, body) => {
   const r = await fetch(CFG.workerUrl.replace(/\/$/, '') + path, {method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + (be.session ? be.session.access_token : '')}, body:JSON.stringify(body || {})});
   const j = await r.json().catch(() => ({}));
@@ -84,6 +87,7 @@ if (!(window.claude && window.claude.use)) {
 
 /* Đăng nhập Supabase trên thangho.org */
 async function prodInit(){
+  if (be.sb) return;
   if (!window.supabase) { $('#app').innerHTML = '<div class="wrap" style="padding:40px 0"><p>Không tải được thư viện đăng nhập. Hãy tải lại trang.</p></div>'; return; }
   be.sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
   const {data} = await be.sb.auth.getSession(); be.session = data.session;
@@ -122,10 +126,17 @@ async function prodAfterAuth(){
   cap.db = {prod:true}; dirty = true; flush();
   route();
 }
+function vactEntry(){
+  return `<div class="vact-entry"><b>V-ACT English</b> · 30 đề luyện phần Tiếng Anh, mỗi đề 30 câu. Không cần đăng nhập.<br><a href="#vact">Luyện đề V-ACT English →</a></div>`;
+}
 function viewLogin(el, msg){
+  loginMessage = msg || '';
+  if (isVactRoute()) return route();
+  if(window.VACT_LAB) window.VACT_LAB.unmount();
   if(window.APEC_LAB) window.APEC_LAB.cleanup();
+  $('#nav').innerHTML = '<a href="#home" class="on">Trang chủ</a><a href="#vact">V-ACT English</a>';
   const mode = CFG.authMode || 'otp';
-  el.innerHTML = `<div class="hero"><div class="wrap"><div><h1 class="english-heading">Phòng luyện thi tiếng Anh</h1><p class="lead">Dành cho sinh viên lớp TS. Hồ Minh Thắng. Đăng nhập bằng email đã đăng ký với Thầy.</p></div>
+  el.innerHTML = `<div class="hero"><div class="wrap"><div><h1 class="english-heading">Phòng luyện thi tiếng Anh</h1><p class="lead">Dành cho sinh viên lớp TS. Hồ Minh Thắng. Đăng nhập bằng email đã đăng ký với Thầy.</p>${vactEntry()}</div>
     <form class="daily" id="lf"><h3>Đăng nhập</h3>${msg ? `<p class="bad">${esc(msg)}</p>` : ''}
       <p><label for="le">Email</label><br><input id="le" type="email" autocomplete="email" required style="width:100%"></p>
       ${mode === 'password' ? '<p><label for="lp">Mật khẩu</label><br><input id="lp" type="password" autocomplete="current-password" minlength="8" required style="width:100%"></p>' : ''}
@@ -173,6 +184,7 @@ async function initDB(){
   dirty = true; flush(); route();
 }
 async function flush(){
+  if (isVactRoute()) return; // V-ACT does not join account-based progress or visit tracking.
   if (PROD) return prodFlush();
   if (!cap.db || !cap.uid || !dirty || writing) return;
   writing = true; dirty = false;
@@ -199,10 +211,16 @@ addEventListener('pagehide', flush);
 /* ===== Đếm thời gian tương tác ===== */
 let lastAct = Date.now();
 for (const ev of ['pointerdown', 'keydown', 'scroll']) addEventListener(ev, () => lastAct = Date.now(), {passive:true});
-if (Date.now() - (S.lastSeen || 0) > 30 * 60e3) S.sessions++;
-S.lastSeen = Date.now(); save();
+let legacySessionStarted = false;
+function beginLegacySession(){
+  if (legacySessionStarted) return;
+  legacySessionStarted = true;
+  if (Date.now() - (S.lastSeen || 0) > 30 * 60e3) S.sessions++;
+  S.lastSeen = Date.now(); save();
+}
+if (!isVactRoute()) beginLegacySession();
 setInterval(() => {
-  if (document.visibilityState === 'visible' && Date.now() - lastAct < 60e3) {
+  if (!isVactRoute() && document.visibilityState === 'visible' && Date.now() - lastAct < 60e3) {
     S.seconds += 15; be.pending += 15; const k = dayKey(); S.days[k] = (S.days[k] || 0) + 15; S.lastSeen = Date.now(); save();
   }
 }, 15000);
@@ -290,7 +308,7 @@ function stopSpeak(){ speakToken++; try { elAud && elAud.pause(); } catch(e){} t
 
 /* ===== Điều hướng ===== */
 const cur = {view:'home', exam:null, tab:'overview'};
-const NAV = [['home','Trang chủ'],['ielts','IELTS'],['toeic','TOEIC'],['toefl','TOEFL iBT'],['vstep','VSTEP'],['vocab','Từ vựng'],['cob1','COB1'],['cob2','COB2'],['ctd1','CTD1'],['ctd2','CTD2'],['compare','Quy đổi điểm'],['path','Lộ trình'],['apec','APEC English'],['stats','Thống kê'],['about', PROD ? 'Nguồn & dữ liệu' : 'Kỹ thuật & nguồn']];
+const NAV = [['home','Trang chủ'],['ielts','IELTS'],['toeic','TOEIC'],['toefl','TOEFL iBT'],['vstep','VSTEP'],['vact','V-ACT English'],['vocab','Từ vựng'],['cob1','COB1'],['cob2','COB2'],['ctd1','CTD1'],['ctd2','CTD2'],['compare','Quy đổi điểm'],['path','Lộ trình'],['apec','APEC English'],['stats','Thống kê'],['about', PROD ? 'Nguồn & dữ liệu' : 'Kỹ thuật & nguồn']];
 /* Tải bộ đề thi thử khi mở đúng mục (giảm dung lượng lần mở đầu). Trả về Promise khi còn tệp chưa tải. */
 const EL_VER = ((document.querySelector('script[src*="app.js"]') || {}).src || '').split('v=')[1] || '';
 const EL_LAZY = {ielts:['ielts-mock','ielts-read','ielts-write','ielts-speak'], toeic:['toeic-mock'], vstep:['vstep-mock'], toefl:['toefl-mock'], cob1:['final-mock'], cob2:['final-mock'], ctd1:['final-mock'], ctd2:['final-mock'], apec:['apec-data','apec']};
@@ -309,12 +327,27 @@ function elNeed(k){
 function viewApec(el){ if(window.APEC_LAB && window.APEC_DATA) window.APEC_LAB.render(el,cap.uid || 'guest'); else el.innerHTML='<div class="wrap" style="padding:36px 0">Đang tải APEC English…</div>'; }
 function route(){
   if(window.APEC_LAB) window.APEC_LAB.cleanup();
-  if (PROD && !(be.me && be.me.allowed)) return;
   stopSpeak(); clearTimers();
   if (micT && micT.on && cap.dict) cap.dict.stop().catch(() => {});
+  if (isVactRoute()) {
+    cur.view='vact'; cur.exam=null;
+    const nav = (!PROD || (be.me && be.me.allowed)) ? NAV.filter(n=>n[0]!=='stats'||cap.owner) : [['home','Trang chủ'],['vact','V-ACT English']];
+    $('#nav').innerHTML = nav.map(([k,t])=>`<a href="#${k}"${k==='vact'?' class="on"':''}>${t}</a>`).join('');
+    if (window.VACT_LAB) window.VACT_LAB.mount($('#app'));
+    else $('#app').innerHTML='<div class="wrap" style="padding:36px 0">Chưa tải được V-ACT English. Hãy tải lại trang.</div>';
+    renderWho();
+    return;
+  }
+  if(window.VACT_LAB) window.VACT_LAB.unmount();
+  beginLegacySession();
+  if (PROD && !(be.me && be.me.allowed)) {
+    if (!be.sb) { prodInit(); return; }
+    return viewLogin($('#app'),loginMessage);
+  }
   const h = (location.hash || '#home').slice(1);
   let [a, b] = h.split('-');
   if(a === 'rank') a='apec';
+  if(a === 'vact') a='home'; // Non-exact fragments never enter the public practice route.
   if (EXAM_IDS.includes(a)) { cur.view = 'exam'; cur.exam = a; cur.tab = b || 'overview'; }
   else { cur.view = NAV.some(n => n[0] === a) ? a : 'home'; cur.exam = null; }
   $('#nav').innerHTML = NAV.filter(n => n[0] !== 'stats' || cap.owner).map(([k, t]) => `<a href="#${k}" class="${(cur.exam || cur.view) === k ? 'on' : ''}">${t}</a>`).join('');
@@ -396,6 +429,7 @@ function viewHome(el){
         <div>${esc(e.lead.split('. ')[0])}.</div>
         <div class="chips">${e.facts.slice(0, 2).map(f => `<span class="chip">${esc(f[1])}</span>`).join('')}</div>
       </a>`; }).join('')}</div>
+    ${vactEntry()}
   </div></section>
   <section class="band alt"><div class="wrap progress-section">
     <div><h2>Tiến bộ của bạn</h2>${progressBars()}</div>
@@ -1125,6 +1159,7 @@ function viewFinalOnly(el, C, E){
   fmIntro($('#cob'), E);
 }
 function viewCourse(el){
+  if (window.COB1_SUMMARY) window.COB1_SUMMARY.unmount();
   const C = cobC, U = window[C.data] || [], FE = FM()[C.key];
   if (!U.length && FE) return viewFinalOnly(el, C, FE);
   if (!U.length) { el.innerHTML = `<div class="wrap"><p>Chưa tải được dữ liệu ${C.label}.</p></div>`; return; }
@@ -1134,11 +1169,13 @@ function viewCourse(el){
   el.innerHTML = `<div class="ehead" style="--c:${C.color}"><div class="wrap"><h1>${C.label} · Ôn tập từ vựng Unit 1–6</h1>
     <p>${C.name}. ${C.src} Mỗi bài có bài giảng, luyện tập có giải thích ngay, và bài kiểm tra tính giờ.</p>
     <div class="facts"><div>6 bài<b>${U.reduce((s, u) => s + u.C.length + u.W.length, 0)} từ và cụm từ</b></div><div>Bài giảng<b>Thẻ trình chiếu, có phát âm</b></div><div>Luyện tập<b>5 dạng câu, sửa ngay</b></div><div>Kiểm tra<b>20 câu/bài · 30 câu tổng hợp</b></div></div></div></div>
-    <div class="wrap"><div class="tabs" style="--c:${C.color}">${U.map(u => `<button data-u="${u.n}" class="${cobU === u.n ? 'on' : ''}">Unit ${u.n}</button>`).join('')}<button data-u="0" class="${all ? 'on' : ''}">Ôn tập tổng hợp</button>${FE ? `<button data-u="-1" class="${fin ? 'on' : ''}">Đề cuối kỳ mẫu</button>` : ''}</div>
+    <div class="wrap">${C.key === 'cob1' && PROD && be.me && be.me.allowed ? '<div id="cob1-summary-root"></div>' : ''}<div class="tabs" style="--c:${C.color}">${U.map(u => `<button data-u="${u.n}" class="${cobU === u.n ? 'on' : ''}">Unit ${u.n}</button>`).join('')}<button data-u="0" class="${all ? 'on' : ''}">Ôn tập tổng hợp</button>${FE ? `<button data-u="-1" class="${fin ? 'on' : ''}">Đề cuối kỳ mẫu</button>` : ''}</div>
     ${all || fin ? '' : `<div class="bar" style="margin:14px 0 4px;flex-wrap:wrap">${[['lecture','Bài giảng'],['list','Danh sách từ'],['practice','Luyện tập'],['test','Kiểm tra']].map(([k, t]) => `<button data-m="${k}" class="${cobMode === k ? 'pri' : 'ghost'}">${t}</button>`).join('')}</div>`}
     <div id="cob" style="padding:12px 0 44px"></div></div>`;
   el.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { cobU = +b.dataset.u; LS.set(C.uKey, cobU); cobSlide = 0; stopSpeak(); clearTimers(); viewCourse(el); });
   el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { cobMode = b.dataset.m; LS.set(C.mKey, cobMode); cobSlide = 0; stopSpeak(); clearTimers(); viewCourse(el); });
+  const summaryRoot = $('#cob1-summary-root');
+  if (summaryRoot && window.COB1_SUMMARY) window.COB1_SUMMARY.mount(summaryRoot, () => PROD && be.me && be.me.allowed && be.session ? be.session.access_token : null);
   const box = $('#cob');
   if (fin) return fmIntro(box, FE);
   if (all) return cobTest(box, cobItems(U), 30, 25, `Ôn tập tổng hợp ${C.label} Unit 1–6`, C.key + '-all');
@@ -2565,5 +2602,5 @@ Return ONLY JSON: {"score": number (0-${W.marks}, may use .5), "criteria":[{"nam
 /* ===== Khởi động ===== */
 const hot = window.claude && window.claude.hot;
 if (hot) { hot.snapshot(() => ({drafts})); hot.ready(d => { if (d && d.drafts) { drafts = Object.assign(drafts, d.drafts); LS.set('drafts', drafts); } }); }
-if (PROD) prodInit(); else route();
+if (PROD && !isVactRoute()) prodInit(); else route();
 }
