@@ -1,0 +1,29 @@
+/* Shared ranking: scoped palette, top-three podium and compact fourth/fifth rows. */
+.vact-ranking{margin:16px 0 20px;min-width:0}
+.vact-ranking-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vact-ranking h2{margin:5px 0 9px}
+.vact-ranking .vact-kicker{display:block;margin:0}
+.vact-rank-top,.vact-rank-next{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vact-rank-top{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.vact-rank-row{min-width:0;display:grid;grid-template-columns:32px minmax(0,1fr) 56px 58px;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:10px;overflow-wrap:anywhere;background:var(--card);font-variant-numeric:tabular-nums}
+.vact-rank-row strong{min-width:0}
+.vact-rank-podium{text-align:center;grid-template-columns:1fr;gap:4px;padding:12px 7px;border-top:4px solid #64748b;background:var(--soft)}
+.vact-rank-podium.rank-1{border-top-color:#d49308}
+.vact-rank-podium.rank-2{border-top-color:#8695ab}
+.vact-rank-podium.rank-3{border-top-color:#be7545}
+.vact-rank-number{font-weight:800;color:var(--brand)}
+.vact-rank-podium .vact-rank-number{font-size:21px}
+.vact-rank-score{font-weight:800;color:var(--ink);white-space:nowrap}
+.vact-rank-score small{font-weight:500;font-size:12px;color:var(--mute)}
+.vact-rank-time{font-size:12px;color:var(--mute);white-space:nowrap}
+.vact-rank-podium .vact-rank-score{font-size:25px}
+.vact-rank-next{margin-top:8px}
+.vact-ranking-save>p{margin:5px 0 12px}
+.vact-ranking-save button{margin:5px 0}
+.vact-rank-success{border-left:4px solid var(--ok);padding:10px 12px;background:var(--soft);font-weight:700}
+.vact-ranking [data-rank-view] .vact-ranking{margin:8px 0 0;border:0;padding:0}
+@media(max-width:480px){.vact-ranking{padding:13px}.vact-rank-podium{padding:8px 4px;font-size:12px}.vact-rank-podium .vact-rank-score{font-size:19px}.vact-rank-podium .vact-rank-number{font-size:17px}.vact-rank-podium .vact-rank-time{font-size:11px}.vact-ranking-heading button{width:100%}}
+
+.vact-rank-remove{font-size:13px;color:var(--mute);margin:8px 0}
+.vact-rank-text-button{padding:0!important;border:0!important;background:none!important;color:var(--brand);font:inherit;text-decoration:underline;cursor:pointer}
+.vact-rank-text-button:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
