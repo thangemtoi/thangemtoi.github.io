@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" role="img">
+<title>Media literacy and flexible career paths</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#d8e9ff"/><stop offset="1" stop-color="#6ca5ef"/></linearGradient></defs>
+<rect width="360" height="170" fill="url(#bg)"/><path d="M0 106 Q70 166 180 141 T360 93V170H0Z" fill="#eff6ff" opacity=".45"/>
+<circle cx="345" cy="148" r="87" fill="#244f85" opacity=".09"/><circle cx="16" cy="9" r="61" fill="#eff6ff" opacity=".48"/>
+<circle cx="335" cy="86" r="1.5" fill="#163c69" opacity=".15"/><circle cx="284" cy="105" r="2" fill="#163c69" opacity=".15"/><circle cx="233" cy="10" r="1.5" fill="#163c69" opacity=".15"/><circle cx="63" cy="143" r="2.5" fill="#163c69" opacity=".15"/><circle cx="131" cy="105" r="1.5" fill="#163c69" opacity=".15"/><circle cx="267" cy="105" r="2.5" fill="#163c69" opacity=".15"/><circle cx="301" cy="124" r="2.5" fill="#163c69" opacity=".15"/><circle cx="114" cy="143" r="1.5" fill="#163c69" opacity=".15"/><circle cx="131" cy="124" r="2" fill="#163c69" opacity=".15"/><circle cx="318" cy="67" r="2.5" fill="#163c69" opacity=".15"/><circle cx="233" cy="86" r="2" fill="#163c69" opacity=".15"/><circle cx="284" cy="67" r="2" fill="#163c69" opacity=".15"/><circle cx="267" cy="48" r="2" fill="#163c69" opacity=".15"/><path d="M325 18v17m-8-8h16M29 138v13m-7-6h14" fill="none" stroke="#eff6ff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+<path d="M185 76 Q196 30 246 74" fill="none" stroke="#163c69" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round" opacity=".45"/>
+<circle cx="145" cy="81" r="60" fill="#244f85" opacity=".17" transform="translate(3 4)"/>
+<circle cx="145" cy="76" r="59" fill="#eff6ff"/><circle cx="145" cy="76" r="51" stroke="#6ca5ef" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+<g transform="translate(111 42) scale(2.85)" fill="none" stroke="#163c69" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18h-5" />
+  <path d="M18 14h-8" />
+  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" />
+  <rect width="8" height="4" x="10" y="6" rx="1" />
+</g>
+<g transform="rotate(-8 284 79)"><rect x="246" y="47" width="76" height="72" rx="19" fill="#244f85" opacity=".22"/><rect x="246" y="44" width="76" height="72" rx="19" fill="#eff6ff"/><rect x="252" y="50" width="64" height="60" rx="14" fill="#d8e9ff"/><g transform="translate(261 57) scale(1.9)" fill="none" stroke="#163c69" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+  <rect width="20" height="14" x="2" y="6" rx="2" />
+</g></g>
+<circle cx="98" cy="128" r="8" fill="#244f85" opacity=".8"/><circle cx="318" cy="137" r="5" fill="#eff6ff" opacity=".9"/>
+</svg>

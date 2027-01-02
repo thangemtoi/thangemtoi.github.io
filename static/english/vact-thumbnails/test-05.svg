@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" role="img">
+<title>Digital wellbeing and independent study</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#d8e9ff"/><stop offset="1" stop-color="#6ca5ef"/></linearGradient></defs>
+<rect width="360" height="170" fill="url(#bg)"/><path d="M0 106 Q70 166 180 141 T360 93V170H0Z" fill="#eff6ff" opacity=".45"/>
+<circle cx="345" cy="148" r="87" fill="#244f85" opacity=".09"/><circle cx="16" cy="9" r="61" fill="#eff6ff" opacity=".48"/>
+<circle cx="352" cy="10" r="2" fill="#163c69" opacity=".15"/><circle cx="131" cy="10" r="1.5" fill="#163c69" opacity=".15"/><circle cx="63" cy="105" r="2" fill="#163c69" opacity=".15"/><circle cx="131" cy="124" r="2.5" fill="#163c69" opacity=".15"/><circle cx="63" cy="67" r="1.5" fill="#163c69" opacity=".15"/><circle cx="114" cy="124" r="2" fill="#163c69" opacity=".15"/><circle cx="97" cy="124" r="1.5" fill="#163c69" opacity=".15"/><circle cx="46" cy="48" r="2.5" fill="#163c69" opacity=".15"/><circle cx="335" cy="143" r="1.5" fill="#163c69" opacity=".15"/><circle cx="80" cy="10" r="1.5" fill="#163c69" opacity=".15"/><circle cx="114" cy="67" r="1.5" fill="#163c69" opacity=".15"/><circle cx="97" cy="86" r="2" fill="#163c69" opacity=".15"/><circle cx="114" cy="67" r="1.5" fill="#163c69" opacity=".15"/><path d="M325 18v17m-8-8h16M29 138v13m-7-6h14" fill="none" stroke="#eff6ff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+<path d="M187 79 Q196 30 246 77" fill="none" stroke="#163c69" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round" opacity=".45"/>
+<circle cx="147" cy="84" r="60" fill="#244f85" opacity=".17" transform="translate(3 4)"/>
+<circle cx="147" cy="79" r="59" fill="#eff6ff"/><circle cx="147" cy="79" r="51" stroke="#6ca5ef" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+<g transform="translate(113 45) scale(2.85)" fill="none" stroke="#163c69" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+  <path d="M12 18h.01" />
+</g>
+<g transform="rotate(-8 284 82)"><rect x="246" y="50" width="76" height="72" rx="19" fill="#244f85" opacity=".22"/><rect x="246" y="47" width="76" height="72" rx="19" fill="#eff6ff"/><rect x="252" y="53" width="64" height="60" rx="14" fill="#d8e9ff"/><g transform="translate(261 60) scale(1.9)" fill="none" stroke="#163c69" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" />
+  <path d="M16 13h2" />
+  <path d="M16 9h2" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+  <path d="M6 13h2" />
+  <path d="M6 9h2" />
+</g></g>
+<circle cx="100" cy="131" r="8" fill="#244f85" opacity=".8"/><circle cx="318" cy="137" r="5" fill="#eff6ff" opacity=".9"/>
+</svg>

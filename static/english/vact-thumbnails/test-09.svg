@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" role="img">
+<title>Tourism, host communities and responsible choices</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#d9f4f3"/><stop offset="1" stop-color="#66c6c1"/></linearGradient></defs>
+<rect width="360" height="170" fill="url(#bg)"/><path d="M0 140 Q85 95 158 138 T360 101 V170H0Z" fill="#f1ffff" opacity=".45"/>
+<circle cx="345" cy="148" r="87" fill="#1d777a" opacity=".09"/><circle cx="16" cy="9" r="61" fill="#f1ffff" opacity=".48"/>
+<circle cx="97" cy="10" r="2" fill="#145153" opacity=".15"/><circle cx="284" cy="143" r="2.5" fill="#145153" opacity=".15"/><circle cx="46" cy="105" r="2.5" fill="#145153" opacity=".15"/><circle cx="335" cy="10" r="2.5" fill="#145153" opacity=".15"/><circle cx="216" cy="48" r="2.5" fill="#145153" opacity=".15"/><circle cx="250" cy="124" r="1.5" fill="#145153" opacity=".15"/><circle cx="97" cy="67" r="1.5" fill="#145153" opacity=".15"/><circle cx="63" cy="48" r="2.5" fill="#145153" opacity=".15"/><circle cx="318" cy="29" r="2.5" fill="#145153" opacity=".15"/><circle cx="216" cy="29" r="2" fill="#145153" opacity=".15"/><circle cx="114" cy="67" r="2.5" fill="#145153" opacity=".15"/><circle cx="233" cy="29" r="2" fill="#145153" opacity=".15"/><circle cx="114" cy="124" r="2" fill="#145153" opacity=".15"/><path d="M325 18v17m-8-8h16M29 138v13m-7-6h14" fill="none" stroke="#f1ffff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+<path d="M182 80 Q196 30 243 67" fill="none" stroke="#145153" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round" opacity=".45"/>
+<circle cx="142" cy="85" r="60" fill="#1d777a" opacity=".17" transform="translate(3 4)"/>
+<circle cx="142" cy="80" r="59" fill="#f1ffff"/><circle cx="142" cy="80" r="51" stroke="#66c6c1" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+<g transform="translate(108 46) scale(2.85)" fill="none" stroke="#145153" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</g>
+<g transform="rotate(-8 281 72)"><rect x="243" y="40" width="76" height="72" rx="19" fill="#1d777a" opacity=".22"/><rect x="243" y="37" width="76" height="72" rx="19" fill="#f1ffff"/><rect x="249" y="43" width="64" height="60" rx="14" fill="#d9f4f3"/><g transform="translate(258 50) scale(1.9)" fill="none" stroke="#145153" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+  <circle cx="12" cy="13" r="3" />
+</g></g>
+<circle cx="95" cy="132" r="8" fill="#1d777a" opacity=".8"/><circle cx="318" cy="137" r="5" fill="#f1ffff" opacity=".9"/>
+</svg>

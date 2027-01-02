@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" role="img">
+<title>Local ecosystems and field research</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#d9f1df"/><stop offset="1" stop-color="#75bc8c"/></linearGradient></defs>
+<rect width="360" height="170" fill="url(#bg)"/><path d="M0 140 Q85 95 158 138 T360 101 V170H0Z" fill="#f3fff5" opacity=".45"/>
+<circle cx="345" cy="148" r="87" fill="#326f53" opacity=".09"/><circle cx="16" cy="9" r="61" fill="#f3fff5" opacity=".48"/>
+<circle cx="148" cy="10" r="1.5" fill="#15523d" opacity=".15"/><circle cx="80" cy="143" r="2.5" fill="#15523d" opacity=".15"/><circle cx="199" cy="105" r="1.5" fill="#15523d" opacity=".15"/><circle cx="148" cy="143" r="1.5" fill="#15523d" opacity=".15"/><circle cx="233" cy="29" r="1.5" fill="#15523d" opacity=".15"/><circle cx="318" cy="86" r="2.5" fill="#15523d" opacity=".15"/><circle cx="335" cy="29" r="2" fill="#15523d" opacity=".15"/><circle cx="182" cy="29" r="2" fill="#15523d" opacity=".15"/><circle cx="233" cy="86" r="2" fill="#15523d" opacity=".15"/><circle cx="63" cy="67" r="2.5" fill="#15523d" opacity=".15"/><circle cx="352" cy="86" r="1.5" fill="#15523d" opacity=".15"/><circle cx="29" cy="67" r="2.5" fill="#15523d" opacity=".15"/><circle cx="199" cy="143" r="1.5" fill="#15523d" opacity=".15"/><path d="M325 18v17m-8-8h16M29 138v13m-7-6h14" fill="none" stroke="#f3fff5" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+<path d="M193 76 Q196 30 250 77" fill="none" stroke="#15523d" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round" opacity=".45"/>
+<circle cx="153" cy="81" r="60" fill="#326f53" opacity=".17" transform="translate(3 4)"/>
+<circle cx="153" cy="76" r="59" fill="#f3fff5"/><circle cx="153" cy="76" r="51" stroke="#75bc8c" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+<g transform="translate(119 42) scale(2.85)" fill="none" stroke="#15523d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01" />
+  <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
+  <path d="m20 7 2 .5-2 .5" />
+  <path d="M10 18v3" />
+  <path d="M14 17.75V21" />
+  <path d="M7 18a6 6 0 0 0 3.84-10.61" />
+</g>
+<g transform="rotate(7 288 82)"><rect x="250" y="50" width="76" height="72" rx="19" fill="#326f53" opacity=".22"/><rect x="250" y="47" width="76" height="72" rx="19" fill="#f3fff5"/><rect x="256" y="53" width="64" height="60" rx="14" fill="#d9f1df"/><g transform="translate(265 60) scale(1.9)" fill="none" stroke="#15523d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" />
+  <circle cx="12" cy="8" r="2" />
+  <path d="M12 10v12" />
+  <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5" />
+  <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5" />
+</g></g>
+<circle cx="106" cy="128" r="8" fill="#326f53" opacity=".8"/><circle cx="318" cy="137" r="5" fill="#f3fff5" opacity=".9"/>
+</svg>

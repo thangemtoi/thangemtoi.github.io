@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" role="img">
+<title>Cultural encounters and clear communication</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#d9f4f3"/><stop offset="1" stop-color="#66c6c1"/></linearGradient></defs>
+<rect width="360" height="170" fill="url(#bg)"/><path d="M0 106 Q70 166 180 141 T360 93V170H0Z" fill="#f1ffff" opacity=".45"/>
+<circle cx="345" cy="148" r="87" fill="#1d777a" opacity=".09"/><circle cx="16" cy="9" r="61" fill="#f1ffff" opacity=".48"/>
+<circle cx="165" cy="48" r="2.5" fill="#145153" opacity=".15"/><circle cx="301" cy="86" r="1.5" fill="#145153" opacity=".15"/><circle cx="12" cy="67" r="2" fill="#145153" opacity=".15"/><circle cx="233" cy="86" r="2.5" fill="#145153" opacity=".15"/><circle cx="182" cy="124" r="1.5" fill="#145153" opacity=".15"/><circle cx="301" cy="10" r="1.5" fill="#145153" opacity=".15"/><circle cx="114" cy="48" r="2.5" fill="#145153" opacity=".15"/><circle cx="301" cy="67" r="2" fill="#145153" opacity=".15"/><circle cx="301" cy="29" r="2.5" fill="#145153" opacity=".15"/><circle cx="352" cy="29" r="2" fill="#145153" opacity=".15"/><circle cx="233" cy="29" r="2.5" fill="#145153" opacity=".15"/><circle cx="267" cy="48" r="2.5" fill="#145153" opacity=".15"/><circle cx="233" cy="105" r="1.5" fill="#145153" opacity=".15"/><path d="M325 18v17m-8-8h16M29 138v13m-7-6h14" fill="none" stroke="#f1ffff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+<path d="M184 81 Q196 30 244 70" fill="none" stroke="#145153" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round" opacity=".45"/>
+<circle cx="144" cy="86" r="60" fill="#1d777a" opacity=".17" transform="translate(3 4)"/>
+<circle cx="144" cy="81" r="59" fill="#f1ffff"/><circle cx="144" cy="81" r="51" stroke="#66c6c1" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+<g transform="translate(110 47) scale(2.85)" fill="none" stroke="#145153" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" />
+</g>
+<g transform="rotate(-8 282 75)"><rect x="244" y="43" width="76" height="72" rx="19" fill="#1d777a" opacity=".22"/><rect x="244" y="40" width="76" height="72" rx="19" fill="#f1ffff"/><rect x="250" y="46" width="64" height="60" rx="14" fill="#d9f4f3"/><g transform="translate(259 53) scale(1.9)" fill="none" stroke="#145153" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6" />
+  <path d="m4 14 6-6 2-3" />
+  <path d="M2 5h12" />
+  <path d="M7 2h1" />
+  <path d="m22 22-5-10-5 10" />
+  <path d="M14 18h6" />
+</g></g>
+<circle cx="97" cy="133" r="8" fill="#1d777a" opacity=".8"/><circle cx="318" cy="137" r="5" fill="#f1ffff" opacity=".9"/>
+</svg>

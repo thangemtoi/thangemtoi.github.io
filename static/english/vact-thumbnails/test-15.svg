@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" role="img">
+<title>Sustainable streets and transport choices</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#d9f1df"/><stop offset="1" stop-color="#75bc8c"/></linearGradient></defs>
+<rect width="360" height="170" fill="url(#bg)"/><path d="M0 140 Q85 95 158 138 T360 101 V170H0Z" fill="#f3fff5" opacity=".45"/>
+<circle cx="345" cy="148" r="87" fill="#326f53" opacity=".09"/><circle cx="16" cy="9" r="61" fill="#f3fff5" opacity=".48"/>
+<circle cx="29" cy="48" r="1.5" fill="#15523d" opacity=".15"/><circle cx="12" cy="10" r="2.5" fill="#15523d" opacity=".15"/><circle cx="80" cy="105" r="1.5" fill="#15523d" opacity=".15"/><circle cx="63" cy="105" r="2" fill="#15523d" opacity=".15"/><circle cx="199" cy="86" r="2" fill="#15523d" opacity=".15"/><circle cx="148" cy="105" r="1.5" fill="#15523d" opacity=".15"/><circle cx="114" cy="105" r="2" fill="#15523d" opacity=".15"/><circle cx="131" cy="86" r="2.5" fill="#15523d" opacity=".15"/><circle cx="284" cy="124" r="1.5" fill="#15523d" opacity=".15"/><circle cx="318" cy="143" r="2" fill="#15523d" opacity=".15"/><circle cx="267" cy="29" r="2" fill="#15523d" opacity=".15"/><circle cx="318" cy="105" r="2" fill="#15523d" opacity=".15"/><circle cx="318" cy="105" r="2.5" fill="#15523d" opacity=".15"/><path d="M325 18v17m-8-8h16M29 138v13m-7-6h14" fill="none" stroke="#f3fff5" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+<path d="M174 75 Q196 30 251 76" fill="none" stroke="#15523d" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round" opacity=".45"/>
+<circle cx="134" cy="80" r="60" fill="#326f53" opacity=".17" transform="translate(3 4)"/>
+<circle cx="134" cy="75" r="59" fill="#f3fff5"/><circle cx="134" cy="75" r="51" stroke="#75bc8c" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+<g transform="translate(100 41) scale(2.85)" fill="none" stroke="#15523d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 2 7" />
+  <path d="M10 6h4" />
+  <path d="m22 7-2-1" />
+  <rect width="16" height="16" x="4" y="3" rx="2" />
+  <path d="M4 11h16" />
+  <path d="M8 15h.01" />
+  <path d="M16 15h.01" />
+  <path d="M6 19v2" />
+  <path d="M18 21v-2" />
+</g>
+<g transform="rotate(-8 289 81)"><rect x="251" y="49" width="76" height="72" rx="19" fill="#326f53" opacity=".22"/><rect x="251" y="46" width="76" height="72" rx="19" fill="#f3fff5"/><rect x="257" y="52" width="64" height="60" rx="14" fill="#d9f1df"/><g transform="translate(266 59) scale(1.9)" fill="none" stroke="#15523d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0" />
+  <path d="M7 16v6" />
+  <path d="M13 19v3" />
+  <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" />
+</g></g>
+<circle cx="87" cy="127" r="8" fill="#326f53" opacity=".8"/><circle cx="318" cy="137" r="5" fill="#f3fff5" opacity=".9"/>
+</svg>

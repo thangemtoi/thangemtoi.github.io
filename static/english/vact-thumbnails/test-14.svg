@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" role="img">
+<title>Fair opportunities and accessible communities</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e9e0ff"/><stop offset="1" stop-color="#aa8ae7"/></linearGradient></defs>
+<rect width="360" height="170" fill="url(#bg)"/><path d="M0 106 Q70 166 180 141 T360 93V170H0Z" fill="#faf5ff" opacity=".45"/>
+<circle cx="345" cy="148" r="87" fill="#6744ac" opacity=".09"/><circle cx="16" cy="9" r="61" fill="#faf5ff" opacity=".48"/>
+<circle cx="148" cy="86" r="2.5" fill="#492c86" opacity=".15"/><circle cx="46" cy="143" r="2" fill="#492c86" opacity=".15"/><circle cx="250" cy="124" r="2" fill="#492c86" opacity=".15"/><circle cx="63" cy="86" r="1.5" fill="#492c86" opacity=".15"/><circle cx="182" cy="105" r="2" fill="#492c86" opacity=".15"/><circle cx="199" cy="48" r="1.5" fill="#492c86" opacity=".15"/><circle cx="301" cy="86" r="1.5" fill="#492c86" opacity=".15"/><circle cx="12" cy="29" r="1.5" fill="#492c86" opacity=".15"/><circle cx="335" cy="105" r="1.5" fill="#492c86" opacity=".15"/><circle cx="46" cy="86" r="1.5" fill="#492c86" opacity=".15"/><circle cx="216" cy="124" r="2.5" fill="#492c86" opacity=".15"/><circle cx="250" cy="29" r="2.5" fill="#492c86" opacity=".15"/><circle cx="63" cy="105" r="1.5" fill="#492c86" opacity=".15"/><path d="M325 18v17m-8-8h16M29 138v13m-7-6h14" fill="none" stroke="#faf5ff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+<path d="M171 83 Q196 30 242 69" fill="none" stroke="#492c86" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round" opacity=".45"/>
+<circle cx="131" cy="88" r="60" fill="#6744ac" opacity=".17" transform="translate(3 4)"/>
+<circle cx="131" cy="83" r="59" fill="#faf5ff"/><circle cx="131" cy="83" r="51" stroke="#aa8ae7" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+<g transform="translate(97 49) scale(2.85)" fill="none" stroke="#492c86" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</g>
+<g transform="rotate(7 280 74)"><rect x="242" y="42" width="76" height="72" rx="19" fill="#6744ac" opacity=".22"/><rect x="242" y="39" width="76" height="72" rx="19" fill="#faf5ff"/><rect x="248" y="45" width="64" height="60" rx="14" fill="#e9e0ff"/><g transform="translate(257 52) scale(1.9)" fill="none" stroke="#492c86" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.76 17.5a5 5 0 0 0-6.88-6" />
+  <path d="M18 19v-5.78a1 1 0 0 0-1.196-.98L13 13" />
+  <path d="M4.24 14.5a5 5 0 0 0 6.88 6" />
+  <path d="m5 8 2.527-2.527a1 1 0 0 1 1.091-.215l4.802 2a.5.5 0 0 1 .215.753L11.14 11.5" />
+  <circle cx="16" cy="4" r="1" fill="currentColor" />
+</g></g>
+<circle cx="84" cy="135" r="8" fill="#6744ac" opacity=".8"/><circle cx="318" cy="137" r="5" fill="#faf5ff" opacity=".9"/>
+</svg>

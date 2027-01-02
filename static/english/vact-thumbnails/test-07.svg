@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" role="img">
+<title>Healthy food choices and consumer information</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#fff0d5"/><stop offset="1" stop-color="#f5be6c"/></linearGradient></defs>
+<rect width="360" height="170" fill="url(#bg)"/><path d="M0 138 Q98 183 205 128 T360 119V170H0Z" fill="#fff8e9" opacity=".45"/>
+<circle cx="345" cy="148" r="87" fill="#9b5d15" opacity=".09"/><circle cx="16" cy="9" r="61" fill="#fff8e9" opacity=".48"/>
+<circle cx="29" cy="29" r="2.5" fill="#714100" opacity=".15"/><circle cx="63" cy="105" r="2.5" fill="#714100" opacity=".15"/><circle cx="29" cy="67" r="1.5" fill="#714100" opacity=".15"/><circle cx="46" cy="124" r="2" fill="#714100" opacity=".15"/><circle cx="46" cy="67" r="1.5" fill="#714100" opacity=".15"/><circle cx="301" cy="124" r="1.5" fill="#714100" opacity=".15"/><circle cx="318" cy="29" r="1.5" fill="#714100" opacity=".15"/><circle cx="352" cy="10" r="2.5" fill="#714100" opacity=".15"/><circle cx="318" cy="124" r="1.5" fill="#714100" opacity=".15"/><circle cx="131" cy="10" r="2.5" fill="#714100" opacity=".15"/><circle cx="80" cy="86" r="2" fill="#714100" opacity=".15"/><circle cx="80" cy="29" r="2.5" fill="#714100" opacity=".15"/><circle cx="165" cy="48" r="1.5" fill="#714100" opacity=".15"/><path d="M325 18v17m-8-8h16M29 138v13m-7-6h14" fill="none" stroke="#fff8e9" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+<path d="M178 77 Q196 30 247 75" fill="none" stroke="#714100" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round" opacity=".45"/>
+<circle cx="138" cy="82" r="60" fill="#9b5d15" opacity=".17" transform="translate(3 4)"/>
+<circle cx="138" cy="77" r="59" fill="#fff8e9"/><circle cx="138" cy="77" r="51" stroke="#f5be6c" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+<g transform="translate(104 43) scale(2.85)" fill="none" stroke="#714100" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.496 12a2.5 2.5 0 0 0 .399-2.214A2 2 0 0 0 20.32 6.5 2 2 0 0 0 19 3a2 2 0 0 0-1.5.68 2 2 0 0 0-3.287.424 2.5 2.5 0 0 0-3.189 2.06A3 3 0 0 0 12 12l4-4" />
+  <path d="M4 12a1 1 0 0 0-.99 1.133A9 9 0 0 0 12 21a9 9 0 0 0 8.99-7.867A1 1 0 0 0 20 12z" />
+  <path d="M7 21h10" />
+  <path d="M9.85 6.907A3.5 3.5 0 0 0 5.05 12" />
+</g>
+<g transform="rotate(-8 285 80)"><rect x="247" y="48" width="76" height="72" rx="19" fill="#9b5d15" opacity=".22"/><rect x="247" y="45" width="76" height="72" rx="19" fill="#fff8e9"/><rect x="253" y="51" width="64" height="60" rx="14" fill="#fff0d5"/><g transform="translate(262 58) scale(1.9)" fill="none" stroke="#714100" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" />
+  <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" />
+  <circle cx="18" cy="20" r="2" />
+  <circle cx="8" cy="20" r="2" />
+</g></g>
+<circle cx="91" cy="129" r="8" fill="#9b5d15" opacity=".8"/><circle cx="318" cy="137" r="5" fill="#fff8e9" opacity=".9"/>
+</svg>

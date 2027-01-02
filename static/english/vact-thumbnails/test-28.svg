@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" role="img">
+<title>Healthy study habits and wetland conservation</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#d9f1df"/><stop offset="1" stop-color="#75bc8c"/></linearGradient></defs>
+<rect width="360" height="170" fill="url(#bg)"/><path d="M0 138 Q98 183 205 128 T360 119V170H0Z" fill="#f3fff5" opacity=".45"/>
+<circle cx="345" cy="148" r="87" fill="#326f53" opacity=".09"/><circle cx="16" cy="9" r="61" fill="#f3fff5" opacity=".48"/>
+<circle cx="97" cy="67" r="1.5" fill="#15523d" opacity=".15"/><circle cx="352" cy="143" r="2" fill="#15523d" opacity=".15"/><circle cx="114" cy="67" r="1.5" fill="#15523d" opacity=".15"/><circle cx="216" cy="48" r="1.5" fill="#15523d" opacity=".15"/><circle cx="335" cy="67" r="1.5" fill="#15523d" opacity=".15"/><circle cx="12" cy="124" r="1.5" fill="#15523d" opacity=".15"/><circle cx="46" cy="29" r="2" fill="#15523d" opacity=".15"/><circle cx="182" cy="48" r="1.5" fill="#15523d" opacity=".15"/><circle cx="284" cy="86" r="2.5" fill="#15523d" opacity=".15"/><circle cx="131" cy="143" r="1.5" fill="#15523d" opacity=".15"/><circle cx="114" cy="10" r="2" fill="#15523d" opacity=".15"/><circle cx="352" cy="86" r="1.5" fill="#15523d" opacity=".15"/><circle cx="284" cy="86" r="2.5" fill="#15523d" opacity=".15"/><path d="M325 18v17m-8-8h16M29 138v13m-7-6h14" fill="none" stroke="#f3fff5" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+<path d="M171 77 Q196 30 252 74" fill="none" stroke="#15523d" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round" opacity=".45"/>
+<circle cx="131" cy="82" r="60" fill="#326f53" opacity=".17" transform="translate(3 4)"/>
+<circle cx="131" cy="77" r="59" fill="#f3fff5"/><circle cx="131" cy="77" r="51" stroke="#75bc8c" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+<g transform="translate(97 43) scale(2.85)" fill="none" stroke="#15523d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</g>
+<g transform="rotate(7 290 79)"><rect x="252" y="47" width="76" height="72" rx="19" fill="#326f53" opacity=".22"/><rect x="252" y="44" width="76" height="72" rx="19" fill="#f3fff5"/><rect x="258" y="50" width="64" height="60" rx="14" fill="#d9f1df"/><g transform="translate(267 57) scale(1.9)" fill="none" stroke="#15523d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01" />
+  <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
+  <path d="m20 7 2 .5-2 .5" />
+  <path d="M10 18v3" />
+  <path d="M14 17.75V21" />
+  <path d="M7 18a6 6 0 0 0 3.84-10.61" />
+</g></g>
+<circle cx="84" cy="129" r="8" fill="#326f53" opacity=".8"/><circle cx="318" cy="137" r="5" fill="#f3fff5" opacity=".9"/>
+</svg>

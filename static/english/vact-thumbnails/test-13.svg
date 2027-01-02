@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" role="img">
+<title>Independence and local heritage</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#d9f4f3"/><stop offset="1" stop-color="#66c6c1"/></linearGradient></defs>
+<rect width="360" height="170" fill="url(#bg)"/><path d="M0 138 Q98 183 205 128 T360 119V170H0Z" fill="#f1ffff" opacity=".45"/>
+<circle cx="345" cy="148" r="87" fill="#1d777a" opacity=".09"/><circle cx="16" cy="9" r="61" fill="#f1ffff" opacity=".48"/>
+<circle cx="131" cy="48" r="1.5" fill="#145153" opacity=".15"/><circle cx="352" cy="48" r="1.5" fill="#145153" opacity=".15"/><circle cx="46" cy="67" r="2.5" fill="#145153" opacity=".15"/><circle cx="165" cy="10" r="2" fill="#145153" opacity=".15"/><circle cx="80" cy="10" r="2" fill="#145153" opacity=".15"/><circle cx="80" cy="29" r="2" fill="#145153" opacity=".15"/><circle cx="250" cy="124" r="1.5" fill="#145153" opacity=".15"/><circle cx="148" cy="105" r="1.5" fill="#145153" opacity=".15"/><circle cx="267" cy="124" r="2.5" fill="#145153" opacity=".15"/><circle cx="199" cy="124" r="2.5" fill="#145153" opacity=".15"/><circle cx="182" cy="29" r="2" fill="#145153" opacity=".15"/><circle cx="335" cy="86" r="2.5" fill="#145153" opacity=".15"/><circle cx="250" cy="48" r="2" fill="#145153" opacity=".15"/><path d="M325 18v17m-8-8h16M29 138v13m-7-6h14" fill="none" stroke="#f1ffff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+<path d="M176 79 Q196 30 240 75" fill="none" stroke="#145153" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round" opacity=".45"/>
+<circle cx="136" cy="84" r="60" fill="#1d777a" opacity=".17" transform="translate(3 4)"/>
+<circle cx="136" cy="79" r="59" fill="#f1ffff"/><circle cx="136" cy="79" r="51" stroke="#66c6c1" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+<g transform="translate(102 45) scale(2.85)" fill="none" stroke="#145153" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" />
+  <path d="M15 6h1v4" />
+  <path d="m6.134 14.768.866-.5 2 3.464" />
+  <circle cx="16" cy="8" r="6" />
+</g>
+<g transform="rotate(-8 278 80)"><rect x="240" y="48" width="76" height="72" rx="19" fill="#1d777a" opacity=".22"/><rect x="240" y="45" width="76" height="72" rx="19" fill="#f1ffff"/><rect x="246" y="51" width="64" height="60" rx="14" fill="#d9f4f3"/><g transform="translate(255 58) scale(1.9)" fill="none" stroke="#145153" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7" />
+  <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" />
+  <path d="M14 18v-7" />
+  <path d="M18 18v-7" />
+  <path d="M3 22h18" />
+  <path d="M6 18v-7" />
+</g></g>
+<circle cx="89" cy="131" r="8" fill="#1d777a" opacity=".8"/><circle cx="318" cy="137" r="5" fill="#f1ffff" opacity=".9"/>
+</svg>

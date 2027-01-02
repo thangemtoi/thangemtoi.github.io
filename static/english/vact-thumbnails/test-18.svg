@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" role="img">
+<title>Careers and skills for a changing workplace</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e9e0ff"/><stop offset="1" stop-color="#aa8ae7"/></linearGradient></defs>
+<rect width="360" height="170" fill="url(#bg)"/><path d="M0 140 Q85 95 158 138 T360 101 V170H0Z" fill="#faf5ff" opacity=".45"/>
+<circle cx="345" cy="148" r="87" fill="#6744ac" opacity=".09"/><circle cx="16" cy="9" r="61" fill="#faf5ff" opacity=".48"/>
+<circle cx="131" cy="67" r="2" fill="#492c86" opacity=".15"/><circle cx="352" cy="143" r="1.5" fill="#492c86" opacity=".15"/><circle cx="267" cy="86" r="2" fill="#492c86" opacity=".15"/><circle cx="148" cy="67" r="2" fill="#492c86" opacity=".15"/><circle cx="63" cy="105" r="2.5" fill="#492c86" opacity=".15"/><circle cx="97" cy="67" r="1.5" fill="#492c86" opacity=".15"/><circle cx="131" cy="67" r="2.5" fill="#492c86" opacity=".15"/><circle cx="199" cy="67" r="2.5" fill="#492c86" opacity=".15"/><circle cx="267" cy="67" r="2.5" fill="#492c86" opacity=".15"/><circle cx="165" cy="86" r="1.5" fill="#492c86" opacity=".15"/><circle cx="182" cy="124" r="1.5" fill="#492c86" opacity=".15"/><circle cx="216" cy="105" r="2.5" fill="#492c86" opacity=".15"/><circle cx="318" cy="86" r="2" fill="#492c86" opacity=".15"/><path d="M325 18v17m-8-8h16M29 138v13m-7-6h14" fill="none" stroke="#faf5ff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+<path d="M173 76 Q196 30 249 70" fill="none" stroke="#492c86" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round" opacity=".45"/>
+<circle cx="133" cy="81" r="60" fill="#6744ac" opacity=".17" transform="translate(3 4)"/>
+<circle cx="133" cy="76" r="59" fill="#faf5ff"/><circle cx="133" cy="76" r="51" stroke="#aa8ae7" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+<g transform="translate(99 42) scale(2.85)" fill="none" stroke="#492c86" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+  <rect width="20" height="14" x="2" y="6" rx="2" />
+</g>
+<g transform="rotate(7 287 75)"><rect x="249" y="43" width="76" height="72" rx="19" fill="#6744ac" opacity=".22"/><rect x="249" y="40" width="76" height="72" rx="19" fill="#faf5ff"/><rect x="255" y="46" width="64" height="60" rx="14" fill="#e9e0ff"/><g transform="translate(264 53) scale(1.9)" fill="none" stroke="#492c86" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" />
+  <path d="M20.054 15.987H3.946" />
+</g></g>
+<circle cx="86" cy="128" r="8" fill="#6744ac" opacity=".8"/><circle cx="318" cy="137" r="5" fill="#faf5ff" opacity=".9"/>
+</svg>

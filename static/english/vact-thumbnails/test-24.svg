@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" role="img">
+<title>Community theatre and sustainable tourism</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#ffe1e7"/><stop offset="1" stop-color="#ed91ae"/></linearGradient></defs>
+<rect width="360" height="170" fill="url(#bg)"/><path d="M0 140 Q85 95 158 138 T360 101 V170H0Z" fill="#fff5f8" opacity=".45"/>
+<circle cx="345" cy="148" r="87" fill="#a93864" opacity=".09"/><circle cx="16" cy="9" r="61" fill="#fff5f8" opacity=".48"/>
+<circle cx="114" cy="48" r="1.5" fill="#7b214c" opacity=".15"/><circle cx="97" cy="29" r="2.5" fill="#7b214c" opacity=".15"/><circle cx="80" cy="86" r="2.5" fill="#7b214c" opacity=".15"/><circle cx="12" cy="143" r="2" fill="#7b214c" opacity=".15"/><circle cx="352" cy="29" r="1.5" fill="#7b214c" opacity=".15"/><circle cx="284" cy="48" r="2" fill="#7b214c" opacity=".15"/><circle cx="250" cy="86" r="2" fill="#7b214c" opacity=".15"/><circle cx="46" cy="86" r="2.5" fill="#7b214c" opacity=".15"/><circle cx="97" cy="105" r="2" fill="#7b214c" opacity=".15"/><circle cx="46" cy="105" r="2.5" fill="#7b214c" opacity=".15"/><circle cx="29" cy="67" r="2" fill="#7b214c" opacity=".15"/><circle cx="182" cy="29" r="2" fill="#7b214c" opacity=".15"/><circle cx="63" cy="67" r="2.5" fill="#7b214c" opacity=".15"/><path d="M325 18v17m-8-8h16M29 138v13m-7-6h14" fill="none" stroke="#fff5f8" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+<path d="M190 81 Q196 30 253 67" fill="none" stroke="#7b214c" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round" opacity=".45"/>
+<circle cx="150" cy="86" r="60" fill="#a93864" opacity=".17" transform="translate(3 4)"/>
+<circle cx="150" cy="81" r="59" fill="#fff5f8"/><circle cx="150" cy="81" r="51" stroke="#ed91ae" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+<g transform="translate(116 47) scale(2.85)" fill="none" stroke="#7b214c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11h.01" />
+  <path d="M14 6h.01" />
+  <path d="M18 6h.01" />
+  <path d="M6.5 13.1h.01" />
+  <path d="M22 5c0 9-4 12-6 12s-6-3-6-12q0-3 6-3c6 0 6 1 6 3" />
+  <path d="M17.4 9.9c-.8.8-2 .8-2.8 0" />
+  <path d="M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7" />
+  <path d="M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4" />
+</g>
+<g transform="rotate(7 291 72)"><rect x="253" y="40" width="76" height="72" rx="19" fill="#a93864" opacity=".22"/><rect x="253" y="37" width="76" height="72" rx="19" fill="#fff5f8"/><rect x="259" y="43" width="64" height="60" rx="14" fill="#ffe1e7"/><g transform="translate(268 50) scale(1.9)" fill="none" stroke="#7b214c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" />
+</g></g>
+<circle cx="103" cy="133" r="8" fill="#a93864" opacity=".8"/><circle cx="318" cy="137" r="5" fill="#fff5f8" opacity=".9"/>
+</svg>

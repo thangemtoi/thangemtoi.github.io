@@ -65,3 +65,18 @@
 }
 
 .vact-marked b{font-size:.82em;color:var(--brand)}.vact-marked u{text-decoration-thickness:1.5px;text-underline-offset:3px}
+
+/* Illustrated topic cards. Local SVGs only; motion is optional and confined to the list. */
+.vact-grid{gap:12px}
+.vact-card{padding:0;min-height:0;overflow:hidden;gap:0;border-radius:14px;position:relative;isolation:isolate;box-shadow:0 3px 12px #15256a0a;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.vact-card-art{display:block;width:100%;aspect-ratio:36/17;overflow:hidden;position:relative;background:var(--soft)}
+.vact-card-art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .24s ease}
+.vact-card-art .vact-number{position:absolute;left:7px;top:7px;background:#172c4de8;color:white;font-size:11px;padding:4px 7px;border-radius:6px;line-height:1.2;box-shadow:0 2px 6px #0002}
+.vact-card-copy{display:flex;flex-direction:column;gap:5px;padding:11px 12px 12px;flex:1;width:100%;min-width:0}
+.vact-card-copy strong{overflow-wrap:anywhere;line-height:1.3;font-size:15px;font-weight:750;min-height:3.9em}
+.vact-card-copy small{margin-bottom:2px}
+.vact-card-link{font-weight:700;margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.vact-card:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.vact-card:hover{transform:translateY(-3px);box-shadow:0 9px 20px #15256a18}.vact-card:hover .vact-card-art img{transform:scale(1.045)}}
+@media(max-width:650px){.vact-grid{gap:9px}.vact-card{padding:0}.vact-card-copy{padding:9px}.vact-card-copy strong{font-size:14px;min-height:3.9em}.vact-card-art .vact-number{top:5px;left:5px}}
+@media(prefers-reduced-motion:reduce){.vact-card,.vact-card-art img{transition:none!important;transform:none!important}}

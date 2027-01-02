@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" role="img">
+<title>Community action and environmental claims</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#d9f1df"/><stop offset="1" stop-color="#75bc8c"/></linearGradient></defs>
+<rect width="360" height="170" fill="url(#bg)"/><path d="M0 138 Q98 183 205 128 T360 119V170H0Z" fill="#f3fff5" opacity=".45"/>
+<circle cx="345" cy="148" r="87" fill="#326f53" opacity=".09"/><circle cx="16" cy="9" r="61" fill="#f3fff5" opacity=".48"/>
+<circle cx="284" cy="67" r="2" fill="#15523d" opacity=".15"/><circle cx="199" cy="86" r="2.5" fill="#15523d" opacity=".15"/><circle cx="80" cy="86" r="1.5" fill="#15523d" opacity=".15"/><circle cx="148" cy="124" r="2" fill="#15523d" opacity=".15"/><circle cx="148" cy="29" r="2" fill="#15523d" opacity=".15"/><circle cx="165" cy="10" r="2.5" fill="#15523d" opacity=".15"/><circle cx="335" cy="67" r="1.5" fill="#15523d" opacity=".15"/><circle cx="114" cy="29" r="2.5" fill="#15523d" opacity=".15"/><circle cx="250" cy="124" r="2.5" fill="#15523d" opacity=".15"/><circle cx="46" cy="29" r="2" fill="#15523d" opacity=".15"/><circle cx="12" cy="29" r="2.5" fill="#15523d" opacity=".15"/><circle cx="233" cy="124" r="2" fill="#15523d" opacity=".15"/><circle cx="165" cy="48" r="2.5" fill="#15523d" opacity=".15"/><path d="M325 18v17m-8-8h16M29 138v13m-7-6h14" fill="none" stroke="#f3fff5" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+<path d="M189 75 Q196 30 251 66" fill="none" stroke="#15523d" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round" opacity=".45"/>
+<circle cx="149" cy="80" r="60" fill="#326f53" opacity=".17" transform="translate(3 4)"/>
+<circle cx="149" cy="75" r="59" fill="#f3fff5"/><circle cx="149" cy="75" r="51" stroke="#75bc8c" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+<g transform="translate(115 41) scale(2.85)" fill="none" stroke="#15523d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.79 1.79 0 0 1-.004-1.784L7.196 9.5" />
+  <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.78 1.78 0 0 0 0-1.775l-1.226-2.12" />
+  <path d="m14 16-3 3 3 3" />
+  <path d="M8.293 13.596 7.196 9.5 3.1 10.598" />
+  <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.78 1.78 0 0 1 1.546.888l3.943 6.843" />
+  <path d="m13.378 9.633 4.096 1.098 1.097-4.096" />
+</g>
+<g transform="rotate(-8 289 71)"><rect x="251" y="39" width="76" height="72" rx="19" fill="#326f53" opacity=".22"/><rect x="251" y="36" width="76" height="72" rx="19" fill="#f3fff5"/><rect x="257" y="42" width="64" height="60" rx="14" fill="#d9f1df"/><g transform="translate(266 49) scale(1.9)" fill="none" stroke="#15523d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23" />
+</g></g>
+<circle cx="102" cy="127" r="8" fill="#326f53" opacity=".8"/><circle cx="318" cy="137" r="5" fill="#f3fff5" opacity=".9"/>
+</svg>

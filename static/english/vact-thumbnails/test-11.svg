@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" role="img">
+<title>Shared homes, shared decisions</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#fff0d5"/><stop offset="1" stop-color="#f5be6c"/></linearGradient></defs>
+<rect width="360" height="170" fill="url(#bg)"/><path d="M0 106 Q70 166 180 141 T360 93V170H0Z" fill="#fff8e9" opacity=".45"/>
+<circle cx="345" cy="148" r="87" fill="#9b5d15" opacity=".09"/><circle cx="16" cy="9" r="61" fill="#fff8e9" opacity=".48"/>
+<circle cx="284" cy="67" r="1.5" fill="#714100" opacity=".15"/><circle cx="284" cy="143" r="2.5" fill="#714100" opacity=".15"/><circle cx="335" cy="48" r="1.5" fill="#714100" opacity=".15"/><circle cx="250" cy="86" r="1.5" fill="#714100" opacity=".15"/><circle cx="46" cy="10" r="2.5" fill="#714100" opacity=".15"/><circle cx="216" cy="143" r="2.5" fill="#714100" opacity=".15"/><circle cx="335" cy="48" r="2.5" fill="#714100" opacity=".15"/><circle cx="12" cy="29" r="1.5" fill="#714100" opacity=".15"/><circle cx="29" cy="67" r="1.5" fill="#714100" opacity=".15"/><circle cx="335" cy="10" r="2" fill="#714100" opacity=".15"/><circle cx="182" cy="143" r="2.5" fill="#714100" opacity=".15"/><circle cx="114" cy="67" r="2.5" fill="#714100" opacity=".15"/><circle cx="165" cy="143" r="1.5" fill="#714100" opacity=".15"/><path d="M325 18v17m-8-8h16M29 138v13m-7-6h14" fill="none" stroke="#fff8e9" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+<path d="M182 83 Q196 30 249 72" fill="none" stroke="#714100" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round" opacity=".45"/>
+<circle cx="142" cy="88" r="60" fill="#9b5d15" opacity=".17" transform="translate(3 4)"/>
+<circle cx="142" cy="83" r="59" fill="#fff8e9"/><circle cx="142" cy="83" r="51" stroke="#f5be6c" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+<g transform="translate(108 49) scale(2.85)" fill="none" stroke="#714100" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</g>
+<g transform="rotate(-8 287 77)"><rect x="249" y="45" width="76" height="72" rx="19" fill="#9b5d15" opacity=".22"/><rect x="249" y="42" width="76" height="72" rx="19" fill="#fff8e9"/><rect x="255" y="48" width="64" height="60" rx="14" fill="#fff0d5"/><g transform="translate(264 55) scale(1.9)" fill="none" stroke="#714100" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" />
+</g></g>
+<circle cx="95" cy="135" r="8" fill="#9b5d15" opacity=".8"/><circle cx="318" cy="137" r="5" fill="#fff8e9" opacity=".9"/>
+</svg>
