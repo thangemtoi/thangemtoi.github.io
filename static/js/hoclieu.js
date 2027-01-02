@@ -15,6 +15,34 @@
   function norm(k) { return String(k || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function safeUrl(u) { return /^https:\/\/[^\s"'<>]+$/i.test(u || '') ? u : null; }
 
+  // Only explicit supported video providers. Build a fresh HTTPS embed URL from
+  // the validated identifier; never embed arbitrary HTML or an arbitrary host.
+  // URLs originate exclusively in RLS-protected course_materials rows.
+  function videoEmbed(u) {
+    try {
+      var x = new URL(u), host = x.hostname.toLowerCase(), id = '';
+      if (x.protocol !== 'https:' || x.username || x.password || x.port) return null;
+      if (host === 'youtu.be') id = x.pathname.split('/').filter(Boolean)[0] || '';
+      else if (host === 'youtube.com' || host === 'www.youtube.com' || host === 'm.youtube.com' || host === 'www.youtube-nocookie.com') {
+        if (x.pathname === '/watch') id = x.searchParams.get('v') || '';
+        else { var y = x.pathname.match(/^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})\/?$/); id = y ? y[1] : ''; }
+      } else if (host === 'drive.google.com') {
+        var d = x.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]{20,150})(?:\/view|\/preview)?\/?$/);
+        if (d) return 'https://drive.google.com/file/d/' + d[1] + '/preview';
+        return null;
+      } else return null;
+      return /^[A-Za-z0-9_-]{11}$/.test(id) ? 'https://www.youtube-nocookie.com/embed/' + id : null;
+    } catch (_) { return null; }
+  }
+  function clearMaterialDOM() {
+    document.querySelectorAll('.hl-slotgrp').forEach(function (g) {
+      if (g.dataset.empty !== undefined) g.innerHTML = g.dataset.empty;
+      if (g.getAttribute('data-slot') === 'other') g.hidden = true;
+    });
+    document.querySelectorAll('.hl-add,#hlBar,#hlErr').forEach(function (el) { el.remove(); });
+  }
+
+
   function showGate(html) { body.hidden = true; gate.hidden = false; gate.innerHTML = html; }
 
   function loginForm(msg) {
@@ -48,7 +76,7 @@
     document.getElementById('hlOut').onclick = signOut;
   }
 
-  async function signOut() { try { await sb.auth.signOut(); } catch (e) {} session = null; loginForm(); }
+  async function signOut() { clearMaterialDOM(); try { await sb.auth.signOut(); } catch (e) {} session = null; isGV = false; loginForm(); }
 
   function bar() {
     var b = document.getElementById('hlBar');
@@ -68,6 +96,8 @@
         if (!g.dataset.empty) g.dataset.empty = g.innerHTML;
         var html = list.map(function (r) {
           var u = safeUrl(r.url); if (!u) return '';
+          var embed = slot === 'videos' ? videoEmbed(u) : null;
+          if (embed) return '<div class="hl-item hl-video-item"><details class="hl-video" data-embed="' + esc(embed) + '"><summary><span class="hl-play" aria-hidden="true">▶</span><span>' + esc(r.title || nm[0]) + '</span><span class="hl-video-action">' + bi('Xem bài giảng','Watch lesson') + '</span></summary><div class="hl-video-body"><div class="hl-player" aria-live="polite"></div><a class="hl-video-fallback" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + bi('Mở video trong cửa sổ mới','Open video in a new window') + ' ↗</a><p class="hl-sub">' + bi('Bài giảng chỉ hiện khi bạn có quyền truy cập học liệu. Một số video Google Drive có thể yêu cầu đăng nhập Google được cấp quyền.','Lessons appear only when you have materials access. Some Google Drive videos may require an authorised Google sign-in.') + '</p></div></details>' + (isGV ? '<button type="button" class="hl-del" data-id="' + esc(r.id) + '" aria-label="Xóa">×</button>' : '') + '</div>';
           return '<div class="hl-item"><a class="hl-slot" href="' + esc(u) + '" target="_blank" rel="noopener">' + LOCK + '<span>' + esc(r.title || nm[0]) + '</span><span class="hl-go">↗</span></a>' +
             (isGV ? '<button type="button" class="hl-del" data-id="' + r.id + '" aria-label="Xóa">×</button>' : '') + '</div>';
         }).join('');
@@ -75,6 +105,22 @@
         else { g.innerHTML = g.dataset.empty; g.hidden = slot === 'other'; }
       });
       if (isGV) addForm(box, ck);
+    });
+    document.querySelectorAll('.hl-video[data-embed]').forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        var holder = d.querySelector('.hl-player');
+        if (!d.open) { holder.replaceChildren(); return; }
+        if (!session || body.hidden) { d.open = false; return; }
+        // Lazy creation: no network embed requests before an authorised learner opens a lesson.
+        var iframe = document.createElement('iframe');
+        iframe.src = d.dataset.embed;
+        iframe.title = d.querySelector('summary').innerText.trim();
+        iframe.loading = 'lazy';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allow = 'fullscreen; encrypted-media; picture-in-picture';
+        iframe.allowFullscreen = true;
+        holder.replaceChildren(iframe);
+      });
     });
     if (isGV) document.querySelectorAll('.hl-del').forEach(function (b) {
       b.onclick = async function () {
