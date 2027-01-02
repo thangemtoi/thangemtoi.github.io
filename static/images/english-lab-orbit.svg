@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270">
+ <defs><linearGradient id="glow" x1="0" x2="1"><stop stop-color="#d5f4ff" stop-opacity="0"/><stop offset=".7" stop-color="#d5f4ff" stop-opacity=".5"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+ <g fill="none" stroke="url(#glow)" stroke-width="1.2">
+  <ellipse cx="570" cy="136" rx="193" ry="99" transform="rotate(-18 570 136)"/>
+  <ellipse cx="570" cy="136" rx="217" ry="70" transform="rotate(19 570 136)" stroke-dasharray="5 9"/>
+  <circle cx="570" cy="136" r="103" stroke-dasharray="2 7"/>
+  <path d="M283 235Q385 59 475 130T745 37"/>
+  <path d="M294 39Q408 212 491 105T755 238" opacity=".5"/>
+ </g>
+ <g fill="#fff" opacity=".9"><circle cx="384" cy="86" r="3"/><circle cx="466" cy="222" r="4"/><circle cx="711" cy="69" r="3"/><circle cx="681" cy="216" r="2.5"/><circle cx="608" cy="40" r="2.5"/><circle cx="530" cy="238" r="3"/></g>
+ <g stroke="#e9fbff" fill="#2340d8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Original open book at centre -->
+  <path d="M526 93c17-3 30 1 44 12 13-11 27-15 44-12v68c-18-3-32 2-44 12-13-10-28-15-44-12z"/>
+  <path d="M570 105v68M537 111c8 0 15 2 22 7m-22 7c8 0 15 2 22 7m-22 7c8 0 15 2 22 7m22-28c7-5 14-7 22-7m-22 21c7-5 14-7 22-7m-22 21c7-5 14-7 22-7"/>
+  <!-- Spoken communication -->
+  <rect x="641" y="43" width="71" height="42" rx="10"/><path d="M655 85l-3 12 14-12m-7-22h34m-34 9h24"/>
+  <!-- Maths calculator -->
+  <rect x="419" y="154" width="55" height="67" rx="10"/><rect x="430" y="165" width="33" height="12" rx="2"/><path d="M432 189h4m11 0h4m11 0h2m-32 11h4m11 0h4m11 0h2"/>
+  <!-- Headset for listening -->
+  <path d="M471 83V71a21 21 0 0 1 42 0v12m-42-5h-5a6 6 0 0 0-6 6v5a6 6 0 0 0 6 6h7V78m40 0h5a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6h-7V78m0 17c0 10-8 12-15 12"/>
+  <!-- Growth chart -->
+  <rect x="639" y="168" width="77" height="54" rx="10"/><path d="M650 179v31h54m-50-7 15-14 13 6 17-15m-12 0h12v12"/>
+ </g>
+ <g fill="none" stroke="#e9fbff" stroke-width="2" stroke-linecap="round"><path d="M728 121v16m-8-8h16M617 206v13m-6.5-6.5h13M407 119v13m-6.5-6.5h13M584 51v14m-7-7h14"/></g>
+</svg>

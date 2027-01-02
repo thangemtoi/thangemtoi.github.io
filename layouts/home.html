@@ -149,12 +149,22 @@
    {{- end }}
   </div>
  </div>
- <a class="el-card" href="{{ "english/" | relURL }}">
-  <span><b><span class="v">English Lab</span><span class="e">English Lab</span></b>
-   <span class="el-sub"><span class="v">Dành cho sinh viên lớp tôi: thể thức, rubric, quy đổi điểm, bài luyện chấm ngay, AI chấm Viết và Nói, từ vựng, lộ trình và xếp hạng.</span><span class="e">For my students: formats, rubrics, score conversion, instantly scored practice, AI feedback on writing and speaking, vocabulary, study plans and leaderboards.</span></span>
-   <span class="el-tags"><span>IELTS</span><span>TOEIC</span><span>TOEFL iBT</span><span>VSTEP</span></span></span>
-  <span class="el-go"><span class="v">Vào phòng luyện thi →</span><span class="e">Start practising →</span></span>
- </a>
+ <section class="el-card" aria-labelledby="el-card-title">
+  <div class="el-card-copy">
+   <h3 id="el-card-title">English Lab</h3>
+   <p class="el-sub"><span class="v">Luyện thi, chấm điểm tức thì, AI hỗ trợ Nói và Viết, từ vựng, lộ trình học và bảng xếp hạng. V-ACT Tiếng Anh và Toán lớp 10 có 30 đề mỗi môn, không cần đăng nhập.</span><span class="e">Exam practice with instant scoring, AI feedback on speaking and writing, vocabulary, study plans and leaderboards. V-ACT English and Grade 10 Maths: 30 practice tests each, no sign-in.</span></p>
+   <div class="el-tags">
+    <a href="{{ "english/" | relURL }}#ielts">IELTS</a>
+    <a href="{{ "english/" | relURL }}#toeic">TOEIC</a>
+    <a href="{{ "english/" | relURL }}#toefl">TOEFL iBT</a>
+    <a href="{{ "english/" | relURL }}#vstep">VSTEP</a>
+    <a class="el-tag-public" href="{{ "english/" | relURL }}#vact">V-ACT English</a>
+    <a class="el-tag-public" href="{{ "english/" | relURL }}#vact-maths"><span class="v">V-ACT Toán · Lớp 10</span><span class="e">V-ACT Maths · Grade 10</span></a>
+    <a class="el-tag-practice" href="{{ "english/" | relURL }}#apec"><span class="v">APEC English · Luyện tập</span><span class="e">APEC English · Practice</span></a>
+   </div>
+  </div>
+  <a class="el-go" href="{{ "english/" | relURL }}"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false"><path d="M4 5h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4zM14 8a3 3 0 0 1 3-3h3v13h-3a3 3 0 0 0-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="v">Vào phòng luyện thi →</span><span class="e">Start practising →</span></a>
+ </section>
 </div>
 </section>
 

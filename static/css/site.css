@@ -390,13 +390,23 @@ a.card:hover{border-color:var(--co)}
 @media(max-width:700px){.tl-grid{--lw:96px}.tl-lab{font-size:13px;padding:8px}}
 
 /* Thẻ Phòng luyện thi tiếng Anh ở mục Dành cho sinh viên */
-.el-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:22px;padding:20px 22px;border-radius:20px;background:#2340d8;color:#fff;text-decoration:none}
-.el-card b{display:block;font-size:22px;line-height:1.2}
-.el-card .el-sub{display:block;margin-top:6px;opacity:.92}
-.el-card .el-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.el-card .el-tags span{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.16)}
-.el-card .el-go{font-weight:800;background:#d93a17;color:#fff;border-radius:12px;padding:12px 16px;white-space:nowrap}
-@media(max-width:640px){.el-card{grid-template-columns:1fr}}
+.el-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:22px;padding:20px 22px;border-radius:20px;background:#2340d8;color:#fff;position:relative;isolation:isolate;overflow:hidden}
+.el-card::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 0 22%;background:url("../images/english-lab-orbit.svg") right center/auto 132% no-repeat;opacity:.19;mask-image:linear-gradient(90deg,transparent 0%,#000 42%);transform-origin:right center}
+.el-card-copy{min-width:0}
+.el-card h3{display:block;font-size:22px;line-height:1.2;margin:0;color:#fff}
+.el-card .el-sub{display:block;margin:6px 0 0;color:#fff;line-height:1.5}
+.el-card .el-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.el-card .el-tags a{display:inline-flex;align-items:center;min-height:30px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(19,29,130,.40);border:1px solid rgba(255,255,255,.34);color:#fff;text-decoration:none;line-height:1.35;transition:background .18s ease,transform .18s ease,border-color .18s ease}
+.el-card .el-tags a.el-tag-public{background:#234a88;border-color:#a0eadc;color:#f2fffd}
+.el-card .el-tags a.el-tag-practice{background:#283883;border:1px dashed #b9d5ff;color:#f2f7ff}
+.el-card .el-tags a:hover{background:#172e8e;color:#fff;border-color:#fff}
+.el-card .el-go{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;background:#c83113;color:#fff;border-radius:12px;padding:12px 16px;white-space:nowrap;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.el-card .el-go:hover{background:#a8220c;color:#fff}
+.el-card a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes el-lab-orbit{from{transform:translate(0,0) scale(1)}to{transform:translate(-13px,4px) scale(1.04)}}
+@media(hover:hover) and (pointer:fine){.el-card::before{animation:el-lab-orbit 14s ease-in-out infinite alternate}.el-card .el-tags a:hover,.el-card .el-go:hover{transform:translateY(-2px)}.el-card .el-go:hover{box-shadow:0 8px 18px #0b1a5b50}}
+@media(max-width:640px){.el-card{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 18px}.el-card::before{inset:0 0 0 35%;opacity:.12;animation:none;background-size:auto 100%}.el-card .el-tags a{min-height:36px;padding:7px 11px}.el-card .el-go{justify-self:start;white-space:normal}}
+@media(prefers-reduced-motion:reduce){.el-card::before,.el-card .el-tags a,.el-card .el-go{animation:none!important;transition:none!important;transform:none!important}}
 
 /* Sửa hiển thị 12/2026 */
 .mono{flex:none;white-space:nowrap}
