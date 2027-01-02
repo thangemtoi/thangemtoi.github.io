@@ -62,7 +62,7 @@
   function bind(sel,event,fn){const e=root?.querySelector(sel);if(e)e.addEventListener(event,fn);}
   function show(html){if(root)root.innerHTML='<div class="vact-lab vact-maths wrap">'+html+'</div>';}
   function header(label){
-    return '<div class="vact-breadcrumb"><a href="#home">English Lab</a><span aria-hidden="true">/</span><span>V-ACT Maths</span>'+(label?' <span aria-hidden="true">/</span><b>'+esc(label)+'</b>':'')+'</div>';
+    return '<div class="vact-breadcrumb"><a href="/v-act/">V-ACT</a><span aria-hidden="true">/</span><span>V-ACT Maths</span>'+(label?' <span aria-hidden="true">/</span><b>'+esc(label)+'</b>':'')+'</div>';
   }
   function focusTop(){const e=root?.querySelector('[data-vact-focus]');if(e){e.focus({preventScroll:true});e.scrollIntoView({behavior:'auto',block:'start'});}}
   function renderList(){

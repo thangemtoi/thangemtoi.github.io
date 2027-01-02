@@ -13,7 +13,7 @@ const norm = s => String(s || '').toLowerCase().replace(/[“”"'.,!?;:()]/g, '
 const words = t => (String(t).trim().match(/[A-Za-zÀ-ỹ0-9'’-]+/g) || []).length;
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); };
 const EXAM_IDS = ['ielts', 'toeic', 'toefl', 'vstep'];
-// Only this exact route is public; the existing account/class gate protects every other route.
+// Old public practice hashes now redirect to the separate V-ACT site before account initialisation.
 const isVactRoute = () => location.hash === '#vact' || location.hash === '#vact-maths';
 const SKILLS = {listening:'Nghe', reading:'Đọc', writing:'Viết', speaking:'Nói'};
 
@@ -127,15 +127,13 @@ async function prodAfterAuth(){
   route();
 }
 function vactEntry(){
-  return `<div class="vact-entry"><b>V-ACT English</b> · 30 đề luyện phần Tiếng Anh, mỗi đề 30 câu. Không cần đăng nhập.<br><a href="#vact">Luyện đề V-ACT English →</a></div><div class="vact-entry"><b>V-ACT Maths · Toán lớp 10</b> · 30 đề, mỗi đề 30 câu. Không cần đăng nhập.<br><a href="#vact-maths">Luyện đề V-ACT Maths →</a></div>`;
+  return `<p class="vact-new-route"><a href="/v-act/"><b>V-ACT dành cho học sinh THPT</b> · Luyện Tiếng Anh và Toán lớp 10 miễn phí →</a></p>`;
 }
 function viewLogin(el, msg){
   loginMessage = msg || '';
   if (isVactRoute()) return route();
-  if(window.VACT_LAB) window.VACT_LAB.unmount();
-  if(window.VACT_MATHS_LAB) window.VACT_MATHS_LAB.unmount();
   if(window.APEC_LAB) window.APEC_LAB.cleanup();
-  $('#nav').innerHTML = '<a href="#home" class="on">Trang chủ</a><a href="#vact">V-ACT English</a><a href="#vact-maths">V-ACT Maths</a>';
+  $('#nav').innerHTML = '<a href="#home" class="on" aria-current="page">Trang chủ</a>';
   const mode = CFG.authMode || 'otp';
   el.innerHTML = `<div class="hero"><div class="wrap"><div><h1 class="english-heading">Phòng luyện thi tiếng Anh</h1><p class="lead">Dành cho sinh viên lớp TS. Hồ Minh Thắng. Đăng nhập bằng email đã đăng ký với Thầy.</p>${vactEntry()}</div>
     <form class="daily" id="lf"><h3>Đăng nhập</h3>${msg ? `<p class="bad">${esc(msg)}</p>` : ''}
@@ -309,7 +307,7 @@ function stopSpeak(){ speakToken++; try { elAud && elAud.pause(); } catch(e){} t
 
 /* ===== Điều hướng ===== */
 const cur = {view:'home', exam:null, tab:'overview'};
-const NAV = [['home','Trang chủ'],['ielts','IELTS'],['toeic','TOEIC'],['toefl','TOEFL iBT'],['vstep','VSTEP'],['vact','V-ACT English'],['vact-maths','V-ACT Maths'],['vocab','Từ vựng'],['cob1','COB1'],['cob2','COB2'],['ctd1','CTD1'],['ctd2','CTD2'],['compare','Quy đổi điểm'],['path','Lộ trình'],['apec','APEC English'],['stats','Thống kê'],['about', PROD ? 'Nguồn & dữ liệu' : 'Kỹ thuật & nguồn']];
+const NAV = [['home','Trang chủ'],['ielts','IELTS'],['toeic','TOEIC'],['toefl','TOEFL iBT'],['vstep','VSTEP'],['vocab','Từ vựng'],['cob1','COB1'],['cob2','COB2'],['ctd1','CTD1'],['ctd2','CTD2'],['compare','Quy đổi điểm'],['path','Lộ trình'],['apec','APEC English'],['stats','Thống kê'],['about', PROD ? 'Nguồn & dữ liệu' : 'Kỹ thuật & nguồn']];
 /* Tải bộ đề thi thử khi mở đúng mục (giảm dung lượng lần mở đầu). Trả về Promise khi còn tệp chưa tải. */
 const EL_VER = ((document.querySelector('script[src*="app.js"]') || {}).src || '').split('v=')[1] || '';
 const EL_LAZY = {ielts:['ielts-mock','ielts-read','ielts-write','ielts-speak'], toeic:['toeic-mock'], vstep:['vstep-mock'], toefl:['toefl-mock'], cob1:['final-mock'], cob2:['final-mock'], ctd1:['final-mock'], ctd2:['final-mock'], apec:['apec-data','apec']};
@@ -330,20 +328,7 @@ function route(){
   if(window.APEC_LAB) window.APEC_LAB.cleanup();
   stopSpeak(); clearTimers();
   if (micT && micT.on && cap.dict) cap.dict.stop().catch(() => {});
-  if (isVactRoute()) {
-    const math=location.hash==='#vact-maths';cur.view=math?'vact-maths':'vact'; cur.exam=null;
-    const nav = (!PROD || (be.me && be.me.allowed)) ? NAV.filter(n=>n[0]!=='stats'||cap.owner) : [['home','Trang chủ'],['vact','V-ACT English'],['vact-maths','V-ACT Maths']];
-    $('#nav').innerHTML = nav.map(([k,t])=>`<a href="#${k}"${k===cur.view?' class="on"':''}>${t}</a>`).join('');
-    if(math){if(window.VACT_LAB)window.VACT_LAB.unmount();}
-    else{if(window.VACT_MATHS_LAB)window.VACT_MATHS_LAB.unmount();}
-    const lab=math?window.VACT_MATHS_LAB:window.VACT_LAB;
-    if (lab) lab.mount($('#app'));
-    else $('#app').innerHTML='<div class="wrap" style="padding:36px 0">Chưa tải được V-ACT. Hãy tải lại trang.</div>';
-    renderWho();
-    return;
-  }
-  if(window.VACT_LAB) window.VACT_LAB.unmount();
-  if(window.VACT_MATHS_LAB) window.VACT_MATHS_LAB.unmount();
+  if (isVactRoute()) { location.replace('/v-act/'+location.hash); return; }
   beginLegacySession();
   if (PROD && !(be.me && be.me.allowed)) {
     if (!be.sb) { prodInit(); return; }
@@ -352,10 +337,11 @@ function route(){
   const h = (location.hash || '#home').slice(1);
   let [a, b] = h.split('-');
   if(a === 'rank') a='apec';
-  if(a === 'vact') a='home'; // Non-exact fragments never enter the public practice route.
+  if(a === 'vact') a='home'; // Only exact legacy fragments redirect to V-ACT.
   if (EXAM_IDS.includes(a)) { cur.view = 'exam'; cur.exam = a; cur.tab = b || 'overview'; }
   else { cur.view = NAV.some(n => n[0] === a) ? a : 'home'; cur.exam = null; }
   $('#nav').innerHTML = NAV.filter(n => n[0] !== 'stats' || cap.owner).map(([k, t]) => `<a href="#${k}" class="${(cur.exam || cur.view) === k ? 'on' : ''}">${t}</a>`).join('');
+  $('#nav .on')?.setAttribute('aria-current','page');
   const v = {home:viewHome, exam:viewExam, vocab:viewVocab, cob1:viewCob1, cob2:viewCob2, ctd1:viewCtd1, ctd2:viewCtd2, compare:viewCompare, path:viewPath, apec:viewApec, stats:viewStats, about:viewAbout}[cur.view];
   v($('#app'));
   renderWho();

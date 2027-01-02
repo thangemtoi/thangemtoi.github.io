@@ -1,0 +1,30 @@
+/* Dedicated public practice shell. All question, ranking and illustration styles are reused. */
+html{--hdr:100px}
+.vact-site-header{box-shadow:0 2px 14px #15256a10}
+.vact-site-header .logo{font-size:clamp(17px,3.5vw,23px)}
+.vact-site-badge{color:var(--mute);font-size:12px;font-weight:700;text-align:right}
+.vact-site-nav{align-items:center;gap:8px!important;padding:7px 0 9px!important}
+.vact-site-nav a{min-height:40px;display:inline-flex;align-items:center;background:var(--soft);white-space:normal;border:1px solid var(--line)}
+.vact-site-nav a[aria-current=page]{background:var(--brand);border-color:var(--brand);color:#fff}
+.vact-site-nav .vact-site-home{margin-left:auto;background:transparent}
+.vact-site-footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mute);font-size:13px;text-align:center;background:var(--soft)}
+@media(max-width:620px){
+ html{--hdr:142px}
+ .vact-site-header .row1{align-items:flex-start;flex-wrap:wrap;gap:4px;padding:4px 0}
+ .vact-site-badge{width:100%;text-align:left}
+ .vact-site-nav{display:grid!important;grid-template-columns:1fr 1fr;gap:5px!important}
+ .vact-site-nav a{justify-content:center;padding:7px 8px;text-align:center;font-size:12.5px}
+ .vact-site-nav .vact-site-home{grid-column:1/-1;margin-left:0;min-height:34px;justify-self:end}
+}
+@media(prefers-reduced-motion:reduce){.vact-site-header *{animation:none!important;transition:none!important}}
+
+/* Distinct English and Maths tab colours, retaining meaning in dark mode. */
+.vact-site-nav #tab-english{--topic-bg:light-dark(#eee4ff,#392a58);--topic-ink:light-dark(#59359b,#e2cdff);--topic-border:light-dark(#cbb6ea,#765ca3)}
+.vact-site-nav #tab-maths{--topic-bg:light-dark(#dcf6ec,#1c433c);--topic-ink:light-dark(#16634c,#b6f2d9);--topic-border:light-dark(#abdcca,#579988)}
+.vact-site-nav #tab-english,.vact-site-nav #tab-maths{background:var(--topic-bg);color:var(--topic-ink);border-color:var(--topic-border);border-radius:10px}
+.vact-site-nav #tab-english:hover,.vact-site-nav #tab-maths:hover{border-color:var(--topic-ink)}
+.vact-site-nav a[aria-current=page]{background:var(--topic-bg);color:var(--topic-ink);border:2px solid var(--topic-ink);box-shadow:inset 0 -3px 0 var(--topic-ink);font-weight:800}
+.vact-site-nav a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media(forced-colors:active){.vact-site-nav a[aria-current=page]{border:3px solid Highlight}}
+
+@media(max-width:700px){.vact-site-nav{margin-inline:0;overflow:visible;padding-inline:0!important}}
