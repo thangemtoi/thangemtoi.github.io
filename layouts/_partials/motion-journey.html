@@ -11,23 +11,24 @@
   </div>
   <div class="ms-story" data-ms-story>
    <div class="ms-stage">
-    <div class="ms-frame" aria-hidden="true">
-     <div class="ms-frame-top"><span><i></i> INTERACTIVE LIGHT STUDY</span><span>01 — 03</span></div>
-     <div class="ms-scene">
-      <div class="ms-fallback-orbits"><i></i><i></i><i></i></div>
-      <canvas class="ms-canvas" hidden></canvas>
-      <div class="ms-cross ms-cross-n">+</div><div class="ms-cross ms-cross-s">+</div>
+    <div class="ms-frame ms-immersive" data-scene="0">
+     <div class="ms-frame-top"><span><i></i> IMMERSIVE LEARNING LAB</span><span>AR · VR · XR</span></div>
+     <div class="ms-scene ms-xr-scene">
+      {{ range $i, $mode := slice "ar" "vr" "xr" }}
+      <img class="ms-xr-art ms-xr-{{ $mode }}" data-ms-art="{{ $i }}" src="{{ printf "images/immersive/%s.svg" $mode | relURL }}" alt="" width="720" height="410" decoding="async">
+      {{ end }}
+      <div class="ms-xr-scan" aria-hidden="true"></div>
      </div>
-     <div class="ms-frame-bottom">
-      <div><small>CHAPTER <span data-ms-number>01</span> / 03</small><strong data-ms-stage-label>LEARN</strong></div>
-      <div class="ms-track"><span data-ms-track></span></div>
-     </div>
+     <div class="ms-frame-bottom"><div><small>CHAPTER <span data-ms-number>01</span> / 03</small><strong data-ms-stage-label>AR / LEARN</strong></div>
+      <div class="ms-track" aria-hidden="true"><span data-ms-track></span></div></div>
+     <p class="ms-xr-description" data-ms-description aria-live="polite"><span class="v">Thực tế tăng cường: đưa đối tượng 3D vào không gian học thật.</span><span class="e">Augmented reality: bring 3D objects into the real learning environment.</span></p>
     </div>
-    <nav class="ms-chapter-nav" aria-label="Chapters / Các chương">
-     <a href="#ms-learn" data-ms-nav="0"><span>01</span> Learn</a>
-     <a href="#ms-connect" data-ms-nav="1"><span>02</span> Connect</a>
-     <a href="#ms-discover" data-ms-nav="2"><span>03</span> Discover</a>
+    <nav class="ms-chapter-nav" aria-label="Immersive learning modes / Chế độ học nhập vai">
+     <a href="#ms-learn" data-ms-nav="0" aria-current="step"><span>01</span> AR <small>Learn</small></a>
+     <a href="#ms-connect" data-ms-nav="1"><span>02</span> VR <small>Connect</small></a>
+     <a href="#ms-discover" data-ms-nav="2"><span>03</span> XR <small>Discover</small></a>
     </nav>
+    <p class="ms-xr-hint"><span class="v">Chọn AR / VR / XR hoặc cuộn để khám phá. Hình ảnh minh họa tương tác.</span><span class="e">Choose AR / VR / XR or scroll to explore. Interactive visual illustration.</span></p>
    </div>
    <div class="ms-chapters">
     <article class="ms-chapter ms-learn" id="ms-learn" data-ms-chapter="0">
