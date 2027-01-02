@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="170" viewBox="0 0 360 170" role="img">
+<title>Sàn thương mại điện tử</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#ffeac9"/><stop offset="1" stop-color="#efb86a"/></linearGradient></defs>
+<rect width="360" height="170" fill="url(#bg)"/><path d="M0 0V170 M0 0.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M18 0V170 M0 9.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M36 0V170 M0 18.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M54 0V170 M0 27.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M72 0V170 M0 36.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M90 0V170 M0 45.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M108 0V170 M0 54.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M126 0V170 M0 63.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M144 0V170 M0 72.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M162 0V170 M0 81.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M180 0V170 M0 90.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M198 0V170 M0 99.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M216 0V170 M0 108.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M234 0V170 M0 117.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M252 0V170 M0 126.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M270 0V170 M0 135.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M288 0V170 M0 144.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M306 0V170 M0 153.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M324 0V170 M0 162.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M342 0V170 M0 171.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><path d="M360 0V170 M0 180.0H360" stroke="#fffaf0" stroke-width="1" opacity=".35"/><circle cx="18" cy="57" r="2" fill="#75450d" opacity=".23"/><circle cx="46" cy="118" r="2" fill="#75450d" opacity=".23"/><circle cx="159" cy="105" r="2" fill="#75450d" opacity=".23"/><circle cx="32" cy="93" r="2" fill="#75450d" opacity=".23"/><circle cx="100" cy="113" r="2" fill="#75450d" opacity=".23"/><circle cx="175" cy="119" r="2" fill="#75450d" opacity=".23"/><circle cx="27" cy="151" r="2" fill="#75450d" opacity=".23"/><circle cx="258" cy="120" r="2" fill="#75450d" opacity=".23"/><circle cx="25" cy="70" r="2" fill="#75450d" opacity=".23"/><path d="M0 151Q98 99 183 147T360 110V170H0Z" fill="#fffaf0" opacity=".6"/>
+<g transform="translate(195 16)"><path d="M0 130H155M8 138V3" stroke="#75450d" stroke-width="1.7" opacity=".35" fill="none"/><path d="M13 108 C45 42 106 42 138 108" stroke="#75450d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".52" fill="none"/></g>
+<rect x="75" y="29" width="124" height="124" rx="30" fill="#75450d" opacity=".16"/><rect x="71" y="22" width="124" height="124" rx="30" fill="#fffaf0"/><rect x="80" y="31" width="106" height="106" rx="24" fill="#ffeac9"/><g transform="translate(92 43) scale(3.4)" fill="none" stroke="#75450d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" />
+  <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" />
+  <circle cx="18" cy="20" r="2" />
+  <circle cx="8" cy="20" r="2" />
+</g>
+<g transform="rotate(-7 260 91)"><rect x="226" y="61" width="74" height="74" rx="20" fill="#75450d" opacity=".15"/><rect x="224" y="57" width="74" height="74" rx="20" fill="#fffaf0"/><g transform="translate(236 69) scale(2.1)" fill="none" stroke="#75450d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" />
+  <line x1="8" x2="16" y1="6" y2="6" />
+  <line x1="16" x2="16" y1="14" y2="18" />
+  <path d="M16 10h.01" />
+  <path d="M12 10h.01" />
+  <path d="M8 10h.01" />
+  <path d="M12 14h.01" />
+  <path d="M8 14h.01" />
+  <path d="M12 18h.01" />
+  <path d="M8 18h.01" />
+</g></g>
+<path d="M316 25v16m-8-8h16M27 127v16m-8-8h16" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round"/>
+</svg>

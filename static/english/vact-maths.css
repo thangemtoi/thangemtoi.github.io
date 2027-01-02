@@ -1,0 +1,8 @@
+/* Math practice extends the existing V-ACT layout without altering English. */
+.vact-maths .vact-hero{background:linear-gradient(135deg,var(--soft),var(--card))}
+.vact-maths .vact-maths-context h2{font-size:16px;color:var(--brand);margin:0 0 9px}
+.vact-maths .vact-maths-context .vact-passage-scroll{white-space:pre-wrap;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.75}
+.vact-maths .vact-question legend>span[lang=vi]{display:block;font-variant-numeric:tabular-nums;white-space:pre-wrap}
+.vact-maths .vact-option span{font-variant-numeric:tabular-nums}
+.vact-maths .vact-breakdown{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:650px){.vact-maths .vact-breakdown{grid-template-columns:1fr}}
